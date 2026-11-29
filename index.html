@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -321,7 +320,8 @@ nav a:hover {
   box-shadow:0 8px 20px rgba(0,0,0,.32);
 }
 
-.game-thumb svg {
+.game-thumb svg,
+.game-thumb img.game-thumbnail {
   display:block;
   width:100%;
   height:100%;
@@ -329,7 +329,8 @@ nav a:hover {
   transition:transform .35s ease;
 }
 
-.game-card:hover .game-thumb svg {
+.game-card:hover .game-thumb svg,
+.game-card:hover .game-thumb img.game-thumbnail {
   transform:scale(1.06);
 }
 
@@ -721,7 +722,8 @@ const games = [
     file:"neon-space-invaders.html",
     category:"arcade",
     colors:["#3b0764","#090d26","#00e5ff"],
-    shape:"space"
+    shape:"space",
+    image:"file_00000000f5648211b0e0e81e1c1be934.png"
   },
   {
     name:"Nova Lane Hopper",
@@ -747,6 +749,10 @@ const games = [
 ];
 
 function artwork(game,index) {
+  if(game.image) {
+    return `<img src="${game.image}" alt="${game.name}" class="game-thumbnail">`;
+  }
+
   const id = "gradient" + index;
   const c1 = game.colors[0];
   const c2 = game.colors[1];
