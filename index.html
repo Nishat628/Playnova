@@ -1,22 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="Play free online puzzle, arcade, strategy and skill games on PlayNova. Explore browser games, beat high scores and enjoy exciting new challenges.">
+<meta name="description" content="Play free online puzzle, arcade, strategy and skill games on PlayNova. Explore browser games and enjoy exciting challenges.">
 <link rel="canonical" href="https://nishat628.github.io/Playnova/">
 <title>PlayNova | Discover Your Next Game</title>
 
-<!-- Google tag (gtag.js) -->
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM10JTZY7H"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-ZM10JTZY7H');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-ZM10JTZY7H');
 </script>
 
 <style>
@@ -31,17 +30,29 @@
   --border:#30213f;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-html, body {
+html {
   scroll-behavior:smooth;
-  overflow-x:hidden;
+}
+
+body {
   background:var(--bg);
   color:#fff;
   font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
 }
 
-a { text-decoration:none; color:inherit; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* HEADER */
 
 header {
   height:76px;
@@ -62,17 +73,24 @@ header {
   letter-spacing:-1px;
 }
 
-.logo span { color:var(--purple); }
+.logo span,
+.footer-logo span {
+  color:var(--purple);
+}
 
-nav { display:flex; gap:30px; }
+nav {
+  display:flex;
+  gap:25px;
+}
 
 nav a {
   font-size:13px;
   color:#c9bfd6;
-  transition:.2s;
 }
 
-nav a:hover { color:var(--light); }
+nav a:hover {
+  color:var(--light);
+}
 
 .nav-btn {
   background:#251434;
@@ -83,14 +101,18 @@ nav a:hover { color:var(--light); }
   font-weight:700;
 }
 
+/* HERO */
+
 .hero {
   min-height:520px;
   padding:100px 20px 90px;
   text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 0%,#54218b 0%,#21102f 35%,#090711 75%);
-  position:relative;
-  overflow:hidden;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #54218b 0%,
+    #21102f 35%,
+    #090711 75%
+  );
 }
 
 .hero-label {
@@ -140,8 +162,9 @@ nav a:hover { color:var(--light); }
 
 .primary-btn:hover {
   transform:translateY(-3px);
-  box-shadow:0 10px 40px #a855f780;
 }
+
+/* STATS */
 
 .stats {
   display:flex;
@@ -167,6 +190,8 @@ nav a:hover { color:var(--light); }
   font-size:11px;
 }
 
+/* GAMES SECTION */
+
 .games {
   max-width:1200px;
   margin:auto;
@@ -178,7 +203,7 @@ nav a:hover { color:var(--light); }
   margin-bottom:35px;
 }
 
-.section-top .eyebrow {
+.eyebrow {
   color:#c084fc;
   font-size:11px;
   font-weight:800;
@@ -197,170 +222,11 @@ nav a:hover { color:var(--light); }
   line-height:1.7;
 }
 
-/* === CrazyGames Style Layout === */
-.arcade-wrapper {
-  padding: 16px;
-  max-width: 1100px;
-  margin: 0 auto 36px;
-  background: rgba(24, 17, 38, 0.72);
-  border: 1px solid #3c2752;
-  border-radius: 22px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 14px 0 12px;
-  font-size: 18px;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.horizontal-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-.horizontal-row::-webkit-scrollbar {
-  display: none;
-}
-
-.portrait-card {
-  flex: 0 0 118px;
-  text-decoration: none;
-  color: #ffffff;
-  transition: transform 0.25s ease;
-}
-
-.portrait-card:hover {
-  transform: translateY(-5px);
-}
-
-.portrait-thumb {
-  width: 118px;
-  height: 156px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-}
-
-.portrait-thumb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.game-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.square-card {
-  display: block;
-  text-decoration: none;
-  color: #ffffff;
-  transition: transform 0.25s ease;
-  min-width: 0;
-}
-
-.square-card:hover {
-  transform: translateY(-5px);
-}
-
-.square-thumb {
-  aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-}
-
-.square-thumb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.square-card:hover .square-thumb svg {
-  transform: scale(1.06);
-}
-
-.game-title {
-  margin-top: 7px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.featured-banner {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 155px;
-  margin: 18px 0;
-  background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-}
-
-.featured-banner svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.banner-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(9,7,17,0.88) 0%, rgba(9,7,17,0.22) 60%, rgba(9,7,17,0.72) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px;
-  gap: 12px;
-}
-
-.banner-info h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.banner-info p {
-  margin: 0;
-  font-size: 12px;
-  color: #e9d5ff;
-}
-
-.play-pill {
-  background: linear-gradient(135deg, #c026d3, #7c3aed);
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,0.25);
-  padding: 9px 20px;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 13px;
-  text-decoration: none;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.5);
-}
+/* SEARCH */
 
 .search-wrap {
   max-width:510px;
-  margin:0 auto 27px;
+  margin:0 auto 25px;
 }
 
 .search-wrap input {
@@ -378,6 +244,8 @@ nav a:hover { color:var(--light); }
   border-color:#b66af2;
   box-shadow:0 0 0 3px #a855f722;
 }
+
+/* FILTERS */
 
 .filters {
   display:flex;
@@ -403,12 +271,90 @@ nav a:hover { color:var(--light); }
   color:white;
 }
 
+/* GAME GRID */
+
+.arcade-wrapper {
+  padding:16px;
+  background:rgba(24,17,38,.72);
+  border:1px solid #3c2752;
+  border-radius:22px;
+  box-shadow:0 14px 36px rgba(0,0,0,.35);
+}
+
+.section-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:14px 0 18px;
+  font-size:18px;
+  font-weight:800;
+}
+
+.game-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px 14px;
+}
+
+/* GAME CARD */
+
+.game-card {
+  display:block;
+  min-width:0;
+  color:#fff;
+  transition:transform .25s ease;
+}
+
+.game-card:hover {
+  transform:translateY(-5px);
+}
+
+/* IMAGE ONLY THUMBNAIL */
+
+.game-thumb {
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#151020;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.32);
+}
+
+.game-thumb svg {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+
+.game-card:hover .game-thumb svg {
+  transform:scale(1.06);
+}
+
+/* TITLE BELOW IMAGE */
+
+.game-title {
+  display:block;
+  margin-top:9px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.4;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
 .empty {
   display:none;
   text-align:center;
   color:var(--muted);
   padding:35px;
 }
+
+/* ABOUT */
 
 .about {
   margin:0 7% 80px;
@@ -432,6 +378,8 @@ nav a:hover { color:var(--light); }
   line-height:1.9;
 }
 
+/* FOOTER */
+
 footer {
   padding:35px 7%;
   text-align:center;
@@ -445,8 +393,6 @@ footer {
   margin-bottom:12px;
 }
 
-.footer-logo span { color:var(--purple); }
-
 footer p {
   color:#8f849d;
   font-size:11px;
@@ -454,41 +400,113 @@ footer p {
 }
 
 .footer-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 10px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin:12px 0;
 }
 
 .footer-links a {
-  color: #b9acc7;
-  font-size: 12px;
-  text-decoration: none;
+  color:#b9acc7;
+  font-size:12px;
 }
 
 .footer-links a:hover {
-  color: #ffffff;
+  color:#fff;
 }
 
+/* MOBILE */
+
 @media(max-width:600px) {
-  header { padding:0 5%; height:67px; gap:10px; }
-  .logo { font-size:18px; flex-shrink:0; }
-  nav { gap:10px; }
-  nav a { font-size:11px; white-space:nowrap; }
-  .nav-btn { display:none; }
-  .hero { padding:85px 20px 75px; min-height:440px; }
-  .hero h1 { letter-spacing:-2px; }
-  .hero p { font-size:13px; }
-  .stats { gap:28px; }
-  .stat strong { font-size:16px; }
-  .stat small { font-size:9px; }
-  .games { padding:65px 5%; }
-  .section-top h2 { font-size:27px; }
-  .arcade-wrapper { padding: 12px; border-radius: 18px; }
-  .game-grid-3 { gap: 10px; }
-  .game-title { font-size: 11.5px; }
-  .about { margin:0 5% 55px; }
+  header {
+    padding:0 5%;
+    height:67px;
+    gap:10px;
+  }
+
+  .logo {
+    font-size:18px;
+    flex-shrink:0;
+  }
+
+  nav {
+    gap:10px;
+  }
+
+  nav a {
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .nav-btn {
+    display:none;
+  }
+
+  .hero {
+    padding:85px 20px 75px;
+    min-height:440px;
+  }
+
+  .hero h1 {
+    letter-spacing:-2px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .stats {
+    gap:28px;
+  }
+
+  .stat strong {
+    font-size:16px;
+  }
+
+  .stat small {
+    font-size:9px;
+  }
+
+  .games {
+    padding:60px 5%;
+  }
+
+  .section-top h2 {
+    font-size:27px;
+  }
+
+  .arcade-wrapper {
+    padding:12px;
+    border-radius:18px;
+  }
+
+  .game-grid {
+    gap:14px 10px;
+  }
+
+  .game-thumb {
+    border-radius:12px;
+  }
+
+  .game-title {
+    font-size:11.5px;
+    margin-top:7px;
+  }
+
+  .about {
+    margin:0 5% 55px;
+  }
+}
+
+@media(max-width:360px) {
+  .game-grid {
+    gap:12px 8px;
+  }
+
+  .game-title {
+    font-size:10.5px;
+  }
 }
 </style>
 </head>
@@ -497,6 +515,7 @@ footer p {
 
 <header>
   <a href="#" class="logo">PLAY<span>NOVA</span></a>
+
   <nav>
     <a href="#">Home</a>
     <a href="#games">Games</a>
@@ -504,17 +523,21 @@ footer p {
     <a href="contact.html">Contact</a>
     <a href="privacy-policy.html">Privacy</a>
   </nav>
+
   <a href="#games" class="nav-btn">EXPLORE</a>
 </header>
 
 <section class="hero">
   <div class="hero-label">✦ YOUR NEXT ADVENTURE STARTS HERE ✦</div>
+
   <h1>ENTER A NEW<br>WORLD OF <span>PLAY.</span></h1>
+
   <p>
     Discover exciting games, challenge your mind,
     beat your high scores and explore endless
     possibilities in the world of PlayNova.
   </p>
+
   <a href="#games" class="primary-btn">EXPLORE GAMES &nbsp; →</a>
 </section>
 
@@ -523,10 +546,12 @@ footer p {
     <strong>FREE</strong>
     <small>Gaming Experience</small>
   </div>
+
   <div class="stat">
-    <strong>50+</strong>
-    <small>New Games Coming Soon</small>
+    <strong>18</strong>
+    <small>Online Games</small>
   </div>
+
   <div class="stat">
     <strong>ANYTIME</strong>
     <small>Play Your Way</small>
@@ -534,193 +559,15 @@ footer p {
 </section>
 
 <section class="games" id="games">
+
   <div class="section-top">
     <div class="eyebrow">DISCOVER YOUR NEXT CHALLENGE</div>
     <h2>Explore Our Games</h2>
     <p>Choose your adventure. Your world of play awaits.</p>
   </div>
 
-  <div class="arcade-wrapper">
-    <!-- Horizontal Row -->
-    <div class="section-header">
-      <span>PlayNova Originals</span>
-      <span style="font-size:14px;color:#e9d5ff;">›</span>
-    </div>
-    <div class="horizontal-row">
-      <!-- Nova 2048 -->
-      <a href="nova-2048.html" class="portrait-card">
-        <div class="portrait-thumb">
-          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bg2048" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff2a85"/>
-                <stop offset="50%" stop-color="#7c3aed"/>
-                <stop offset="100%" stop-color="#00e5ff"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="160" fill="url(#bg2048)"/>
-            <circle cx="96" cy="28" r="24" fill="#fde047" fill-opacity="0.35"/>
-            <rect x="18" y="34" width="84" height="84" rx="18" fill="#fef08a" stroke="#ffffff" stroke-width="2.5"/>
-            <rect x="24" y="40" width="72" height="18" rx="9" fill="#ffffff" fill-opacity="0.55"/>
-            <text x="60" y="88" text-anchor="middle" fill="#3b0764" font-size="25" font-weight="900">2048</text>
-            <circle cx="26" cy="134" r="5" fill="#fde047"/>
-            <circle cx="94" cy="130" r="4" fill="#22d3ee"/>
-          </svg>
-        </div>
-        <div class="game-title">Nova 2048</div>
-      </a>
-
-      <!-- City Tycoon -->
-      <a href="city-tycoon.html" class="portrait-card">
-        <div class="portrait-thumb">
-          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgCity" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#00d2ff"/>
-                <stop offset="55%" stop-color="#3a7bd5"/>
-                <stop offset="100%" stop-color="#6d28d9"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="160" fill="url(#bgCity)"/>
-            <circle cx="92" cy="30" r="18" fill="#fde047"/>
-            <circle cx="92" cy="30" r="25" fill="#fde047" fill-opacity="0.28"/>
-            <rect x="16" y="68" width="26" height="76" rx="6" fill="#ff4d8d" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="47" y="42" width="30" height="102" rx="6" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="82" y="76" width="22" height="68" rx="6" fill="#22d3ee" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="53" y="52" width="6" height="8" rx="1.5" fill="#ffffff"/>
-            <rect x="65" y="52" width="6" height="8" rx="1.5" fill="#ffffff"/>
-            <rect x="53" y="68" width="6" height="8" rx="1.5" fill="#ffffff"/>
-            <rect x="65" y="68" width="6" height="8" rx="1.5" fill="#ffffff"/>
-            <rect x="10" y="142" width="100" height="8" rx="4" fill="#34d399"/>
-          </svg>
-        </div>
-        <div class="game-title">City Tycoon</div>
-      </a>
-
-      <!-- Neon Dash -->
-      <a href="neon-dash.html" class="portrait-card">
-        <div class="portrait-thumb">
-          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgDash" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff0080"/>
-                <stop offset="50%" stop-color="#7928ca"/>
-                <stop offset="100%" stop-color="#00f5d4"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="160" fill="url(#bgDash)"/>
-            <circle cx="28" cy="32" r="6" fill="#fde047"/>
-            <circle cx="92" cy="44" r="5" fill="#00f5d4"/>
-            <line x1="0" y1="118" x2="120" y2="118" stroke="#00f5d4" stroke-width="4"/>
-            <rect x="28" y="78" width="30" height="36" rx="7" fill="#00f5d4" stroke="#ffffff" stroke-width="2"/>
-            <rect x="45" y="86" width="7" height="7" rx="1.5" fill="#1e1b4b"/>
-            <polygon points="82,82 98,114 66,114" fill="#fde047" stroke="#ffffff" stroke-width="1.8"/>
-          </svg>
-        </div>
-        <div class="game-title">Neon Dash</div>
-      </a>
-    </div>
-
-    <!-- Featured Banner: Typing Challenge -->
-    <div class="featured-banner">
-      <svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="banTyping" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff2a85"/>
-            <stop offset="48%" stop-color="#7c3aed"/>
-            <stop offset="100%" stop-color="#00e5ff"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="160" fill="url(#banTyping)"/>
-        <circle cx="430" cy="40" r="70" fill="#fde047" fill-opacity="0.28"/>
-        <circle cx="520" cy="120" r="85" fill="#22d3ee" fill-opacity="0.25"/>
-        <rect x="360" y="34" width="44" height="36" rx="8" fill="#ffffff" fill-opacity="0.9"/>
-        <rect x="412" y="34" width="44" height="36" rx="8" fill="#fde047"/>
-        <rect x="386" y="78" width="70" height="36" rx="8" fill="#34d399"/>
-      </svg>
-      <div class="banner-overlay">
-        <div class="banner-info">
-          <h3>Typing Challenge</h3>
-          <p>Skill • Fast Reflexes</p>
-        </div>
-        <a href="typing-challenge.html" class="play-pill">Play</a>
-      </div>
-    </div>
-
-    <!-- Popular Games (3-Column Square Grid) -->
-    <div class="section-header">
-      <span>Popular Games</span>
-    </div>
-    <div class="game-grid-3">
-      <!-- Match 3 -->
-      <a href="match-3.html" class="square-card">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgM3" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff2e93"/>
-                <stop offset="100%" stop-color="#5b21b6"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgM3)"/>
-            <circle cx="38" cy="38" r="17" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-            <rect x="62" y="21" width="34" height="34" rx="9" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-            <polygon points="38,63 55,80 38,97 21,80" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="79" cy="80" r="17" fill="#fb923c" stroke="#ffffff" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="game-title">Match 3</div>
-      </a>
-
-      <!-- Solitaire -->
-      <a href="solitaire.html" class="square-card">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgSol" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#10b981"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgSol)"/>
-            <g transform="rotate(-10 52 60)">
-              <rect x="26" y="22" width="46" height="68" rx="8" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
-              <text x="34" y="40" fill="#e11d48" font-size="13" font-weight="900">K♥</text>
-            </g>
-            <g transform="rotate(8 68 62)">
-              <rect x="46" y="28" width="46" height="68" rx="8" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
-              <text x="54" y="46" fill="#0f172a" font-size="13" font-weight="900">A♠</text>
-              <text x="69" y="76" text-anchor="middle" fill="#ef4444" font-size="24">♦</text>
-            </g>
-          </svg>
-        </div>
-        <div class="game-title">Solitaire</div>
-      </a>
-
-      <!-- Snake Dash -->
-      <a href="snake-dash.html" class="square-card">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgSnk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3b0764"/>
-                <stop offset="100%" stop-color="#06b6d4"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgSnk)"/>
-            <path d="M20 82 H56 V40 H88" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20 82 H56 V40 H88" fill="none" stroke="#ecfccb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="92" cy="40" r="8" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="32" cy="34" r="6" fill="#ff2e93"/>
-          </svg>
-        </div>
-        <div class="game-title">Snake Dash</div>
-      </a>
-    </div>
-  </div>
-
   <div class="search-wrap">
-    <input id="search" type="search" placeholder="🔍 Search your favourite game...">
+    <input id="search" type="search" placeholder="Search your favourite game...">
   </div>
 
   <div class="filters">
@@ -731,268 +578,22 @@ footer p {
     <button class="filter" data-filter="arcade">Arcade</button>
   </div>
 
-  <!-- Lower CrazyGames-Style Grid (Bright & Colourful Thumbnails) -->
-  <div class="arcade-wrapper" id="moreArcade">
+  <div class="arcade-wrapper">
     <div class="section-header">
-      <span>More Arcade &amp; Puzzle</span>
+      <span>PlayNova Games</span>
     </div>
 
-    <div class="game-grid-3" id="gameGrid">
-      <!-- Neon Brick Breaker -->
-      <a href="brick-breaker.html" class="square-card game-item" data-category="skill" data-name="neon brick breaker">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgBrk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4c1d95"/>
-                <stop offset="100%" stop-color="#db2777"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgBrk)"/>
-            <rect x="14" y="22" width="27" height="13" rx="5" fill="#00f5d4" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="46" y="22" width="27" height="13" rx="5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="78" y="22" width="27" height="13" rx="5" fill="#ff4d8d" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="28" y="41" width="27" height="13" rx="5" fill="#38bdf8"/>
-            <rect x="62" y="41" width="27" height="13" rx="5" fill="#4ade80"/>
-            <circle cx="84" cy="70" r="8" fill="#ffffff"/>
-            <rect x="30" y="92" width="60" height="11" rx="5.5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Neon Brick Breaker</div>
-      </a>
+    <div class="game-grid" id="gameGrid"></div>
 
-      <!-- Color Reflex Rush -->
-      <a href="color-reflex.html" class="square-card game-item" data-category="skill" data-name="color reflex rush">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#2e1065"/>
-            <rect x="18" y="18" width="38" height="38" rx="11" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-            <rect x="64" y="18" width="38" height="38" rx="11" fill="#ff2e93" stroke="#ffffff" stroke-width="2"/>
-            <rect x="18" y="64" width="38" height="38" rx="11" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
-            <rect x="64" y="64" width="38" height="38" rx="11" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="game-title">Color Reflex Rush</div>
-      </a>
-
-      <!-- Hexa Stack VS -->
-      <a href="hexa-stack-vs.html" class="square-card game-item" data-category="puzzle" data-name="hexa stack vs">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgHex" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#9333ea"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgHex)"/>
-            <polygon points="60,18 96,39 96,81 60,102 24,81 24,39" fill="#fde047" stroke="#ffffff" stroke-width="3"/>
-            <polygon points="60,26 88,43 88,77 60,94 32,77 32,43" fill="#ff2e93"/>
-            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="900">VS</text>
-          </svg>
-        </div>
-        <div class="game-title">Hexa Stack VS</div>
-      </a>
-
-      <!-- Block Blast -->
-      <a href="block-blast.html" class="square-card game-item" data-category="puzzle" data-name="block blast">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgBlk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3b0764"/>
-                <stop offset="100%" stop-color="#1d4ed8"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgBlk)"/>
-            <rect x="18" y="20" width="25" height="25" rx="7" fill="#00e5ff" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="47.5" y="20" width="25" height="25" rx="7" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="77" y="20" width="25" height="25" rx="7" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="47.5" y="50" width="25" height="25" rx="7" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="77" y="50" width="25" height="25" rx="7" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="18" y="80" width="54.5" height="20" rx="7" fill="#c084fc" stroke="#ffffff" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Block Blast</div>
-      </a>
-
-      <!-- Neon Road Rush -->
-      <a href="neon-road-rush.html" class="square-card game-item" data-category="arcade" data-name="neon road rush">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgRoad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#31105f"/>
-                <stop offset="100%" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgRoad)"/>
-            <path d="M32 0 L46 120 M88 0 L74 120" stroke="#ff2e93" stroke-width="3.5"/>
-            <line x1="60" y1="0" x2="60" y2="120" stroke="#fde047" stroke-width="3" stroke-dasharray="10 8"/>
-            <rect x="47" y="64" width="26" height="40" rx="7" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="26" cy="40" r="6" fill="#fde047"/>
-            <circle cx="92" cy="52" r="6" fill="#fde047"/>
-          </svg>
-        </div>
-        <div class="game-title">Neon Road Rush</div>
-      </a>
-
-      <!-- Fruit Merge Mania -->
-      <a href="fruit-merge-mania.html" class="square-card game-item" data-category="puzzle" data-name="fruit merge mania">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgFrt" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#9d174d"/>
-                <stop offset="100%" stop-color="#4c1d95"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgFrt)"/>
-            <circle cx="38" cy="40" r="18" fill="#ff2e93" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="80" cy="44" r="16" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="60" cy="78" r="23" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="52" cy="70" r="5" fill="#ffffff" fill-opacity="0.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Fruit Merge Mania</div>
-      </a>
-
-      <!-- Bubble Shooter -->
-      <a href="bubble-shooter.html" class="square-card game-item" data-category="arcade" data-name="bubble shooter">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgBub" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#5b21b6"/>
-                <stop offset="100%" stop-color="#1e1b4b"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgBub)"/>
-            <circle cx="28" cy="30" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="60" cy="30" r="14" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="92" cy="30" r="14" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="44" cy="54" r="13" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="76" cy="54" r="13" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="60" cy="88" r="18" fill="#00e5ff" stroke="#ffffff" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Bubble Shooter</div>
-      </a>
-
-      <!-- Neon Space Invaders -->
-      <a href="neon-space-invaders.html" class="square-card game-item" data-category="arcade" data-name="neon space invaders">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgSpc" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3b0764"/>
-                <stop offset="100%" stop-color="#090d26"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgSpc)"/>
-            <polygon points="32,22 46,38 18,38" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
-            <polygon points="88,22 102,38 74,38" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <line x1="60" y1="34" x2="60" y2="54" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="60,58 42,96 60,85 78,96" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="game-title">Neon Space Invaders</div>
-      </a>
-
-      <!-- Nova Lane Hopper -->
-      <a href="lane-hopper.html" class="square-card game-item" data-category="arcade" data-name="nova lane hopper">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgHop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1d4ed8"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgHop)"/>
-            <line x1="40" y1="0" x2="40" y2="120" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="5 5"/>
-            <line x1="80" y1="0" x2="80" y2="120" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="5 5"/>
-            <rect x="12" y="28" width="24" height="11" rx="5" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="84" y="54" width="24" height="11" rx="5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="60" cy="86" r="12" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="game-title">Nova Lane Hopper</div>
-      </a>
-
-      <!-- Stack Tower -->
-      <a href="stack-tower.html" class="square-card game-item" data-category="skill" data-name="stack tower">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgStk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e1b4b"/>
-                <stop offset="100%" stop-color="#4c1d95"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgStk)"/>
-            <rect x="20" y="86" width="80" height="12" rx="4" fill="#00e5ff" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="26" y="71" width="68" height="12" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="32" y="56" width="56" height="12" rx="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="38" y="41" width="44" height="12" rx="4" fill="#ff2e93" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="44" y="26" width="32" height="12" rx="4" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Stack Tower</div>
-      </a>
-
-      <!-- Swarm Surge -->
-      <a href="swarm-surge.html" class="square-card game-item" data-category="skill" data-name="swarm surge">
-        <div class="square-thumb">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgSwm" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#31105f"/>
-                <stop offset="100%" stop-color="#0e7490"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#bgSwm)"/>
-            <circle cx="60" cy="60" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="2.5"/>
-            <circle cx="26" cy="30" r="8" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="94" cy="34" r="8" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="28" cy="90" r="8" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="92" cy="88" r="8" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="game-title">Swarm Surge</div>
-      </a>
+    <div class="empty" id="empty">
+      No games found. Try another search.
     </div>
-
-    <!-- Featured Banner: Hexa Stack VS -->
-    <div class="featured-banner" style="margin-top:20px;">
-      <svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="banHex" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff2e93"/>
-            <stop offset="50%" stop-color="#7c3aed"/>
-            <stop offset="100%" stop-color="#fde047"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="160" fill="url(#banHex)"/>
-        <polygon points="465,20 535,60 535,140 465,180 395,140 395,60" fill="#00e5ff" fill-opacity="0.28"/>
-        <circle cx="360" cy="36" r="14" fill="#fde047"/>
-        <circle cx="555" cy="34" r="10" fill="#ffffff" fill-opacity="0.7"/>
-      </svg>
-      <div class="banner-overlay">
-        <div class="banner-info">
-          <h3>Hexa Stack VS</h3>
-          <p>Puzzle • High Score Battle</p>
-        </div>
-        <a href="hexa-stack-vs.html" class="play-pill">Play</a>
-      </div>
-    </div>
-
-    <div class="empty" id="empty">No games found. Try another search.</div>
   </div>
 </section>
 
 <section class="about" id="about">
   <h2>Welcome to PlayNova</h2>
+
   <p>
     PlayNova is a growing online gaming destination
     built for players who love challenges, creativity
@@ -1005,6 +606,7 @@ footer p {
   <div class="footer-logo">PLAY<span>NOVA</span></div>
   <p>A New World of Play.</p>
   <p>© 2026 PlayNova. All rights reserved.</p>
+
   <div class="footer-links">
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
@@ -1015,9 +617,408 @@ footer p {
 </footer>
 
 <script>
+const games = [
+  {
+    name:"Nova 2048",
+    file:"nova-2048.html",
+    category:"puzzle",
+    colors:["#ff2a85","#7c3aed","#00e5ff"],
+    shape:"tiles"
+  },
+  {
+    name:"City Tycoon",
+    file:"city-tycoon.html",
+    category:"strategy",
+    colors:["#00d2ff","#3a7bd5","#6d28d9"],
+    shape:"city"
+  },
+  {
+    name:"Neon Dash",
+    file:"neon-dash.html",
+    category:"arcade",
+    colors:["#ff0080","#7928ca","#00f5d4"],
+    shape:"dash"
+  },
+  {
+    name:"Typing Challenge",
+    file:"typing-challenge.html",
+    category:"skill",
+    colors:["#ff2a85","#7c3aed","#00e5ff"],
+    shape:"keys"
+  },
+  {
+    name:"Match 3",
+    file:"match-3.html",
+    category:"puzzle",
+    colors:["#ff2e93","#5b21b6","#fde047"],
+    shape:"gems"
+  },
+  {
+    name:"Solitaire",
+    file:"solitaire.html",
+    category:"puzzle",
+    colors:["#10b981","#0284c7","#fef08a"],
+    shape:"cards"
+  },
+  {
+    name:"Snake Dash",
+    file:"snake-dash.html",
+    category:"arcade",
+    colors:["#3b0764","#06b6d4","#4ade80"],
+    shape:"snake"
+  },
+  {
+    name:"Neon Brick Breaker",
+    file:"brick-breaker.html",
+    category:"skill",
+    colors:["#4c1d95","#db2777","#00f5d4"],
+    shape:"bricks"
+  },
+  {
+    name:"Color Reflex Rush",
+    file:"color-reflex.html",
+    category:"skill",
+    colors:["#2e1065","#7c3aed","#00e5ff"],
+    shape:"colors"
+  },
+  {
+    name:"Hexa Stack VS",
+    file:"hexa-stack-vs.html",
+    category:"puzzle",
+    colors:["#2563eb","#9333ea","#fde047"],
+    shape:"hex"
+  },
+  {
+    name:"Block Blast",
+    file:"block-blast.html",
+    category:"puzzle",
+    colors:["#3b0764","#1d4ed8","#4ade80"],
+    shape:"blocks"
+  },
+  {
+    name:"Neon Road Rush",
+    file:"neon-road-rush.html",
+    category:"arcade",
+    colors:["#31105f","#0f172a","#ff2e93"],
+    shape:"road"
+  },
+  {
+    name:"Fruit Merge Mania",
+    file:"fruit-merge-mania.html",
+    category:"puzzle",
+    colors:["#9d174d","#4c1d95","#4ade80"],
+    shape:"fruit"
+  },
+  {
+    name:"Bubble Shooter",
+    file:"bubble-shooter.html",
+    category:"arcade",
+    colors:["#5b21b6","#1e1b4b","#00e5ff"],
+    shape:"bubbles"
+  },
+  {
+    name:"Neon Space Invaders",
+    file:"neon-space-invaders.html",
+    category:"arcade",
+    colors:["#3b0764","#090d26","#00e5ff"],
+    shape:"space"
+  },
+  {
+    name:"Nova Lane Hopper",
+    file:"lane-hopper.html",
+    category:"arcade",
+    colors:["#1d4ed8","#7c3aed","#fde047"],
+    shape:"lanes"
+  },
+  {
+    name:"Stack Tower",
+    file:"stack-tower.html",
+    category:"skill",
+    colors:["#1e1b4b","#4c1d95","#00e5ff"],
+    shape:"tower"
+  },
+  {
+    name:"Swarm Surge",
+    file:"swarm-surge.html",
+    category:"skill",
+    colors:["#31105f","#0e7490","#fb923c"],
+    shape:"swarm"
+  }
+];
+
+function artwork(game,index) {
+  const id = "gradient" + index;
+  const c1 = game.colors[0];
+  const c2 = game.colors[1];
+  const accent = game.colors[2];
+
+  let shapes = "";
+
+  if(game.shape === "tiles") {
+    shapes = `
+      <g fill="${accent}" stroke="#fff" stroke-width="8">
+        <rect x="65" y="75" width="125" height="125" rx="22"/>
+        <rect x="210" y="75" width="125" height="125" rx="22"/>
+        <rect x="65" y="220" width="125" height="125" rx="22"/>
+        <rect x="210" y="220" width="125" height="125" rx="22"/>
+      </g>
+      <g fill="#fff" opacity=".3">
+        <circle cx="125" cy="135" r="25"/>
+        <circle cx="270" cy="280" r="25"/>
+      </g>`;
+  }
+
+  else if(game.shape === "city") {
+    shapes = `
+      <circle cx="300" cy="95" r="60" fill="#fde047"/>
+      <g stroke="#fff" stroke-width="8">
+        <rect x="55" y="210" width="95" height="210" rx="12" fill="#ff4d8d"/>
+        <rect x="175" y="125" width="125" height="295" rx="12" fill="#facc15"/>
+        <rect x="325" y="245" width="100" height="175" rx="12" fill="#22d3ee"/>
+      </g>
+      <g fill="#fff">
+        <path d="M80 245h20v30H80zm45 0h20v30h-20z
+                 M200 160h25v35h-25zm45 0h25v35h-25z
+                 M200 220h25v35h-25zm45 0h25v35h-25z"/>
+      </g>`;
+  }
+
+  else if(game.shape === "dash") {
+    shapes = `
+      <path d="M0 300L400 170M0 390L400 260"
+        stroke="#fff" stroke-width="12" opacity=".2"/>
+      <path d="M0 330H400" stroke="${accent}" stroke-width="10"/>
+      <rect x="125" y="210" width="120" height="145"
+        rx="28" fill="${accent}" stroke="#fff" stroke-width="10"/>
+      <polygon points="300,210 365,350 235,350"
+        fill="#fde047" stroke="#fff" stroke-width="10"/>`;
+  }
+
+  else if(game.shape === "keys") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <rect x="45" y="100" width="95" height="80" rx="16" fill="#fff"/>
+        <rect x="155" y="100" width="95" height="80" rx="16" fill="${accent}"/>
+        <rect x="265" y="100" width="95" height="80" rx="16" fill="#4ade80"/>
+        <rect x="100" y="200" width="95" height="80" rx="16" fill="#22d3ee"/>
+        <rect x="210" y="200" width="95" height="80" rx="16" fill="#fb7185"/>
+      </g>`;
+  }
+
+  else if(game.shape === "gems") {
+    shapes = `
+      <circle cx="130" cy="135" r="75" fill="#fde047" stroke="#fff" stroke-width="10"/>
+      <rect x="220" y="65" width="145" height="145" rx="30" fill="#00e5ff" stroke="#fff" stroke-width="10"/>
+      <polygon points="130,235 205,310 130,385 55,310"
+        fill="#4ade80" stroke="#fff" stroke-width="10"/>
+      <circle cx="300" cy="310" r="75" fill="#fb923c" stroke="#fff" stroke-width="10"/>`;
+  }
+
+  else if(game.shape === "cards") {
+    shapes = `
+      <g transform="rotate(-12 190 250)">
+        <rect x="75" y="80" width="210" height="330" rx="25"
+          fill="#fef08a" stroke="#fff" stroke-width="10"/>
+        <path d="M180 170c-65-65-130 25 0 120 130-95 65-185 0-120"
+          fill="#ef4444"/>
+      </g>
+      <g transform="rotate(10 280 250)">
+        <rect x="190" y="110" width="210" height="330" rx="25"
+          fill="#fff" stroke="#fde047" stroke-width="10"/>
+        <polygon points="295,190 365,280 295,370 225,280" fill="#111827"/>
+      </g>`;
+  }
+
+  else if(game.shape === "snake") {
+    shapes = `
+      <path d="M65 330H180V150H340"
+        fill="none" stroke="#4ade80" stroke-width="65"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M65 330H180V150H340"
+        fill="none" stroke="#ecfccb" stroke-width="15"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="350" cy="150" r="38" fill="#fde047" stroke="#fff" stroke-width="8"/>`;
+  }
+
+  else if(game.shape === "bricks") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <rect x="45" y="100" width="90" height="48" rx="12" fill="#00f5d4"/>
+        <rect x="155" y="100" width="90" height="48" rx="12" fill="#fde047"/>
+        <rect x="265" y="100" width="90" height="48" rx="12" fill="#ff4d8d"/>
+        <rect x="100" y="165" width="90" height="48" rx="12" fill="#38bdf8"/>
+        <rect x="210" y="165" width="90" height="48" rx="12" fill="#4ade80"/>
+        <rect x="85" y="350" width="230" height="35" rx="18" fill="#fde047"/>
+      </g>
+      <circle cx="300" cy="270" r="22" fill="#fff"/>`;
+  }
+
+  else if(game.shape === "colors") {
+    shapes = `
+      <g stroke="#fff" stroke-width="10">
+        <rect x="45" y="45" width="140" height="140" rx="28" fill="#00e5ff"/>
+        <rect x="215" y="45" width="140" height="140" rx="28" fill="#ff2e93"/>
+        <rect x="45" y="215" width="140" height="140" rx="28" fill="#4ade80"/>
+        <rect x="215" y="215" width="140" height="140" rx="28" fill="#fde047"/>
+      </g>`;
+  }
+
+  else if(game.shape === "hex") {
+    shapes = `
+      <polygon points="200,45 345,125 345,285 200,365 55,285 55,125"
+        fill="#fde047" stroke="#fff" stroke-width="10"/>
+      <polygon points="200,95 300,150 300,260 200,315 100,260 100,150"
+        fill="#ff2e93"/>
+      <polygon points="200,140 255,170 255,240 200,270 145,240 145,170"
+        fill="#00e5ff"/>`;
+  }
+
+  else if(game.shape === "blocks") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <rect x="55" y="65" width="100" height="100" rx="18" fill="#00e5ff"/>
+        <rect x="175" y="65" width="100" height="100" rx="18" fill="#fde047"/>
+        <rect x="295" y="65" width="100" height="100" rx="18" fill="#4ade80"/>
+        <rect x="175" y="185" width="100" height="100" rx="18" fill="#ff2e93"/>
+        <rect x="295" y="185" width="100" height="100" rx="18" fill="#fb923c"/>
+        <rect x="55" y="305" width="220" height="75" rx="18" fill="#c084fc"/>
+      </g>`;
+  }
+
+  else if(game.shape === "road") {
+    shapes = `
+      <path d="M110 0L180 400M290 0L220 400"
+        stroke="#ff2e93" stroke-width="12"/>
+      <path d="M200 0V400" stroke="#fde047"
+        stroke-width="10" stroke-dasharray="35 25"/>
+      <rect x="145" y="220" width="110" height="155"
+        rx="25" fill="#00e5ff" stroke="#fff" stroke-width="10"/>
+      <rect x="165" y="240" width="70" height="45"
+        rx="12" fill="#1e293b"/>`;
+  }
+
+  else if(game.shape === "fruit") {
+    shapes = `
+      <g stroke="#fff" stroke-width="10">
+        <circle cx="130" cy="150" r="85" fill="#fb7185"/>
+        <circle cx="290" cy="160" r="75" fill="#fde047"/>
+        <circle cx="210" cy="320" r="105" fill="#4ade80"/>
+      </g>
+      <path d="M210 220Q235 120 315 115"
+        fill="none" stroke="#4ade80" stroke-width="20"
+        stroke-linecap="round"/>`;
+  }
+
+  else if(game.shape === "bubbles") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <circle cx="100" cy="110" r="58" fill="#00e5ff"/>
+        <circle cx="200" cy="110" r="58" fill="#ff2e93"/>
+        <circle cx="300" cy="110" r="58" fill="#fde047"/>
+        <circle cx="150" cy="220" r="52" fill="#4ade80"/>
+        <circle cx="250" cy="220" r="52" fill="#fb923c"/>
+        <circle cx="200" cy="340" r="70" fill="#00e5ff"/>
+      </g>`;
+  }
+
+  else if(game.shape === "space") {
+    shapes = `
+      <g fill="#fff">
+        <circle cx="70" cy="70" r="6"/>
+        <circle cx="340" cy="100" r="7"/>
+        <circle cx="100" cy="300" r="5"/>
+        <circle cx="330" cy="350" r="6"/>
+      </g>
+      <g stroke="#fff" stroke-width="10">
+        <path d="M100 100L165 185H35Z" fill="#ff2e93"/>
+        <path d="M300 100L365 185H235Z" fill="#fde047"/>
+        <path d="M200 200L110 370 200 325 290 370Z" fill="#00e5ff"/>
+      </g>`;
+  }
+
+  else if(game.shape === "lanes") {
+    shapes = `
+      <path d="M135 0V400M265 0V400"
+        stroke="#fff" stroke-opacity=".3"
+        stroke-width="7" stroke-dasharray="20 20"/>
+      <rect x="35" y="100" width="90" height="45"
+        rx="18" fill="#ff2e93" stroke="#fff" stroke-width="8"/>
+      <rect x="275" y="190" width="90" height="45"
+        rx="18" fill="#fde047" stroke="#fff" stroke-width="8"/>
+      <circle cx="200" cy="320" r="55"
+        fill="#00e5ff" stroke="#fff" stroke-width="10"/>`;
+  }
+
+  else if(game.shape === "tower") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <rect x="55" y="315" width="290" height="65" rx="15" fill="#00e5ff"/>
+        <rect x="85" y="245" width="230" height="60" rx="15" fill="#38bdf8"/>
+        <rect x="115" y="175" width="170" height="60" rx="15" fill="#fde047"/>
+        <rect x="145" y="105" width="110" height="60" rx="15" fill="#ff2e93"/>
+      </g>`;
+  }
+
+  else if(game.shape === "swarm") {
+    shapes = `
+      <g stroke="#fff" stroke-width="8">
+        <circle cx="200" cy="200" r="65" fill="#00e5ff"/>
+        <circle cx="80" cy="85" r="38" fill="#ff2e93"/>
+        <circle cx="320" cy="90" r="38" fill="#fde047"/>
+        <circle cx="85" cy="330" r="38" fill="#4ade80"/>
+        <circle cx="320" cy="325" r="38" fill="#fb923c"/>
+      </g>
+      <g stroke="#fff" stroke-width="7" opacity=".6">
+        <path d="M110 110L155 155M290 115L245 155M115 300L155 245M285 295L245 245"/>
+      </g>`;
+  }
+
+  return `
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"
+       role="img" aria-label="${game.name} artwork">
+    <defs>
+      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="55%" stop-color="${c2}"/>
+        <stop offset="100%" stop-color="${accent}"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="400" height="400" fill="url(#${id})"/>
+
+    <circle cx="55" cy="55" r="45" fill="#fff" opacity=".12"/>
+    <circle cx="355" cy="340" r="75" fill="#fff" opacity=".10"/>
+    <circle cx="330" cy="65" r="18" fill="#fff" opacity=".15"/>
+
+    ${shapes}
+  </svg>`;
+}
+
+const gameGrid = document.getElementById("gameGrid");
+
+games.forEach((game,index) => {
+  const card = document.createElement("a");
+
+  card.href = game.file;
+  card.className = "game-card game-item";
+  card.dataset.category = game.category;
+  card.dataset.name = game.name.toLowerCase();
+
+  card.innerHTML = `
+    <div class="game-thumb">
+      ${artwork(game,index)}
+    </div>
+    <span class="game-title">${game.name}</span>
+  `;
+
+  gameGrid.appendChild(card);
+});
+
+/* SEARCH AND FILTER */
+
 const search = document.getElementById("search");
-const cards = document.querySelectorAll(".game-item");
 const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".game-item");
 const empty = document.getElementById("empty");
 
 let activeFilter = "all";
@@ -1028,26 +1029,30 @@ function updateGames() {
 
   cards.forEach(card => {
     const matchesName = card.dataset.name.includes(term);
+
     const matchesCategory =
       activeFilter === "all" ||
       card.dataset.category === activeFilter;
 
     const show = matchesName && matchesCategory;
+
     card.style.display = show ? "" : "none";
 
-    if (show) visible++;
+    if(show) visible++;
   });
 
   empty.style.display = visible ? "none" : "block";
 }
 
-search.addEventListener("input", updateGames);
+search.addEventListener("input",updateGames);
 
 filters.forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     filters.forEach(item => item.classList.remove("active"));
+
     button.classList.add("active");
     activeFilter = button.dataset.filter;
+
     updateGames();
   });
 });
