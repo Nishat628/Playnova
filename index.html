@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-  
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
 <meta name="description" content="Play free online puzzle, arcade, strategy and skill games on PlayNova. Explore browser games, beat high scores and enjoy exciting new challenges.">
-  <link rel="canonical" href="https://nishat628.github.io/Playnova/">
+<link rel="canonical" href="https://nishat628.github.io/Playnova/">
 <title>PlayNova | Discover Your Next Game</title>
 
 <!-- Google tag (gtag.js) -->
@@ -197,6 +197,154 @@ nav a:hover { color:var(--light); }
   line-height:1.7;
 }
 
+/* === CrazyGames Style Layout === */
+.arcade-wrapper {
+  padding: 16px;
+  max-width: 1100px;
+  margin: 0 auto 36px;
+  background: rgba(21, 16, 32, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.horizontal-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.horizontal-row::-webkit-scrollbar {
+  display: none;
+}
+
+.portrait-card {
+  flex: 0 0 118px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.portrait-card:hover {
+  transform: translateY(-4px);
+}
+
+.portrait-thumb {
+  width: 118px;
+  height: 156px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.portrait-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.square-card {
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.square-card:hover {
+  transform: translateY(-4px);
+}
+
+.square-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.square-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-title {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featured-banner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 155px;
+  margin: 18px 0;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.featured-banner svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9,7,17,0.9) 0%, rgba(9,7,17,0.25) 65%, rgba(9,7,17,0.72) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  gap: 12px;
+}
+
+.banner-info h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.banner-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.play-pill {
+  background: var(--purple);
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 .search-wrap {
   max-width:510px;
   margin:0 auto 27px;
@@ -324,17 +472,6 @@ nav a:hover { color:var(--light); }
   box-shadow:0 12px 35px #8b36c42b;
 }
 
-.game-art {
-  height:115px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:55px;
-  margin-bottom:17px;
-  border-radius:11px;
-  background:radial-gradient(circle,#43235f,#21132f 65%,#171020);
-}
-
 .game-card h3 {
   font-size:16px;
   margin-bottom:10px;
@@ -347,10 +484,10 @@ nav a:hover { color:var(--light); }
   min-height:57px;
 }
 
-.status {
+.status, .play-btn {
   display:inline-block;
   margin-top:16px;
-  padding:7px 12px;
+  padding:7px 14px;
   border-radius:20px;
   background:#30203e;
   color:#d8b4fe;
@@ -447,144 +584,10 @@ footer p {
   .section-top h2 { font-size:27px; }
   .game-grid { gap:12px; }
   .game-card { padding:17px 11px; }
-  .game-art { height:95px; font-size:43px; }
   .game-card h3 { font-size:14px; }
   .game-card p { font-size:10px; }
   .about { margin:0 5% 55px; }
 }
-/* === CrazyGames Style Layout === */
-.arcade-wrapper {
-  padding: 16px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 18px 0 12px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.horizontal-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-.horizontal-row::-webkit-scrollbar {
-  display: none;
-}
-
-.portrait-card {
-  flex: 0 0 118px;
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.portrait-thumb {
-  width: 118px;
-  height: 156px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--panel);
-}
-
-.portrait-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.game-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.square-card {
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.square-thumb {
-  aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--panel);
-}
-
-.square-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.game-title {
-  margin-top: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.featured-banner {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 155px;
-  margin: 16px 0;
-  background: var(--panel);
-}
-
-.featured-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.banner-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(9,7,17,0.9) 0%, rgba(9,7,17,0.25) 65%, rgba(9,7,17,0.65) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px;
-}
-
-.banner-info h3 {
-  margin: 0 0 4px;
-  font-size: 17px;
-  color: #ffffff;
-}
-
-.banner-info p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.play-pill {
-  background: var(--purple);
-  color: #ffffff;
-  border: none;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 13px;
-  text-decoration: none;
-}
-
 </style>
 </head>
 
@@ -634,70 +637,132 @@ footer p {
     <h2>Explore Our Games</h2>
     <p>Choose your adventure. Your world of play awaits.</p>
   </div>
-<div class="arcade-wrapper" id="games">
-  <!-- Horizontal Row -->
-  <div class="section-header">
-    <span>PlayNova Originals</span>
-    <span style="font-size:13px;color:#b0b0c3;">›</span>
-  </div>
-  <div class="horizontal-row">
-    <a href="#nova-2048" class="portrait-card">
-      <div class="portrait-thumb">
-        <img src="assets/nova-2048.jpg" alt="Nova 2048">
-      </div>
-      <div class="game-title">Nova 2048</div>
-    </a>
-    <a href="#city-tycoon" class="portrait-card">
-      <div class="portrait-thumb">
-        <img src="assets/city-tycoon.jpg" alt="City Tycoon">
-      </div>
-      <div class="game-title">City Tycoon</div>
-    </a>
-    <a href="#neon-dash" class="portrait-card">
-      <div class="portrait-thumb">
-        <img src="assets/neon-dash.jpg" alt="Neon Dash">
-      </div>
-      <div class="game-title">Neon Dash</div>
-    </a>
-  </div>
 
-  <!-- Featured Banner -->
-  <div class="featured-banner">
-    <img src="assets/typing-banner.jpg" alt="Typing Challenge">
-    <div class="banner-overlay">
-      <div class="banner-info">
-        <h3>Typing Challenge</h3>
-        <p>Arcade • Fast Reflexes</p>
+  <div class="arcade-wrapper">
+    <!-- Horizontal Row -->
+    <div class="section-header">
+      <span>PlayNova Originals</span>
+      <span style="font-size:13px;color:#b0b0c3;">›</span>
+    </div>
+    <div class="horizontal-row">
+      <a href="nova-2048.html" class="portrait-card">
+        <div class="portrait-thumb">
+          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="p2048" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#p2048)"/>
+            <rect x="20" y="34" width="80" height="72" rx="14" fill="#fde68a"/>
+            <text x="60" y="79" text-anchor="middle" fill="#2b1452" font-size="24" font-weight="900">2048</text>
+          </svg>
+        </div>
+        <div class="game-title">Nova 2048</div>
+      </a>
+
+      <a href="city-tycoon.html" class="portrait-card">
+        <div class="portrait-thumb">
+          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pCity" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#pCity)"/>
+            <rect x="22" y="64" width="24" height="66" rx="4" fill="#38bdf8"/>
+            <rect x="50" y="42" width="26" height="88" rx="4" fill="#facc15"/>
+            <rect x="80" y="76" width="20" height="54" rx="4" fill="#818cf8"/>
+          </svg>
+        </div>
+        <div class="game-title">City Tycoon</div>
+      </a>
+
+      <a href="neon-dash.html" class="portrait-card">
+        <div class="portrait-thumb">
+          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pDash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1b1038"/>
+                <stop offset="100%" stop-color="#00f5ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#pDash)"/>
+            <line x1="0" y1="115" x2="120" y2="115" stroke="#00f5ff" stroke-width="3"/>
+            <rect x="34" y="76" width="26" height="36" rx="5" fill="#00f5ff"/>
+            <rect x="74" y="88" width="20" height="24" rx="4" fill="#ff35d3"/>
+          </svg>
+        </div>
+        <div class="game-title">Neon Dash</div>
+      </a>
+    </div>
+
+    <!-- Featured Banner -->
+    <div class="featured-banner">
+      <svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bTyping" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e1b4b"/>
+            <stop offset="55%" stop-color="#6d28d9"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="160" fill="url(#bTyping)"/>
+        <circle cx="480" cy="80" r="95" fill="#ffffff" fill-opacity="0.08"/>
+      </svg>
+      <div class="banner-overlay">
+        <div class="banner-info">
+          <h3>Typing Challenge</h3>
+          <p>Skill • Fast Reflexes</p>
+        </div>
+        <a href="typing-challenge.html" class="play-pill">Play</a>
       </div>
-      <a href="#typing-challenge" class="play-pill">Play</a>
+    </div>
+
+    <!-- 3-Column Square Grid -->
+    <div class="section-header">
+      <span>Popular Games</span>
+    </div>
+    <div class="game-grid-3">
+      <a href="match-3.html" class="square-card">
+        <div class="square-thumb">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#3b0764"/>
+            <circle cx="40" cy="40" r="16" fill="#facc15"/>
+            <rect x="64" y="24" width="32" height="32" rx="8" fill="#ec4899"/>
+            <polygon points="40,64 56,80 40,96 24,80" fill="#38bdf8"/>
+            <circle cx="80" cy="80" r="16" fill="#34d399"/>
+          </svg>
+        </div>
+        <div class="game-title">Match 3</div>
+      </a>
+
+      <a href="solitaire.html" class="square-card">
+        <div class="square-thumb">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#064e3b"/>
+            <rect x="28" y="22" width="44" height="64" rx="6" fill="#f8fafc"/>
+            <rect x="48" y="34" width="44" height="64" rx="6" fill="#ffffff"/>
+            <text x="70" y="74" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="800">♠</text>
+          </svg>
+        </div>
+        <div class="game-title">Solitaire</div>
+      </a>
+
+      <a href="snake-dash.html" class="square-card">
+        <div class="square-thumb">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#111836"/>
+            <path d="M22 76 H56 V44 H88" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="92" cy="44" r="7" fill="#34d399"/>
+          </svg>
+        </div>
+        <div class="game-title">Snake Dash</div>
+      </a>
     </div>
   </div>
-
-  <!-- 3-Column Square Grid -->
-  <div class="section-header">
-    <span>Popular Games</span>
-  </div>
-  <div class="game-grid-3">
-    <a href="#match-3" class="square-card">
-      <div class="square-thumb">
-        <img src="assets/match-3.jpg" alt="Match 3">
-      </div>
-      <div class="game-title">Match 3</div>
-    </a>
-    <a href="#solitaire" class="square-card">
-      <div class="square-thumb">
-        <img src="assets/solitaire.jpg" alt="Solitaire">
-      </div>
-      <div class="game-title">Solitaire</div>
-    </a>
-    <a href="#snake-dash" class="square-card">
-      <div class="square-thumb">
-        <img src="assets/snake-dash.jpg" alt="Snake Dash">
-      </div>
-      <div class="game-title">Snake Dash</div>
-    </a>
-  </div>
-</div>
 
   <div class="search-wrap">
     <input id="search" type="search" placeholder="🔍 Search your favourite game...">
@@ -873,7 +938,7 @@ footer p {
     </article>
 
     <article class="game-card" data-category="arcade" data-name="nova snake dash">
-      <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;">
+      <div class="game-thumb">
         <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="nsdCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -912,185 +977,161 @@ footer p {
       <a href="snake-dash.html" class="play-btn">PLAY NOW</a>
     </article>
 
-<!-- NEON ROAD RUSH -->
-<article class="game-card" data-category="arcade" data-name="neon road rush">
-  <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;">
-    <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="roadBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#080817"/>
-          <stop offset="100%" stop-color="#251044"/>
-        </linearGradient>
-      </defs>
-      <rect width="320" height="180" fill="url(#roadBg)"/>
-      <path d="M95 0 L135 180 M225 0 L185 180" stroke="#a855f7" stroke-width="3" fill="none"/>
-      <path d="M160 0 V180" stroke="#22d3ee" stroke-width="3" stroke-dasharray="15 12"/>
-      <rect x="132" y="95" width="40" height="65" rx="9" fill="#22d3ee"/>
-      <rect x="138" y="105" width="28" height="20" rx="4" fill="#111827"/>
-      <rect x="65" y="25" width="35" height="55" rx="8" fill="#fb416b"/>
-      <rect x="220" y="35" width="35" height="55" rx="8" fill="#f97316"/>
-      <circle cx="105" cy="130" r="9" fill="#facc15"/>
-      <circle cx="215" cy="145" r="9" fill="#facc15"/>
-      <text x="160" y="22" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">NEON RACING</text>
-    </svg>
-  </div>
-  <h3>Neon Road Rush</h3>
-  <p>Dodge traffic, collect golden coins and race through a glowing neon highway. Beat your high score!</p>
-  <a href="neon-road-rush.html" class="play-btn">PLAY NOW</a>
-</article>
+    <article class="game-card" data-category="arcade" data-name="neon road rush">
+      <div class="game-thumb">
+        <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roadBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#080817"/>
+              <stop offset="100%" stop-color="#251044"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#roadBg)"/>
+          <path d="M95 0 L135 180 M225 0 L185 180" stroke="#a855f7" stroke-width="3" fill="none"/>
+          <path d="M160 0 V180" stroke="#22d3ee" stroke-width="3" stroke-dasharray="15 12"/>
+          <rect x="132" y="95" width="40" height="65" rx="9" fill="#22d3ee"/>
+          <rect x="138" y="105" width="28" height="20" rx="4" fill="#111827"/>
+          <rect x="65" y="25" width="35" height="55" rx="8" fill="#fb416b"/>
+          <rect x="220" y="35" width="35" height="55" rx="8" fill="#f97316"/>
+          <circle cx="105" cy="130" r="9" fill="#facc15"/>
+          <circle cx="215" cy="145" r="9" fill="#facc15"/>
+          <text x="160" y="22" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">NEON RACING</text>
+        </svg>
+      </div>
+      <h3>Neon Road Rush</h3>
+      <p>Dodge traffic, collect golden coins and race through a glowing neon highway. Beat your high score!</p>
+      <a href="neon-road-rush.html" class="play-btn">PLAY NOW</a>
+    </article>
 
-<article class="game-card" data-category="puzzle" data-name="fruit merge mania">
+    <article class="game-card" data-category="puzzle" data-name="fruit merge mania">
+      <div class="game-thumb">
+        <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fruitBg"><stop stop-color="#713b91"/><stop offset="1" stop-color="#180e29"/></radialGradient>
+          </defs>
+          <rect width="600" height="338" fill="url(#fruitBg)"/>
+          <circle cx="300" cy="145" r="105" fill="#ffffff" opacity=".06"/>
+          <g font-family="Arial" text-anchor="middle">
+            <text x="125" y="145" font-size="65">🍇</text>
+            <text x="235" y="105" font-size="75">🍓</text>
+            <text x="370" y="115" font-size="82">🍊</text>
+            <text x="485" y="155" font-size="65">🍒</text>
+            <text x="180" y="235" font-size="65">🍍</text>
+            <text x="320" y="245" font-size="90">🍉</text>
+            <text x="455" y="245" font-size="65">🍑</text>
+            <text x="300" y="310" font-size="31" font-weight="900" fill="#ffffff">FRUIT MERGE MANIA</text>
+          </g>
+        </svg>
+      </div>
+      <h3>Fruit Merge Mania</h3>
+      <p>Drop colorful fruits, merge matching fruits and create bigger fruits. Beat your highest score!</p>
+      <a href="fruit-merge-mania.html" class="play-btn">PLAY NOW</a>
+    </article>
 
-  <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;background:linear-gradient(135deg,#241039,#581c54);">
-    <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="fruitBg"><stop stop-color="#713b91"/><stop offset="1" stop-color="#180e29"/></radialGradient>
-      </defs>
-      <rect width="600" height="338" fill="url(#fruitBg)"/>
-      <circle cx="300" cy="145" r="105" fill="#ffffff" opacity=".06"/>
-      <g font-family="Arial" text-anchor="middle">
-        <text x="125" y="145" font-size="65">🍇</text>
-        <text x="235" y="105" font-size="75">🍓</text>
-        <text x="370" y="115" font-size="82">🍊</text>
-        <text x="485" y="155" font-size="65">🍒</text>
-        <text x="180" y="235" font-size="65">🍍</text>
-        <text x="320" y="245" font-size="90">🍉</text>
-        <text x="455" y="245" font-size="65">🍑</text>
-        <text x="300" y="310" font-size="31" font-weight="900" fill="#ffffff">FRUIT MERGE MANIA</text>
-      </g>
-    </svg>
-  </div>
+    <article class="game-card" data-category="arcade" data-name="bubble shooter">
+      <div class="game-thumb">
+        <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bubbleBg">
+              <stop stop-color="#51318a"/>
+              <stop offset="1" stop-color="#10091f"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="338" fill="url(#bubbleBg)"/>
+          <g stroke="#ffffff" stroke-opacity=".25" stroke-width="3">
+            <circle cx="110" cy="85" r="36" fill="#22d3ee"/>
+            <circle cx="195" cy="85" r="36" fill="#fb7185"/>
+            <circle cx="280" cy="85" r="36" fill="#facc15"/>
+            <circle cx="365" cy="85" r="36" fill="#a78bfa"/>
+            <circle cx="450" cy="85" r="36" fill="#4ade80"/>
+            <circle cx="535" cy="85" r="36" fill="#22d3ee"/>
+            <circle cx="152" cy="155" r="36" fill="#22d3ee"/>
+            <circle cx="237" cy="155" r="36" fill="#fb7185"/>
+            <circle cx="322" cy="155" r="36" fill="#facc15"/>
+            <circle cx="407" cy="155" r="36" fill="#a78bfa"/>
+            <circle cx="492" cy="155" r="36" fill="#4ade80"/>
+          </g>
+          <g fill="#ffffff" opacity=".6">
+            <circle cx="98" cy="72" r="9"/>
+            <circle cx="183" cy="72" r="9"/>
+            <circle cx="268" cy="72" r="9"/>
+            <circle cx="353" cy="72" r="9"/>
+            <circle cx="438" cy="72" r="9"/>
+            <circle cx="523" cy="72" r="9"/>
+          </g>
+          <circle cx="300" cy="260" r="40" fill="#22d3ee" stroke="#ffffff" stroke-width="4"/>
+          <circle cx="287" cy="247" r="11" fill="#ffffff" opacity=".7"/>
+          <text x="300" y="326" font-family="Arial" font-size="31" font-weight="900" fill="#ffffff" text-anchor="middle">BUBBLE SHOOTER</text>
+        </svg>
+      </div>
+      <h3>Bubble Shooter</h3>
+      <p>Aim, shoot and match colorful bubbles. Clear the board and beat your highest score!</p>
+      <a href="bubble-shooter.html" class="play-btn">PLAY NOW</a>
+    </article>
 
-  <h3>Fruit Merge Mania</h3>
-  <p>Drop colorful fruits, merge matching fruits and create bigger fruits. Beat your highest score!</p>
-  <a href="fruit-merge-mania.html" class="play-btn">PLAY NOW</a>
-
-</article>
-
-<article class="game-card" data-category="arcade" data-name="bubble shooter">
-
-  <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;background:#160d2b;">
-    <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bubbleBg">
-          <stop stop-color="#51318a"/>
-          <stop offset="1" stop-color="#10091f"/>
-        </radialGradient>
-      </defs>
-      <rect width="600" height="338" fill="url(#bubbleBg)"/>
-      <g stroke="#ffffff" stroke-opacity=".25" stroke-width="3">
-        <circle cx="110" cy="85" r="36" fill="#22d3ee"/>
-        <circle cx="195" cy="85" r="36" fill="#fb7185"/>
-        <circle cx="280" cy="85" r="36" fill="#facc15"/>
-        <circle cx="365" cy="85" r="36" fill="#a78bfa"/>
-        <circle cx="450" cy="85" r="36" fill="#4ade80"/>
-        <circle cx="535" cy="85" r="36" fill="#22d3ee"/>
-        <circle cx="152" cy="155" r="36" fill="#22d3ee"/>
-        <circle cx="237" cy="155" r="36" fill="#fb7185"/>
-        <circle cx="322" cy="155" r="36" fill="#facc15"/>
-        <circle cx="407" cy="155" r="36" fill="#a78bfa"/>
-        <circle cx="492" cy="155" r="36" fill="#4ade80"/>
-      </g>
-      <g fill="#ffffff" opacity=".6">
-        <circle cx="98" cy="72" r="9"/>
-        <circle cx="183" cy="72" r="9"/>
-        <circle cx="268" cy="72" r="9"/>
-        <circle cx="353" cy="72" r="9"/>
-        <circle cx="438" cy="72" r="9"/>
-        <circle cx="523" cy="72" r="9"/>
-      </g>
-      <circle cx="300" cy="260" r="40" fill="#22d3ee" stroke="#ffffff" stroke-width="4"/>
-      <circle cx="287" cy="247" r="11" fill="#ffffff" opacity=".7"/>
-      <text x="300" y="326" font-family="Arial" font-size="31" font-weight="900" fill="#ffffff" text-anchor="middle">BUBBLE SHOOTER</text>
-    </svg>
-  </div>
-
-  <h3>Bubble Shooter</h3>
-  <p>Aim, shoot and match colorful bubbles. Clear the board and beat your highest score!</p>
-  <a href="bubble-shooter.html" class="play-btn">PLAY NOW</a>
-
-</article>
-
-<article class="game-card" data-category="arcade" data-name="neon space invaders">
-
-  <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;background:#08051a;">
-
-    <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-
-      <defs>
-        <radialGradient id="spaceBg">
-          <stop offset="0%" stop-color="#352064"/>
-          <stop offset="100%" stop-color="#08051a"/>
-        </radialGradient>
-        <filter id="spaceGlow">
-          <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-
-      <rect width="600" height="338" fill="url(#spaceBg)"/>
-
-      <g fill="#ffffff" opacity=".7">
-        <circle cx="55" cy="45" r="2"/>
-        <circle cx="145" cy="32" r="2"/>
-        <circle cx="245" cy="50" r="2"/>
-        <circle cx="370" cy="35" r="2"/>
-        <circle cx="485" cy="55" r="2"/>
-        <circle cx="555" cy="25" r="2"/>
-        <circle cx="90" cy="140" r="2"/>
-        <circle cx="510" cy="155" r="2"/>
-      </g>
-
-      <g filter="url(#spaceGlow)">
-        <g fill="#fb7185">
-          <path d="M115 75 L135 58 L155 75 L155 95 L115 95 Z"/>
-          <path d="M205 75 L225 58 L245 75 L245 95 L205 95 Z"/>
-          <path d="M295 75 L315 58 L335 75 L335 95 L295 95 Z"/>
-          <path d="M385 75 L405 58 L425 75 L425 95 L385 95 Z"/>
-        </g>
-
-        <g fill="#a78bfa">
-          <rect x="122" y="96" width="26" height="7"/>
-          <rect x="212" y="96" width="26" height="7"/>
-          <rect x="302" y="96" width="26" height="7"/>
-          <rect x="392" y="96" width="26" height="7"/>
-        </g>
-
-        <path d="M300 170 L265 245 L285 232 L300 250 L315 232 L335 245 Z"
-          fill="#22d3ee" stroke="#ffffff" stroke-width="3"/>
-
-        <path d="M292 225 L300 275 L308 225 Z" fill="#facc15"/>
-
-        <path d="M300 165 L300 125" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        <path d="M280 210 L280 165" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
-        <path d="M320 210 L320 165" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
-      </g>
-
-      <text x="300" y="315"
-        font-family="Arial,sans-serif"
-        font-size="29"
-        font-weight="900"
-        fill="#ffffff"
-        text-anchor="middle"
-        letter-spacing="1">NEON SPACE INVADERS</text>
-
-    </svg>
-
-  </div>
-
-  <h3>Neon Space Invaders</h3>
-
-  <p>Pilot your spaceship, destroy alien invaders and survive challenging enemy waves!</p>
-
-  <a href="neon-space-invaders.html" class="play-btn">PLAY NOW</a>
-
-</article>
+    <article class="game-card" data-category="arcade" data-name="neon space invaders">
+      <div class="game-thumb">
+        <svg viewBox="0 0 600 338" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="spaceBg">
+              <stop offset="0%" stop-color="#352064"/>
+              <stop offset="100%" stop-color="#08051a"/>
+            </radialGradient>
+            <filter id="spaceGlow">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect width="600" height="338" fill="url(#spaceBg)"/>
+          <g fill="#ffffff" opacity=".7">
+            <circle cx="55" cy="45" r="2"/>
+            <circle cx="145" cy="32" r="2"/>
+            <circle cx="245" cy="50" r="2"/>
+            <circle cx="370" cy="35" r="2"/>
+            <circle cx="485" cy="55" r="2"/>
+            <circle cx="555" cy="25" r="2"/>
+            <circle cx="90" cy="140" r="2"/>
+            <circle cx="510" cy="155" r="2"/>
+          </g>
+          <g filter="url(#spaceGlow)">
+            <g fill="#fb7185">
+              <path d="M115 75 L135 58 L155 75 L155 95 L115 95 Z"/>
+              <path d="M205 75 L225 58 L245 75 L245 95 L205 95 Z"/>
+              <path d="M295 75 L315 58 L335 75 L335 95 L295 95 Z"/>
+              <path d="M385 75 L405 58 L425 75 L425 95 L385 95 Z"/>
+            </g>
+            <g fill="#a78bfa">
+              <rect x="122" y="96" width="26" height="7"/>
+              <rect x="212" y="96" width="26" height="7"/>
+              <rect x="302" y="96" width="26" height="7"/>
+              <rect x="392" y="96" width="26" height="7"/>
+            </g>
+            <path d="M300 170 L265 245 L285 232 L300 250 L315 232 L335 245 Z"
+              fill="#22d3ee" stroke="#ffffff" stroke-width="3"/>
+            <path d="M292 225 L300 275 L308 225 Z" fill="#facc15"/>
+            <path d="M300 165 L300 125" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
+            <path d="M280 210 L280 165" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+            <path d="M320 210 L320 165" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="300" y="315"
+            font-family="Arial,sans-serif"
+            font-size="29"
+            font-weight="900"
+            fill="#ffffff"
+            text-anchor="middle"
+            letter-spacing="1">NEON SPACE INVADERS</text>
+        </svg>
+      </div>
+      <h3>Neon Space Invaders</h3>
+      <p>Pilot your spaceship, destroy alien invaders and survive challenging enemy waves!</p>
+      <a href="neon-space-invaders.html" class="play-btn">PLAY NOW</a>
+    </article>
 
     <article class="game-card" data-category="arcade" data-name="nova lane hopper">
-      <div class="game-thumb" style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px;">
+      <div class="game-thumb">
         <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lhCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1115,8 +1156,8 @@ footer p {
       <a href="lane-hopper.html" class="play-btn">PLAY NOW</a>
     </article>
 
-    <article class="card game-card" data-category="skill" data-name="stack tower" style="background:#141024;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-      <div class="thumb" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;">
+    <article class="game-card" data-category="skill" data-name="stack tower">
+      <div class="game-thumb">
         <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
           <defs>
             <linearGradient id="stCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1129,141 +1170,4 @@ footer p {
           <rect x="100" y="114" width="120" height="14" rx="4" fill="#22d3ee" />
           <rect x="108" y="98" width="104" height="14" rx="4" fill="#818cf8" />
           <rect x="116" y="82" width="88" height="14" rx="4" fill="#c084fc" />
-          <rect x="124" y="66" width="72" height="14" rx="4" fill="#f472b6" />
-          <rect x="132" y="50" width="56" height="14" rx="4" fill="#fbbf24" />
-          <rect x="138" y="32" width="44" height="12" rx="4" fill="#34d399" stroke="#ffffff" stroke-width="1.5" />
-          <rect x="86" y="144" width="148" height="22" rx="11" fill="#090712" fill-opacity="0.82" />
-          <text x="160" y="159" text-anchor="middle" fill="#f5f3ff" font-size="10.5" font-family="system-ui, sans-serif" font-weight="800" letter-spacing="1.2">
-            STACK TOWER
-          </text>
-        </svg>
-      </div>
-      <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:#f5f3ff;">Stack Tower</h3>
-      <a href="stack-tower.html" class="play-btn" style="display:inline-block;padding:9px 20px;border-radius:999px;background:#241b3d;color:#f5f3ff;font-size:0.78rem;font-weight:800;text-decoration:none;letter-spacing:0.6px;margin-top:auto;">PLAY NOW</a>
-    </article>
-
-    <article class="card game-card" data-category="skill" data-name="swarm surge" style="background:#141024;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-      <div class="thumb" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;">
-        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-          <defs>
-            <linearGradient id="ssCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0a0918" />
-              <stop offset="55%" stop-color="#1e1240" />
-              <stop offset="100%" stop-color="#092938" />
-            </linearGradient>
-          </defs>
-          <rect width="320" height="180" fill="url(#ssCardBg)" />
-          <circle cx="160" cy="88" r="22" fill="#22d3ee" fill-opacity="0.22" />
-          <circle cx="160" cy="88" r="12" fill="#22d3ee" stroke="#ffffff" stroke-width="2" />
-          <circle cx="84" cy="54" r="9" fill="#fb7185" />
-          <circle cx="242" cy="60" r="9" fill="#fb7185" />
-          <circle cx="96" cy="122" r="8" fill="#fb7185" />
-          <circle cx="226" cy="118" r="8" fill="#fb7185" />
-          <circle cx="198" cy="46" r="7" fill="#fbbf24" />
-          <circle cx="122" cy="44" r="7" fill="#34d399" />
-          <rect x="88" y="144" width="144" height="22" rx="11" fill="#090712" fill-opacity="0.85" />
-          <text x="160" y="159" text-anchor="middle" fill="#f5f3ff" font-size="10.5" font-family="system-ui, sans-serif" font-weight="800" letter-spacing="1.2">
-            SWARM SURGE
-          </text>
-        </svg>
-      </div>
-      <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:#f5f3ff;">Swarm Surge</h3>
-      <a href="swarm-surge.html" class="play-btn" style="display:inline-block;padding:9px 20px;border-radius:999px;background:#241b3d;color:#f5f3ff;font-size:0.78rem;font-weight:800;text-decoration:none;letter-spacing:0.6px;margin-top:auto;">PLAY NOW</a>
-    </article>
-
-    <article class="card game-card" data-category="skill" data-name="neon dash" style="background:#141024;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-      <div class="thumb" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;">
-        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-          <defs>
-            <linearGradient id="ndCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#080817" />
-              <stop offset="55%" stop-color="#1b1038" />
-              <stop offset="100%" stop-color="#0a2436" />
-            </linearGradient>
-          </defs>
-          <rect width="320" height="180" fill="url(#ndCardBg)" />
-          <line x1="0" y1="126" x2="320" y2="126" stroke="#00f5ff" stroke-width="3" />
-          <rect x="86" y="76" width="28" height="38" rx="4" fill="#00f5ff" />
-          <rect x="104" y="84" width="6" height="6" fill="#080817" />
-          <rect x="90" y="114" width="8" height="12" fill="#ff35d3" />
-          <rect x="102" y="114" width="8" height="12" fill="#ff35d3" />
-          <rect x="164" y="82" width="20" height="44" rx="3" fill="#ff35d3" />
-          <rect x="218" y="96" width="22" height="30" rx="3" fill="#ff35d3" />
-          <rect x="88" y="144" width="144" height="22" rx="11" fill="#090712" fill-opacity="0.85" />
-          <text x="160" y="159" text-anchor="middle" fill="#f5f3ff" font-size="10.5" font-family="system-ui, sans-serif" font-weight="800" letter-spacing="1.2">
-            NEON DASH
-          </text>
-        </svg>
-      </div>
-      <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:#f5f3ff;">Neon Dash</h3>
-      <a href="neon-dash.html" class="play-btn" style="display:inline-block;padding:9px 20px;border-radius:999px;background:#241b3d;color:#f5f3ff;font-size:0.78rem;font-weight:800;text-decoration:none;letter-spacing:0.6px;margin-top:auto;">PLAY NOW</a>
-    </article>
-
-    <div class="empty" id="empty">No games found. Try another search.</div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <h2>Welcome to PlayNova</h2>
-  <p>
-    PlayNova is a growing online gaming destination
-    built for players who love challenges, creativity
-    and fun. Discover new adventures and enjoy a
-    world designed around play.
-  </p>
-</section>
-
-<footer>
-  <div class="footer-logo">PLAY<span>NOVA</span></div>
-  <p>A New World of Play.</p>
-  <p>© 2026 PlayNova. All rights reserved.</p>
-  <div class="footer-links">
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-    <a href="disclaimer.html">Disclaimer</a>
-  </div>
-</footer>
-
-<script>
-const search = document.getElementById("search");
-const cards = document.querySelectorAll(".game-card");
-const filters = document.querySelectorAll(".filter");
-const empty = document.getElementById("empty");
-
-let activeFilter = "all";
-
-function updateGames() {
-  const term = search.value.toLowerCase().trim();
-  let visible = 0;
-
-  cards.forEach(card => {
-    const matchesName = card.dataset.name.includes(term);
-    const matchesCategory =
-      activeFilter === "all" ||
-      card.dataset.category === activeFilter;
-
-    const show = matchesName && matchesCategory;
-    card.style.display = show ? "" : "none";
-
-    if (show) visible++;
-  });
-
-  empty.style.display = visible ? "none" : "block";
-}
-
-search.addEventListener("input", updateGames);
-
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filters.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    activeFilter = button.dataset.filter;
-    updateGames();
-  });
-});
-</script>
-
-</body>
-</html>
+          <rect x="
