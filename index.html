@@ -27,7 +27,7 @@
   --panel:#151020;
   --purple:#a855f7;
   --light:#d8b4fe;
-  --muted:#a69bb8;
+  --muted:#b7abd0;
   --border:#30213f;
 }
 
@@ -202,9 +202,10 @@ nav a:hover { color:var(--light); }
   padding: 16px;
   max-width: 1100px;
   margin: 0 auto 36px;
-  background: rgba(21, 16, 32, 0.55);
-  border: 1px solid var(--border);
+  background: rgba(24, 17, 38, 0.72);
+  border: 1px solid #3c2752;
   border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
 .section-header {
@@ -213,7 +214,7 @@ nav a:hover { color:var(--light); }
   align-items: center;
   margin: 14px 0 12px;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 800;
   color: #ffffff;
 }
 
@@ -236,7 +237,7 @@ nav a:hover { color:var(--light); }
 }
 
 .portrait-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
 .portrait-thumb {
@@ -245,7 +246,8 @@ nav a:hover { color:var(--light); }
   border-radius: 18px;
   overflow: hidden;
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
 }
 
 .portrait-thumb svg {
@@ -269,7 +271,7 @@ nav a:hover { color:var(--light); }
 }
 
 .square-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
 .square-thumb {
@@ -277,7 +279,8 @@ nav a:hover { color:var(--light); }
   border-radius: 18px;
   overflow: hidden;
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
 }
 
 .square-thumb svg {
@@ -288,13 +291,13 @@ nav a:hover { color:var(--light); }
 }
 
 .square-card:hover .square-thumb svg {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .game-title {
   margin-top: 7px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -308,7 +311,8 @@ nav a:hover { color:var(--light); }
   height: 155px;
   margin: 18px 0;
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 
 .featured-banner svg {
@@ -320,7 +324,7 @@ nav a:hover { color:var(--light); }
 .banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(9,7,17,0.9) 0%, rgba(9,7,17,0.25) 65%, rgba(9,7,17,0.72) 100%);
+  background: linear-gradient(90deg, rgba(9,7,17,0.88) 0%, rgba(9,7,17,0.22) 60%, rgba(9,7,17,0.72) 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -330,26 +334,28 @@ nav a:hover { color:var(--light); }
 
 .banner-info h3 {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 18px;
+  font-weight: 800;
   color: #ffffff;
 }
 
 .banner-info p {
   margin: 0;
   font-size: 12px;
-  color: var(--muted);
+  color: #e9d5ff;
 }
 
 .play-pill {
-  background: var(--purple);
+  background: linear-gradient(135deg, #c026d3, #7c3aed);
   color: #ffffff;
-  border: none;
-  padding: 9px 18px;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 9px 20px;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13px;
   text-decoration: none;
   flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.5);
 }
 
 .search-wrap {
@@ -538,75 +544,99 @@ footer p {
     <!-- Horizontal Row -->
     <div class="section-header">
       <span>PlayNova Originals</span>
-      <span style="font-size:13px;color:#b0b0c3;">›</span>
+      <span style="font-size:14px;color:#e9d5ff;">›</span>
     </div>
     <div class="horizontal-row">
+      <!-- Nova 2048 -->
       <a href="nova-2048.html" class="portrait-card">
         <div class="portrait-thumb">
           <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="p2048" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3b0764"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
+              <linearGradient id="bg2048" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2a85"/>
+                <stop offset="50%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#00e5ff"/>
               </linearGradient>
             </defs>
-            <rect width="120" height="160" fill="url(#p2048)"/>
-            <rect x="20" y="34" width="80" height="72" rx="14" fill="#fde68a"/>
-            <text x="60" y="79" text-anchor="middle" fill="#2b1452" font-size="24" font-weight="900">2048</text>
+            <rect width="120" height="160" fill="url(#bg2048)"/>
+            <circle cx="96" cy="28" r="24" fill="#fde047" fill-opacity="0.35"/>
+            <rect x="18" y="34" width="84" height="84" rx="18" fill="#fef08a" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="24" y="40" width="72" height="18" rx="9" fill="#ffffff" fill-opacity="0.55"/>
+            <text x="60" y="88" text-anchor="middle" fill="#3b0764" font-size="25" font-weight="900">2048</text>
+            <circle cx="26" cy="134" r="5" fill="#fde047"/>
+            <circle cx="94" cy="130" r="4" fill="#22d3ee"/>
           </svg>
         </div>
         <div class="game-title">Nova 2048</div>
       </a>
 
+      <!-- City Tycoon -->
       <a href="city-tycoon.html" class="portrait-card">
         <div class="portrait-thumb">
           <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pCity" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1d4ed8"/>
-                <stop offset="100%" stop-color="#0f172a"/>
+              <linearGradient id="bgCity" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00d2ff"/>
+                <stop offset="55%" stop-color="#3a7bd5"/>
+                <stop offset="100%" stop-color="#6d28d9"/>
               </linearGradient>
             </defs>
-            <rect width="120" height="160" fill="url(#pCity)"/>
-            <rect x="22" y="64" width="24" height="66" rx="4" fill="#38bdf8"/>
-            <rect x="50" y="42" width="26" height="88" rx="4" fill="#facc15"/>
-            <rect x="80" y="76" width="20" height="54" rx="4" fill="#818cf8"/>
+            <rect width="120" height="160" fill="url(#bgCity)"/>
+            <circle cx="92" cy="30" r="18" fill="#fde047"/>
+            <circle cx="92" cy="30" r="25" fill="#fde047" fill-opacity="0.28"/>
+            <rect x="16" y="68" width="26" height="76" rx="6" fill="#ff4d8d" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="47" y="42" width="30" height="102" rx="6" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="82" y="76" width="22" height="68" rx="6" fill="#22d3ee" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="53" y="52" width="6" height="8" rx="1.5" fill="#ffffff"/>
+            <rect x="65" y="52" width="6" height="8" rx="1.5" fill="#ffffff"/>
+            <rect x="53" y="68" width="6" height="8" rx="1.5" fill="#ffffff"/>
+            <rect x="65" y="68" width="6" height="8" rx="1.5" fill="#ffffff"/>
+            <rect x="10" y="142" width="100" height="8" rx="4" fill="#34d399"/>
           </svg>
         </div>
         <div class="game-title">City Tycoon</div>
       </a>
 
+      <!-- Neon Dash -->
       <a href="neon-dash.html" class="portrait-card">
         <div class="portrait-thumb">
           <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pDash" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1b1038"/>
-                <stop offset="100%" stop-color="#00f5ff"/>
+              <linearGradient id="bgDash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff0080"/>
+                <stop offset="50%" stop-color="#7928ca"/>
+                <stop offset="100%" stop-color="#00f5d4"/>
               </linearGradient>
             </defs>
-            <rect width="120" height="160" fill="url(#pDash)"/>
-            <line x1="0" y1="115" x2="120" y2="115" stroke="#00f5ff" stroke-width="3"/>
-            <rect x="34" y="76" width="26" height="36" rx="5" fill="#00f5ff"/>
-            <rect x="74" y="88" width="20" height="24" rx="4" fill="#ff35d3"/>
+            <rect width="120" height="160" fill="url(#bgDash)"/>
+            <circle cx="28" cy="32" r="6" fill="#fde047"/>
+            <circle cx="92" cy="44" r="5" fill="#00f5d4"/>
+            <line x1="0" y1="118" x2="120" y2="118" stroke="#00f5d4" stroke-width="4"/>
+            <rect x="28" y="78" width="30" height="36" rx="7" fill="#00f5d4" stroke="#ffffff" stroke-width="2"/>
+            <rect x="45" y="86" width="7" height="7" rx="1.5" fill="#1e1b4b"/>
+            <polygon points="82,82 98,114 66,114" fill="#fde047" stroke="#ffffff" stroke-width="1.8"/>
           </svg>
         </div>
         <div class="game-title">Neon Dash</div>
       </a>
     </div>
 
-    <!-- Featured Banner -->
+    <!-- Featured Banner: Typing Challenge -->
     <div class="featured-banner">
       <svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bTyping" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e1b4b"/>
-            <stop offset="55%" stop-color="#6d28d9"/>
-            <stop offset="100%" stop-color="#22d3ee"/>
+          <linearGradient id="banTyping" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff2a85"/>
+            <stop offset="48%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#00e5ff"/>
           </linearGradient>
         </defs>
-        <rect width="600" height="160" fill="url(#bTyping)"/>
-        <circle cx="480" cy="80" r="95" fill="#ffffff" fill-opacity="0.08"/>
+        <rect width="600" height="160" fill="url(#banTyping)"/>
+        <circle cx="430" cy="40" r="70" fill="#fde047" fill-opacity="0.28"/>
+        <circle cx="520" cy="120" r="85" fill="#22d3ee" fill-opacity="0.25"/>
+        <rect x="360" y="34" width="44" height="36" rx="8" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="412" y="34" width="44" height="36" rx="8" fill="#fde047"/>
+        <rect x="386" y="78" width="70" height="36" rx="8" fill="#34d399"/>
       </svg>
       <div class="banner-overlay">
         <div class="banner-info">
@@ -622,37 +652,66 @@ footer p {
       <span>Popular Games</span>
     </div>
     <div class="game-grid-3">
+      <!-- Match 3 -->
       <a href="match-3.html" class="square-card">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#3b0764"/>
-            <circle cx="40" cy="40" r="16" fill="#facc15"/>
-            <rect x="64" y="24" width="32" height="32" rx="8" fill="#ec4899"/>
-            <polygon points="40,64 56,80 40,96 24,80" fill="#38bdf8"/>
-            <circle cx="80" cy="80" r="16" fill="#34d399"/>
+            <defs>
+              <linearGradient id="bgM3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2e93"/>
+                <stop offset="100%" stop-color="#5b21b6"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgM3)"/>
+            <circle cx="38" cy="38" r="17" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+            <rect x="62" y="21" width="34" height="34" rx="9" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="38,63 55,80 38,97 21,80" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="79" cy="80" r="17" fill="#fb923c" stroke="#ffffff" stroke-width="2"/>
           </svg>
         </div>
         <div class="game-title">Match 3</div>
       </a>
 
+      <!-- Solitaire -->
       <a href="solitaire.html" class="square-card">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#064e3b"/>
-            <rect x="28" y="22" width="44" height="64" rx="6" fill="#f8fafc"/>
-            <rect x="48" y="34" width="44" height="64" rx="6" fill="#ffffff"/>
-            <text x="70" y="74" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="800">♠</text>
+            <defs>
+              <linearGradient id="bgSol" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgSol)"/>
+            <g transform="rotate(-10 52 60)">
+              <rect x="26" y="22" width="46" height="68" rx="8" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+              <text x="34" y="40" fill="#e11d48" font-size="13" font-weight="900">K♥</text>
+            </g>
+            <g transform="rotate(8 68 62)">
+              <rect x="46" y="28" width="46" height="68" rx="8" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+              <text x="54" y="46" fill="#0f172a" font-size="13" font-weight="900">A♠</text>
+              <text x="69" y="76" text-anchor="middle" fill="#ef4444" font-size="24">♦</text>
+            </g>
           </svg>
         </div>
         <div class="game-title">Solitaire</div>
       </a>
 
+      <!-- Snake Dash -->
       <a href="snake-dash.html" class="square-card">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#111836"/>
-            <path d="M22 76 H56 V44 H88" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="92" cy="44" r="7" fill="#34d399"/>
+            <defs>
+              <linearGradient id="bgSnk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgSnk)"/>
+            <path d="M20 82 H56 V40 H88" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 82 H56 V40 H88" fill="none" stroke="#ecfccb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="92" cy="40" r="8" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="32" cy="34" r="6" fill="#ff2e93"/>
           </svg>
         </div>
         <div class="game-title">Snake Dash</div>
@@ -672,167 +731,252 @@ footer p {
     <button class="filter" data-filter="arcade">Arcade</button>
   </div>
 
-  <!-- Lower CrazyGames-Style Grid (No Duplicates from Above) -->
+  <!-- Lower CrazyGames-Style Grid (Bright & Colourful Thumbnails) -->
   <div class="arcade-wrapper" id="moreArcade">
     <div class="section-header">
       <span>More Arcade &amp; Puzzle</span>
     </div>
 
     <div class="game-grid-3" id="gameGrid">
+      <!-- Neon Brick Breaker -->
       <a href="brick-breaker.html" class="square-card game-item" data-category="skill" data-name="neon brick breaker">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#1b1236"/>
-            <rect x="18" y="24" width="24" height="12" rx="4" fill="#22d3ee"/>
-            <rect x="48" y="24" width="24" height="12" rx="4" fill="#a855f7"/>
-            <rect x="78" y="24" width="24" height="12" rx="4" fill="#ec4899"/>
-            <circle cx="78" cy="62" r="8" fill="#ffffff"/>
-            <rect x="34" y="88" width="52" height="10" rx="5" fill="#ec4899"/>
+            <defs>
+              <linearGradient id="bgBrk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4c1d95"/>
+                <stop offset="100%" stop-color="#db2777"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgBrk)"/>
+            <rect x="14" y="22" width="27" height="13" rx="5" fill="#00f5d4" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="46" y="22" width="27" height="13" rx="5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="78" y="22" width="27" height="13" rx="5" fill="#ff4d8d" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="28" y="41" width="27" height="13" rx="5" fill="#38bdf8"/>
+            <rect x="62" y="41" width="27" height="13" rx="5" fill="#4ade80"/>
+            <circle cx="84" cy="70" r="8" fill="#ffffff"/>
+            <rect x="30" y="92" width="60" height="11" rx="5.5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
           </svg>
         </div>
         <div class="game-title">Neon Brick Breaker</div>
       </a>
 
+      <!-- Color Reflex Rush -->
       <a href="color-reflex.html" class="square-card game-item" data-category="skill" data-name="color reflex rush">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#161538"/>
-            <rect x="22" y="22" width="34" height="34" rx="9" fill="#22d3ee"/>
-            <rect x="64" y="22" width="34" height="34" rx="9" fill="#f472b6"/>
-            <rect x="22" y="64" width="34" height="34" rx="9" fill="#34d399"/>
-            <rect x="64" y="64" width="34" height="34" rx="9" fill="#fbbf24"/>
+            <rect width="120" height="120" fill="#2e1065"/>
+            <rect x="18" y="18" width="38" height="38" rx="11" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
+            <rect x="64" y="18" width="38" height="38" rx="11" fill="#ff2e93" stroke="#ffffff" stroke-width="2"/>
+            <rect x="18" y="64" width="38" height="38" rx="11" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
+            <rect x="64" y="64" width="38" height="38" rx="11" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
           </svg>
         </div>
         <div class="game-title">Color Reflex Rush</div>
       </a>
 
+      <!-- Hexa Stack VS -->
       <a href="hexa-stack-vs.html" class="square-card game-item" data-category="puzzle" data-name="hexa stack vs">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#1e1b4b"/>
-            <polygon points="60,20 94,40 94,80 60,100 26,80 26,40" fill="#2563eb" stroke="#fde047" stroke-width="3"/>
-            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">VS</text>
+            <defs>
+              <linearGradient id="bgHex" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#9333ea"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgHex)"/>
+            <polygon points="60,18 96,39 96,81 60,102 24,81 24,39" fill="#fde047" stroke="#ffffff" stroke-width="3"/>
+            <polygon points="60,26 88,43 88,77 60,94 32,77 32,43" fill="#ff2e93"/>
+            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="900">VS</text>
           </svg>
         </div>
         <div class="game-title">Hexa Stack VS</div>
       </a>
 
+      <!-- Block Blast -->
       <a href="block-blast.html" class="square-card game-item" data-category="puzzle" data-name="block blast">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#1b1035"/>
-            <rect x="20" y="24" width="24" height="24" rx="6" fill="#22d3ee"/>
-            <rect x="48" y="24" width="24" height="24" rx="6" fill="#a855f7"/>
-            <rect x="76" y="24" width="24" height="24" rx="6" fill="#34d399"/>
-            <rect x="48" y="52" width="24" height="24" rx="6" fill="#fbbf24"/>
-            <rect x="76" y="52" width="24" height="24" rx="6" fill="#f472b6"/>
+            <defs>
+              <linearGradient id="bgBlk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgBlk)"/>
+            <rect x="18" y="20" width="25" height="25" rx="7" fill="#00e5ff" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="47.5" y="20" width="25" height="25" rx="7" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="77" y="20" width="25" height="25" rx="7" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="47.5" y="50" width="25" height="25" rx="7" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="77" y="50" width="25" height="25" rx="7" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="18" y="80" width="54.5" height="20" rx="7" fill="#c084fc" stroke="#ffffff" stroke-width="1.5"/>
           </svg>
         </div>
         <div class="game-title">Block Blast</div>
       </a>
 
+      <!-- Neon Road Rush -->
       <a href="neon-road-rush.html" class="square-card game-item" data-category="arcade" data-name="neon road rush">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#080817"/>
-            <path d="M36 0 L48 120 M84 0 L72 120" stroke="#a855f7" stroke-width="2.5"/>
-            <line x1="60" y1="0" x2="60" y2="120" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="10 8"/>
-            <rect x="48" y="64" width="24" height="38" rx="6" fill="#22d3ee"/>
+            <defs>
+              <linearGradient id="bgRoad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#31105f"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgRoad)"/>
+            <path d="M32 0 L46 120 M88 0 L74 120" stroke="#ff2e93" stroke-width="3.5"/>
+            <line x1="60" y1="0" x2="60" y2="120" stroke="#fde047" stroke-width="3" stroke-dasharray="10 8"/>
+            <rect x="47" y="64" width="26" height="40" rx="7" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="26" cy="40" r="6" fill="#fde047"/>
+            <circle cx="92" cy="52" r="6" fill="#fde047"/>
           </svg>
         </div>
         <div class="game-title">Neon Road Rush</div>
       </a>
 
+      <!-- Fruit Merge Mania -->
       <a href="fruit-merge-mania.html" class="square-card game-item" data-category="puzzle" data-name="fruit merge mania">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#3b0d3a"/>
-            <circle cx="42" cy="44" r="18" fill="#fb7185"/>
-            <circle cx="76" cy="48" r="16" fill="#fb923c"/>
-            <circle cx="60" cy="78" r="22" fill="#4ade80"/>
+            <defs>
+              <linearGradient id="bgFrt" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9d174d"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgFrt)"/>
+            <circle cx="38" cy="40" r="18" fill="#ff2e93" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="80" cy="44" r="16" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="60" cy="78" r="23" fill="#4ade80" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="52" cy="70" r="5" fill="#ffffff" fill-opacity="0.5"/>
           </svg>
         </div>
         <div class="game-title">Fruit Merge Mania</div>
       </a>
 
+      <!-- Bubble Shooter -->
       <a href="bubble-shooter.html" class="square-card game-item" data-category="arcade" data-name="bubble shooter">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#160d2b"/>
-            <circle cx="30" cy="34" r="14" fill="#22d3ee"/>
-            <circle cx="60" cy="34" r="14" fill="#fb7185"/>
-            <circle cx="90" cy="34" r="14" fill="#facc15"/>
-            <circle cx="60" cy="84" r="18" fill="#22d3ee" stroke="#ffffff" stroke-width="2.5"/>
+            <defs>
+              <linearGradient id="bgBub" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5b21b6"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgBub)"/>
+            <circle cx="28" cy="30" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="60" cy="30" r="14" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="92" cy="30" r="14" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="44" cy="54" r="13" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="76" cy="54" r="13" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="60" cy="88" r="18" fill="#00e5ff" stroke="#ffffff" stroke-width="2.5"/>
           </svg>
         </div>
         <div class="game-title">Bubble Shooter</div>
       </a>
 
+      <!-- Neon Space Invaders -->
       <a href="neon-space-invaders.html" class="square-card game-item" data-category="arcade" data-name="neon space invaders">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#08051a"/>
-            <polygon points="34,26 46,38 22,38" fill="#fb7185"/>
-            <polygon points="86,26 98,38 74,38" fill="#fb7185"/>
-            <polygon points="60,58 44,94 60,84 76,94" fill="#22d3ee"/>
+            <defs>
+              <linearGradient id="bgSpc" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#090d26"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgSpc)"/>
+            <polygon points="32,22 46,38 18,38" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
+            <polygon points="88,22 102,38 74,38" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="60" y1="34" x2="60" y2="54" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="60,58 42,96 60,85 78,96" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
           </svg>
         </div>
         <div class="game-title">Neon Space Invaders</div>
       </a>
 
+      <!-- Nova Lane Hopper -->
       <a href="lane-hopper.html" class="square-card game-item" data-category="arcade" data-name="nova lane hopper">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#111836"/>
-            <line x1="40" y1="0" x2="40" y2="120" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="5 5"/>
-            <line x1="80" y1="0" x2="80" y2="120" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="5 5"/>
-            <rect x="14" y="34" width="22" height="10" rx="4" fill="#fb7185"/>
-            <circle cx="60" cy="82" r="10" fill="#22d3ee"/>
+            <defs>
+              <linearGradient id="bgHop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgHop)"/>
+            <line x1="40" y1="0" x2="40" y2="120" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="5 5"/>
+            <line x1="80" y1="0" x2="80" y2="120" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="5 5"/>
+            <rect x="12" y="28" width="24" height="11" rx="5" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="84" y="54" width="24" height="11" rx="5" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="60" cy="86" r="12" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
           </svg>
         </div>
         <div class="game-title">Nova Lane Hopper</div>
       </a>
 
+      <!-- Stack Tower -->
       <a href="stack-tower.html" class="square-card game-item" data-category="skill" data-name="stack tower">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#0f172a"/>
-            <rect x="24" y="84" width="72" height="10" rx="3" fill="#22d3ee"/>
-            <rect x="30" y="70" width="60" height="10" rx="3" fill="#818cf8"/>
-            <rect x="36" y="56" width="48" height="10" rx="3" fill="#c084fc"/>
-            <rect x="42" y="42" width="36" height="10" rx="3" fill="#f472b6"/>
-            <rect x="46" y="28" width="28" height="10" rx="3" fill="#34d399"/>
+            <defs>
+              <linearGradient id="bgStk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgStk)"/>
+            <rect x="20" y="86" width="80" height="12" rx="4" fill="#00e5ff" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="26" y="71" width="68" height="12" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="32" y="56" width="56" height="12" rx="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="38" y="41" width="44" height="12" rx="4" fill="#ff2e93" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="44" y="26" width="32" height="12" rx="4" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
           </svg>
         </div>
         <div class="game-title">Stack Tower</div>
       </a>
 
+      <!-- Swarm Surge -->
       <a href="swarm-surge.html" class="square-card game-item" data-category="skill" data-name="swarm surge">
         <div class="square-thumb">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="120" height="120" fill="#0a0918"/>
-            <circle cx="60" cy="60" r="12" fill="#22d3ee" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="28" cy="34" r="7" fill="#fb7185"/>
-            <circle cx="92" cy="38" r="7" fill="#fb7185"/>
-            <circle cx="32" cy="88" r="6" fill="#fb7185"/>
-            <circle cx="88" cy="84" r="6" fill="#fb7185"/>
+            <defs>
+              <linearGradient id="bgSwm" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#31105f"/>
+                <stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#bgSwm)"/>
+            <circle cx="60" cy="60" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="26" cy="30" r="8" fill="#ff2e93" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="94" cy="34" r="8" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="28" cy="90" r="8" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="92" cy="88" r="8" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
           </svg>
         </div>
         <div class="game-title">Swarm Surge</div>
       </a>
     </div>
 
+    <!-- Featured Banner: Hexa Stack VS -->
     <div class="featured-banner" style="margin-top:20px;">
       <svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bMore" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3b0764"/>
-            <stop offset="55%" stop-color="#7e22ce"/>
-            <stop offset="100%" stop-color="#ec4899"/>
+          <linearGradient id="banHex" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff2e93"/>
+            <stop offset="50%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#fde047"/>
           </linearGradient>
         </defs>
-        <rect width="600" height="160" fill="url(#bMore)"/>
-        <circle cx="490" cy="70" r="85" fill="#ffffff" fill-opacity="0.08"/>
+        <rect width="600" height="160" fill="url(#banHex)"/>
+        <polygon points="465,20 535,60 535,140 465,180 395,140 395,60" fill="#00e5ff" fill-opacity="0.28"/>
+        <circle cx="360" cy="36" r="14" fill="#fde047"/>
+        <circle cx="555" cy="34" r="10" fill="#ffffff" fill-opacity="0.7"/>
       </svg>
       <div class="banner-overlay">
         <div class="banner-info">
