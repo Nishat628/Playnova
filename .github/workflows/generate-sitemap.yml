@@ -1,0 +1,57 @@
+
+name: Automatically Generate Sitemap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree.ElementTree import Element, SubElement, ElementTree
+
+          base = "https://playnovagames.online"
+          ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+          root = Element("urlset", xmlns=ns)
+
+          pages = [base + "/"]
+          for page in sorted(Path(".").glob("*.html")):
+              if page.name.lower() != "index.html":
+                  pages.append(base + "/" + page.name)
+
+          for url_text in pages:
+              url = SubElement(root, "url")
+              SubElement(url, "loc").text = url_text
+
+          ElementTree(root).write(
+              "sitemap.xml",
+              encoding="UTF-8",
+              xml_declaration=True
+          )
+          print(f"Generated {len(pages)} URLs")
+          PY
+
+      - name: Save updated sitemap
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "Sitemap already up to date"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "Automatically update sitemap"
+            git push
+          fi
