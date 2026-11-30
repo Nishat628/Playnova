@@ -719,8 +719,12 @@ bestEl.textContent = best;
 let audioContext = null;
 let soundEnabled = true;
 let engineOsc = null;
+let engineSubOsc = null;
 let engineGain = null;
 let engineFilter = null;
+let roadNoiseSource = null;
+let roadNoiseGain = null;
+let roadNoiseFilter = null;
 
 function initAudio() {
  if (!audioContext) {
@@ -770,38 +774,113 @@ function playTone(frequency,duration,type="sine",volume=0.08,endFrequency=null) 
  oscillator.stop(audioContext.currentTime + duration);
 }
 
+function createNoiseBuffer(ctx) {
+ const length = ctx.sampleRate * 2;
+ const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+ const data = buffer.getChannelData(0);
+ for (let i = 0; i < length; i++) {
+  data[i] = Math.random() * 2 - 1;
+ }
+ return buffer;
+}
+
+function soundPassBy() {
+ if (!soundEnabled || !audioContext) return;
+
+ const now = audioContext.currentTime;
+ const src = audioContext.createBufferSource();
+ src.buffer = createNoiseBuffer(audioContext);
+
+ const filter = audioContext.createBiquadFilter();
+ filter.type = "bandpass";
+ filter.Q.value = 1.4;
+ filter.frequency.setValueAtTime(220, now);
+ filter.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+ filter.frequency.exponentialRampToValueAtTime(190, now + 0.34);
+
+ const gain = audioContext.createGain();
+ gain.gain.setValueAtTime(0.001, now);
+ gain.gain.linearRampToValueAtTime(0.08, now + 0.11);
+ gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+ src.connect(filter);
+ filter.connect(gain);
+ gain.connect(audioContext.destination);
+
+ src.start(now);
+ src.stop(now + 0.35);
+}
+
 function startEngineSound() {
  if (!soundEnabled || !audioContext || engineOsc) return;
 
+ const now = audioContext.currentTime;
+
  engineOsc = audioContext.createOscillator();
+ engineSubOsc = audioContext.createOscillator();
  engineGain = audioContext.createGain();
  engineFilter = audioContext.createBiquadFilter();
 
  engineOsc.type = "sawtooth";
- engineOsc.frequency.value = 75;
+ engineOsc.frequency.setValueAtTime(78, now);
+
+ engineSubOsc.type = "triangle";
+ engineSubOsc.frequency.setValueAtTime(39, now);
 
  engineFilter.type = "lowpass";
- engineFilter.frequency.value = 180;
+ engineFilter.frequency.setValueAtTime(240, now);
 
- engineGain.gain.value = 0.025;
+ engineGain.gain.setValueAtTime(0.032, now);
 
  engineOsc.connect(engineFilter);
+ engineSubOsc.connect(engineFilter);
  engineFilter.connect(engineGain);
  engineGain.connect(audioContext.destination);
 
- engineOsc.start();
+ roadNoiseSource = audioContext.createBufferSource();
+ roadNoiseSource.buffer = createNoiseBuffer(audioContext);
+ roadNoiseSource.loop = true;
+
+ roadNoiseFilter = audioContext.createBiquadFilter();
+ roadNoiseFilter.type = "lowpass";
+ roadNoiseFilter.frequency.setValueAtTime(320, now);
+
+ roadNoiseGain = audioContext.createGain();
+ roadNoiseGain.gain.setValueAtTime(0.022, now);
+
+ roadNoiseSource.connect(roadNoiseFilter);
+ roadNoiseFilter.connect(roadNoiseGain);
+ roadNoiseGain.connect(audioContext.destination);
+
+ engineOsc.start(now);
+ engineSubOsc.start(now);
+ roadNoiseSource.start(now);
 }
 
 function updateEngineSound() {
  if (!engineOsc || !audioContext) return;
 
- const targetFrequency = boostActive ? 155 : 85 + speed * 5;
+ const now = audioContext.currentTime;
+ const targetFrequency = boostActive ? 168 : 82 + speed * 6.5;
+ const targetFilter = boostActive ? 680 : 220 + speed * 24;
+ const targetGain = boostActive ? 0.048 : 0.03;
 
- engineOsc.frequency.setTargetAtTime(
-  targetFrequency,
-  audioContext.currentTime,
-  0.1
- );
+ engineOsc.frequency.setTargetAtTime(targetFrequency, now, 0.08);
+ if (engineSubOsc) {
+  engineSubOsc.frequency.setTargetAtTime(targetFrequency * 0.5, now, 0.08);
+ }
+ if (engineFilter) {
+  engineFilter.frequency.setTargetAtTime(targetFilter, now, 0.08);
+ }
+ if (engineGain) {
+  engineGain.gain.setTargetAtTime(targetGain, now, 0.08);
+ }
+ if (roadNoiseFilter) {
+  roadNoiseFilter.frequency.setTargetAtTime(boostActive ? 900 : 280 + speed * 30, now, 0.08);
+ }
+ if (roadNoiseGain) {
+  roadNoiseGain.gain.setTargetAtTime(boostActive ? 0.042 : 0.02, now, 0.08);
+ }
 }
 
 function stopEngineSound() {
@@ -809,13 +888,38 @@ function stopEngineSound() {
   try {
    engineOsc.stop();
    engineOsc.disconnect();
-   engineGain.disconnect();
-   engineFilter.disconnect();
   } catch(e) {}
-
   engineOsc = null;
+ }
+ if (engineSubOsc) {
+  try {
+   engineSubOsc.stop();
+   engineSubOsc.disconnect();
+  } catch(e) {}
+  engineSubOsc = null;
+ }
+ if (roadNoiseSource) {
+  try {
+   roadNoiseSource.stop();
+   roadNoiseSource.disconnect();
+  } catch(e) {}
+  roadNoiseSource = null;
+ }
+ if (engineGain) {
+  try { engineGain.disconnect(); } catch(e) {}
   engineGain = null;
+ }
+ if (engineFilter) {
+  try { engineFilter.disconnect(); } catch(e) {}
   engineFilter = null;
+ }
+ if (roadNoiseGain) {
+  try { roadNoiseGain.disconnect(); } catch(e) {}
+  roadNoiseGain = null;
+ }
+ if (roadNoiseFilter) {
+  try { roadNoiseFilter.disconnect(); } catch(e) {}
+  roadNoiseFilter = null;
  }
 }
 
@@ -1071,7 +1175,8 @@ function spawnTraffic() {
   width:48,
   height:68,
   color:colors[Math.floor(Math.random()*colors.length)],
-  speed:random(0.8,1.3)
+  speed:random(0.8,1.3),
+  passed:false
  });
 }
 
@@ -1119,6 +1224,13 @@ function update(dt) {
 
  for(const car of traffic) {
   car.y+=speed*car.speed*step;
+
+  if(!car.passed && car.y > player.y - 30) {
+   car.passed = true;
+   if(Math.abs(player.x - car.x) < 170) {
+    soundPassBy();
+   }
+  }
 
   const hitX=Math.abs(player.x-car.x)<40;
   const hitY=Math.abs(player.y-car.y)<62;
@@ -1184,6 +1296,7 @@ function loop(timestamp) {
 function startGame() {
  initAudio();
  cancelAnimationFrame(animationId);
+ stopEngineSound();
 
  score=0;
  speed=0;
@@ -1369,7 +1482,7 @@ async function toggleFullscreen() {
    if(document.exitFullscreen) {
     await document.exitFullscreen();
    } else if(document.webkitExitFullscreen) {
-    document.webkitExitFullscreen();
+    await document.webkitExitFullscreen();
    }
 
    if(screen.orientation && screen.orientation.unlock) {
