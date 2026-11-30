@@ -1399,39 +1399,42 @@ document.addEventListener(
   }
 );
 
-/* FULLSCREEN */
 
-const fullscreenButton =
-  document.createElement("button");
+/* FULLSCREEN FIX */
 
-fullscreenButton.className="small-button";
-fullscreenButton.textContent="⛶ Fullscreen";
+const fullscreenButton = document.createElement("button");
+
+fullscreenButton.className = "small-button";
+fullscreenButton.textContent = "⛶ Fullscreen";
 
 $("restartButton").parentElement.appendChild(
   fullscreenButton
 );
 
-fullscreenButton.addEventListener("click",async()=>{
+fullscreenButton.addEventListener("click", async () => {
 
-  const gameBox =
-    document.querySelector(".game-box");
+  const gameBox = document.querySelector(".game-box");
 
-  try{
+  try {
 
-    if(!document.fullscreenElement){
+    if (!document.fullscreenElement) {
 
       await gameBox.requestFullscreen();
 
-    }else{
+    } else {
 
       await document.exitFullscreen();
+
     }
 
-  }catch(error){
+  } catch (error) {
 
-    alert("Fullscreen is not available in this browser.");
+    alert("Fullscreen is not supported by this browser.");
   }
+
 });
+
+
 
 </script>
 
