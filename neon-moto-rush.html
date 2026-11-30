@@ -234,17 +234,17 @@ canvas {
  margin:5px;
 }
 
+/* STEERING CONTROLS */
 .controls {
  display:flex;
  justify-content:center;
  align-items:center;
- gap:12px;
- flex-wrap:wrap;
+ gap:35px;
  margin-top:12px;
 }
 
 .control-btn {
- min-width:70px;
+ min-width:78px;
  min-height:48px;
  border:1px solid #7650a7;
  border-radius:10px;
@@ -256,16 +256,11 @@ canvas {
  user-select:none;
 }
 
-.boost-btn {
- min-width:110px;
- background:linear-gradient(100deg,#075985,#6b21a8);
- border-color:#22d3ee;
- font-size:14px;
-}
-
+/* BOOST HAS ITS OWN ROW BELOW THE ROAD */
 .action-row {
  display:flex;
  justify-content:center;
+ align-items:center;
  gap:9px;
  flex-wrap:wrap;
  margin-top:12px;
@@ -278,6 +273,18 @@ canvas {
  color:white;
  padding:10px 15px;
  font-size:13px;
+}
+
+.boost-btn {
+ min-width:115px;
+ min-height:43px;
+ background:linear-gradient(100deg,#075985,#6b21a8) !important;
+ border:1px solid #22d3ee !important;
+ color:white;
+ font-weight:bold;
+ font-size:14px !important;
+ touch-action:none;
+ user-select:none;
 }
 
 button:active {
@@ -333,7 +340,7 @@ footer {
  font-size:12px;
 }
 
-/* FULLSCREEN: GAME TAKES THE WHOLE SCREEN */
+/* FULLSCREEN */
 .game-shell:fullscreen {
  position:fixed;
  inset:0;
@@ -348,7 +355,6 @@ footer {
  box-shadow:none;
  background:#080914;
  z-index:99999;
-
  display:grid;
  grid-template-rows:auto minmax(0,1fr) auto auto;
  gap:8px;
@@ -455,8 +461,12 @@ footer {
  }
 
  .control-btn {
-  min-width:65px;
+  min-width:75px;
   min-height:52px;
+ }
+
+ .controls {
+  gap:45px;
  }
 
  .game-shell:fullscreen,
@@ -479,21 +489,28 @@ footer {
  .game-shell:fullscreen .control-btn,
  .game-shell:-webkit-full-screen .control-btn {
   min-height:39px;
-  min-width:60px;
+  min-width:65px;
   font-size:16px;
  }
 
  .game-shell:fullscreen .boost-btn,
  .game-shell:-webkit-full-screen .boost-btn {
-  min-width:90px;
-  font-size:12px;
+  min-width:95px;
+  min-height:37px;
+  font-size:12px !important;
+ }
+
+ .game-shell:fullscreen .action-row button,
+ .game-shell:-webkit-full-screen .action-row button {
+  padding:7px 10px;
+  font-size:11px;
  }
 }
 
 @media(orientation:landscape) and (max-height:500px) {
  .game-shell:fullscreen,
  .game-shell:-webkit-full-screen {
-  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
  }
 
  .game-shell:fullscreen .hud,
@@ -507,7 +524,7 @@ footer {
   position:absolute;
   left:10px;
   right:10px;
-  bottom:55px;
+  bottom:75px;
   justify-content:space-between;
   pointer-events:none;
  }
@@ -564,13 +581,15 @@ footer {
   </div>
  </div>
 
+ <!-- LEFT AND RIGHT CONTROLS ONLY -->
  <div class="controls">
   <button class="control-btn" id="leftBtn">◀</button>
-  <button class="control-btn boost-btn" id="boostBtn">⚡ BOOST</button>
   <button class="control-btn" id="rightBtn">▶</button>
  </div>
 
+ <!-- BOOST MOVED OUT OF THE ROAD AREA -->
  <div class="action-row">
+  <button class="boost-btn" id="boostBtn">⚡ BOOST</button>
   <button id="pauseBtn">Ⅱ Pause</button>
   <button id="restartBtn">↻ Restart</button>
   <button id="fullscreenBtn">⛶ Fullscreen</button>
@@ -691,11 +710,12 @@ const player = {
  lean:0
 };
 
-const lanes = [390,480,570];
+/* WIDER ROAD: THREE WIDER LANES */
+const lanes = [340,480,620];
 
 bestEl.textContent = best;
 
-/* SOUND SYSTEM - NO EXTERNAL AUDIO FILES */
+/* SOUND SYSTEM */
 
 let audioContext = null;
 let soundEnabled = true;
@@ -715,8 +735,7 @@ function initAudio() {
 
  if (audioContext.state === "suspended") {
   audioContext.resume();
-}
-
+ }
 }
 
 function playTone(frequency,duration,type="sine",volume=0.08,endFrequency=null) {
@@ -845,7 +864,7 @@ function clamp(value,min,max) {
  return Math.max(min,Math.min(max,value));
 }
 
-/* DRAW BACKGROUND */
+/* DRAW BACKGROUND AND WIDER ROAD */
 
 function drawBackground() {
  const sky = ctx.createLinearGradient(0,0,0,H);
@@ -855,6 +874,7 @@ function drawBackground() {
  ctx.fillStyle = sky;
  ctx.fillRect(0,0,W,H);
 
+ /* CITY BUILDINGS */
  for(let i=0;i<30;i++) {
   const x=i*34;
   const height=35+((i*37)%90);
@@ -875,29 +895,32 @@ function drawBackground() {
 
  ctx.globalAlpha=1;
 
+ /* WIDER ROAD SHAPE */
  ctx.fillStyle="#171923";
  ctx.beginPath();
- ctx.moveTo(265,180);
- ctx.lineTo(695,180);
- ctx.lineTo(890,H);
- ctx.lineTo(70,H);
+ ctx.moveTo(205,180);
+ ctx.lineTo(755,180);
+ ctx.lineTo(950,H);
+ ctx.lineTo(10,H);
  ctx.closePath();
  ctx.fill();
 
+ /* ROAD EDGE GLOW */
  ctx.strokeStyle="#22d3ee";
- ctx.lineWidth=5;
+ ctx.lineWidth=6;
  ctx.shadowColor="#22d3ee";
- ctx.shadowBlur=15;
+ ctx.shadowBlur=17;
 
  ctx.beginPath();
- ctx.moveTo(265,180);
- ctx.lineTo(70,H);
- ctx.moveTo(695,180);
- ctx.lineTo(890,H);
+ ctx.moveTo(205,180);
+ ctx.lineTo(10,H);
+ ctx.moveTo(755,180);
+ ctx.lineTo(950,H);
  ctx.stroke();
 
  ctx.shadowBlur=0;
 
+ /* LANE MARKINGS */
  const shift=roadOffset%70;
 
  for(let i=0;i<9;i++) {
@@ -905,7 +928,7 @@ function drawBackground() {
   if(y>H) continue;
 
   const progress=(y-180)/(H-180);
-  const halfWidth=215+progress*195;
+  const halfWidth=275+progress*195;
 
   for(let j=1;j<=2;j++) {
    const x=W/2-halfWidth+(halfWidth*2*j/3);
@@ -1103,7 +1126,8 @@ function update(dt) {
   player.lean*=0.8;
  }
 
- player.x=clamp(player.x,300,660);
+ /* EXTRA STEERING SPACE FOR WIDER ROAD */
+ player.x=clamp(player.x,235,725);
 
  roadOffset+=speed*step;
  spawnTimer+=dt;
@@ -1307,6 +1331,10 @@ window.addEventListener("keydown",event=>{
 
  if(key==="arrowleft" || key==="a") keys.left=true;
  if(key==="arrowright" || key==="d") keys.right=true;
+
+ if(key===" " && !keys.boost && state==="playing") {
+  soundBoost();
+ }
  if(key===" ") keys.boost=true;
 
  if(key==="p" && !event.repeat) togglePause();
@@ -1325,18 +1353,25 @@ window.addEventListener("keyup",event=>{
 /* BUTTONS */
 
 startBtn.addEventListener("click",startGame);
-
 pauseBtn.addEventListener("click",togglePause);
-
 document.getElementById("restartBtn").addEventListener("click",startGame);
 
-/* FULLSCREEN FIX */
+/* BOOST SOUND ON TOUCH */
+const boostButton=document.getElementById("boostBtn");
+
+boostButton.addEventListener("pointerdown",()=>{
+ if(state==="playing" && !keys.boost && soundEnabled) {
+  soundBoost();
+ }
+});
+
+/* FULLSCREEN */
 
 const fullscreenBtn=document.getElementById("fullscreenBtn");
 
 async function toggleFullscreen() {
  try {
-  if(!document.fullscreenElement) {
+  if(!document.fullscreenElement && !document.webkitFullscreenElement) {
    if(gameShell.requestFullscreen) {
     await gameShell.requestFullscreen();
    } else if(gameShell.webkitRequestFullscreen) {
@@ -1349,9 +1384,7 @@ async function toggleFullscreen() {
    if(screen.orientation && screen.orientation.lock) {
     try {
      await screen.orientation.lock("landscape");
-    } catch(e) {
-     // Some mobile browsers do not allow orientation locking.
-    }
+    } catch(e) {}
    }
 
   } else {
@@ -1374,7 +1407,11 @@ async function toggleFullscreen() {
 fullscreenBtn.addEventListener("click",toggleFullscreen);
 
 function updateFullscreenButton() {
- const active=!!(document.fullscreenElement || document.webkitFullscreenElement);
+ const active=!!(
+  document.fullscreenElement ||
+  document.webkitFullscreenElement
+ );
+
  fullscreenBtn.textContent=active?"✕ Exit Fullscreen":"⛶ Fullscreen";
 }
 
