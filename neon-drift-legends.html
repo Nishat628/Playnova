@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,9 +191,17 @@ canvas{
   align-items:center;
   justify-content:space-between;
   gap:10px;
+  flex-wrap:wrap;
   padding:12px;
   background:#0d0e20;
   border-top:1px solid var(--border);
+}
+
+.action-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
 .small-button{
@@ -347,7 +354,7 @@ footer{
     font-size:16px;
   }
 }
-  
+
 /* FULLSCREEN GAME FIX */
 
 .game-box:fullscreen {
@@ -495,9 +502,14 @@ Master the curves, dodge traffic and become the legend of the neon highway.
       ← → Steer • Space Drift • Shift Boost
     </div>
 
-    <button class="small-button" id="restartButton">
-      ↻ Restart
-    </button>
+    <div class="action-group">
+      <button class="small-button" id="soundButton">
+        🔊 Sound ON
+      </button>
+      <button class="small-button" id="restartButton">
+        ↻ Restart
+      </button>
+    </div>
 
   </div>
 
@@ -589,6 +601,8 @@ Shift to boost and P to pause.
 <p>Your best score is saved in your browser on the same device when browser storage is available.</p>
 </details>
 
+</div>
+
 </section>
 
 <!-- PLAYNOVA GAME BUTTONS -->
@@ -666,6 +680,7 @@ const scoreElement = $("score");
 const distanceElement = $("distance");
 const bestElement = $("best");
 const driftElement = $("driftScore");
+const soundButton = $("soundButton");
 
 let gameState = "menu";
 
@@ -690,6 +705,7 @@ let lastTime = 0;
 
 let drifting = false;
 let boosting = false;
+let prevBoosting = false;
 
 const keys = {
   left:false,
@@ -708,9 +724,234 @@ try {
 
 bestElement.textContent = bestScore;
 
+/* =========================
+   CAR RACE & DRIFT AUDIO
+========================= */
+
+let audioContext = null;
+let soundEnabled = true;
+
+let engineOsc1 = null;
+let engineOsc2 = null;
+let engineFilter = null;
+let engineGain = null;
+
+let roadNoise = null;
+let roadFilter = null;
+let roadGain = null;
+
+let driftNoise = null;
+let driftFilter = null;
+let driftGain = null;
+
+function initAudio(){
+  if(!audioContext){
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    audioContext = new AudioCtx();
+  }
+  if(audioContext.state === "suspended"){
+    audioContext.resume();
+  }
+}
+
+function createNoiseBuffer(context){
+  const length = context.sampleRate * 2;
+  const buffer = context.createBuffer(1, length, context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i = 0; i < length; i++){
+    data[i] = Math.random() * 2 - 1;
+  }
+  return buffer;
+}
+
+function playTone(freq, duration, type="sine", volume=0.08, endFreq=null){
+  if(!soundEnabled) return;
+  initAudio();
+  if(!audioContext) return;
+
+  const now = audioContext.currentTime;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if(endFreq){
+    osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFreq), now + duration);
+  }
+
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start(now);
+  osc.stop(now + duration);
+}
+
+function startRaceSound(){
+  if(!soundEnabled || !audioContext || engineOsc1) return;
+
+  const now = audioContext.currentTime;
+  const noiseBuffer = createNoiseBuffer(audioContext);
+
+  /* Car engine sound */
+  engineOsc1 = audioContext.createOscillator();
+  engineOsc2 = audioContext.createOscillator();
+  engineFilter = audioContext.createBiquadFilter();
+  engineGain = audioContext.createGain();
+
+  engineOsc1.type = "sawtooth";
+  engineOsc1.frequency.setValueAtTime(72, now);
+
+  engineOsc2.type = "triangle";
+  engineOsc2.frequency.setValueAtTime(144, now);
+
+  engineFilter.type = "lowpass";
+  engineFilter.frequency.setValueAtTime(260, now);
+
+  engineGain.gain.setValueAtTime(0.04, now);
+
+  engineOsc1.connect(engineFilter);
+  engineOsc2.connect(engineFilter);
+  engineFilter.connect(engineGain);
+  engineGain.connect(audioContext.destination);
+
+  /* Road / exhaust rumble */
+  roadNoise = audioContext.createBufferSource();
+  roadNoise.buffer = noiseBuffer;
+  roadNoise.loop = true;
+
+  roadFilter = audioContext.createBiquadFilter();
+  roadFilter.type = "lowpass";
+  roadFilter.frequency.setValueAtTime(320, now);
+
+  roadGain = audioContext.createGain();
+  roadGain.gain.setValueAtTime(0.022, now);
+
+  roadNoise.connect(roadFilter);
+  roadFilter.connect(roadGain);
+  roadGain.connect(audioContext.destination);
+
+  /* Tire drift screech */
+  driftNoise = audioContext.createBufferSource();
+  driftNoise.buffer = noiseBuffer;
+  driftNoise.loop = true;
+
+  driftFilter = audioContext.createBiquadFilter();
+  driftFilter.type = "bandpass";
+  driftFilter.frequency.setValueAtTime(1400, now);
+  driftFilter.Q.setValueAtTime(5, now);
+
+  driftGain = audioContext.createGain();
+  driftGain.gain.setValueAtTime(0.0001, now);
+
+  driftNoise.connect(driftFilter);
+  driftFilter.connect(driftGain);
+  driftGain.connect(audioContext.destination);
+
+  engineOsc1.start(now);
+  engineOsc2.start(now);
+  roadNoise.start(now);
+  driftNoise.start(now);
+}
+
+function updateRaceSound(){
+  if(!engineOsc1 || !audioContext) return;
+
+  const now = audioContext.currentTime;
+  const speedRatio = Math.max(0, (speed - 200) / 230);
+  const targetFreq = boosting ? 168 : 74 + speedRatio * 74;
+
+  engineOsc1.frequency.setTargetAtTime(targetFreq, now, 0.07);
+  if(engineOsc2){
+    engineOsc2.frequency.setTargetAtTime(targetFreq * 2, now, 0.07);
+  }
+  if(engineFilter){
+    engineFilter.frequency.setTargetAtTime(boosting ? 820 : 250 + speedRatio * 340, now, 0.07);
+  }
+  if(engineGain){
+    engineGain.gain.setTargetAtTime(boosting ? 0.058 : 0.038 + speedRatio * 0.012, now, 0.07);
+  }
+  if(roadFilter){
+    roadFilter.frequency.setTargetAtTime(boosting ? 950 : 300 + speedRatio * 380, now, 0.07);
+  }
+  if(roadGain){
+    roadGain.gain.setTargetAtTime(boosting ? 0.042 : 0.02 + speedRatio * 0.015, now, 0.07);
+  }
+  if(driftGain){
+    driftGain.gain.setTargetAtTime(drifting ? 0.024 : 0.0001, now, 0.06);
+  }
+}
+
+function stopRaceSound(){
+  [engineOsc1, engineOsc2, roadNoise, driftNoise].forEach(node => {
+    if(node){
+      try{
+        node.stop();
+        node.disconnect();
+      }catch(e){}
+    }
+  });
+  engineOsc1 = null;
+  engineOsc2 = null;
+  roadNoise = null;
+  driftNoise = null;
+
+  [engineFilter, engineGain, roadFilter, roadGain, driftFilter, driftGain].forEach(item => {
+    if(item){
+      try{ item.disconnect(); }catch(e){}
+    }
+  });
+  engineFilter = null;
+  engineGain = null;
+  roadFilter = null;
+  roadGain = null;
+  driftFilter = null;
+  driftGain = null;
+}
+
+function soundStart(){
+  playTone(150, 0.16, "sawtooth", 0.09, 340);
+  setTimeout(() => playTone(340, 0.22, "sawtooth", 0.09, 600), 130);
+}
+
+function soundBoost(){
+  playTone(170, 0.36, "sawtooth", 0.095, 680);
+}
+
+function soundCrash(){
+  playTone(145, 0.55, "sawtooth", 0.14, 30);
+  playTone(75, 0.42, "square", 0.07, 22);
+}
+
+function toggleSound(){
+  soundEnabled = !soundEnabled;
+  if(!soundEnabled){
+    stopRaceSound();
+    soundButton.textContent = "🔇 Sound OFF";
+  }else{
+    initAudio();
+    soundButton.textContent = "🔊 Sound ON";
+    playTone(520, 0.12, "sine", 0.07, 740);
+    if(gameState === "running"){
+      startRaceSound();
+    }
+  }
+}
+
+soundButton.addEventListener("click", () => {
+  initAudio();
+  toggleSound();
+});
+
 /* START GAME */
 
 function startGame(){
+
+  initAudio();
+  stopRaceSound();
 
   score = 0;
   distance = 0;
@@ -731,6 +972,7 @@ function startGame(){
 
   drifting = false;
   boosting = false;
+  prevBoosting = false;
 
   gameState = "running";
 
@@ -738,6 +980,8 @@ function startGame(){
   $("pauseButton").textContent = "Ⅱ Pause";
 
   updateHUD();
+  soundStart();
+  startRaceSound();
 
   lastTime = performance.now();
 }
@@ -749,6 +993,7 @@ function pauseGame(){
   if(gameState === "running"){
 
     gameState = "paused";
+    stopRaceSound();
 
     showOverlay(
       "PAUSED",
@@ -761,6 +1006,7 @@ function pauseGame(){
     gameState = "running";
 
     $("overlay").style.display = "none";
+    startRaceSound();
 
     lastTime = performance.now();
   }
@@ -773,6 +1019,8 @@ function endGame(){
   if(gameState !== "running") return;
 
   gameState = "over";
+  stopRaceSound();
+  soundCrash();
 
   bestScore = Math.max(bestScore,Math.floor(score));
 
@@ -1181,6 +1429,11 @@ function updateGame(delta){
   boosting =
     keys.boost && boost>0;
 
+  if(boosting && !prevBoosting){
+    soundBoost();
+  }
+  prevBoosting = boosting;
+
   if(boosting){
 
     boost = Math.max(
@@ -1316,6 +1569,7 @@ function updateGame(delta){
     particles.filter(particle=>particle.life>0);
 
   updateHUD();
+  updateRaceSound();
 }
 
 /* MAIN LOOP */
@@ -1498,8 +1752,6 @@ fullscreenButton.addEventListener("click", async () => {
   }
 
 });
-
-
 
 </script>
 
