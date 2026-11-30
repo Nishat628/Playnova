@@ -12,8 +12,16 @@
 .wrap{max-width:1100px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.brand{font-weight:900;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px;letter-spacing:1px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.stat{background:#151126;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.stat b{font-size:20px;color:#fff}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px}.arena{position:relative;background:#070a17;border:1px solid #3b2861;border-radius:16px;overflow:hidden;box-shadow:0 0 30px #7c3aed20}.arena canvas{display:block;width:100%;height:auto;touch-action:manipulation}.side{background:#151126;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}.section-title{font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin:2px 0}
-.btn{border:1px solid #513578;background:linear-gradient(135deg,#281642,#171027);color:white;border-radius:10px;padding:11px 12px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#7c3aed,#4c1d95);border-color:#a855f7}.btn.cyan{border-color:#0891b2;background:linear-gradient(135deg,#164e63,#13213c)}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}.tower-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tower-option{padding:10px 6px;min-height:72px}.tower-option strong{display:block;font-size:13px}.tower-option small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.selected{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5;min-height:64px}.selected b{color:white}.message{font-size:12px;color:#c4b5fd;min-height:18px}.help{font-size:11px;line-height:1.55;color:var(--muted)}.footer{text-align:center;color:#716987;font-size:11px;padding:15px 0}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#080611d9;backdrop-filter:blur(5px);padding:18px}.modal{max-width:390px;width:100%;text-align:center;background:#17112a;border:1px solid #5b3a88;border-radius:18px;padding:24px;box-shadow:0 0 45px #a855f733}.modal h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}.modal p{color:#b9b2d2;font-size:13px;line-height:1.6}.modal .btn{width:100%;margin-top:8px}.hidden{display:none!important}
+.btn{border:1px solid #513578;background:linear-gradient(135deg,#281642,#171027);color:white;border-radius:10px;padding:11px 12px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.btn:active{transform:scale(.98)}.btn.primary{background:linear-gradient(135deg,#7c3aed,#4c1d95);border-color:#a855f7}.btn.cyan{border-color:#0891b2;background:linear-gradient(135deg,#164e63,#13213c)}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}.tower-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tower-option{padding:10px 6px;min-height:72px}.tower-option strong{display:block;font-size:13px}.tower-option small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.selected{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5;min-height:64px}.selected b{color:white}.message{font-size:12px;color:#c4b5fd;min-height:18px}.help{font-size:11px;line-height:1.55;color:var(--muted)}.footer{text-align:center;color:#716987;font-size:11px;padding:15px 0}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#080611d9;backdrop-filter:blur(5px);padding:12px;z-index:5;overflow:auto}.modal{max-width:390px;width:100%;text-align:center;background:#17112a;border:1px solid #5b3a88;border-radius:18px;padding:clamp(14px,3vw,24px);box-shadow:0 0 45px #a855f733;max-height:100%;overflow:auto}.modal h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}.modal p{color:#b9b2d2;font-size:13px;line-height:1.6}.modal .btn{width:100%;margin-top:8px}.hidden{display:none!important}
 @media(max-width:760px){.wrap{padding:9px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:9px}.side .full{grid-column:1/-1}.tower-list{grid-column:1/-1}.stats{gap:5px}.stat{padding:8px 3px}.stat b{font-size:17px}.stat small{font-size:9px}.top{margin-bottom:8px}.help{font-size:10px}}
+
+.info-panel{margin-top:16px;background:#151126;border:1px solid #332653;border-radius:16px;padding:clamp(16px,3vw,26px);color:#d8d2ec;line-height:1.75}
+.info-panel h2{font-size:clamp(18px,3vw,23px);color:#fff;margin:22px 0 8px}.info-panel h2:first-child{margin-top:0}
+.info-panel p,.info-panel li{font-size:14px}.info-panel ol,.info-panel ul{padding-left:22px}
+.info-panel details{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:11px 13px;margin:8px 0}
+.info-panel summary{cursor:pointer;color:#e9d5ff;font-weight:700;font-size:14px}.info-panel details p{margin-bottom:0}
+.more-games{display:flex;flex-wrap:wrap;gap:8px}.more-games a{color:#c4b5fd;background:#0d0a19;border:1px solid #352750;border-radius:9px;padding:8px 11px;text-decoration:none;font-size:12px}.more-games a:hover{border-color:#22d3ee;color:#fff}
+@media(max-width:420px){.modal p{font-size:12px}.modal h1{font-size:25px}.modal .btn{padding:10px}}
 </style>
 </head>
 <body>
@@ -24,7 +32,7 @@
 </div>
 <div class="layout">
 <div class="arena"><canvas id="game" width="800" height="560" aria-label="Neon Tower Defense game board"></canvas>
-<div class="overlay" id="startOverlay"><div class="modal"><h1>NEON <span style="color:#22d3ee">DEFENSE</span></h1><p>Build powerful towers along the neon route. Stop every enemy before it reaches your core.</p><p><b>How to play:</b><br>Choose a tower, then tap an open spot off the road. Select a placed tower to upgrade or sell it.</p><button class="btn primary" id="startBtn">START DEFENDING</button></div></div>
+<div class="overlay" id="startOverlay"><div class="modal"><h1>NEON <span style="color:#22d3ee">DEFENSE</span></h1><p>Build towers beside the neon route and stop enemy waves before they reach your core. Press Start Defending to begin Wave 1.</p><p><b>How to play:</b><br>Choose a tower, then tap an open spot off the road. Select a placed tower to upgrade or sell it.</p><button class="btn primary" id="startBtn">START DEFENDING</button></div></div>
 <div class="overlay hidden" id="endOverlay"><div class="modal"><h1 id="endTitle">CORE DESTROYED</h1><p id="endText">Your defense has ended.</p><button class="btn primary" id="againBtn">PLAY AGAIN</button></div></div>
 </div>
 <aside class="side">
@@ -42,6 +50,22 @@
 <div class="help full">Tip: Place towers where their range covers the road. Snipers reach farther; Nova towers damage groups. Upgrade towers for stronger attacks.</div>
 </aside>
 </div>
+<section class="info-panel" aria-label="Game information">
+<h2>About Neon Tower Defense</h2>
+<p>Neon Tower Defense is a free futuristic strategy game by PlayNova. Place defensive towers along the enemy route, earn coins by defeating invaders, and upgrade your defenses to survive stronger waves.</p>
+<h2>How to Play</h2>
+<ol><li>Press <b>Start Defending</b> to begin the first wave.</li><li>Choose Pulse, Rapid, Sniper, or Nova from the tower menu.</li><li>Tap or click an open area near the road to place a tower. Towers cannot be placed on the road.</li><li>Select a tower to see its range, then upgrade it or sell it.</li><li>Stop enemies before they reach the glowing core. Each enemy that escapes costs one life.</li></ol>
+<h2>Controls</h2><p><b>Mobile:</b> Tap tower buttons, then tap the battlefield to place. Tap a tower to select it.<br><b>Desktop:</b> Click tower buttons and click the battlefield. Click a tower to select it.</p>
+<h2>Tips & Strategy</h2><ul><li>Place towers near bends so they can attack enemies for longer.</li><li>Use Sniper towers for long-range damage.</li><li>Use Nova towers when enemies group together.</li><li>Upgrade strong tower positions instead of spreading coins too thinly.</li></ul>
+<h2>Frequently Asked Questions</h2>
+<details><summary>Is Neon Tower Defense free to play?</summary><p>Yes. The game is free to play in your browser.</p></details>
+<details><summary>How do I place a tower?</summary><p>Select a tower type, then tap or click an open spot away from the road.</p></details>
+<details><summary>Why can't I place a tower?</summary><p>Towers cannot be placed on the road, too close to another tower, or outside the battlefield.</p></details>
+<details><summary>How do I earn coins?</summary><p>Defeat enemies to earn coins. You also receive a bonus after clearing a wave.</p></details>
+<details><summary>Can I play on mobile?</summary><p>Yes. The game supports touch controls on mobile devices and mouse controls on desktop.</p></details>
+<h2>More Games by PlayNova</h2>
+<nav class="more-games"><a href="index.html">PlayNova Home</a><a href="nova-2048.html">Nova 2048</a><a href="match-3.html">Match 3</a><a href="city-tycoon.html">City Tycoon</a><a href="typing-challenge.html">Typing Challenge</a><a href="solitaire.html">Solitaire</a><a href="neon-dash.html">Neon Dash</a><a href="snake-dash.html">Snake Dash</a><a href="fruit-merge-mania.html">Fruit Merge Mania</a><a href="bubble-shooter.html">Bubble Shooter</a><a href="neon-space-shooter.html">Neon Space Shooter</a></nav>
+</section>
 <div class="footer">A PlayNova original · Protect the core. Survive the waves.</div>
 </div>
 <script>
@@ -85,7 +109,7 @@ function startWave(){
 }
 function reset(){
  coins=180;lives=20;wave=0;score=0;towers=[];enemies=[];bullets=[];particles=[];selected=null;buildType=null;running=true;paused=false;gameOver=false;waveActive=false;spawnLeft=0;
- $('startOverlay').classList.add('hidden');$('endOverlay').classList.add('hidden');setMsg('Build your defense, then start a wave.');updateUI();
+ $('startOverlay').classList.add('hidden');$('endOverlay').classList.add('hidden');setMsg('Wave 1 started! Build towers quickly.');updateUI();startWave();
 }
 function endGame(){gameOver=true;running=false;$('endTitle').textContent='CORE DESTROYED';$('endText').textContent=`You reached wave ${wave} and scored ${score}. Rebuild your defense and try again.`;$('endOverlay').classList.remove('hidden');updateUI()}
 function makeEnemy(){
