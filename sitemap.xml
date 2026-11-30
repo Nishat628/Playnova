@@ -1,145 +1,33 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://playnovagames.online/</loc></url>
 
-  <!-- Homepage -->
-  <url>
-    <loc>https://playnovagames.online/</loc>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://playnovagames.online/neon-tower-defense.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-space-shooter.html</loc></url>
+  <url><loc>https://playnovagames.online/swarm-surge.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-drift-legends.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-moto-rush.html</loc></url>
+  <url><loc>https://playnovagames.online/stack-tower.html</loc></url>
+  <url><loc>https://playnovagames.online/lane-hopper.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-space-invaders.html</loc></url>
+  <url><loc>https://playnovagames.online/bubble-shooter.html</loc></url>
+  <url><loc>https://playnovagames.online/fruit-merge-mania.html</loc></url>
+  <url><loc>https://playnovagames.online/block-blast.html</loc></url>
+  <url><loc>https://playnovagames.online/hexa-stack-vs.html</loc></url>
+  <url><loc>https://playnovagames.online/color-reflex.html</loc></url>
+  <url><loc>https://playnovagames.online/brick-breaker.html</loc></url>
+  <url><loc>https://playnovagames.online/snake-dash.html</loc></url>
+  <url><loc>https://playnovagames.online/solitaire.html</loc></url>
+  <url><loc>https://playnovagames.online/match-3.html</loc></url>
+  <url><loc>https://playnovagames.online/typing-challenge.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-dash.html</loc></url>
+  <url><loc>https://playnovagames.online/nova-2048.html</loc></url>
+  <url><loc>https://playnovagames.online/neon-road-rush.html</loc></url>
+  <url><loc>https://playnovagames.online/city-tycoon.html</loc></url>
 
-  <!-- PlayNova Games -->
-
-  <url>
-    <loc>https://playnovagames.online/neon-tower-defense.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-space-shooter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/swarm-surge.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-drift-legends.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-moto-rush.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/stack-tower.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/lane-hopper.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-space-invaders.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/bubble-shooter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/fruit-merge-mania.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/block-blast.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/hexa-stack-vs.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/color-reflex.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/brick-breaker.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/snake-dash.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/solitaire.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/match-3.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/typing-challenge.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-dash.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/nova-2048.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/neon-road-rush.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/city-tycoon.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Important Website Pages -->
-
-  <url>
-    <loc>https://playnovagames.online/privacy-policy.html</loc>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/terms.html</loc>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/contact.html</loc>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://playnovagames.online/disclaimer.html</loc>
-    <priority>0.5</priority>
-  </url>
-
+  <url><loc>https://playnovagames.online/privacy-policy.html</loc></url>
+  <url><loc>https://playnovagames.online/terms.html</loc></url>
+  <url><loc>https://playnovagames.online/contact.html</loc></url>
+  <url><loc>https://playnovagames.online/disclaimer.html</loc></url>
 </urlset>
