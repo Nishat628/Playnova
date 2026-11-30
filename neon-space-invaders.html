@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -627,6 +626,7 @@ let lastEnemyShot = 0;
 
 let animationId = null;
 let audioCtx = null;
+let noiseBuffer = null;
 
 const keys = {
  left:false,
@@ -661,42 +661,119 @@ for(let i=0;i<75;i++){
  });
 }
 
-/* SOUND */
+/* SPACE ARCADE AUDIO */
 
-function playTone(freq,duration=0.07,type="square"){
-
- if(!soundOn) return;
+function ensureAudio(){
+ if(!soundOn) return null;
 
  try{
-
   if(!audioCtx){
-   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+   if(!AudioContextClass) return null;
+   audioCtx = new AudioContextClass();
   }
 
   if(audioCtx.state === "suspended"){
    audioCtx.resume();
   }
 
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+  if(!noiseBuffer){
+   const length = audioCtx.sampleRate;
+   noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+   const data = noiseBuffer.getChannelData(0);
+   for(let i = 0; i < length; i++){
+    data[i] = Math.random() * 2 - 1;
+   }
+  }
+
+  return audioCtx;
+ }catch(e){
+  return null;
+ }
+}
+
+function playTone(freq, duration=0.07, type="square", volume=0.06, endFreq=null){
+ const ctxAudio = ensureAudio();
+ if(!ctxAudio) return;
+
+ try{
+  const now = ctxAudio.currentTime;
+  const osc = ctxAudio.createOscillator();
+  const gain = ctxAudio.createGain();
 
   osc.type = type;
-  osc.frequency.value = freq;
+  osc.frequency.setValueAtTime(freq, now);
+  if(endFreq){
+   osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+  }
 
-  gain.gain.setValueAtTime(0.05,audioCtx.currentTime);
-
-  gain.gain.exponentialRampToValueAtTime(
-   0.001,
-   audioCtx.currentTime+duration
-  );
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
   osc.connect(gain);
-  gain.connect(audioCtx.destination);
+  gain.connect(ctxAudio.destination);
 
-  osc.start();
-  osc.stop(audioCtx.currentTime+duration);
-
+  osc.start(now);
+  osc.stop(now + duration);
  }catch(e){}
+}
+
+function playExplosion(duration=0.22, filterFreq=750, volume=0.09){
+ const ctxAudio = ensureAudio();
+ if(!ctxAudio || !noiseBuffer) return;
+
+ try{
+  const now = ctxAudio.currentTime;
+  const src = ctxAudio.createBufferSource();
+  src.buffer = noiseBuffer;
+
+  const filter = ctxAudio.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(filterFreq, now);
+  filter.frequency.exponentialRampToValueAtTime(90, now + duration);
+
+  const gain = ctxAudio.createGain();
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctxAudio.destination);
+
+  src.start(now);
+  src.stop(now + duration);
+ }catch(e){}
+}
+
+function soundLaser(){
+ playTone(980, 0.08, "sawtooth", 0.055, 240);
+}
+
+function soundAlienHit(){
+ playTone(320, 0.09, "square", 0.055, 95);
+ playExplosion(0.14, 900, 0.06);
+}
+
+function soundPlayerHit(){
+ playTone(190, 0.28, "sawtooth", 0.09, 55);
+ playExplosion(0.32, 520, 0.11);
+}
+
+function soundWaveClear(){
+ playTone(440, 0.11, "triangle", 0.07, 554);
+ setTimeout(() => playTone(554, 0.11, "triangle", 0.07, 659), 90);
+ setTimeout(() => playTone(659, 0.22, "triangle", 0.08, 880), 180);
+}
+
+function soundStartGame(){
+ playTone(260, 0.11, "sawtooth", 0.065, 520);
+ setTimeout(() => playTone(520, 0.16, "triangle", 0.07, 780), 100);
+}
+
+function soundGameOver(){
+ playTone(260, 0.18, "sawtooth", 0.08, 170);
+ setTimeout(() => playTone(170, 0.22, "sawtooth", 0.08, 95), 160);
+ setTimeout(() => playTone(95, 0.35, "square", 0.07, 45), 340);
 }
 
 /* STATS */
@@ -735,6 +812,8 @@ function createEnemies(){
 
 function resetGame(){
 
+ ensureAudio();
+
  if(animationId !== null){
   cancelAnimationFrame(animationId);
   animationId = null;
@@ -761,6 +840,7 @@ function resetGame(){
 
  createEnemies();
  updateStats();
+ soundStartGame();
 
  overlay.style.display = "none";
 
@@ -883,7 +963,7 @@ function shoot(){
   speed:8
  });
 
- playTone(550,0.05);
+ soundLaser();
 }
 
 /* ENEMY SHOOT */
@@ -988,7 +1068,7 @@ function endGame(){
  startBtn.textContent = "PLAY AGAIN";
  overlay.style.display = "flex";
 
- playTone(130,0.25,"sawtooth");
+ soundGameOver();
 }
 
 /* LOSE LIFE */
@@ -1001,7 +1081,7 @@ function loseLife(){
 
  addParticles(player.x,player.y,"#fb7185");
 
- playTone(130,0.2,"sawtooth");
+ soundPlayerHit();
 
  if(lives <= 0){
   endGame();
@@ -1081,7 +1161,7 @@ function updateGame(){
     score += 10*(e.row+1);
 
     addParticles(e.x,e.y,"#a78bfa");
-    playTone(280,0.07);
+    soundAlienHit();
     updateStats();
    }
   });
@@ -1124,7 +1204,7 @@ function updateGame(){
   enemyBullets = [];
   createEnemies();
   updateStats();
-  playTone(800,0.25,"sine");
+  soundWaveClear();
  }
 
  enemyShoot();
@@ -1227,7 +1307,7 @@ soundBtn.addEventListener("click",function(){
   soundOn ? "SOUND: ON" : "SOUND: OFF";
 
  if(soundOn){
-  playTone(500,0.08);
+  playTone(520, 0.08, "triangle", 0.06, 740);
  }
 });
 
