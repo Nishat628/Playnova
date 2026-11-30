@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -864,7 +863,7 @@ function clamp(value,min,max) {
  return Math.max(min,Math.min(max,value));
 }
 
-/* DRAW BACKGROUND AND WIDER ROAD */
+/* DRAW FULL ROAD FROM TOP TO BOTTOM */
 
 function drawBackground() {
  const sky = ctx.createLinearGradient(0,0,0,H);
@@ -874,32 +873,11 @@ function drawBackground() {
  ctx.fillStyle = sky;
  ctx.fillRect(0,0,W,H);
 
- /* CITY BUILDINGS */
- for(let i=0;i<30;i++) {
-  const x=i*34;
-  const height=35+((i*37)%90);
-
-  ctx.fillStyle=i%2?"#171332":"#101b35";
-  ctx.fillRect(x,210-height,25,height);
-
-  ctx.fillStyle=i%2?"#8b5cf6":"#22d3ee";
-
-  for(let y=220-height;y<205;y+=18) {
-   if((i+Math.floor(y/18))%3!==0) {
-    ctx.globalAlpha=0.35;
-    ctx.fillRect(x+7,y,4,5);
-    ctx.fillRect(x+16,y,4,5);
-   }
-  }
- }
-
- ctx.globalAlpha=1;
-
- /* WIDER ROAD SHAPE */
+ /* FULL ROAD SHAPE (TOP TO BOTTOM) */
  ctx.fillStyle="#171923";
  ctx.beginPath();
- ctx.moveTo(205,180);
- ctx.lineTo(755,180);
+ ctx.moveTo(270,0);
+ ctx.lineTo(690,0);
  ctx.lineTo(950,H);
  ctx.lineTo(10,H);
  ctx.closePath();
@@ -912,9 +890,9 @@ function drawBackground() {
  ctx.shadowBlur=17;
 
  ctx.beginPath();
- ctx.moveTo(205,180);
+ ctx.moveTo(270,0);
  ctx.lineTo(10,H);
- ctx.moveTo(755,180);
+ ctx.moveTo(690,0);
  ctx.lineTo(950,H);
  ctx.stroke();
 
@@ -923,23 +901,23 @@ function drawBackground() {
  /* LANE MARKINGS */
  const shift=roadOffset%70;
 
- for(let i=0;i<9;i++) {
-  const y=180+i*48+shift;
+ for(let i=-1;i<11;i++) {
+  const y=i*55+shift;
   if(y>H) continue;
 
-  const progress=(y-180)/(H-180);
-  const halfWidth=275+progress*195;
+  const progress=Math.max(0,y/H);
+  const halfWidth=210+progress*260;
 
   for(let j=1;j<=2;j++) {
    const x=W/2-halfWidth+(halfWidth*2*j/3);
 
    ctx.strokeStyle="#9b7bd8";
-   ctx.globalAlpha=0.4+progress*0.4;
+   ctx.globalAlpha=0.35+progress*0.45;
    ctx.lineWidth=2+progress*3;
 
    ctx.beginPath();
    ctx.moveTo(x,y);
-   ctx.lineTo(x,y+25+progress*30);
+   ctx.lineTo(x,y+24+progress*28);
    ctx.stroke();
   }
  }
@@ -1089,7 +1067,7 @@ function spawnTraffic() {
 
  traffic.push({
   x:lane+random(-9,9),
-  y:175,
+  y:-50,
   width:48,
   height:68,
   color:colors[Math.floor(Math.random()*colors.length)],
@@ -1161,274 +1139,4 @@ function update(dt) {
    y:player.y+40,
    size:random(2,5),
    life:1,
-   color:"#22d3ee"
-  });
- }
-
- particles.forEach(p=>{
-  p.y+=5*step;
-  p.life-=0.035*step;
- });
-
- particles=particles.filter(p=>p.life>0);
-
- scoreEl.textContent=score;
- speedEl.textContent=Math.round(speed*12);
- boostFill.style.width=boost+"%";
-
- if(score>best) {
-  best=score;
-  bestEl.textContent=best;
-  localStorage.setItem("neonMotoBest",String(best));
- }
-
- updateEngineSound();
-}
-
-/* GAME LOOP */
-
-function loop(timestamp) {
- if(!lastTime) lastTime=timestamp;
-
- const dt=Math.min(timestamp-lastTime,40);
- lastTime=timestamp;
-
- update(dt);
- draw();
-
- if(state==="playing" || state==="paused") {
-  animationId=requestAnimationFrame(loop);
- }
-}
-
-/* START GAME */
-
-function startGame() {
- initAudio();
- cancelAnimationFrame(animationId);
-
- score=0;
- speed=0;
- boost=100;
- boostActive=false;
- roadOffset=0;
- spawnTimer=0;
- traffic=[];
- particles=[];
-
- player.x=W/2;
- player.lean=0;
-
- keys.left=false;
- keys.right=false;
- keys.boost=false;
-
- scoreEl.textContent="0";
- speedEl.textContent="0";
- boostFill.style.width="100%";
-
- state="playing";
- overlay.classList.add("hidden");
- pauseBtn.textContent="Ⅱ Pause";
-
- soundStart();
- startEngineSound();
-
- lastTime=0;
- animationId=requestAnimationFrame(loop);
-}
-
-/* GAME OVER */
-
-function endGame() {
- if(state!=="playing") return;
-
- state="over";
-
- keys.left=false;
- keys.right=false;
- keys.boost=false;
-
- stopEngineSound();
- soundCrash();
-
- overlayTitle.textContent="RACE OVER!";
- overlayText.textContent="Your score: "+score+" | Best score: "+best;
- startBtn.textContent="PLAY AGAIN";
-
- overlay.classList.remove("hidden");
-
- cancelAnimationFrame(animationId);
- draw();
-}
-
-/* PAUSE */
-
-function togglePause() {
- if(state==="playing") {
-  state="paused";
-
-  keys.left=false;
-  keys.right=false;
-  keys.boost=false;
-
-  pauseBtn.textContent="▶ Resume";
-  stopEngineSound();
-
-  cancelAnimationFrame(animationId);
-  draw();
-
- } else if(state==="paused") {
-  state="playing";
-  pauseBtn.textContent="Ⅱ Pause";
-
-  startEngineSound();
-
-  lastTime=0;
-  animationId=requestAnimationFrame(loop);
- }
-}
-
-/* MOBILE TOUCH CONTROLS */
-
-function bindHoldButton(id,keyName) {
- const button=document.getElementById(id);
-
- button.addEventListener("pointerdown",event=>{
-  event.preventDefault();
-  keys[keyName]=true;
-
-  if(button.setPointerCapture) {
-   button.setPointerCapture(event.pointerId);
-  }
- });
-
- const release=event=>{
-  event.preventDefault();
-  keys[keyName]=false;
- };
-
- button.addEventListener("pointerup",release);
- button.addEventListener("pointercancel",release);
-
- button.addEventListener("lostpointercapture",()=>{
-  keys[keyName]=false;
- });
-}
-
-bindHoldButton("leftBtn","left");
-bindHoldButton("rightBtn","right");
-bindHoldButton("boostBtn","boost");
-
-/* KEYBOARD */
-
-window.addEventListener("keydown",event=>{
- const key=event.key.toLowerCase();
-
- if(["arrowleft","arrowright"," "].includes(key)) {
-  event.preventDefault();
- }
-
- if(key==="arrowleft" || key==="a") keys.left=true;
- if(key==="arrowright" || key==="d") keys.right=true;
-
- if(key===" " && !keys.boost && state==="playing") {
-  soundBoost();
- }
- if(key===" ") keys.boost=true;
-
- if(key==="p" && !event.repeat) togglePause();
-
- if(key==="enter" && state==="ready") startGame();
-});
-
-window.addEventListener("keyup",event=>{
- const key=event.key.toLowerCase();
-
- if(key==="arrowleft" || key==="a") keys.left=false;
- if(key==="arrowright" || key==="d") keys.right=false;
- if(key===" ") keys.boost=false;
-});
-
-/* BUTTONS */
-
-startBtn.addEventListener("click",startGame);
-pauseBtn.addEventListener("click",togglePause);
-document.getElementById("restartBtn").addEventListener("click",startGame);
-
-/* BOOST SOUND ON TOUCH */
-const boostButton=document.getElementById("boostBtn");
-
-boostButton.addEventListener("pointerdown",()=>{
- if(state==="playing" && !keys.boost && soundEnabled) {
-  soundBoost();
- }
-});
-
-/* FULLSCREEN */
-
-const fullscreenBtn=document.getElementById("fullscreenBtn");
-
-async function toggleFullscreen() {
- try {
-  if(!document.fullscreenElement && !document.webkitFullscreenElement) {
-   if(gameShell.requestFullscreen) {
-    await gameShell.requestFullscreen();
-   } else if(gameShell.webkitRequestFullscreen) {
-    gameShell.webkitRequestFullscreen();
-   } else {
-    alert("Fullscreen is not supported by this browser.");
-    return;
-   }
-
-   if(screen.orientation && screen.orientation.lock) {
-    try {
-     await screen.orientation.lock("landscape");
-    } catch(e) {}
-   }
-
-  } else {
-   if(document.exitFullscreen) {
-    await document.exitFullscreen();
-   } else if(document.webkitExitFullscreen) {
-    document.webkitExitFullscreen();
-   }
-
-   if(screen.orientation && screen.orientation.unlock) {
-    screen.orientation.unlock();
-   }
-  }
- } catch(error) {
-  console.error("Fullscreen error:",error);
-  alert("Please allow fullscreen in your browser and try again.");
- }
-}
-
-fullscreenBtn.addEventListener("click",toggleFullscreen);
-
-function updateFullscreenButton() {
- const active=!!(
-  document.fullscreenElement ||
-  document.webkitFullscreenElement
- );
-
- fullscreenBtn.textContent=active?"✕ Exit Fullscreen":"⛶ Fullscreen";
-}
-
-document.addEventListener("fullscreenchange",updateFullscreenButton);
-document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
-
-/* AUTO PAUSE WHEN TAB IS HIDDEN */
-
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden && state==="playing") {
-  togglePause();
- }
-});
-
-/* INITIAL SCREEN */
-
-draw();
-</script>
-</body>
-</html>
+   color
