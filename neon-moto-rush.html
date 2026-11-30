@@ -3,12 +3,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080914">
 
 <title>Neon Moto Rush - Free Online Motorcycle Racing Game | PlayNova</title>
-<meta name="description" content="Play Neon Moto Rush, a free online motorcycle racing game. Dodge traffic, collect speed boosts, beat your high score and race through a neon highway on PlayNova.">
-<meta name="keywords" content="Neon Moto Rush, motorcycle racing game, free online bike game, traffic racing game, PlayNova games">
+<meta name="description" content="Play Neon Moto Rush, a free online motorcycle racing game. Dodge traffic, activate turbo boost and race through a futuristic neon highway.">
+<meta name="keywords" content="Neon Moto Rush, motorcycle racing game, free bike game, online racing game, PlayNova">
 <link rel="canonical" href="https://playnovagames.online/neon-moto-rush.html">
 
 <meta property="og:title" content="Neon Moto Rush - Play Free on PlayNova">
@@ -17,405 +17,511 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "Neon Moto Rush",
-  "description": "A free online motorcycle arcade racing game. Dodge traffic, use speed boosts and beat your high score.",
-  "genre": ["Racing", "Arcade"],
-  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
-  "applicationCategory": "Game",
-  "operatingSystem": "Any",
-  "url": "https://playnovagames.online/neon-moto-rush.html",
-  "publisher": {
-    "@type": "Organization",
-    "name": "PlayNova",
-    "url": "https://playnovagames.online/"
-  },
-  "isAccessibleForFree": true
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Neon Moto Rush",
+ "description":"A free online motorcycle arcade racing game. Dodge traffic, use speed boosts and beat your high score.",
+ "genre":["Racing","Arcade"],
+ "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "url":"https://playnovagames.online/neon-moto-rush.html",
+ "publisher":{
+   "@type":"Organization",
+   "name":"PlayNova",
+   "url":"https://playnovagames.online/"
+ },
+ "isAccessibleForFree":true
 }
 </script>
 
 <style>
 :root {
-  --bg: #080914;
-  --panel: #111326;
-  --purple: #a855f7;
-  --cyan: #22d3ee;
-  --text: #f5f3ff;
-  --muted: #aaa8c2;
+ --bg:#080914;
+ --panel:#111326;
+ --purple:#a855f7;
+ --cyan:#22d3ee;
+ --text:#f5f3ff;
+ --muted:#aaa8c2;
 }
 
 * {
-  box-sizing: border-box;
+ box-sizing:border-box;
+}
+
+html,body {
+ margin:0;
+ min-height:100%;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
 }
 
 body {
-  margin: 0;
-  padding: 18px;
-  background:
-    radial-gradient(ellipse at top, #21123d 0%, #080914 55%);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+ padding:18px;
+ background:radial-gradient(ellipse at top,#21123d 0%,#080914 55%);
+}
+
+button {
+ font-family:inherit;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
 }
 
 .page {
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
+ width:100%;
+ max-width:1100px;
+ margin:auto;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:16px;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #d8b4fe;
-  text-decoration: none;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:#d8b4fe;
+ text-decoration:none;
 }
 
 .logo span {
-  color: var(--cyan);
+ color:var(--cyan);
 }
 
 .home-link {
-  color: white;
-  text-decoration: none;
-  background: #211b3a;
-  border: 1px solid #6842a1;
-  padding: 10px 15px;
-  border-radius: 9px;
-  font-size: 13px;
+ color:white;
+ text-decoration:none;
+ background:#211b3a;
+ border:1px solid #6842a1;
+ padding:10px 15px;
+ border-radius:9px;
+ font-size:13px;
 }
 
 h1 {
-  text-align: center;
-  font-size: clamp(25px, 5vw, 39px);
-  margin: 14px 0 6px;
-  background: linear-gradient(90deg, #22d3ee, #c084fc);
-  -webkit-background-clip: text;
-  color: transparent;
+ text-align:center;
+ font-size:clamp(25px,5vw,39px);
+ margin:14px 0 6px;
+ background:linear-gradient(90deg,#22d3ee,#c084fc);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 
 .subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0 0 18px;
+ text-align:center;
+ color:var(--muted);
+ font-size:14px;
+ margin:0 0 18px;
 }
 
 .game-shell {
-  background: #0d1021;
-  border: 1px solid #45306d;
-  border-radius: 16px;
-  padding: 12px;
-  box-shadow: 0 0 35px #8b5cf633;
+ background:#0d1021;
+ border:1px solid #45306d;
+ border-radius:16px;
+ padding:12px;
+ box-shadow:0 0 35px #8b5cf633;
 }
 
 .hud {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 10px;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:9px;
+ margin-bottom:10px;
 }
 
 .stat {
-  background: #19172d;
-  border: 1px solid #393052;
-  border-radius: 9px;
-  padding: 8px 12px;
-  min-width: 90px;
-  text-align: center;
-  font-size: 12px;
-  color: #bbb4d6;
+ background:#19172d;
+ border:1px solid #393052;
+ border-radius:9px;
+ padding:8px 12px;
+ min-width:0;
+ text-align:center;
+ font-size:12px;
+ color:#bbb4d6;
 }
 
 .stat strong {
-  display: block;
-  color: white;
-  font-size: 18px;
-  margin-top: 3px;
+ display:block;
+ color:white;
+ font-size:18px;
+ margin-top:3px;
 }
 
 #boostBar {
-  height: 7px;
-  width: 100%;
-  background: #29243c;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 6px;
+ height:7px;
+ width:100%;
+ background:#29243c;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:6px;
 }
 
 #boostFill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, #22d3ee, #a855f7);
-  transition: width .1s;
+ height:100%;
+ width:100%;
+ background:linear-gradient(90deg,#22d3ee,#a855f7);
 }
 
 .canvas-wrap {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #080914;
-  line-height: 0;
+ position:relative;
+ width:100%;
+ overflow:hidden;
+ border-radius:10px;
+ background:#080914;
+ line-height:0;
 }
 
 canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  touch-action: none;
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:16/9;
+ touch-action:none;
 }
 
 .overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-  background: #050611c9;
-  text-align: center;
-  line-height: 1.5;
-  z-index: 5;
+ position:absolute;
+ inset:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
+ background:#050611d9;
+ text-align:center;
+ line-height:1.5;
+ z-index:5;
 }
 
 .overlay.hidden {
-  display: none;
+ display:none;
 }
 
 .overlay-card {
-  width: min(390px, 100%);
-  padding: 22px;
-  background: #131329;
-  border: 1px solid #8651c9;
-  border-radius: 16px;
-  box-shadow: 0 0 30px #a855f744;
+ width:min(390px,100%);
+ padding:22px;
+ background:#131329;
+ border:1px solid #8651c9;
+ border-radius:16px;
+ box-shadow:0 0 30px #a855f744;
 }
 
 .overlay-card h2 {
-  margin: 0 0 8px;
-  color: #d8b4fe;
-  font-size: 28px;
+ margin:0 0 8px;
+ color:#d8b4fe;
+ font-size:28px;
 }
 
 .overlay-card p {
-  color: #c4bfd7;
-  font-size: 14px;
+ color:#c4bfd7;
+ font-size:14px;
 }
 
 .primary-btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 13px 23px;
-  background: linear-gradient(100deg, #9333ea, #2563eb);
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 5px;
-}
-
-.secondary-btn {
-  border: 1px solid #625080;
-  border-radius: 9px;
-  padding: 11px 17px;
-  background: #211b38;
-  color: white;
-  cursor: pointer;
-  margin: 4px;
+ border:0;
+ border-radius:9px;
+ padding:13px 23px;
+ background:linear-gradient(100deg,#9333ea,#2563eb);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ margin:5px;
 }
 
 .controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:12px;
 }
 
 .control-btn {
-  min-width: 70px;
-  min-height: 48px;
-  border: 1px solid #7650a7;
-  border-radius: 10px;
-  background: #211b38;
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  touch-action: none;
-  cursor: pointer;
+ min-width:70px;
+ min-height:48px;
+ border:1px solid #7650a7;
+ border-radius:10px;
+ background:#211b38;
+ color:white;
+ font-size:19px;
+ font-weight:bold;
+ touch-action:none;
+ user-select:none;
 }
 
 .boost-btn {
-  min-width: 110px;
-  background: linear-gradient(100deg, #075985, #6b21a8);
-  border-color: #22d3ee;
-  font-size: 14px;
+ min-width:110px;
+ background:linear-gradient(100deg,#075985,#6b21a8);
+ border-color:#22d3ee;
+ font-size:14px;
 }
 
 .action-row {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:12px;
 }
 
 .action-row button {
-  border: 1px solid #51416e;
-  border-radius: 8px;
-  background: #1a1830;
-  color: white;
-  padding: 10px 15px;
-  cursor: pointer;
+ border:1px solid #51416e;
+ border-radius:8px;
+ background:#1a1830;
+ color:white;
+ padding:10px 15px;
+ font-size:13px;
 }
 
 button:active {
-  transform: scale(.96);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+ transform:scale(.96);
 }
 
 .content {
-  margin-top: 25px;
-  padding: 22px;
-  background: #111326;
-  border: 1px solid #302849;
-  border-radius: 13px;
-  line-height: 1.7;
+ margin-top:25px;
+ padding:22px;
+ background:#111326;
+ border:1px solid #302849;
+ border-radius:13px;
+ line-height:1.7;
 }
 
 .content h2 {
-  color: #d8b4fe;
-  font-size: 21px;
+ color:#d8b4fe;
+ font-size:21px;
 }
 
 .content h3 {
-  color: #67e8f9;
-  font-size: 17px;
+ color:#67e8f9;
+ font-size:17px;
 }
 
-.content p,
-.content li {
-  color: #c5c1d5;
-  font-size: 14px;
+.content p,.content li {
+ color:#c5c1d5;
+ font-size:14px;
 }
 
 .game-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 10px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
 }
 
 .game-links a {
-  display: block;
-  text-decoration: none;
-  color: white;
-  background: #201936;
-  border: 1px solid #493466;
-  padding: 12px;
-  text-align: center;
-  border-radius: 9px;
-  font-size: 13px;
+ display:block;
+ text-decoration:none;
+ color:white;
+ background:#201936;
+ border:1px solid #493466;
+ padding:12px;
+ text-align:center;
+ border-radius:9px;
+ font-size:13px;
 }
 
 footer {
-  text-align: center;
-  color: #88849e;
-  padding: 25px 5px;
-  font-size: 12px;
+ text-align:center;
+ color:#88849e;
+ padding:25px 5px;
+ font-size:12px;
 }
 
-/* True fullscreen layout */
-body:fullscreen {
-  padding: 0;
-  background: #080914;
+/* FULLSCREEN: GAME TAKES THE WHOLE SCREEN */
+.game-shell:fullscreen {
+ position:fixed;
+ inset:0;
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ max-width:none;
+ margin:0;
+ padding:8px;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:#080914;
+ z-index:99999;
+
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto auto;
+ gap:8px;
+ overflow:hidden;
 }
 
-body:fullscreen .page {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
+.game-shell:fullscreen .hud {
+ margin:0;
 }
 
-body:fullscreen header,
-body:fullscreen h1,
-body:fullscreen .subtitle,
-body:fullscreen .content,
-body:fullscreen footer {
-  display: none;
+.game-shell:fullscreen .canvas-wrap {
+ width:100%;
+ height:100%;
+ min-height:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
 }
 
-body:fullscreen .game-shell {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  border: 0;
-  padding: 8px;
+.game-shell:fullscreen canvas {
+ width:100%;
+ height:100%;
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+ aspect-ratio:auto;
 }
 
-body:fullscreen .canvas-wrap {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.game-shell:fullscreen .controls,
+.game-shell:fullscreen .action-row {
+ margin:0;
 }
 
-body:fullscreen canvas {
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  aspect-ratio: auto;
+.game-shell:fullscreen .control-btn {
+ min-height:42px;
 }
 
-@media (max-width: 600px) {
-  body {
-    padding: 9px;
-  }
+.game-shell:fullscreen .action-row button {
+ padding:8px 13px;
+}
 
-  .game-shell {
-    padding: 8px;
-  }
+.game-shell:fullscreen .overlay {
+ border-radius:0;
+}
 
-  .stat {
-    min-width: 75px;
-    padding: 7px;
-  }
+.game-shell:-webkit-full-screen {
+ position:fixed;
+ inset:0;
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ max-width:none;
+ margin:0;
+ padding:8px;
+ border:0;
+ border-radius:0;
+ background:#080914;
+ z-index:99999;
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto auto;
+ gap:8px;
+ overflow:hidden;
+}
 
-  .stat strong {
-    font-size: 16px;
-  }
+.game-shell:-webkit-full-screen .canvas-wrap {
+ min-height:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
 
-  .content {
-    padding: 16px;
-  }
+.game-shell:-webkit-full-screen canvas {
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ aspect-ratio:auto;
+}
 
-  .control-btn {
-    min-width: 65px;
-    min-height: 52px;
-  }
+@media(max-width:600px) {
+ body {
+  padding:9px;
+ }
+
+ .game-shell {
+  padding:8px;
+ }
+
+ .hud {
+  gap:5px;
+ }
+
+ .stat {
+  padding:7px 3px;
+  font-size:10px;
+ }
+
+ .stat strong {
+  font-size:16px;
+ }
+
+ .content {
+  padding:16px;
+ }
+
+ .control-btn {
+  min-width:65px;
+  min-height:52px;
+ }
+
+ .game-shell:fullscreen,
+ .game-shell:-webkit-full-screen {
+  padding:5px;
+  gap:5px;
+ }
+
+ .game-shell:fullscreen .stat,
+ .game-shell:-webkit-full-screen .stat {
+  padding:5px 2px;
+  font-size:9px;
+ }
+
+ .game-shell:fullscreen .stat strong,
+ .game-shell:-webkit-full-screen .stat strong {
+  font-size:14px;
+ }
+
+ .game-shell:fullscreen .control-btn,
+ .game-shell:-webkit-full-screen .control-btn {
+  min-height:39px;
+  min-width:60px;
+  font-size:16px;
+ }
+
+ .game-shell:fullscreen .boost-btn,
+ .game-shell:-webkit-full-screen .boost-btn {
+  min-width:90px;
+  font-size:12px;
+ }
+}
+
+@media(orientation:landscape) and (max-height:500px) {
+ .game-shell:fullscreen,
+ .game-shell:-webkit-full-screen {
+  grid-template-rows:auto minmax(0,1fr) auto;
+ }
+
+ .game-shell:fullscreen .hud,
+ .game-shell:-webkit-full-screen .hud {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+ }
+
+ .game-shell:fullscreen .controls,
+ .game-shell:-webkit-full-screen .controls {
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:55px;
+  justify-content:space-between;
+  pointer-events:none;
+ }
+
+ .game-shell:fullscreen .control-btn,
+ .game-shell:-webkit-full-screen .control-btn {
+  pointer-events:auto;
+  opacity:.9;
+ }
+
+ .game-shell:fullscreen .action-row,
+ .game-shell:-webkit-full-screen .action-row {
+  justify-content:center;
+ }
 }
 </style>
 </head>
@@ -424,124 +530,117 @@ body:fullscreen canvas {
 <div class="page" id="page">
 
 <header>
-  <a class="logo" href="https://playnovagames.online/">PLAY<span>NOVA</span></a>
-  <a class="home-link" href="https://playnovagames.online/">← All Games</a>
+ <a class="logo" href="https://playnovagames.online/">PLAY<span>NOVA</span></a>
+ <a class="home-link" href="https://playnovagames.online/">← All Games</a>
 </header>
 
 <h1>NEON MOTO RUSH</h1>
 <p class="subtitle">Ride fast. Dodge traffic. Beat your record.</p>
 
-<main class="game-shell">
-  <div class="hud">
-    <div class="stat">SCORE<strong id="score">0</strong></div>
-    <div class="stat">BEST<strong id="best">0</strong></div>
-    <div class="stat">SPEED<strong id="speed">0</strong></div>
-    <div class="stat">
-      BOOST
-      <div id="boostBar"><div id="boostFill"></div></div>
-    </div>
-  </div>
+<main class="game-shell" id="gameShell">
 
-  <div class="canvas-wrap">
-    <canvas id="gameCanvas" width="960" height="540"
-      aria-label="Neon Moto Rush motorcycle racing game"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="overlay-card">
-        <h2 id="overlayTitle">NEON MOTO RUSH</h2>
-        <p id="overlayText">
-          Race through the neon highway, dodge traffic and use your boost
-          to survive as long as possible!
-        </p>
-        <button class="primary-btn" id="startBtn">START RACING</button>
-      </div>
-    </div>
+ <div class="hud">
+  <div class="stat">SCORE<strong id="score">0</strong></div>
+  <div class="stat">BEST<strong id="best">0</strong></div>
+  <div class="stat">SPEED<strong id="speed">0</strong></div>
+  <div class="stat">
+   BOOST
+   <div id="boostBar"><div id="boostFill"></div></div>
   </div>
+ </div>
 
-  <div class="controls">
-    <button class="control-btn" id="leftBtn" aria-label="Steer left">◀</button>
-    <button class="control-btn boost-btn" id="boostBtn">⚡ BOOST</button>
-    <button class="control-btn" id="rightBtn" aria-label="Steer right">▶</button>
-  </div>
+ <div class="canvas-wrap">
+  <canvas id="gameCanvas" width="960" height="540"
+   aria-label="Neon Moto Rush motorcycle racing game"></canvas>
 
-  <div class="action-row">
-    <button id="pauseBtn">Ⅱ Pause</button>
-    <button id="restartBtn">↻ Restart</button>
-    <button id="fullscreenBtn">⛶ Fullscreen</button>
+  <div class="overlay" id="overlay">
+   <div class="overlay-card">
+    <h2 id="overlayTitle">NEON MOTO RUSH</h2>
+    <p id="overlayText">
+     Race through the neon highway, dodge traffic and use your boost!
+    </p>
+    <button class="primary-btn" id="startBtn">START RACING</button>
+   </div>
   </div>
+ </div>
+
+ <div class="controls">
+  <button class="control-btn" id="leftBtn">◀</button>
+  <button class="control-btn boost-btn" id="boostBtn">⚡ BOOST</button>
+  <button class="control-btn" id="rightBtn">▶</button>
+ </div>
+
+ <div class="action-row">
+  <button id="pauseBtn">Ⅱ Pause</button>
+  <button id="restartBtn">↻ Restart</button>
+  <button id="fullscreenBtn">⛶ Fullscreen</button>
+  <button id="soundBtn">🔊 Sound ON</button>
+ </div>
+
 </main>
 
 <section class="content">
-  <h2>About Neon Moto Rush</h2>
-  <p>
-    Neon Moto Rush is a free online motorcycle arcade racing game
-    developed for PlayNova. Ride through a futuristic neon highway,
-    avoid incoming traffic and test your reflexes. The longer you
-    survive, the faster the road becomes!
-  </p>
+ <h2>About Neon Moto Rush</h2>
+ <p>
+  Neon Moto Rush is a free online motorcycle arcade racing game
+  developed for PlayNova. Ride through a futuristic neon highway,
+  avoid incoming traffic and test your reflexes.
+ </p>
 
-  <h2>How to Play</h2>
-  <ul>
-    <li>Move left and right to avoid traffic.</li>
-    <li>Use the Boost button for a temporary speed boost.</li>
-    <li>Stay on the road and avoid crashing into vehicles.</li>
-    <li>Survive longer to earn a higher score.</li>
-    <li>Try to beat your saved best score.</li>
-  </ul>
+ <h2>How to Play</h2>
+ <ul>
+  <li>Move left and right to avoid traffic.</li>
+  <li>Use Boost for temporary extra speed.</li>
+  <li>Avoid crashing into other vehicles.</li>
+  <li>Survive longer to earn a higher score.</li>
+ </ul>
 
-  <h3>Controls</h3>
-  <ul>
-    <li>Desktop: Arrow keys or A and D to steer.</li>
-    <li>Mobile: Use the left and right buttons.</li>
-    <li>Boost: Spacebar or the Boost button.</li>
-    <li>Pause: Press P or use the Pause button.</li>
-  </ul>
+ <h3>Controls</h3>
+ <ul>
+  <li>Desktop: Arrow keys or A and D to steer.</li>
+  <li>Mobile: Use the left and right buttons.</li>
+  <li>Boost: Spacebar or Boost button.</li>
+  <li>Pause: Press P or use the Pause button.</li>
+ </ul>
 
-  <h2>Racing Tips</h2>
-  <ul>
-    <li>Watch the road ahead before changing lanes.</li>
-    <li>Do not hold boost continuously; use it strategically.</li>
-    <li>Make small steering movements to avoid traffic.</li>
-    <li>Keep practising to improve your best score.</li>
-  </ul>
+ <h2>Racing Tips</h2>
+ <ul>
+  <li>Watch the road before changing lanes.</li>
+  <li>Use boost strategically.</li>
+  <li>Make small steering movements.</li>
+ </ul>
 
-  <h2>Frequently Asked Questions</h2>
+ <h2>Frequently Asked Questions</h2>
+ <h3>Is Neon Moto Rush free?</h3>
+ <p>Yes. You can play for free on PlayNova.</p>
 
-  <h3>Is Neon Moto Rush free?</h3>
-  <p>Yes. You can play this browser game for free on PlayNova.</p>
+ <h3>Can I play on mobile?</h3>
+ <p>Yes. The game supports mobile touch controls.</p>
 
-  <h3>Can I play on mobile?</h3>
-  <p>Yes. The game supports mobile touch controls and desktop keyboards.</p>
+ <h3>Does the game save my best score?</h3>
+ <p>Your best score is saved in your browser.</p>
 
-  <h3>Does the game save my best score?</h3>
-  <p>Your best score is saved in your browser using local storage.</p>
+ <h3>Can I turn the sound off?</h3>
+ <p>Yes. Use the Sound button to turn game sounds on or off.</p>
 
-  <h3>How do I use the speed boost?</h3>
-  <p>Press the Boost button or hold Spacebar to activate your boost.</p>
-
-  <h3>What happens when I crash?</h3>
-  <p>The race ends. Select Play Again to start a new race.</p>
-
-  <h2>More Games by PlayNova</h2>
-  <div class="game-links">
-    <a href="nova-2048.html">Nova 2048</a>
-    <a href="match-3.html">Match 3</a>
-    <a href="city-tycoon.html">City Tycoon</a>
-    <a href="typing-challenge.html">Typing Challenge</a>
-    <a href="solitaire.html">Solitaire</a>
-    <a href="nova-blocks.html">Nova Blocks</a>
-    <a href="neon-dash.html">Neon Dash</a>
-    <a href="snake-dash.html">Snake Dash</a>
-    <a href="neon-road-rush.html">Neon Road Rush</a>
-    <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
-    <a href="neon-space-shooter.html">Neon Space Shooter</a>
-    <a href="neon-tower-defense.html">Neon Tower Defense</a>
-  </div>
+ <h2>More Games by PlayNova</h2>
+ <div class="game-links">
+  <a href="nova-2048.html">Nova 2048</a>
+  <a href="match-3.html">Match 3</a>
+  <a href="city-tycoon.html">City Tycoon</a>
+  <a href="typing-challenge.html">Typing Challenge</a>
+  <a href="solitaire.html">Solitaire</a>
+  <a href="nova-blocks.html">Nova Blocks</a>
+  <a href="neon-dash.html">Neon Dash</a>
+  <a href="snake-dash.html">Snake Dash</a>
+  <a href="neon-road-rush.html">Neon Road Rush</a>
+  <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+  <a href="neon-space-shooter.html">Neon Space Shooter</a>
+  <a href="neon-tower-defense.html">Neon Tower Defense</a>
+ </div>
 </section>
 
-<footer>
-  © 2026 PlayNova. All rights reserved. Play free browser games.
-</footer>
+<footer>© 2026 PlayNova. All rights reserved.</footer>
 </div>
 
 <script>
@@ -553,6 +652,7 @@ const ctx = canvas.getContext("2d");
 const W = 960;
 const H = 540;
 
+const gameShell = document.getElementById("gameShell");
 const scoreEl = document.getElementById("score");
 const bestEl = document.getElementById("best");
 const speedEl = document.getElementById("speed");
@@ -561,6 +661,8 @@ const overlay = document.getElementById("overlay");
 const overlayTitle = document.getElementById("overlayTitle");
 const overlayText = document.getElementById("overlayText");
 const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const soundBtn = document.getElementById("soundBtn");
 
 let state = "ready";
 let score = 0;
@@ -576,498 +678,719 @@ let traffic = [];
 let particles = [];
 
 const keys = {
-  left: false,
-  right: false,
-  boost: false
+ left:false,
+ right:false,
+ boost:false
 };
 
 const player = {
-  x: W / 2,
-  y: 420,
-  width: 48,
-  height: 88,
-  lean: 0
+ x:W/2,
+ y:420,
+ width:48,
+ height:88,
+ lean:0
 };
 
-const lanes = [390, 480, 570];
+const lanes = [390,480,570];
 
 bestEl.textContent = best;
 
-function random(min, max) {
-  return Math.random() * (max - min) + min;
+/* SOUND SYSTEM - NO EXTERNAL AUDIO FILES */
+
+let audioContext = null;
+let soundEnabled = true;
+let engineOsc = null;
+let engineGain = null;
+let engineFilter = null;
+
+function initAudio() {
+ if (!audioContext) {
+  const AudioContextClass =
+   window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  audioContext = new AudioContextClass();
+ }
+
+ if (audioContext.state === "suspended") {
+  audioContext.resume();
 }
 
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
 }
+
+function playTone(frequency,duration,type="sine",volume=0.08,endFrequency=null) {
+ if (!soundEnabled) return;
+
+ initAudio();
+ if (!audioContext) return;
+
+ const oscillator = audioContext.createOscillator();
+ const gain = audioContext.createGain();
+
+ oscillator.type = type;
+ oscillator.frequency.setValueAtTime(
+  frequency,audioContext.currentTime
+ );
+
+ if (endFrequency) {
+  oscillator.frequency.exponentialRampToValueAtTime(
+   Math.max(1,endFrequency),
+   audioContext.currentTime + duration
+  );
+ }
+
+ gain.gain.setValueAtTime(volume,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(
+  0.001,audioContext.currentTime + duration
+ );
+
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+
+ oscillator.start();
+ oscillator.stop(audioContext.currentTime + duration);
+}
+
+function startEngineSound() {
+ if (!soundEnabled || !audioContext || engineOsc) return;
+
+ engineOsc = audioContext.createOscillator();
+ engineGain = audioContext.createGain();
+ engineFilter = audioContext.createBiquadFilter();
+
+ engineOsc.type = "sawtooth";
+ engineOsc.frequency.value = 75;
+
+ engineFilter.type = "lowpass";
+ engineFilter.frequency.value = 180;
+
+ engineGain.gain.value = 0.025;
+
+ engineOsc.connect(engineFilter);
+ engineFilter.connect(engineGain);
+ engineGain.connect(audioContext.destination);
+
+ engineOsc.start();
+}
+
+function updateEngineSound() {
+ if (!engineOsc || !audioContext) return;
+
+ const targetFrequency = boostActive ? 155 : 85 + speed * 5;
+
+ engineOsc.frequency.setTargetAtTime(
+  targetFrequency,
+  audioContext.currentTime,
+  0.1
+ );
+}
+
+function stopEngineSound() {
+ if (engineOsc) {
+  try {
+   engineOsc.stop();
+   engineOsc.disconnect();
+   engineGain.disconnect();
+   engineFilter.disconnect();
+  } catch(e) {}
+
+  engineOsc = null;
+  engineGain = null;
+  engineFilter = null;
+ }
+}
+
+function soundStart() {
+ playTone(280,0.12,"sine",0.08,520);
+ setTimeout(() => playTone(520,0.18,"sine",0.08,760),120);
+}
+
+function soundBoost() {
+ playTone(180,0.35,"sawtooth",0.09,650);
+}
+
+function soundCrash() {
+ playTone(150,0.55,"sawtooth",0.13,35);
+ playTone(80,0.4,"square",0.06,25);
+}
+
+function soundToggle() {
+ soundEnabled = !soundEnabled;
+
+ if (!soundEnabled) {
+  stopEngineSound();
+  soundBtn.textContent = "🔇 Sound OFF";
+ } else {
+  initAudio();
+  soundBtn.textContent = "🔊 Sound ON";
+  playTone(500,0.12,"sine",0.06,700);
+
+  if (state === "playing") startEngineSound();
+ }
+}
+
+soundBtn.addEventListener("click",() => {
+ initAudio();
+ soundToggle();
+});
+
+/* GAME HELPERS */
+
+function random(min,max) {
+ return Math.random()*(max-min)+min;
+}
+
+function clamp(value,min,max) {
+ return Math.max(min,Math.min(max,value));
+}
+
+/* DRAW BACKGROUND */
 
 function drawBackground() {
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, "#08091b");
-  sky.addColorStop(1, "#15102d");
+ const sky = ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,"#08091b");
+ sky.addColorStop(1,"#15102d");
 
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
+ ctx.fillStyle = sky;
+ ctx.fillRect(0,0,W,H);
 
-  // Distant city skyline
-  for (let i = 0; i < 30; i++) {
-    const x = i * 34;
-    const height = 35 + ((i * 37) % 90);
+ for(let i=0;i<30;i++) {
+  const x=i*34;
+  const height=35+((i*37)%90);
 
-    ctx.fillStyle = i % 2 ? "#171332" : "#101b35";
-    ctx.fillRect(x, 210 - height, 25, height);
+  ctx.fillStyle=i%2?"#171332":"#101b35";
+  ctx.fillRect(x,210-height,25,height);
 
-    ctx.fillStyle = i % 2 ? "#8b5cf6" : "#22d3ee";
+  ctx.fillStyle=i%2?"#8b5cf6":"#22d3ee";
 
-    for (let y = 220 - height; y < 205; y += 18) {
-      if ((i + Math.floor(y / 18)) % 3 !== 0) {
-        ctx.globalAlpha = 0.35;
-        ctx.fillRect(x + 7, y, 4, 5);
-        ctx.fillRect(x + 16, y, 4, 5);
-      }
-    }
+  for(let y=220-height;y<205;y+=18) {
+   if((i+Math.floor(y/18))%3!==0) {
+    ctx.globalAlpha=0.35;
+    ctx.fillRect(x+7,y,4,5);
+    ctx.fillRect(x+16,y,4,5);
+   }
   }
+ }
 
-  ctx.globalAlpha = 1;
+ ctx.globalAlpha=1;
 
-  // Road
-  ctx.fillStyle = "#171923";
+ ctx.fillStyle="#171923";
+ ctx.beginPath();
+ ctx.moveTo(265,180);
+ ctx.lineTo(695,180);
+ ctx.lineTo(890,H);
+ ctx.lineTo(70,H);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.strokeStyle="#22d3ee";
+ ctx.lineWidth=5;
+ ctx.shadowColor="#22d3ee";
+ ctx.shadowBlur=15;
+
+ ctx.beginPath();
+ ctx.moveTo(265,180);
+ ctx.lineTo(70,H);
+ ctx.moveTo(695,180);
+ ctx.lineTo(890,H);
+ ctx.stroke();
+
+ ctx.shadowBlur=0;
+
+ const shift=roadOffset%70;
+
+ for(let i=0;i<9;i++) {
+  const y=180+i*48+shift;
+  if(y>H) continue;
+
+  const progress=(y-180)/(H-180);
+  const halfWidth=215+progress*195;
+
+  for(let j=1;j<=2;j++) {
+   const x=W/2-halfWidth+(halfWidth*2*j/3);
+
+   ctx.strokeStyle="#9b7bd8";
+   ctx.globalAlpha=0.4+progress*0.4;
+   ctx.lineWidth=2+progress*3;
+
+   ctx.beginPath();
+   ctx.moveTo(x,y);
+   ctx.lineTo(x,y+25+progress*30);
+   ctx.stroke();
+  }
+ }
+
+ ctx.globalAlpha=1;
+}
+
+/* DRAW MOTORCYCLE */
+
+function drawBike(x,y,scale,color,isPlayer=false) {
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(isPlayer?player.lean:0);
+ ctx.scale(scale,scale);
+
+ ctx.fillStyle="#050509";
+ ctx.strokeStyle="#8b8b9c";
+ ctx.lineWidth=4;
+
+ ctx.beginPath();
+ ctx.ellipse(0,29,11,20,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.ellipse(0,-27,10,17,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.stroke();
+
+ ctx.shadowColor=color;
+ ctx.shadowBlur=isPlayer?22:10;
+ ctx.fillStyle=color;
+
+ ctx.beginPath();
+ ctx.moveTo(-13,25);
+ ctx.lineTo(-18,-5);
+ ctx.lineTo(-10,-26);
+ ctx.lineTo(10,-26);
+ ctx.lineTo(18,-5);
+ ctx.lineTo(13,25);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle="#101018";
+ ctx.fillRect(-8,-12,16,23);
+
+ ctx.fillStyle=isPlayer?"#d8b4fe":"#d1d5db";
+ ctx.beginPath();
+ ctx.arc(0,-23,9,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#fef08a";
+ ctx.shadowColor="#fef08a";
+ ctx.shadowBlur=14;
+ ctx.fillRect(-5,-32,10,5);
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle="#fb174c";
+ ctx.fillRect(-7,25,14,5);
+
+ if(isPlayer && boostActive) {
+  ctx.fillStyle="#22d3ee";
+  ctx.shadowColor="#22d3ee";
+  ctx.shadowBlur=25;
+
   ctx.beginPath();
-  ctx.moveTo(265, 180);
-  ctx.lineTo(695, 180);
-  ctx.lineTo(890, H);
-  ctx.lineTo(70, H);
+  ctx.moveTo(-8,35);
+  ctx.lineTo(0,70+random(0,15));
+  ctx.lineTo(8,35);
   ctx.closePath();
   ctx.fill();
 
-  // Neon road edges
-  ctx.strokeStyle = "#22d3ee";
-  ctx.lineWidth = 5;
-  ctx.shadowColor = "#22d3ee";
-  ctx.shadowBlur = 15;
+  ctx.shadowBlur=0;
+ }
 
-  ctx.beginPath();
-  ctx.moveTo(265, 180);
-  ctx.lineTo(70, H);
-  ctx.moveTo(695, 180);
-  ctx.lineTo(890, H);
-  ctx.stroke();
-
-  ctx.shadowBlur = 0;
-
-  // Road lane markings
-  const shift = roadOffset % 70;
-
-  for (let i = 0; i < 9; i++) {
-    const y = 180 + i * 48 + shift;
-    if (y > H) continue;
-
-    const progress = (y - 180) / (H - 180);
-    const halfWidth = 215 + progress * 195;
-
-    for (let j = 1; j <= 2; j++) {
-      const x = W / 2 - halfWidth + (halfWidth * 2 * j / 3);
-
-      ctx.strokeStyle = "#9b7bd8";
-      ctx.globalAlpha = 0.4 + progress * 0.4;
-      ctx.lineWidth = 2 + progress * 3;
-
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x, y + 25 + progress * 30);
-      ctx.stroke();
-    }
-  }
-
-  ctx.globalAlpha = 1;
+ ctx.restore();
 }
 
-function drawBike(x, y, scale, color, isPlayer = false) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-
-  // Wheels
-  ctx.fillStyle = "#050509";
-  ctx.strokeStyle = "#8b8b9c";
-  ctx.lineWidth = 4;
-
-  ctx.beginPath();
-  ctx.ellipse(0, 29, 11, 20, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.ellipse(0, -27, 10, 17, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Bike body
-  ctx.shadowColor = color;
-  ctx.shadowBlur = isPlayer ? 22 : 10;
-  ctx.fillStyle = color;
-
-  ctx.beginPath();
-  ctx.moveTo(-13, 25);
-  ctx.lineTo(-18, -5);
-  ctx.lineTo(-10, -26);
-  ctx.lineTo(10, -26);
-  ctx.lineTo(18, -5);
-  ctx.lineTo(13, 25);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.shadowBlur = 0;
-
-  // Seat and rider
-  ctx.fillStyle = "#101018";
-  ctx.fillRect(-8, -12, 16, 23);
-
-  ctx.fillStyle = isPlayer ? "#d8b4fe" : "#d1d5db";
-  ctx.beginPath();
-  ctx.arc(0, -23, 9, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Headlight
-  ctx.fillStyle = "#fef08a";
-  ctx.shadowColor = "#fef08a";
-  ctx.shadowBlur = 14;
-  ctx.fillRect(-5, -32, 10, 5);
-  ctx.shadowBlur = 0;
-
-  // Rear light
-  ctx.fillStyle = "#fb174c";
-  ctx.fillRect(-7, 25, 14, 5);
-
-  if (isPlayer && boostActive) {
-    ctx.fillStyle = "#22d3ee";
-    ctx.shadowColor = "#22d3ee";
-    ctx.shadowBlur = 25;
-
-    ctx.beginPath();
-    ctx.moveTo(-8, 35);
-    ctx.lineTo(0, 70 + random(0, 15));
-    ctx.lineTo(8, 35);
-    ctx.closePath();
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  }
-
-  ctx.restore();
-}
+/* DRAW TRAFFIC */
 
 function drawTraffic() {
-  traffic.forEach(car => {
-    ctx.save();
-    ctx.translate(car.x, car.y);
+ traffic.forEach(car => {
+  ctx.save();
+  ctx.translate(car.x,car.y);
 
-    ctx.fillStyle = car.color;
-    ctx.shadowColor = car.color;
-    ctx.shadowBlur = 12;
-    ctx.fillRect(-24, -34, 48, 68);
+  ctx.fillStyle=car.color;
+  ctx.shadowColor=car.color;
+  ctx.shadowBlur=12;
+  ctx.fillRect(-24,-34,48,68);
 
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#10101a";
-    ctx.fillRect(-17, -23, 34, 22);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#10101a";
+  ctx.fillRect(-17,-23,34,22);
 
-    ctx.fillStyle = "#ff334f";
-    ctx.fillRect(-18, 24, 9, 5);
-    ctx.fillRect(9, 24, 9, 5);
+  ctx.fillStyle="#ff334f";
+  ctx.fillRect(-18,24,9,5);
+  ctx.fillRect(9,24,9,5);
 
-    ctx.fillStyle = "#fef08a";
-    ctx.fillRect(-18, -33, 9, 5);
-    ctx.fillRect(9, -33, 9, 5);
+  ctx.fillStyle="#fef08a";
+  ctx.fillRect(-18,-33,9,5);
+  ctx.fillRect(9,-33,9,5);
 
-    ctx.restore();
-  });
+  ctx.restore();
+ });
 }
 
 function drawParticles() {
-  particles.forEach(p => {
-    ctx.globalAlpha = p.life;
-    ctx.fillStyle = p.color;
-    ctx.fillRect(p.x, p.y, p.size, p.size);
-  });
-  ctx.globalAlpha = 1;
+ particles.forEach(p => {
+  ctx.globalAlpha=p.life;
+  ctx.fillStyle=p.color;
+  ctx.fillRect(p.x,p.y,p.size,p.size);
+ });
+
+ ctx.globalAlpha=1;
 }
 
 function draw() {
-  ctx.clearRect(0, 0, W, H);
-  drawBackground();
-  drawTraffic();
-  drawBike(player.x, player.y, 1.15, "#a855f7", true);
-  drawParticles();
+ ctx.clearRect(0,0,W,H);
 
-  if (state === "paused") {
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 42px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("PAUSED", W / 2, 100);
-  }
+ drawBackground();
+ drawTraffic();
+ drawBike(player.x,player.y,1.15,"#a855f7",true);
+ drawParticles();
+
+ if(state==="paused") {
+  ctx.fillStyle="white";
+  ctx.font="bold 42px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("PAUSED",W/2,100);
+ }
 }
+
+/* TRAFFIC */
 
 function spawnTraffic() {
-  const lane = lanes[Math.floor(Math.random() * lanes.length)];
+ const lane=lanes[Math.floor(Math.random()*lanes.length)];
 
-  const colors = [
-    "#ef4444",
-    "#f97316",
-    "#22c55e",
-    "#e879f9",
-    "#38bdf8"
-  ];
+ const colors=[
+  "#ef4444",
+  "#f97316",
+  "#22c55e",
+  "#e879f9",
+  "#38bdf8"
+ ];
 
-  traffic.push({
-    x: lane + random(-9, 9),
-    y: 175,
-    width: 48,
-    height: 68,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    speed: random(0.8, 1.3)
-  });
+ traffic.push({
+  x:lane+random(-9,9),
+  y:175,
+  width:48,
+  height:68,
+  color:colors[Math.floor(Math.random()*colors.length)],
+  speed:random(0.8,1.3)
+ });
 }
+
+/* UPDATE GAME */
 
 function update(dt) {
-  if (state !== "playing") return;
+ if(state!=="playing") return;
 
-  const step = Math.min(dt / 16.67, 2);
+ const step=Math.min(dt/16.67,2);
 
-  const normalSpeed = 4.5 + Math.min(score / 500, 3);
-  boostActive = keys.boost && boost > 0;
+ const normalSpeed=4.5+Math.min(score/500,3);
 
-  speed = normalSpeed;
+ boostActive=keys.boost && boost>0;
+ speed=normalSpeed;
 
-  if (boostActive) {
-    speed += 4;
-    boost = Math.max(0, boost - 0.55 * step);
-  } else {
-    boost = Math.min(100, boost + 0.12 * step);
+ if(boostActive) {
+  speed+=4;
+  boost=Math.max(0,boost-0.55*step);
+ } else {
+  boost=Math.min(100,boost+0.12*step);
+ }
+
+ if(keys.left) {
+  player.x-=6*step;
+  player.lean=-0.18;
+ } else if(keys.right) {
+  player.x+=6*step;
+  player.lean=0.18;
+ } else {
+  player.lean*=0.8;
+ }
+
+ player.x=clamp(player.x,300,660);
+
+ roadOffset+=speed*step;
+ spawnTimer+=dt;
+
+ const spawnDelay=Math.max(480,1150-score*0.25);
+
+ if(spawnTimer>=spawnDelay) {
+  spawnTraffic();
+  spawnTimer=0;
+ }
+
+ for(const car of traffic) {
+  car.y+=speed*car.speed*step;
+
+  const hitX=Math.abs(player.x-car.x)<40;
+  const hitY=Math.abs(player.y-car.y)<62;
+
+  if(hitX && hitY) {
+   endGame();
+   return;
   }
+ }
 
-  if (keys.left) {
-    player.x -= 6 * step;
-    player.lean = -0.18;
-  } else if (keys.right) {
-    player.x += 6 * step;
-    player.lean = 0.18;
-  } else {
-    player.lean *= 0.8;
-  }
+ traffic=traffic.filter(car=>car.y<H+100);
 
-  player.x = clamp(player.x, 300, 660);
+ score+=Math.floor(step*(boostActive?2:1));
 
-  roadOffset += speed * step;
-
-  spawnTimer += dt;
-
-  const spawnDelay = Math.max(480, 1150 - score * 0.25);
-
-  if (spawnTimer >= spawnDelay) {
-    spawnTraffic();
-    spawnTimer = 0;
-  }
-
-  traffic.forEach(car => {
-    car.y += speed * car.speed * step;
-
-    const hitX = Math.abs(player.x - car.x) < 40;
-    const hitY = Math.abs(player.y - car.y) < 62;
-
-    if (hitX && hitY) {
-      endGame();
-    }
+ if(boostActive && Math.random()<0.5) {
+  particles.push({
+   x:player.x+random(-15,15),
+   y:player.y+40,
+   size:random(2,5),
+   life:1,
+   color:"#22d3ee"
   });
+ }
 
-  traffic = traffic.filter(car => car.y < H + 100);
+ particles.forEach(p=>{
+  p.y+=5*step;
+  p.life-=0.035*step;
+ });
 
-  score += Math.floor(step * (boostActive ? 2 : 1));
+ particles=particles.filter(p=>p.life>0);
 
-  // Decorative speed particles
-  if (boostActive && Math.random() < 0.5) {
-    particles.push({
-      x: player.x + random(-15, 15),
-      y: player.y + 40,
-      size: random(2, 5),
-      life: 1,
-      color: "#22d3ee"
-    });
-  }
+ scoreEl.textContent=score;
+ speedEl.textContent=Math.round(speed*12);
+ boostFill.style.width=boost+"%";
 
-  particles.forEach(p => {
-    p.y += 5 * step;
-    p.life -= 0.035 * step;
-  });
+ if(score>best) {
+  best=score;
+  bestEl.textContent=best;
+  localStorage.setItem("neonMotoBest",String(best));
+ }
 
-  particles = particles.filter(p => p.life > 0);
-
-  scoreEl.textContent = score;
-  speedEl.textContent = Math.round(speed * 12);
-  boostFill.style.width = boost + "%";
-
-  if (score > best) {
-    best = score;
-    bestEl.textContent = best;
-    localStorage.setItem("neonMotoBest", String(best));
-  }
+ updateEngineSound();
 }
+
+/* GAME LOOP */
 
 function loop(timestamp) {
-  if (!lastTime) lastTime = timestamp;
+ if(!lastTime) lastTime=timestamp;
 
-  const dt = Math.min(timestamp - lastTime, 40);
-  lastTime = timestamp;
+ const dt=Math.min(timestamp-lastTime,40);
+ lastTime=timestamp;
 
-  update(dt);
-  draw();
+ update(dt);
+ draw();
 
-  if (state === "playing" || state === "paused") {
-    animationId = requestAnimationFrame(loop);
-  }
+ if(state==="playing" || state==="paused") {
+  animationId=requestAnimationFrame(loop);
+ }
 }
+
+/* START GAME */
 
 function startGame() {
-  cancelAnimationFrame(animationId);
+ initAudio();
+ cancelAnimationFrame(animationId);
 
-  score = 0;
-  speed = 0;
-  boost = 100;
-  boostActive = false;
-  roadOffset = 0;
-  spawnTimer = 0;
-  traffic = [];
-  particles = [];
+ score=0;
+ speed=0;
+ boost=100;
+ boostActive=false;
+ roadOffset=0;
+ spawnTimer=0;
+ traffic=[];
+ particles=[];
 
-  player.x = W / 2;
-  player.lean = 0;
+ player.x=W/2;
+ player.lean=0;
 
-  keys.left = false;
-  keys.right = false;
-  keys.boost = false;
+ keys.left=false;
+ keys.right=false;
+ keys.boost=false;
 
-  scoreEl.textContent = "0";
-  speedEl.textContent = "0";
-  boostFill.style.width = "100%";
+ scoreEl.textContent="0";
+ speedEl.textContent="0";
+ boostFill.style.width="100%";
 
-  state = "playing";
-  overlay.classList.add("hidden");
-  document.getElementById("pauseBtn").textContent = "Ⅱ Pause";
+ state="playing";
+ overlay.classList.add("hidden");
+ pauseBtn.textContent="Ⅱ Pause";
 
-  lastTime = 0;
-  animationId = requestAnimationFrame(loop);
+ soundStart();
+ startEngineSound();
+
+ lastTime=0;
+ animationId=requestAnimationFrame(loop);
 }
 
+/* GAME OVER */
+
 function endGame() {
-  if (state !== "playing") return;
+ if(state!=="playing") return;
 
-  state = "over";
-  keys.left = false;
-  keys.right = false;
-  keys.boost = false;
+ state="over";
 
-  overlayTitle.textContent = "RACE OVER!";
-  overlayText.textContent =
-    "Your score: " + score + " | Best score: " + best;
+ keys.left=false;
+ keys.right=false;
+ keys.boost=false;
 
-  startBtn.textContent = "PLAY AGAIN";
-  overlay.classList.remove("hidden");
+ stopEngineSound();
+ soundCrash();
+
+ overlayTitle.textContent="RACE OVER!";
+ overlayText.textContent="Your score: "+score+" | Best score: "+best;
+ startBtn.textContent="PLAY AGAIN";
+
+ overlay.classList.remove("hidden");
+
+ cancelAnimationFrame(animationId);
+ draw();
+}
+
+/* PAUSE */
+
+function togglePause() {
+ if(state==="playing") {
+  state="paused";
+
+  keys.left=false;
+  keys.right=false;
+  keys.boost=false;
+
+  pauseBtn.textContent="▶ Resume";
+  stopEngineSound();
 
   cancelAnimationFrame(animationId);
   draw();
+
+ } else if(state==="paused") {
+  state="playing";
+  pauseBtn.textContent="Ⅱ Pause";
+
+  startEngineSound();
+
+  lastTime=0;
+  animationId=requestAnimationFrame(loop);
+ }
 }
 
-function togglePause() {
-  if (state === "playing") {
-    state = "paused";
-    keys.left = false;
-    keys.right = false;
-    keys.boost = false;
-    document.getElementById("pauseBtn").textContent = "▶ Resume";
-    cancelAnimationFrame(animationId);
-    draw();
-  } else if (state === "paused") {
-    state = "playing";
-    document.getElementById("pauseBtn").textContent = "Ⅱ Pause";
-    lastTime = 0;
-    animationId = requestAnimationFrame(loop);
+/* MOBILE TOUCH CONTROLS */
+
+function bindHoldButton(id,keyName) {
+ const button=document.getElementById(id);
+
+ button.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  keys[keyName]=true;
+
+  if(button.setPointerCapture) {
+   button.setPointerCapture(event.pointerId);
   }
+ });
+
+ const release=event=>{
+  event.preventDefault();
+  keys[keyName]=false;
+ };
+
+ button.addEventListener("pointerup",release);
+ button.addEventListener("pointercancel",release);
+
+ button.addEventListener("lostpointercapture",()=>{
+  keys[keyName]=false;
+ });
 }
 
-function bindHoldButton(id, keyName) {
-  const button = document.getElementById(id);
+bindHoldButton("leftBtn","left");
+bindHoldButton("rightBtn","right");
+bindHoldButton("boostBtn","boost");
 
-  button.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    keys[keyName] = true;
+/* KEYBOARD */
 
-    if (button.setPointerCapture) {
-      button.setPointerCapture(event.pointerId);
+window.addEventListener("keydown",event=>{
+ const key=event.key.toLowerCase();
+
+ if(["arrowleft","arrowright"," "].includes(key)) {
+  event.preventDefault();
+ }
+
+ if(key==="arrowleft" || key==="a") keys.left=true;
+ if(key==="arrowright" || key==="d") keys.right=true;
+ if(key===" ") keys.boost=true;
+
+ if(key==="p" && !event.repeat) togglePause();
+
+ if(key==="enter" && state==="ready") startGame();
+});
+
+window.addEventListener("keyup",event=>{
+ const key=event.key.toLowerCase();
+
+ if(key==="arrowleft" || key==="a") keys.left=false;
+ if(key==="arrowright" || key==="d") keys.right=false;
+ if(key===" ") keys.boost=false;
+});
+
+/* BUTTONS */
+
+startBtn.addEventListener("click",startGame);
+
+pauseBtn.addEventListener("click",togglePause);
+
+document.getElementById("restartBtn").addEventListener("click",startGame);
+
+/* FULLSCREEN FIX */
+
+const fullscreenBtn=document.getElementById("fullscreenBtn");
+
+async function toggleFullscreen() {
+ try {
+  if(!document.fullscreenElement) {
+   if(gameShell.requestFullscreen) {
+    await gameShell.requestFullscreen();
+   } else if(gameShell.webkitRequestFullscreen) {
+    gameShell.webkitRequestFullscreen();
+   } else {
+    alert("Fullscreen is not supported by this browser.");
+    return;
+   }
+
+   if(screen.orientation && screen.orientation.lock) {
+    try {
+     await screen.orientation.lock("landscape");
+    } catch(e) {
+     // Some mobile browsers do not allow orientation locking.
     }
-  });
+   }
 
-  const release = event => {
-    event.preventDefault();
-    keys[keyName] = false;
-  };
+  } else {
+   if(document.exitFullscreen) {
+    await document.exitFullscreen();
+   } else if(document.webkitExitFullscreen) {
+    document.webkitExitFullscreen();
+   }
 
-  button.addEventListener("pointerup", release);
-  button.addEventListener("pointercancel", release);
-  button.addEventListener("lostpointercapture", () => {
-    keys[keyName] = false;
-  });
+   if(screen.orientation && screen.orientation.unlock) {
+    screen.orientation.unlock();
+   }
+  }
+ } catch(error) {
+  console.error("Fullscreen error:",error);
+  alert("Please allow fullscreen in your browser and try again.");
+ }
 }
 
-bindHoldButton("leftBtn", "left");
-bindHoldButton("rightBtn", "right");
-bindHoldButton("boostBtn", "boost");
+fullscreenBtn.addEventListener("click",toggleFullscreen);
 
-window.addEventListener("keydown", event => {
-  const key = event.key.toLowerCase();
+function updateFullscreenButton() {
+ const active=!!(document.fullscreenElement || document.webkitFullscreenElement);
+ fullscreenBtn.textContent=active?"✕ Exit Fullscreen":"⛶ Fullscreen";
+}
 
-  if (["arrowleft", "arrowright", " "].includes(key)) {
-    event.preventDefault();
-  }
+document.addEventListener("fullscreenchange",updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 
-  if (key === "arrowleft" || key === "a") keys.left = true;
-  if (key === "arrowright" || key === "d") keys.right = true;
-  if (key === " ") keys.boost = true;
+/* AUTO PAUSE WHEN TAB IS HIDDEN */
 
-  if (key === "p" && !event.repeat) togglePause();
-
-  if (key === "enter" && state === "ready") startGame();
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden && state==="playing") {
+  togglePause();
+ }
 });
 
-window.addEventListener("keyup", event => {
-  const key = event.key.toLowerCase();
+/* INITIAL SCREEN */
 
-  if (key === "arrowleft" || key === "a") keys.left = false;
-  if (key === "arrowright" || key === "d") keys.right = false;
-  if (key === " ") keys.boost = false;
-});
-
-startBtn.addEventListener("click", startGame);
-
-document.getElementById("pauseBtn").addEventListener("click", togglePause);
-document.getElementById("restartBtn").addEventListener("click", startGame);
-
-document.getElementById("fullscreenBtn").addEventListener("click", async () => {
-  try {
-    if (!document.fullscreenElement) {
-      await document.getElementById("page").requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (error) {
-    console.error("Fullscreen could not be activated:", error);
-  }
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && state === "playing") {
-    togglePause();
-  }
-});
-
-// Initial game screen
 draw();
 </script>
 </body>
