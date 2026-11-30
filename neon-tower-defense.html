@@ -31,12 +31,12 @@ body{margin:0;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
 .btn.cyan{border-color:#0891b2;background:linear-gradient(135deg,#164e63,#13213c)}
 .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
 .tower-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.tower-option{padding:10px 6px;min-height:72px}
+.tower-option{padding:10px 6px;min-height:68px}
 .tower-option.active-build{border-color:var(--cyan);box-shadow:0 0 14px #22d3ee44}
 .tower-option strong{display:block;font-size:13px}
 .tower-option small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.selected{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5;min-height:64px}
+.selected{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5;min-height:58px}
 .selected b{color:white}
 .message{font-size:12px;color:#c4b5fd;min-height:18px}
 .help{font-size:11px;line-height:1.55;color:var(--muted)}
@@ -48,22 +48,36 @@ body{margin:0;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
 .modal .btn{width:100%;margin-top:8px}
 .hidden{display:none!important}
 
-/* Fullscreen mode: keep controls & canvas visible */
+/* Fullscreen layout: fit canvas + all controls cleanly without clipping */
 :fullscreen .wrap,
-.pseudo-fullscreen .wrap{max-width:100%;width:100%;height:100vh;overflow:auto;padding:10px;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%)}
+.pseudo-fullscreen .wrap{max-width:100%;width:100%;min-height:100vh;padding:8px;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%)}
 :fullscreen .info-panel,
 :fullscreen .footer,
 .pseudo-fullscreen .info-panel,
 .pseudo-fullscreen .footer{display:none}
-:fullscreen .layout,
-.pseudo-fullscreen .layout{align-items:start}
+:fullscreen .top,
+.pseudo-fullscreen .top{margin-bottom:6px}
+:fullscreen .stats,
+.pseudo-fullscreen .stats{margin-bottom:6px;gap:5px}
+:fullscreen .stat,
+.pseudo-fullscreen .stat{padding:6px 4px}
+:fullscreen .stat b,
+.pseudo-fullscreen .stat b{font-size:16px}
 :fullscreen .arena canvas,
-.pseudo-fullscreen .arena canvas{max-height:76vh;width:auto;max-width:100%;margin:0 auto}
+.pseudo-fullscreen .arena canvas{max-height:36vh;width:auto;max-width:100%;margin:0 auto}
+:fullscreen .side,
+.pseudo-fullscreen .side{padding:8px;gap:6px}
+:fullscreen .tower-option,
+.pseudo-fullscreen .tower-option{min-height:50px;padding:6px}
+:fullscreen .btn,
+.pseudo-fullscreen .btn{padding:8px 10px;font-size:12px}
+:fullscreen .help,
+.pseudo-fullscreen .help{display:none}
 
 @media(max-width:760px){
   .wrap{padding:9px}
   .layout{grid-template-columns:1fr}
-  .side{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .side .full{grid-column:1/-1}
   .tower-list{grid-column:1/-1}
   .stats{gap:5px}
@@ -72,8 +86,6 @@ body{margin:0;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
   .stat small{font-size:9px}
   .top{margin-bottom:8px}
   .help{font-size:10px}
-  :fullscreen .arena canvas,
-  .pseudo-fullscreen .arena canvas{max-height:42vh}
 }
 
 .info-panel{margin-top:16px;background:#151126;border:1px solid #332653;border-radius:16px;padding:clamp(16px,3vw,26px);color:#d8d2ec;line-height:1.75}
@@ -84,9 +96,6 @@ body{margin:0;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
 .info-panel details{background:#0d0a19;border:1px solid #352750;border-radius:10px;padding:11px 13px;margin:8px 0}
 .info-panel summary{cursor:pointer;color:#e9d5ff;font-weight:700;font-size:14px}
 .info-panel details p{margin-bottom:0}
-.more-games{display:flex;flex-wrap:wrap;gap:8px}
-.more-games a{color:#c4b5fd;background:#0d0a19;border:1px solid #352750;border-radius:9px;padding:8px 11px;text-decoration:none;font-size:12px}
-.more-games a:hover{border-color:#22d3ee;color:#fff}
 @media(max-width:420px){.modal p{font-size:12px}.modal h1{font-size:25px}.modal .btn{padding:10px}}
 </style>
 </head>
@@ -163,28 +172,6 @@ body{margin:0;background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
 <details><summary>Why can't I place a tower?</summary><p>Towers cannot be placed on the road, too close to another tower, or outside the battlefield.</p></details>
 <details><summary>How do I earn coins?</summary><p>Defeat enemies to earn coins. You also receive a bonus after clearing a wave.</p></details>
 <details><summary>Can I play on mobile?</summary><p>Yes. The game supports touch controls on mobile devices and mouse controls on desktop.</p></details>
-<h2>All 19 PlayNova Games</h2>
-<nav class="more-games">
-  <a href="index.html">PlayNova Home</a>
-  <a href="nova-2048.html">Nova 2048</a>
-  <a href="match-3.html">Match 3</a>
-  <a href="city-tycoon.html">City Tycoon</a>
-  <a href="typing-challenge.html">Typing Challenge</a>
-  <a href="solitaire.html">Solitaire</a>
-  <a href="snake-dash.html">Snake Dash</a>
-  <a href="neon-dash.html">Neon Dash</a>
-  <a href="neon-road-rush.html">Neon Road Rush</a>
-  <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
-  <a href="bubble-shooter.html">Bubble Shooter</a>
-  <a href="neon-space-invaders.html">Neon Space Invaders</a>
-  <a href="brick-breaker.html">Brick Breaker</a>
-  <a href="color-reflex.html">Color Reflex</a>
-  <a href="lane-hopper.html">Lane Hopper</a>
-  <a href="stack-tower.html">Stack Tower</a>
-  <a href="swarm-surge.html">Swarm Surge</a>
-  <a href="neon-tower-defense.html">Neon Tower Defense</a>
-  <a href="game-19.html">Game 19</a>
-</nav>
 </section>
 <div class="footer">A PlayNova original · Protect the core. Survive the waves.</div>
 </div>
@@ -198,14 +185,14 @@ const W = 800, H = 560;
 
 const path = [[-30,105],[150,105],[150,235],[355,235],[355,90],[570,90],[570,370],[690,370],[690,485],[830,485]];
 const defs = {
-  pulse:  { name:'Pulse',  cost:60,  range:132, damage:18, rate:0.65, color:'#a855f7', bullet:'#e9d5ff', speed:430 },
-  rapid:  { name:'Rapid',  cost:85,  range:112, damage:8,  rate:0.20, color:'#22d3ee', bullet:'#67e8f9', speed:480 },
-  sniper: { name:'Sniper', cost:110, range:225, damage:58, rate:1.35, color:'#facc15', bullet:'#fef08a', speed:620 },
-  splash: { name:'Nova',   cost:125, range:124, damage:26, rate:1.05, color:'#fb7185', bullet:'#fda4af', speed:410, splash:60 }
+  pulse:  { name:'Pulse',  cost:60,  range:175, damage:22, rate:0.55, color:'#a855f7', bullet:'#f3e8ff', speed:520 },
+  rapid:  { name:'Rapid',  cost:85,  range:155, damage:11, rate:0.18, color:'#22d3ee', bullet:'#a5f3fc', speed:580 },
+  sniper: { name:'Sniper', cost:110, range:290, damage:65, rate:1.20, color:'#facc15', bullet:'#fef08a', speed:720 },
+  splash: { name:'Nova',   cost:125, range:165, damage:30, rate:0.95, color:'#fb7185', bullet:'#fecdd3', speed:490, splash:72 }
 };
 
 let coins=180, lives=20, wave=0, score=0;
-let towers=[], enemies=[], bullets=[], particles=[];
+let towers=[], enemies=[], bullets=[], beams=[], particles=[];
 let selected=null, buildType=null;
 let running=false, paused=false, gameOver=false;
 let spawnLeft=0, spawnTimer=0, waveActive=false, last=0;
@@ -245,7 +232,7 @@ function pathDistance(x,y){
 function setMsg(t){ $('message').textContent = t; }
 function upgradeCost(t){ return Math.round(defs[t.type].cost * (0.65 + t.level*0.65)); }
 function towerDamage(t){ return defs[t.type].damage * (1 + (t.level-1)*0.58); }
-function towerRange(t){ return defs[t.type].range + (t.level-1)*10; }
+function towerRange(t){ return defs[t.type].range + (t.level-1)*12; }
 
 function updateUI(){
   $('coins').textContent = coins;
@@ -278,14 +265,14 @@ function startWave(){
   wave++;
   waveActive = true;
   spawnLeft = 7 + wave*3;
-  spawnTimer = 0.4;
+  spawnTimer = 0.35;
   setMsg(`Wave ${wave} incoming!`);
   updateUI();
 }
 
 function reset(){
   coins=180; lives=20; wave=0; score=0;
-  towers=[]; enemies=[]; bullets=[]; particles=[];
+  towers=[]; enemies=[]; bullets=[]; beams=[]; particles=[];
   selected=null; buildType=null;
   running=true; paused=false; gameOver=false; waveActive=false; spawnLeft=0;
   $('startOverlay').classList.add('hidden');
@@ -303,14 +290,14 @@ function endGame(){
 }
 
 function makeEnemy(){
-  const hp = 42 + wave*19;
+  const hp = 38 + wave*16;
   enemies.push({
     d: 0,
     hp,
     max: hp,
-    speed: 33 + Math.min(wave*2.3, 45),
+    speed: 32 + Math.min(wave*2.2, 42),
     radius: wave>4 ? 13 : 11,
-    reward: 10 + Math.floor(wave*1.5),
+    reward: 12 + Math.floor(wave*1.5),
     color: wave%4===0 ? '#fb7185' : wave%3===0 ? '#facc15' : '#22d3ee'
   });
 }
@@ -318,8 +305,8 @@ function makeEnemy(){
 function addBurst(x,y,color,count=8){
   for(let i=0;i<count;i++){
     let a = Math.random()*Math.PI*2;
-    let v = 30 + Math.random()*110;
-    particles.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:0.35+Math.random()*0.4, color });
+    let v = 35 + Math.random()*120;
+    particles.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:0.35+Math.random()*0.35, color });
   }
 }
 
@@ -328,13 +315,14 @@ function placeTower(x,y){
   const def = defs[buildType];
   if(coins < def.cost){ setMsg('Not enough coins for this tower.'); return; }
   if(x<28 || x>W-28 || y<28 || y>H-28){ setMsg('Choose a spot inside the battlefield.'); return; }
-  if(pathDistance(x,y) < 43){ setMsg('Towers cannot block the road.'); return; }
-  if(towers.some(t => Math.hypot(t.x-x, t.y-y) < 38)){ setMsg('Leave some space between towers.'); return; }
+  if(pathDistance(x,y) < 38){ setMsg('Towers cannot block the road.'); return; }
+  if(towers.some(t => Math.hypot(t.x-x, t.y-y) < 36)){ setMsg('Leave some space between towers.'); return; }
   coins -= def.cost;
   const t = { x, y, type:buildType, level:1, cool:0, spent:def.cost, angle:0 };
   towers.push(t);
   selected = t;
-  setMsg(`${def.name} tower deployed.`);
+  buildType = null;
+  setMsg(`${def.name} tower deployed & firing!`);
   updateUI();
 }
 
@@ -365,10 +353,11 @@ function sell(){
 
 function nearestEnemy(t){
   let best=null, bestD=-1;
+  const r = towerRange(t);
   for(let e of enemies){
     let p = pointAt(e.d);
     let d = dist(t, p);
-    if(d <= towerRange(t) && e.d > bestD){
+    if(d <= r && e.d > bestD){
       best = e;
       bestD = e.d;
     }
@@ -380,11 +369,11 @@ function damageEnemy(e, damage, towerType){
   if(!enemies.includes(e)) return;
   e.hp -= damage;
   let p = pointAt(e.d);
-  addBurst(p.x, p.y, defs[towerType].bullet, 3);
+  addBurst(p.x, p.y, defs[towerType].bullet, 4);
   if(e.hp <= 0){
     coins += e.reward;
     score += e.reward * 10;
-    addBurst(p.x, p.y, e.color, 11);
+    addBurst(p.x, p.y, e.color, 12);
     enemies = enemies.filter(x => x !== e);
     updateUI();
   }
@@ -395,11 +384,11 @@ function triggerHit(b, hitPos){
     damageEnemy(b.target, b.damage, b.towerType);
   }
   if(b.splash > 0){
-    addBurst(hitPos.x, hitPos.y, b.color, 9);
+    addBurst(hitPos.x, hitPos.y, b.color, 10);
     for(let e of [...enemies]){
       let ep = pointAt(e.d);
       if(Math.hypot(ep.x - hitPos.x, ep.y - hitPos.y) <= b.splash && e !== b.target){
-        damageEnemy(e, b.damage * 0.6, b.towerType);
+        damageEnemy(e, b.damage * 0.65, b.towerType);
       }
     }
   }
@@ -413,7 +402,7 @@ function update(dt){
     if(spawnTimer <= 0){
       makeEnemy();
       spawnLeft--;
-      spawnTimer = Math.max(0.32, 1.02 - wave*0.025);
+      spawnTimer = Math.max(0.32, 0.95 - wave*0.025);
     }
   }
 
@@ -437,9 +426,11 @@ function update(dt){
       t.angle = Math.atan2(p.y - t.y, p.x - t.x);
       if(t.cool <= 0){
         const def = defs[t.type];
+        const sx = t.x + Math.cos(t.angle)*15;
+        const sy = t.y + Math.sin(t.angle)*15;
         bullets.push({
-          x: t.x + Math.cos(t.angle)*14,
-          y: t.y + Math.sin(t.angle)*14,
+          x: sx,
+          y: sy,
           tx: p.x,
           ty: p.y,
           target,
@@ -449,6 +440,7 @@ function update(dt){
           towerType: t.type,
           splash: def.splash || 0
         });
+        beams.push({ x1: sx, y1: sy, x2: p.x, y2: p.y, color: def.color, life: 0.12 });
         t.cool = Math.max(0.10, def.rate * (1 - (t.level-1)*0.07));
       }
     }
@@ -464,7 +456,7 @@ function update(dt){
     let dx = goalX - b.x, dy = goalY - b.y;
     let d = Math.hypot(dx, dy);
     let step = b.speed * dt;
-    if(d <= step + 6 || d === 0){
+    if(d <= step + 8 || d === 0){
       triggerHit(b, { x: goalX, y: goalY });
       b.dead = true;
     } else {
@@ -473,6 +465,9 @@ function update(dt){
     }
   }
   bullets = bullets.filter(b => !b.dead);
+
+  for(let bm of beams) bm.life -= dt;
+  beams = beams.filter(bm => bm.life > 0);
 
   for(let p of particles){
     p.x += p.vx * dt;
@@ -526,6 +521,19 @@ function draw(){
   ctx.beginPath(); ctx.arc(end[0]-25, end[1], 9, 0, Math.PI*2); ctx.fill();
   ctx.restore();
 
+  // shot beams
+  for(let bm of beams){
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, bm.life / 0.12);
+    ctx.strokeStyle = bm.color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(bm.x1, bm.y1);
+    ctx.lineTo(bm.x2, bm.y2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   // towers + shooter barrel
   for(let t of towers){
     let d = defs[t.type];
@@ -537,7 +545,7 @@ function draw(){
     ctx.translate(t.x, t.y);
     ctx.rotate(t.angle || 0);
     ctx.fillStyle = d.bullet;
-    ctx.fillRect(4, -3.5, 16, 7);
+    ctx.fillRect(4, -4, 18, 8);
     ctx.restore();
 
     ctx.save();
@@ -572,17 +580,17 @@ function draw(){
   // projectiles
   for(let b of bullets){
     ctx.save();
-    ctx.shadowBlur=12; ctx.shadowColor=b.color;
+    ctx.shadowBlur=14; ctx.shadowColor=b.color;
     ctx.fillStyle=b.color;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.splash ? 6 : 4.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.splash ? 7 : 5.5, 0, Math.PI*2); ctx.fill();
     ctx.restore();
   }
 
   // particles
   for(let p of particles){
-    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.globalAlpha = Math.max(0, p.life * 2);
     ctx.fillStyle = p.color;
-    ctx.fillRect(p.x, p.y, 3.5, 3.5);
+    ctx.fillRect(p.x, p.y, 4, 4);
   }
   ctx.globalAlpha = 1;
 
@@ -611,7 +619,7 @@ canvas.addEventListener('pointerdown', ev => {
   if(!running || paused || gameOver) return;
   let p = canvasPos(ev);
   if(buildType){ placeTower(p.x, p.y); return; }
-  let t = [...towers].reverse().find(t => Math.hypot(t.x-p.x, t.y-p.y) < 25);
+  let t = [...towers].reverse().find(t => Math.hypot(t.x-p.x, t.y-p.y) < 28);
   if(t) selectTower(t);
   else { selected=null; updateUI(); }
 });
