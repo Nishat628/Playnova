@@ -222,6 +222,7 @@ canvas{
 
 .mobile-controls{
   display:none;
+  align-items:center;
   justify-content:space-between;
   gap:10px;
   padding:12px;
@@ -231,6 +232,7 @@ canvas{
 
 .control-group{
   display:flex;
+  justify-content:center;
   gap:8px;
 }
 
@@ -515,15 +517,14 @@ Master the curves, dodge traffic and become the legend of the neon highway.
 
   <div class="mobile-controls">
 
-    <div class="control-group">
-      <button id="leftButton" aria-label="Steer left">◀</button>
-      <button id="rightButton" aria-label="Steer right">▶</button>
-    </div>
+    <button id="leftButton" aria-label="Steer left">◀</button>
 
     <div class="control-group">
       <button class="drift-button" id="driftButton">DRIFT</button>
       <button class="boost-button" id="boostButton">BOOST</button>
     </div>
+
+    <button id="rightButton" aria-label="Steer right">▶</button>
 
   </div>
 
@@ -1665,95 +1666,4 @@ window.addEventListener("keyup",event=>{
   }
 
   if(key==="arrowright"||key==="d"){
-    keys.right=false;
-  }
-
-  if(key===" "){
-    keys.drift=false;
-  }
-
-  if(key==="shift"){
-    keys.boost=false;
-  }
-});
-
-/* MOBILE TOUCH CONTROLS */
-
-function holdButton(id,key){
-
-  const button = $(id);
-
-  function press(event){
-    event.preventDefault();
-    keys[key]=true;
-  }
-
-  function release(event){
-    event.preventDefault();
-    keys[key]=false;
-  }
-
-  button.addEventListener("pointerdown",press);
-  button.addEventListener("pointerup",release);
-  button.addEventListener("pointercancel",release);
-  button.addEventListener("pointerleave",release);
-}
-
-holdButton("leftButton","left");
-holdButton("rightButton","right");
-holdButton("driftButton","drift");
-holdButton("boostButton","boost");
-
-/* PAUSE WHEN TAB IS HIDDEN */
-
-document.addEventListener(
-  "visibilitychange",
-  ()=>{
-    if(
-      document.hidden &&
-      gameState==="running"
-    ){
-      pauseGame();
-    }
-  }
-);
-
-
-/* FULLSCREEN FIX */
-
-const fullscreenButton = document.createElement("button");
-
-fullscreenButton.className = "small-button";
-fullscreenButton.textContent = "⛶ Fullscreen";
-
-$("restartButton").parentElement.appendChild(
-  fullscreenButton
-);
-
-fullscreenButton.addEventListener("click", async () => {
-
-  const gameBox = document.querySelector(".game-box");
-
-  try {
-
-    if (!document.fullscreenElement) {
-
-      await gameBox.requestFullscreen();
-
-    } else {
-
-      await document.exitFullscreen();
-
-    }
-
-  } catch (error) {
-
-    alert("Fullscreen is not supported by this browser.");
-  }
-
-});
-
-</script>
-
-</body>
-</html>
+    keys
