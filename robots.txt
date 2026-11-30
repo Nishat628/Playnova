@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://nishat628.github.io/Playnova/sitemap.xml
+Sitemap: https://playnovagames.online/sitemap.xml
