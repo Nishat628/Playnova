@@ -1,0 +1,1439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+
+<title>Neon Drift Legends - Free Online Drift Racing Game | PlayNova</title>
+
+<meta name="description" content="Play Neon Drift Legends, a free online drift racing game. Drive a neon sports car, dodge traffic, master drifting and beat your high score on PlayNova.">
+
+<meta name="keywords" content="Neon Drift Legends, free drift racing game, online racing game, neon car game, arcade racing game, PlayNova games">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://playnovagames.online/neon-drift-legends.html">
+
+<style>
+:root{
+  --bg:#080914;
+  --panel:#111326;
+  --border:#303251;
+  --cyan:#35e9ff;
+  --pink:#ff42c8;
+  --purple:#a855f7;
+  --text:#f4f5ff;
+  --muted:#a5a8c7;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#19112f,#080914 65%);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:1050px;
+  margin:auto;
+  padding:15px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span{
+  color:var(--cyan);
+}
+
+.home-link{
+  color:#d9dcff;
+  text-decoration:none;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:13px;
+}
+
+h1{
+  font-size:clamp(26px,5vw,42px);
+  margin:10px 0;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-bottom:18px;
+  line-height:1.6;
+}
+
+.game-box{
+  border:1px solid #393b65;
+  border-radius:18px;
+  overflow:hidden;
+  background:#050610;
+  box-shadow:0 0 35px #7c3aed25;
+}
+
+.hud{
+  display:flex;
+  justify-content:space-around;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px;
+  background:#101123;
+  border-bottom:1px solid var(--border);
+}
+
+.stat{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:19px;
+  color:white;
+  margin-top:4px;
+}
+
+#score{
+  color:var(--cyan);
+}
+
+#best{
+  color:var(--pink);
+}
+
+.canvas-wrap{
+  position:relative;
+  background:#070817;
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  touch-action:none;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  background:#050610c9;
+  backdrop-filter:blur(5px);
+  overflow:auto;
+}
+
+.modal{
+  width:min(430px,100%);
+  max-height:100%;
+  overflow:auto;
+  padding:clamp(15px,4vw,25px);
+  border-radius:18px;
+  text-align:center;
+  background:linear-gradient(145deg,#191a35,#0c0d1e);
+  border:1px solid #464875;
+}
+
+.modal h2{
+  margin:0 0 10px;
+  font-size:clamp(22px,4vw,30px);
+}
+
+.modal p{
+  color:#c0c2dc;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.button{
+  border:0;
+  border-radius:12px;
+  padding:13px 19px;
+  font-weight:800;
+  cursor:pointer;
+  color:#080914;
+  background:linear-gradient(90deg,var(--cyan),#a6f8ff);
+}
+
+.button.secondary{
+  color:white;
+  background:#20213b;
+  border:1px solid #45466d;
+}
+
+.controls-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  background:#0d0e20;
+  border-top:1px solid var(--border);
+}
+
+.small-button{
+  background:#191a30;
+  color:white;
+  border:1px solid #414365;
+  border-radius:10px;
+  padding:10px 13px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.keyboard-hint{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+
+.mobile-controls{
+  display:none;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  background:#090a17;
+  border-top:1px solid var(--border);
+}
+
+.control-group{
+  display:flex;
+  gap:8px;
+}
+
+.mobile-controls button{
+  min-width:58px;
+  min-height:52px;
+  border-radius:12px;
+  border:1px solid #45466d;
+  background:#171930;
+  color:white;
+  font-size:20px;
+  font-weight:900;
+  touch-action:none;
+}
+
+.mobile-controls .drift-button{
+  color:var(--pink);
+  font-size:12px;
+}
+
+.mobile-controls .boost-button{
+  color:var(--cyan);
+  font-size:12px;
+}
+
+.content-section{
+  margin-top:22px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#101122;
+}
+
+.content-section h2{
+  margin-top:0;
+  font-size:22px;
+}
+
+.content-section h3{
+  font-size:17px;
+  margin-top:22px;
+}
+
+.content-section p,
+.content-section li{
+  color:#c0c2dc;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.content-section ul{
+  padding-left:22px;
+}
+
+.faq details{
+  border-top:1px solid #292b48;
+  padding:13px 0;
+}
+
+.faq summary{
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+}
+
+.faq details p{
+  margin-bottom:0;
+}
+
+.game-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.game-links a{
+  color:var(--cyan);
+  text-decoration:none;
+  border:1px solid #343657;
+  background:#15162b;
+  border-radius:10px;
+  padding:10px 13px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.game-links a:hover{
+  background:#252747;
+  border-color:var(--cyan);
+}
+
+footer{
+  text-align:center;
+  color:#777b9c;
+  font-size:12px;
+  padding:20px 0;
+}
+
+@media(max-width:650px){
+  .container{
+    padding:10px;
+  }
+
+  .mobile-controls{
+    display:flex;
+  }
+
+  .keyboard-hint{
+    display:none;
+  }
+
+  .content-section{
+    padding:16px;
+  }
+
+  .hud{
+    padding:9px;
+  }
+
+  .stat strong{
+    font-size:16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">PLAY<span>NOVA</span></div>
+  <a class="home-link" href="index.html">← More Games</a>
+</header>
+
+<h1>Neon Drift Legends</h1>
+
+<p class="subtitle">
+Master the curves, dodge traffic and become the legend of the neon highway.
+</p>
+
+<div class="game-box">
+
+  <div class="hud">
+    <div class="stat">
+      SCORE
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="stat">
+      DISTANCE
+      <strong id="distance">0 m</strong>
+    </div>
+
+    <div class="stat">
+      BEST
+      <strong id="best">0</strong>
+    </div>
+
+    <div class="stat">
+      DRIFT
+      <strong id="driftScore">0</strong>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+
+    <canvas id="gameCanvas" width="960" height="540">
+      Your browser does not support HTML5 canvas.
+    </canvas>
+
+    <div class="overlay" id="overlay">
+
+      <div class="modal">
+
+        <h2 id="overlayTitle">Neon Drift Legends</h2>
+
+        <p id="overlayText">
+          Race through a glowing city, dodge traffic and drift through turns
+          to build your score.
+        </p>
+
+        <button class="button" id="startButton">
+          START RACING
+        </button>
+
+        <p style="font-size:12px">
+          Desktop: Arrow keys / A-D, Space to drift, Shift to boost.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls-bar">
+
+    <button class="small-button" id="pauseButton">
+      Ⅱ Pause
+    </button>
+
+    <div class="keyboard-hint">
+      ← → Steer • Space Drift • Shift Boost
+    </div>
+
+    <button class="small-button" id="restartButton">
+      ↻ Restart
+    </button>
+
+  </div>
+
+  <div class="mobile-controls">
+
+    <div class="control-group">
+      <button id="leftButton" aria-label="Steer left">◀</button>
+      <button id="rightButton" aria-label="Steer right">▶</button>
+    </div>
+
+    <div class="control-group">
+      <button class="drift-button" id="driftButton">DRIFT</button>
+      <button class="boost-button" id="boostButton">BOOST</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- GAME DESCRIPTION -->
+
+<section class="content-section">
+
+<h2>About Neon Drift Legends</h2>
+
+<p>
+Neon Drift Legends is a free online arcade drift racing game by PlayNova.
+Drive a futuristic sports car through a glowing night-time highway,
+avoid traffic and earn points by drifting around turns.
+As your distance increases, the road becomes faster and more challenging.
+</p>
+
+<h3>How to Play Neon Drift Legends</h3>
+
+<ul>
+<li>Use the left and right controls to steer your car.</li>
+<li>Avoid traffic vehicles and stay on the road.</li>
+<li>Hold the Drift control while steering to earn drift points.</li>
+<li>Use Boost for a short burst of speed.</li>
+<li>Survive as long as possible and beat your best score.</li>
+</ul>
+
+<h3>Game Controls</h3>
+
+<p>
+<strong>Desktop:</strong> Arrow keys or A/D to steer, Space to drift,
+Shift to boost and P to pause.
+</p>
+
+<p>
+<strong>Mobile:</strong> Use the on-screen steering, drift and boost buttons.
+</p>
+
+<h3>Tips and Strategy</h3>
+
+<ul>
+<li>Make small steering movements to stay in control.</li>
+<li>Drift while turning instead of drifting continuously.</li>
+<li>Save boost for open road sections.</li>
+<li>Watch the traffic ahead and plan your moves early.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+
+<div class="faq">
+
+<details>
+<summary>Is Neon Drift Legends free to play?</summary>
+<p>Yes. Neon Drift Legends is free to play online on PlayNova.</p>
+</details>
+
+<details>
+<summary>Can I play Neon Drift Legends on mobile?</summary>
+<p>Yes. The game supports mobile and tablet touch controls.</p>
+</details>
+
+<details>
+<summary>How do I drift in the game?</summary>
+<p>Hold Space on desktop or hold the DRIFT button on mobile while steering.</p>
+</details>
+
+<details>
+<summary>How do I use the speed boost?</summary>
+<p>Hold Shift on desktop or press and hold BOOST on mobile. Boost energy recharges gradually.</p>
+</details>
+
+<details>
+<summary>Does Neon Drift Legends save my high score?</summary>
+<p>Your best score is saved in your browser on the same device when browser storage is available.</p>
+</details>
+
+</section>
+
+<!-- PLAYNOVA GAME BUTTONS -->
+
+<section class="content-section">
+
+<h2>More Games by PlayNova</h2>
+
+<p>
+Enjoy more free online games from PlayNova. Choose another game below:
+</p>
+
+<div class="game-links">
+
+<a href="neon-tower-defense.html">Neon Tower Defense</a>
+<a href="neon-dash.html">Neon Dash</a>
+<a href="neon-road-rush.html">Neon Road Rush</a>
+<a href="snake-dash.html">Snake Dash</a>
+<a href="nova-2048.html">Nova 2048</a>
+<a href="match-3.html">Match 3</a>
+<a href="city-tycoon.html">City Tycoon</a>
+<a href="typing-challenge.html">Typing Challenge</a>
+<a href="solitaire.html">Solitaire</a>
+<a href="nova-blocks.html">Nova Blocks</a>
+<a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+<a href="bubble-shooter.html">Bubble Shooter</a>
+<a href="neon-space-invaders.html">Neon Space Invaders</a>
+<a href="neon-space-shooter.html">Neon Space Shooter</a>
+<a href="swarm-surge.html">Swarm Surge</a>
+<a href="index.html">PlayNova Home</a>
+
+</div>
+
+</section>
+
+<footer>
+© PlayNova • Neon Drift Legends • Free Online Racing Game
+</footer>
+
+</div>
+
+<!-- SEO STRUCTURED DATA -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Neon Drift Legends",
+  "url": "https://playnovagames.online/neon-drift-legends.html",
+  "description": "A free online neon arcade drift racing game. Dodge traffic, drift through glowing roads and beat your high score.",
+  "genre": ["Racing", "Arcade"],
+  "gamePlatform": ["Web browser", "Mobile browser", "Desktop browser"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova"
+  }
+}
+</script>
+
+<script>
+"use strict";
+
+/* =========================
+   NEON DRIFT LEGENDS GAME
+========================= */
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const $ = id => document.getElementById(id);
+
+const scoreElement = $("score");
+const distanceElement = $("distance");
+const bestElement = $("best");
+const driftElement = $("driftScore");
+
+let gameState = "menu";
+
+let score = 0;
+let distance = 0;
+let bestScore = 0;
+let driftScore = 0;
+
+let speed = 220;
+let boost = 100;
+
+let playerX = 0;
+let roadOffset = 0;
+let curve = 0;
+let curveTarget = 0;
+
+let traffic = [];
+let particles = [];
+
+let spawnTimer = 0;
+let lastTime = 0;
+
+let drifting = false;
+let boosting = false;
+
+const keys = {
+  left:false,
+  right:false,
+  drift:false,
+  boost:false
+};
+
+try {
+  bestScore = Number(
+    localStorage.getItem("playnova_neon_drift_best") || 0
+  );
+} catch(error) {
+  bestScore = 0;
+}
+
+bestElement.textContent = bestScore;
+
+/* START GAME */
+
+function startGame(){
+
+  score = 0;
+  distance = 0;
+  driftScore = 0;
+
+  speed = 220;
+  boost = 100;
+
+  playerX = 0;
+  roadOffset = 0;
+  curve = 0;
+  curveTarget = 0;
+
+  traffic = [];
+  particles = [];
+
+  spawnTimer = 0;
+
+  drifting = false;
+  boosting = false;
+
+  gameState = "running";
+
+  $("overlay").style.display = "none";
+  $("pauseButton").textContent = "Ⅱ Pause";
+
+  updateHUD();
+
+  lastTime = performance.now();
+}
+
+/* PAUSE */
+
+function pauseGame(){
+
+  if(gameState === "running"){
+
+    gameState = "paused";
+
+    showOverlay(
+      "PAUSED",
+      "Your race is paused. Continue when you are ready.",
+      "RESUME"
+    );
+
+  }else if(gameState === "paused"){
+
+    gameState = "running";
+
+    $("overlay").style.display = "none";
+
+    lastTime = performance.now();
+  }
+}
+
+/* GAME OVER */
+
+function endGame(){
+
+  if(gameState !== "running") return;
+
+  gameState = "over";
+
+  bestScore = Math.max(bestScore,Math.floor(score));
+
+  try{
+    localStorage.setItem(
+      "playnova_neon_drift_best",
+      bestScore
+    );
+  }catch(error){}
+
+  bestElement.textContent = bestScore;
+
+  showOverlay(
+    "CRASHED!",
+    "Score: " + Math.floor(score) +
+    " • Distance: " + Math.floor(distance) +
+    " m. Try again and beat your record!",
+    "RACE AGAIN"
+  );
+}
+
+/* OVERLAY */
+
+function showOverlay(title,message,buttonText){
+
+  $("overlayTitle").textContent = title;
+  $("overlayText").textContent = message;
+  $("startButton").textContent = buttonText;
+
+  $("overlay").style.display = "flex";
+}
+
+/* HUD */
+
+function updateHUD(){
+
+  scoreElement.textContent = Math.floor(score);
+
+  distanceElement.textContent =
+    Math.floor(distance) + " m";
+
+  bestElement.textContent = bestScore;
+
+  driftElement.textContent =
+    Math.floor(driftScore);
+}
+
+/* ROAD POSITION */
+
+function roadPosition(y){
+
+  const perspective = 1 - y / 540;
+
+  return 480 +
+    Math.sin(
+      roadOffset * 0.00075 +
+      perspective * 2.8
+    ) * 125 * perspective +
+    curve * perspective * 95;
+}
+
+/* DRAW BACKGROUND AND ROAD */
+
+function drawRoad(){
+
+  const width = canvas.width;
+  const height = canvas.height;
+
+  const background =
+    ctx.createLinearGradient(0,0,0,height);
+
+  background.addColorStop(0,"#090d25");
+  background.addColorStop(1,"#10102a");
+
+  ctx.fillStyle = background;
+  ctx.fillRect(0,0,width,height);
+
+  /* City buildings */
+
+  for(let i=0;i<22;i++){
+
+    const buildingWidth = 26 + (i*17%38);
+    const buildingHeight = 55 + (i*31%120);
+
+    const x =
+      (i*53 - roadOffset*0.025)%1050 - 40;
+
+    ctx.fillStyle =
+      i%3===0 ? "#151b3a" : "#10152e";
+
+    ctx.fillRect(
+      x,
+      160-buildingHeight,
+      buildingWidth,
+      buildingHeight
+    );
+
+    ctx.fillStyle =
+      i%2 ? "#32dfff55" : "#ff45d455";
+
+    for(
+      let y=170-buildingHeight;
+      y<150;
+      y+=17
+    ){
+      ctx.fillRect(x+6,y,4,5);
+    }
+  }
+
+  /* Road */
+
+  ctx.fillStyle = "#070914";
+  ctx.fillRect(0,150,width,390);
+
+  const topLeft = roadPosition(0)-150;
+  const topRight = roadPosition(0)+150;
+
+  const bottomLeft = roadPosition(540)-370;
+  const bottomRight = roadPosition(540)+370;
+
+  ctx.beginPath();
+
+  ctx.moveTo(topLeft,0);
+  ctx.lineTo(topRight,0);
+  ctx.lineTo(bottomRight,540);
+  ctx.lineTo(bottomLeft,540);
+
+  ctx.closePath();
+
+  ctx.fillStyle = "#20243c";
+  ctx.fill();
+
+  /* Neon road edges */
+
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#35e9ff";
+  ctx.shadowColor = "#35e9ff";
+  ctx.shadowBlur = 12;
+
+  ctx.beginPath();
+
+  ctx.moveTo(topLeft,0);
+  ctx.lineTo(bottomLeft,540);
+
+  ctx.moveTo(topRight,0);
+  ctx.lineTo(bottomRight,540);
+
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+
+  /* Lane markers */
+
+  for(let y=-30;y<560;y+=70){
+
+    let markerY =
+      (y+roadOffset*0.45)%600;
+
+    if(markerY<0) markerY+=600;
+
+    const perspective = markerY/540;
+
+    const roadX = roadPosition(markerY);
+
+    const markerWidth = 8+perspective*7;
+
+    ctx.fillStyle = "#b9f8ff";
+
+    ctx.globalAlpha =
+      0.2+perspective*0.6;
+
+    ctx.fillRect(
+      roadX-95*perspective-markerWidth/2,
+      markerY,
+      markerWidth,
+      30*perspective+8
+    );
+
+    ctx.fillRect(
+      roadX+95*perspective-markerWidth/2,
+      markerY,
+      markerWidth,
+      30*perspective+8
+    );
+  }
+
+  ctx.globalAlpha = 1;
+
+}
+
+/* DRAW CAR */
+
+function drawCar(x,y,scale,color,isPlayer=false){
+
+  ctx.save();
+
+  ctx.translate(x,y);
+  ctx.scale(scale,scale);
+
+  /* Shadow */
+
+  ctx.fillStyle = "#0009";
+
+  ctx.beginPath();
+
+  ctx.ellipse(
+    0,12,28,44,0,0,Math.PI*2
+  );
+
+  ctx.fill();
+
+  /* Car body */
+
+  ctx.fillStyle = color;
+
+  ctx.beginPath();
+
+  ctx.moveTo(-23,36);
+  ctx.lineTo(-27,4);
+  ctx.lineTo(-18,-31);
+
+  ctx.quadraticCurveTo(0,-42,18,-31);
+
+  ctx.lineTo(27,4);
+  ctx.lineTo(23,36);
+
+  ctx.closePath();
+  ctx.fill();
+
+  /* Windshield */
+
+  ctx.fillStyle =
+    isPlayer ? "#a6f8ff" : "#202b4a";
+
+  ctx.beginPath();
+
+  ctx.moveTo(-16,-17);
+  ctx.lineTo(-12,-29);
+  ctx.lineTo(12,-29);
+  ctx.lineTo(16,-17);
+  ctx.lineTo(13,0);
+  ctx.lineTo(-13,0);
+
+  ctx.closePath();
+  ctx.fill();
+
+  /* Lights */
+
+  ctx.fillStyle =
+    isPlayer ? "#ff42c8" : "#35e9ff";
+
+  ctx.fillRect(-22,23,10,5);
+  ctx.fillRect(12,23,10,5);
+
+  /* Wheels */
+
+  ctx.fillStyle = "#080914";
+
+  ctx.fillRect(-29,-10,7,16);
+  ctx.fillRect(22,-10,7,16);
+
+  /* Player neon outline */
+
+  if(isPlayer){
+
+    ctx.shadowColor = "#35e9ff";
+    ctx.shadowBlur = 18;
+
+    ctx.strokeStyle = "#b9faff";
+    ctx.lineWidth = 2;
+
+    ctx.strokeRect(-24,-34,48,70);
+
+    ctx.shadowBlur = 0;
+  }
+
+  ctx.restore();
+}
+
+/* DRAW BOOST METER */
+
+function drawBoostMeter(){
+
+  ctx.fillStyle = "#0a0b18";
+  ctx.fillRect(20,20,160,12);
+
+  ctx.fillStyle = "#35e9ff";
+
+  ctx.fillRect(
+    20,
+    20,
+    160*(boost/100),
+    12
+  );
+
+  ctx.strokeStyle = "#777da8";
+  ctx.strokeRect(20,20,160,12);
+
+  ctx.fillStyle = "#dcefff";
+  ctx.font = "bold 12px Arial";
+
+  ctx.fillText("BOOST",20,47);
+}
+
+/* DRAW GAME */
+
+function drawGame(){
+
+  drawRoad();
+
+  /* Traffic cars */
+
+  traffic.forEach(car=>{
+
+    const perspective = car.y/540;
+
+    const x =
+      roadPosition(car.y) +
+      car.lane*210*perspective;
+
+    drawCar(
+      x,
+      car.y,
+      0.35+perspective*0.75,
+      car.color,
+      false
+    );
+  });
+
+  /* Player */
+
+  const playerScreenX =
+    roadPosition(500)+playerX*260;
+
+  drawCar(
+    playerScreenX,
+    482,
+    1.18,
+    "#35e9ff",
+    true
+  );
+
+  /* Drift particles */
+
+  particles.forEach(particle=>{
+
+    ctx.globalAlpha =
+      Math.max(0,particle.life*2);
+
+    ctx.fillStyle = "#ff42c8";
+
+    ctx.beginPath();
+
+    ctx.arc(
+      particle.x,
+      particle.y,
+      3,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+
+  drawBoostMeter();
+
+  /* Boost screen effect */
+
+  if(boosting){
+
+    ctx.globalAlpha = 0.15;
+    ctx.fillStyle = "#35e9ff";
+
+    ctx.fillRect(0,0,960,540);
+
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* UPDATE GAME */
+
+function updateGame(delta){
+
+  if(gameState !== "running") return;
+
+  const steering =
+    (keys.left?-1:0) +
+    (keys.right?1:0);
+
+  const steeringSpeed =
+    keys.boost && boost>0 ? 1.75 : 1.25;
+
+  playerX +=
+    steering*delta*steeringSpeed;
+
+  playerX = Math.max(
+    -1.22,
+    Math.min(1.22,playerX)
+  );
+
+  drifting =
+    keys.drift && Math.abs(steering)>0;
+
+  boosting =
+    keys.boost && boost>0;
+
+  if(boosting){
+
+    boost = Math.max(
+      0,
+      boost-38*delta
+    );
+
+  }else{
+
+    boost = Math.min(
+      100,
+      boost+13*delta
+    );
+  }
+
+  /* Speed increases gradually */
+
+  speed = Math.min(
+    430,
+    220+distance*0.035
+  );
+
+  distance += speed*delta*0.12;
+
+  roadOffset += speed*delta;
+
+  curveTarget =
+    Math.sin(roadOffset*0.0008)*0.65;
+
+  curve +=
+    (curveTarget-curve)*delta*0.7;
+
+  score += speed*delta*0.035;
+
+  /* Drift bonus */
+
+  if(drifting){
+
+    const earned =
+      (speed*0.04+Math.abs(steering)*22)*delta;
+
+    driftScore += earned;
+
+    score += earned*1.8;
+
+    const playerScreenX =
+      roadPosition(500)+playerX*260;
+
+    particles.push({
+      x:playerScreenX+(Math.random()-0.5)*36,
+      y:505+Math.random()*20,
+      vx:(Math.random()-0.5)*80,
+      vy:35+Math.random()*60,
+      life:0.45
+    });
+  }
+
+  /* Spawn traffic */
+
+  spawnTimer -= delta;
+
+  if(spawnTimer<=0){
+
+    traffic.push({
+      y:-55,
+      lane:(Math.random()*2-1)*0.72,
+      color:[
+        "#ff42c8",
+        "#ffc857",
+        "#a855f7",
+        "#4cff9b"
+      ][Math.floor(Math.random()*4)]
+    });
+
+    spawnTimer = Math.max(
+      0.42,
+      1.1-distance*0.00015
+    );
+  }
+
+  /* Move traffic */
+
+  traffic.forEach(car=>{
+
+    car.y +=
+      speed*delta*(boosting?1.7:1)*0.78;
+  });
+
+  traffic =
+    traffic.filter(car=>car.y<600);
+
+  /* Collision detection */
+
+  const playerScreenX =
+    roadPosition(500)+playerX*260;
+
+  for(const car of traffic){
+
+    const perspective = car.y/540;
+
+    const carX =
+      roadPosition(car.y)+
+      car.lane*210*perspective;
+
+    if(
+      car.y>430 &&
+      car.y<520 &&
+      Math.abs(carX-playerScreenX)<42
+    ){
+
+      endGame();
+      break;
+    }
+  }
+
+  /* Road edge collision */
+
+  if(Math.abs(playerX)>1.12){
+
+    endGame();
+  }
+
+  /* Update particles */
+
+  particles.forEach(particle=>{
+
+    particle.x += particle.vx*delta;
+    particle.y += particle.vy*delta;
+    particle.life -= delta;
+  });
+
+  particles =
+    particles.filter(particle=>particle.life>0);
+
+  updateHUD();
+}
+
+/* MAIN LOOP */
+
+function gameLoop(timestamp){
+
+  const delta = Math.min(
+    0.035,
+    (timestamp-lastTime)/1000 || 0
+  );
+
+  lastTime = timestamp;
+
+  updateGame(delta);
+
+  drawGame();
+
+  requestAnimationFrame(gameLoop);
+}
+
+requestAnimationFrame(gameLoop);
+
+/* BUTTONS */
+
+$("startButton").addEventListener("click",()=>{
+
+  if(gameState==="paused"){
+    pauseGame();
+  }else{
+    startGame();
+  }
+});
+
+$("pauseButton").addEventListener(
+  "click",
+  pauseGame
+);
+
+$("restartButton").addEventListener(
+  "click",
+  startGame
+);
+
+/* KEYBOARD CONTROLS */
+
+window.addEventListener("keydown",event=>{
+
+  const key = event.key.toLowerCase();
+
+  if([
+    "arrowleft",
+    "arrowright",
+    " ",
+    "shift"
+  ].includes(key)){
+    event.preventDefault();
+  }
+
+  if(key==="arrowleft"||key==="a"){
+    keys.left=true;
+  }
+
+  if(key==="arrowright"||key==="d"){
+    keys.right=true;
+  }
+
+  if(key===" "){
+    keys.drift=true;
+  }
+
+  if(key==="shift"){
+    keys.boost=true;
+  }
+
+  if(key==="p"){
+    pauseGame();
+  }
+
+  if(
+    key==="enter" &&
+    (gameState==="menu"||gameState==="over")
+  ){
+    startGame();
+  }
+});
+
+window.addEventListener("keyup",event=>{
+
+  const key = event.key.toLowerCase();
+
+  if(key==="arrowleft"||key==="a"){
+    keys.left=false;
+  }
+
+  if(key==="arrowright"||key==="d"){
+    keys.right=false;
+  }
+
+  if(key===" "){
+    keys.drift=false;
+  }
+
+  if(key==="shift"){
+    keys.boost=false;
+  }
+});
+
+/* MOBILE TOUCH CONTROLS */
+
+function holdButton(id,key){
+
+  const button = $(id);
+
+  function press(event){
+    event.preventDefault();
+    keys[key]=true;
+  }
+
+  function release(event){
+    event.preventDefault();
+    keys[key]=false;
+  }
+
+  button.addEventListener("pointerdown",press);
+  button.addEventListener("pointerup",release);
+  button.addEventListener("pointercancel",release);
+  button.addEventListener("pointerleave",release);
+}
+
+holdButton("leftButton","left");
+holdButton("rightButton","right");
+holdButton("driftButton","drift");
+holdButton("boostButton","boost");
+
+/* PAUSE WHEN TAB IS HIDDEN */
+
+document.addEventListener(
+  "visibilitychange",
+  ()=>{
+    if(
+      document.hidden &&
+      gameState==="running"
+    ){
+      pauseGame();
+    }
+  }
+);
+
+/* FULLSCREEN */
+
+const fullscreenButton =
+  document.createElement("button");
+
+fullscreenButton.className="small-button";
+fullscreenButton.textContent="⛶ Fullscreen";
+
+$("restartButton").parentElement.appendChild(
+  fullscreenButton
+);
+
+fullscreenButton.addEventListener("click",async()=>{
+
+  const gameBox =
+    document.querySelector(".game-box");
+
+  try{
+
+    if(!document.fullscreenElement){
+
+      await gameBox.requestFullscreen();
+
+    }else{
+
+      await document.exitFullscreen();
+    }
+
+  }catch(error){
+
+    alert("Fullscreen is not available in this browser.");
+  }
+});
+
+</script>
+
+</body>
+</html>
