@@ -938,6 +938,34 @@ function artwork(game,index) {
       </g>`;  
   }  
   
+  else if(game.shape === "shooter") {
+    shapes = `
+      <g fill="#fff" opacity=".85">
+        <circle cx="65" cy="65" r="4"/>
+        <circle cx="330" cy="85" r="5"/>
+        <circle cx="90" cy="250" r="4"/>
+        <circle cx="340" cy="310" r="4"/>
+        <circle cx="250" cy="55" r="3"/>
+      </g>
+
+      <g stroke="#fff" stroke-width="8" stroke-linejoin="round">
+        <path d="M90 125L145 195H35Z"
+          fill="#ff2e93"/>
+        <path d="M310 125L365 195H255Z"
+          fill="#fde047"/>
+        <path d="M200 150L105 345L200 300L295 345Z"
+          fill="#00e5ff"/>
+      </g>
+
+      <path d="M200 300V360"
+        stroke="#00e5ff" stroke-width="18"
+        stroke-linecap="round" opacity=".5"/>
+
+      <circle cx="200" cy="220" r="22"
+        fill="#fff" opacity=".9"/>
+    `;
+  }
+
   return `  
   <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"  
        role="img" aria-label="${game.name} artwork">  
