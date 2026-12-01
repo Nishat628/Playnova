@@ -1,23 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="Play free online puzzle, arcade, strategy and skill games on PlayNova. Explore browser games and enjoy exciting challenges.">
+<meta name="description" content="Play free online puzzle, arcade, strategy, racing and skill games on PlayNova. Explore browser games and enjoy exciting challenges.">
 <link rel="canonical" href="https://playnovagames.online/">
 <title>PlayNova | Discover Your Next Game</title>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T97V3MGW7D');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-T97V3MGW7D');
 </script>
-
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -264,6 +263,12 @@ nav a:hover {
   color:#c7b9d3;
   font-size:11px;
   cursor:pointer;
+  transition:.2s;
+}
+
+.filter:hover {
+  border-color:#a855f7;
+  color:white;
 }
 
 .filter.active {
@@ -477,7 +482,7 @@ footer p {
   }
 
   .stat strong {
-    font-size:16px;
+    font-size:14px;
   }
 
   .stat small {
@@ -558,8 +563,8 @@ footer p {
     <small>Gaming Experience</small>
   </div>
   <div class="stat">
-    <strong>19</strong>
-    <small>Online Games</small>
+    <strong>NEW GAMES</strong>
+    <small>Fresh Adventures</small>
   </div>
   <div class="stat">
     <strong>ANYTIME</strong>
@@ -584,6 +589,7 @@ footer p {
     <button class="filter" data-filter="strategy">Strategy</button>
     <button class="filter" data-filter="skill">Skill</button>
     <button class="filter" data-filter="arcade">Arcade</button>
+    <button class="filter" data-filter="racing">Racing</button>
   </div>
 
   <div class="arcade-wrapper">
@@ -687,7 +693,6 @@ const games = [
     colors:["#4c1d95","#db2777","#00f5d4"],
     shape:"bricks",
     image:"1796035414593.jpg"
-
   },
   {
     name:"Color Reflex Rush",
@@ -777,7 +782,7 @@ const games = [
     shape:"shooter",
     image:"1796039231730.jpg"
   },
-    {
+  {
     name:"Neon Tower Defense",
     file:"neon-tower-defense.html",
     category:"strategy",
@@ -785,7 +790,7 @@ const games = [
     shape:"tower",
     image:"1796055906330.jpg"
   },
-    {
+  {
     name:"Neon Drift Legends",
     file:"neon-drift-legends.html",
     category:"racing",
@@ -793,22 +798,21 @@ const games = [
     shape:"drift",
     image:"1796059464893.jpg"
   },
-   ,
- {
-  name:"Neon Moto Rush",
-  file:"neon-moto-rush.html",
-  category:"racing",
-  colors:["#080914","#a855f7","#22d3ee"],
-  shape:"moto",
-  image:"1796062325037.jpg"
- },
   {
-  name:"Number Rush",
-  file:"number-rush.html",
-  category:"puzzle",
-  colors:["#090711","#a855f7","#67e8f9"],
-  shape:"tiles",
-  image:"1796124209907.jpg"
+    name:"Neon Moto Rush",
+    file:"neon-moto-rush.html",
+    category:"racing",
+    colors:["#080914","#a855f7","#22d3ee"],
+    shape:"moto",
+    image:"1796062325037.jpg"
+  },
+  {
+    name:"Number Rush",
+    file:"number-rush.html",
+    category:"puzzle",
+    colors:["#090711","#a855f7","#67e8f9"],
+    shape:"tiles",
+    image:"1796124209907.jpg"
   },
   {
     name:"Neon Connect",
@@ -818,22 +822,19 @@ const games = [
     shape:"connect",
     image:"1796127283855.jpg"
   },
-    {
+  {
     name:"Typing Rush",
     file:"typing-rush.html",
     category:"skill",
     colors:["#5b21b6","#1e1b4b","#45e8ff"],
     shape:"keyboard",
     image:"1796129055550.jpg"
-  },
-
-
-
+  }
 ];
 
 function artwork(game,index) {
   if(game.image) {
-    return `<img src="${game.image}" alt="${game.name}" class="game-thumbnail">`;
+    return `<img src="${game.image}" alt="${game.name}" class="game-thumbnail" loading="lazy" decoding="async">`;
   }
 
   const id = "gradient" + index;
@@ -1071,23 +1072,16 @@ function artwork(game,index) {
         <circle cx="340" cy="310" r="4"/>
         <circle cx="250" cy="55" r="3"/>
       </g>
-
       <g stroke="#fff" stroke-width="8" stroke-linejoin="round">
-        <path d="M90 125L145 195H35Z"
-          fill="#ff2e93"/>
-        <path d="M310 125L365 195H255Z"
-          fill="#fde047"/>
-        <path d="M200 150L105 345L200 300L295 345Z"
-          fill="#00e5ff"/>
+        <path d="M90 125L145 195H35Z" fill="#ff2e93"/>
+        <path d="M310 125L365 195H255Z" fill="#fde047"/>
+        <path d="M200 150L105 345L200 300L295 345Z" fill="#00e5ff"/>
       </g>
-
       <path d="M200 300V360"
         stroke="#00e5ff" stroke-width="18"
         stroke-linecap="round" opacity=".5"/>
-
       <circle cx="200" cy="220" r="22"
-        fill="#fff" opacity=".9"/>
-    `;
+        fill="#fff" opacity=".9"/>`;
   }
 
   return `
@@ -1100,13 +1094,10 @@ function artwork(game,index) {
         <stop offset="100%" stop-color="${accent}"/>
       </linearGradient>
     </defs>
-
     <rect width="400" height="400" fill="url(#${id})"/>
-
     <circle cx="55" cy="55" r="45" fill="#fff" opacity=".12"/>
     <circle cx="355" cy="340" r="75" fill="#fff" opacity=".10"/>
     <circle cx="330" cy="65" r="18" fill="#fff" opacity=".15"/>
-
     ${shapes}
   </svg>`;
 }
