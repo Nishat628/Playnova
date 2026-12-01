@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080711">
+<title>Neon Connect - Free Online Neon Logic Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Neon Connect, a free neon logic puzzle by PlayNova. Connect matching glowing endpoints, fill every grid cell, and solve increasingly challenging levels.">
+<meta name="keywords" content="Neon Connect, free online puzzle game, connect dots game, neon puzzle, logic puzzle, PlayNova games">
+<link rel="canonical" href="https://playnovagames.online/neon-connect.html">
+<meta property="og:title" content="Neon Connect | PlayNova">
+<meta property="og:description" content="Connect matching neon endpoints and fill the whole grid in this original PlayNova puzzle game.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Neon Connect",
+  "url":"https://playnovagames.online/neon-connect.html",
+  "description":"An original neon logic puzzle game where players connect matching colour endpoints with non-crossing paths and fill the entire grid.",
+  "genre":["Puzzle","Logic"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any"
+}
+</script>
+<style>
+:root{--bg:#080711;--panel:#111020;--panel2:#17152a;--line:#292541;--text:#f5f2ff;--muted:#aaa5c4;--purple:#a855f7;--cyan:#45e8ff;--pink:#ff4fc8;--green:#61f6b5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#29204b 0%,#100d1e 38%,var(--bg) 75%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button{font:inherit}
+.app{width:min(100%,980px);margin:auto;padding:20px 16px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:2.5px;font-size:19px}.brand span{color:#c084fc}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:3px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid #383151;background:#17142a;color:#f7f2ff;border-radius:12px;padding:10px 13px;font-weight:750;font-size:12px;cursor:pointer;transition:.18s}
+.btn:hover{border-color:#a855f7;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#9333ea,#6d28d9);border-color:#a855f7;box-shadow:0 6px 22px #9333ea35}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero{text-align:center;margin:12px 0 18px}
+.eyebrow{color:#c084fc;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
+.hero p{color:var(--muted);margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 14px}
+.stat{background:#121020d9;border:1px solid var(--line);border-radius:14px;padding:11px;text-align:center}
+.stat label{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.stat strong{font-size:20px;font-variant-numeric:tabular-nums}
+.game-shell{background:linear-gradient(145deg,#17142a,#0e0c19);border:1px solid #342b50;border-radius:22px;padding:clamp(12px,3vw,22px);box-shadow:0 20px 65px #0008,0 0 35px #8b5cf615}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.level-label{font-size:12px;color:#d9ccff;font-weight:800}
+.progress{height:5px;background:#28233d;border-radius:99px;overflow:hidden;margin-top:7px;width:min(45vw,230px)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a855f7,#45e8ff);transition:width .25s}
+.mini-actions{display:flex;gap:7px}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid #383151;background:#17142a;color:#eee7ff;cursor:pointer;font-size:16px}
+.board-wrap{position:relative;max-width:490px;width:100%;margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cell{aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,#24213a,#19162b);border:1px solid #35304c;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background .12s,border-color .12s}
+.cell.path{background:var(--path-bg);border-color:var(--path-color);box-shadow:inset 0 0 18px color-mix(in srgb,var(--path-color) 30%,transparent),0 0 8px color-mix(in srgb,var(--path-color) 35%,transparent)}
+.cell.endpoint{border:2px solid var(--endpoint);background:radial-gradient(circle,var(--endpoint) 0 20%,color-mix(in srgb,var(--endpoint) 28%,#151226) 22% 100%);box-shadow:0 0 15px color-mix(in srgb,var(--endpoint) 70%,transparent),inset 0 0 12px color-mix(in srgb,var(--endpoint) 50%,transparent)}
+.cell.endpoint:after{content:"";width:28%;height:28%;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff}
+.cell.complete{outline:2px solid #ffffff80;outline-offset:-4px}
+.cell.invalid{animation:shake .2s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.status{min-height:22px;text-align:center;color:#c5bedc;font-size:12px;margin:13px 0 4px}
+.palette{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.pill{font-size:10px;color:#c9c2dc;border:1px solid #37304f;background:#17142a;border-radius:99px;padding:7px 10px}
+.pill b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--dot);box-shadow:0 0 8px var(--dot)}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hint{color:#8f89a9;text-align:center;font-size:10px;line-height:1.5;margin:14px auto 0;max-width:480px}
+.overlay{position:absolute;inset:0;border-radius:14px;background:#080711df;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:3}
+.overlay.show{display:flex}
+.overlay-card{max-width:290px}.overlay h2{font-size:26px;margin:0 0 8px}.overlay p{color:#c0b9d6;font-size:13px;line-height:1.5}
+.guide{display:none;background:#111020;border:1px solid #342b50;border-radius:20px;padding:clamp(17px,4vw,28px);margin-top:18px}
+.guide.show{display:block}
+.guide h2{font-size:25px;margin:0 0 8px}.guide h3{font-size:16px;color:#d7b5ff;margin:22px 0 8px}
+.guide p,.guide li{color:#c0bad3;font-size:13px;line-height:1.75}.guide ul,.guide ol{padding-left:20px}
+.guide a{color:#c084fc;text-decoration:none}.guide a:hover{text-decoration:underline}
+.guide-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.faq{padding:11px 0;border-bottom:1px solid #2c2740}.faq b{font-size:13px}.faq p{margin:5px 0 0}
+.footer{text-align:center;color:#746e8d;font-size:10px;margin-top:18px}
+@media(max-width:480px){.app{padding:14px 11px 25px}.topbar{align-items:flex-start}.brand{font-size:16px}.btn{padding:9px 10px}.board{gap:4px}.cell{border-radius:8px}.stats{gap:6px}.stat{padding:9px 5px}.stat strong{font-size:18px}.game-shell{border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">PLAY<span>NOVA</span><small>A NEW WORLD OF PLAY</small></div>
+    <div class="top-actions">
+      <button class="btn" id="guideTop">How to Play</button>
+      <button class="btn" id="soundBtn" aria-label="Toggle sound">♫ Sound: On</button>
+    </div>
+  </header>
+
+  <main id="gameView">
+    <section class="hero">
+      <div class="eyebrow">PlayNova Original Puzzle</div>
+      <h1>NEON <span style="color:#c084fc">CONNECT</span></h1>
+      <p>Link the matching lights. Fill every tile. Keep every path separate.</p>
+    </section>
+
+    <section class="stats" aria-label="Game statistics">
+      <div class="stat"><label>Level</label><strong id="levelStat">01</strong></div>
+      <div class="stat"><label>Score</label><strong id="scoreStat">0</strong></div>
+      <div class="stat"><label>Best Score</label><strong id="bestStat">0</strong></div>
+    </section>
+
+    <section class="game-shell">
+      <div class="game-head">
+        <div><div class="level-label" id="levelName">LEVEL 01 · FIRST LIGHT</div><div class="progress"><i id="progressBar"></i></div></div>
+        <div class="mini-actions">
+          <button class="icon-btn" id="pauseBtn" title="Pause">Ⅱ</button>
+          <button class="icon-btn" id="restartBtn" title="Restart level">↻</button>
+          <button class="icon-btn" id="fullBtn" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" role="application" aria-label="Neon Connect puzzle grid"></div>
+        <div class="overlay" id="pauseOverlay">
+          <div class="overlay-card"><h2>PAUSED</h2><p>Take a breath. Your paths are waiting.</p><button class="btn primary" id="resumeBtn">Resume Game</button></div>
+        </div>
+        <div class="overlay" id="winOverlay">
+          <div class="overlay-card"><div class="eyebrow">Puzzle complete</div><h2 id="winTitle">LEVEL CLEARED!</h2><p id="winText">Every tile connected. Great work!</p><button class="btn primary" id="nextBtn">Next Level →</button></div>
+        </div>
+      </div>
+      <div class="status" id="status">Drag from a glowing dot to its matching colour.</div>
+      <div class="palette" id="palette"></div>
+      <div class="controls">
+        <button class="btn" id="clearBtn">Clear Paths</button>
+        <button class="btn" id="hintBtn">Hint</button>
+        <button class="btn primary" id="guideBtn">How to Play</button>
+      </div>
+      <p class="hint">Touch or click a glowing endpoint, then drag through adjacent empty tiles to its matching endpoint. Paths cannot cross or overlap.</p>
+    </section>
+  </main>
+
+  <section class="guide" id="guideView">
+    <div class="guide-top"><div><div class="eyebrow">Player Guide</div><h2>How to Play Neon Connect</h2></div><button class="btn primary" id="backBtn">← Back to Game</button></div>
+    <p><strong>Neon Connect</strong> is an original logic puzzle from PlayNova. Your goal is to connect every pair of matching neon endpoints with continuous paths. Each path must move from tile to neighbouring tile without crossing another path. Complete the puzzle by filling every square on the board.</p>
+    <h3>How to Play</h3>
+    <ol>
+      <li>Find two glowing endpoints with the same colour.</li>
+      <li>Press or touch one endpoint to begin drawing its path.</li>
+      <li>Drag through horizontally or vertically adjacent empty tiles.</li>
+      <li>Reach the matching endpoint to complete that colour.</li>
+      <li>Connect every pair and fill all 25 tiles to clear the level.</li>
+    </ol>
+    <h3>Desktop Controls</h3>
+    <ul><li>Mouse click and drag: draw a path.</li><li>Pause button: pause or resume the puzzle.</li><li>Restart: reset the current level.</li><li>Fullscreen: expand the game area.</li></ul>
+    <h3>Mobile Controls</h3>
+    <ul><li>Touch and hold a glowing endpoint.</li><li>Keep your finger on the screen and slide across neighbouring tiles.</li><li>Lift your finger after reaching the matching endpoint.</li><li>Use the on-screen buttons for hints, restart and pause.</li></ul>
+    <h3>Game Rules</h3>
+    <ul><li>Connect endpoints of the same colour only.</li><li>Paths move up, down, left or right — not diagonally.</li><li>Paths cannot cross, overlap or pass through another colour's endpoint.</li><li>A level is complete only when all pairs are connected and every tile is filled.</li></ul>
+    <h3>Tips &amp; Tricks</h3>
+    <ul><li>Look at the endpoints around the edges before drawing your first path.</li><li>Plan longer routes first so you do not block narrow spaces.</li><li>If a route becomes stuck, use Clear Paths and try a different order.</li><li>Use Hint when you need help spotting a useful next connection.</li></ul>
+    <h3>Frequently Asked Questions</h3>
+    <div class="faq"><b>1. Can paths cross each other?</b><p>No. Every path must stay in its own tiles without crossing or overlapping another colour.</p></div>
+    <div class="faq"><b>2. Can I move diagonally?</b><p>No. You can move only up, down, left or right to a neighbouring tile.</p></div>
+    <div class="faq"><b>3. Why is the level not complete when all colours are connected?</b><p>You must also fill every empty tile on the board to finish the puzzle.</p></div>
+    <div class="faq"><b>4. Can I restart a puzzle?</b><p>Yes. Select the restart button to reset the current level and try again.</p></div>
+    <div class="faq"><b>5. Does Neon Connect work on mobile?</b><p>Yes. The game supports touch controls on mobile browsers as well as mouse controls on desktop.</p></div>
+    <h3>More Games by PlayNova</h3>
+    <p>Explore more original arcade and puzzle games at <a href="https://playnovagames.online/">PlayNova Games</a>. Discover new challenges and return for more adventures.</p>
+    <button class="btn primary" id="backBtnBottom">← Back to Game</button>
+  </section>
+  <footer class="footer">© 2026 PLAYNOVA · A NEW WORLD OF PLAY</footer>
+</div>
+
+<script>
+(() => {
+  const N=5, COLORS=[
+    {name:"Cyan",hex:"#45e8ff"},{name:"Pink",hex:"#ff4fc8"},{name:"Violet",hex:"#b47aff"}
+  ];
+  // Each level's solution is a full-board tiling made of three non-overlapping paths.
+  const levels=[
+    {name:"FIRST LIGHT",paths:[
+      [[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],
+      [[2,0],[2,1],[2,2],[2,3],[2,4]],
+      [[3,0],[3,1],[3,2],[3,3],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0]]
+    ]},
+    {name:"COLOUR SHIFT",paths:[
+      [[0,4],[0,3],[0,2],[0,1],[0,0],[1,0],[1,1],[1,2],[1,3],[1,4]],
+      [[2,4],[2,3],[2,2],[2,1],[2,0]],
+      [[3,4],[3,3],[3,2],[3,1],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4]]
+    ]},
+    {name:"CENTRAL CURRENT",paths:[
+      [[0,0],[0,1],[0,2],[0,3],[0,4]],
+      [[1,0],[1,1],[1,2],[1,3],[1,4],[2,4],[2,3],[2,2],[2,1],[2,0],[3,0],[3,1],[3,2],[3,3],[3,4]],
+      [[4,0],[4,1],[4,2],[4,3],[4,4]]
+    ]},
+    {name:"NEON CIRCUIT",paths:[
+      [[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],
+      [[2,0],[2,1],[2,2],[2,3],[2,4]],
+      [[3,0],[3,1],[3,2],[3,3],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0]]
+    ]},
+    {name:"FINAL GLOW",paths:[
+      [[0,4],[0,3],[0,2],[0,1],[0,0],[1,0],[1,1],[1,2],[1,3],[1,4]],
+      [[2,4],[2,3],[2,2],[2,1],[2,0]],
+      [[3,4],[3,3],[3,2],[3,1],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4]]
+    ]}
+  ];
+  const $=id=>document.getElementById(id);
+  let level=0,score=0,best=Number(localStorage.getItem("pn_neon_connect_best")||0);
+  let paths={},owners={},active=null,paused=false,locked=false,sound=true,audioCtx=null;
+  let hintIndex=0;
+  const board=$("board");
+  const key=(r,c)=>r*N+c;
+  const cells=()=>Array.from(board.children);
+  function beep(freq=540,dur=.06){
+    if(!sound)return;
+    try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}
+  }
+  function current(){return levels[level%levels.length]}
+  function endpoints(){
+    return current().paths.map((p,i)=>({a:p[0],b:p[p.length-1],i}));
+  }
+  function endpointAt(k){return endpoints().find(e=>key(...e.a)===k||key(...e.b)===k)}
+  function render(){
+    board.innerHTML="";
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      const d=document.createElement("div");d.className="cell";d.dataset.r=r;d.dataset.c=c;d.dataset.k=key(r,c);board.appendChild(d);
+    }
+    $("palette").innerHTML=endpoints().map(e=>`<span class="pill"><b style="--dot:${COLORS[e.i].hex}"></b>${COLORS[e.i].name}</span>`).join("");
+    update();
+  }
+  function update(){
+    const ep=new Map();endpoints().forEach(e=>{ep.set(key(...e.a),e.i);ep.set(key(...e.b),e.i)});
+    cells().forEach(cell=>{
+      const k=Number(cell.dataset.k);cell.className="cell";cell.style.removeProperty("--path-bg");cell.style.removeProperty("--path-color");cell.style.removeProperty("--endpoint");
+      if(owners[k]!==undefined){const ci=owners[k];cell.classList.add("path");cell.style.setProperty("--path-color",COLORS[ci].hex);cell.style.setProperty("--path-bg",`color-mix(in srgb, ${COLORS[ci].hex} 23%, #17142a)`)}
+      if(ep.has(k)){cell.classList.add("endpoint");cell.style.setProperty("--endpoint",COLORS[ep.get(k)].hex)}
+      if(owners[k]!==undefined && ep.has(k))cell.classList.add("complete");
+    });
+    const done=Object.keys(paths).length;
+    $("progressBar").style.width=(done/3*100)+"%";
+    $("levelStat").textContent=String(level+1).padStart(2,"0");
+    $("scoreStat").textContent=score;
+    $("bestStat").textContent=best;
+    $("levelName").textContent=`LEVEL ${String(level+1).padStart(2,"0")} · ${current().name}`;
+  }
+  function reset(){
+    paths={};owners={};active=null;paused=false;locked=false;hintIndex=0;
+    $("pauseOverlay").classList.remove("show");$("winOverlay").classList.remove("show");
+    $("pauseBtn").textContent="Ⅱ";$("status").textContent="Drag from a glowing dot to its matching colour.";
+    render();
+  }
+  function adjacent(a,b){return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1}
+  function pathFor(i){return paths[i]||[]}
+  function startDraw(k){
+    if(paused||locked)return;
+    const ep=endpointAt(k);if(!ep)return;
+    const i=ep.i, existing=pathFor(i);
+    // Starting from either endpoint; erase only this colour's previous route.
+    existing.forEach(([r,c])=>delete owners[key(r,c)]);
+    delete paths[i];
+    const pair=endpoints()[i];
+    const start=key(...pair.a)===k?pair.a:pair.b;
+    active={i,cells:[start],startKey:k,target:key(...pair.a)===k?key(...pair.b):key(...pair.a)};
+    owners[k]=i;update();beep(620);
+  }
+  function moveTo(k){
+    if(!active||paused||locked)return;
+    const cell=cells()[k];if(!cell)return;
+    const last=active.cells[active.cells.length-1],r=Number(cell.dataset.r),c=Number(cell.dataset.c);
+    const dest=[r,c],lastKey=key(...last);
+    if(k===lastKey)return;
+    if(active.cells.length>1 && key(...active.cells[active.cells.length-2])===k){
+      const removed=active.cells.pop();delete owners[key(...removed)];update();return;
+    }
+    if(!adjacent(last,dest))return;
+    const ep=endpointAt(k);
+    if(ep){
+      if(k!==active.target||ep.i!==active.i)return;
+      active.cells.push(dest);owners[k]=active.i;
+      paths[active.i]=active.cells.slice();active=null;update();beep(850);checkWin();return;
+    }
+    if(owners[k]!==undefined)return;
+    active.cells.push(dest);owners[k]=active.i;update();
+  }
+  function finishDraw(){
+    if(!active)return;
+    active.cells.forEach(([r,c])=>delete owners[key(r,c)]);
+    active=null;update();
+  }
+  board.addEventListener("pointerdown",e=>{
+    const cell=e.target.closest(".cell");if(!cell)return;
+    e.preventDefault();startDraw(Number(cell.dataset.k));
+  });
+  board.addEventListener("pointermove",e=>{
+    if(!active)return;
+    const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".cell");
+    if(el)moveTo(Number(el.dataset.k));
+  });
+  window.addEventListener("pointerup",finishDraw);
+  function checkWin(){
+    const all=Object.keys(paths).length===3 && Object.keys(owners).length===25;
+    if(all){
+      locked=true;score+=100+(level*25);if(score>best){best=score;localStorage.setItem("pn_neon_connect_best",best)}
+      update();$("status").textContent="Perfect! Every tile is filled.";
+      $("winTitle").textContent="LEVEL CLEARED!";
+      $("winText").textContent=`You completed Level ${level+1}. +${100+(level*25)} points earned.`;
+      $("nextBtn").textContent=level===levels.length-1?"Play Again →":"Next Level →";
+      $("winOverlay").classList.add("show");beep(980,.18);
+    }else{
+      $("status").textContent=`${Object.keys(paths).length} of 3 colour paths connected. Fill every tile to win.`;
+    }
+  }
+  $("nextBtn").addEventListener("click",()=>{if(level===levels.length-1){level=0;score=0}else level++;reset()});
+  $("restartBtn").addEventListener("click",()=>{reset();beep(420)});
+  $("clearBtn").addEventListener("click",()=>{reset();$("status").textContent="All paths cleared. Try a new route.";});
+  $("pauseBtn").addEventListener("click",()=>{if(locked)return;paused=!paused;$("pauseOverlay").classList.toggle("show",paused);$("pauseBtn").textContent=paused?"▶":"Ⅱ";if(paused)finishDraw()});
+  $("resumeBtn").addEventListener("click",()=>{$("pauseOverlay").classList.remove("show");paused=false;$("pauseBtn").textContent="Ⅱ"});
+  $("fullBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await $("gameView").requestFullscreen();else await document.exitFullscreen()}catch(e){$("status").textContent="Fullscreen is not available in this browser."}});
+  $("soundBtn").addEventListener("click",()=>{sound=!sound;$("soundBtn").textContent=`♫ Sound: ${sound?"On":"Off"}`;if(sound)beep()});
+  $("hintBtn").addEventListener("click",()=>{
+    if(paused||locked)return;
+    const missing=endpoints().filter(e=>!paths[e.i]);
+    if(!missing.length){$("status").textContent="All colour paths are connected. Fill any remaining tiles.";return}
+    const e=missing[hintIndex++%missing.length],p=current().paths[e.i];
+    $("status").textContent=`Hint: ${COLORS[e.i].name} path can travel through ${p.length} connected tiles. Plan a clear route between its endpoints.`;
+    const start=key(...e.a),end=key(...e.b);
+    cells().forEach(c=>{if(Number(c.dataset.k)===start||Number(c.dataset.k)===end){c.classList.add("invalid");setTimeout(()=>c.classList.remove("invalid"),450)}});
+    beep(700);
+  });
+  function showGuide(){ $("gameView").style.display="none";$("guideView").classList.add("show");window.scrollTo({top:0,behavior:"smooth"}) }
+  function showGame(){ $("guideView").classList.remove("show");$("gameView").style.display="block";window.scrollTo({top:0,behavior:"smooth"}) }
+  ["guideTop","guideBtn"].forEach(id=>$(id).addEventListener("click",showGuide));
+  ["backBtn","backBtnBottom"].forEach(id=>$(id).addEventListener("click",showGame));
+  reset();
+})();
+</script>
+</body>
+</html>
