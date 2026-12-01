@@ -209,6 +209,11 @@ select{
  background:#45e8ff30;
  border-bottom:2px solid var(--cyan);
 }
+.prompt span.wrong{
+ color:white;
+ background:#ff657d40;
+ border-bottom:2px solid var(--red);
+}
 #typingInput{
  display:block;
  width:100%;
@@ -490,7 +495,7 @@ footer{
   aria-label="Type the displayed text">
 
  <div class="helper" id="helper">
-  Har letter type hote hi highlight aage badhega.
+  Wrong letter par red mark aayega aur accuracy count hogi; sahi letter par cursor aage badhega.
  </div>
 </section>
 
@@ -570,7 +575,7 @@ accuracy and combo during each round.
  <li>WPM uses five correctly typed characters as one standard word.</li>
  <li>Accuracy compares correct keystrokes with total keystrokes.</li>
  <li>Correct consecutive typing increases your combo.</li>
- <li>A typing mistake resets your combo.</li>
+ <li>A typing mistake resets your combo and highlights the character in red until corrected.</li>
  <li>Timed games finish when the countdown reaches zero.</li>
  <li>Endless Mode has no countdown.</li>
 </ul>
@@ -754,6 +759,7 @@ let duration=60;
 let remaining=60;
 let target="";
 let position=0;
+let errorAtCurrent=false;
 let correct=0;
 let mistakes=0;
 let total=0;
@@ -849,7 +855,7 @@ function render(){
   if(i<position){
    span.className="done";
   }else if(i===position){
-   span.className="current";
+   span.className=errorAtCurrent?"wrong":"current";
   }
 
   box.appendChild(span);
@@ -867,6 +873,7 @@ function nextPassage(){
  lastPassageIndex=nextIdx;
  target=list[nextIdx];
  position=0;
+ errorAtCurrent=false;
  $("typingInput").value="";
 
  render();
@@ -912,6 +919,7 @@ function reset(){
  total=0;
  combo=0;
  position=0;
+ errorAtCurrent=false;
 
  target="Press Start Race and begin your typing challenge.";
 
@@ -925,7 +933,7 @@ function reset(){
  $("pause").textContent="Pause";
 
  $("helper").textContent=
-  "Start Race dabakar box mein type karein.";
+  "Wrong letter par red mark aayega aur accuracy count hogi; sahi letter par cursor aage badhega.";
 
  setStatus("READY TO RACE");
  update();
@@ -965,7 +973,7 @@ function start(){
  setStatus("RACE IN PROGRESS","var(--cyan)");
 
  $("helper").textContent=
-  "Highlighted text type karein. Pura passage khatam hone par naya aayega.";
+  "Wrong letter par red mark aayega aur accuracy count hogi; sahi letter par cursor aage badhega.";
 
  focusTypingInput();
 
@@ -1070,12 +1078,14 @@ function processChar(ch){
   correct++;
   combo++;
   position++;
+  errorAtCurrent=false;
 
   beep(500+Math.min(combo,12)*20,35);
   keyFeedback(ch,true);
  }else{
   mistakes++;
   combo=0;
+  errorAtCurrent=true;
 
   beep(170,70);
   keyFeedback(ch,false);
@@ -1174,6 +1184,10 @@ $("typingInput").addEventListener("input",handleInputSync);
 
 $("typingInput").addEventListener("keydown",e=>{
  if(["Backspace","ArrowLeft","ArrowRight"].includes(e.key)){
+  if(e.key==="Backspace"&&errorAtCurrent){
+   errorAtCurrent=false;
+   render();
+  }
   e.preventDefault();
  }
 });
