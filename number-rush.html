@@ -2,87 +2,274 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090711">
-<title>Number Rush Guide - How to Play & FAQs | PlayNova</title>
-<meta name="description" content="Learn how to play Number Rush by PlayNova. Read the rules, controls, tips and FAQs for this fast number merging puzzle game.">
+<title>Number Rush - Free Online Number Merge Puzzle | PlayNova</title>
+<meta name="description" content="Play Number Rush by PlayNova: a fast 60-second number merging puzzle. Select adjacent matching tiles, complete Rush Targets, use power-ups and beat your best score.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://playnovagames.online/number-rush-guide.html">
-<meta property="og:title" content="Number Rush Game Guide | PlayNova">
-<meta property="og:description" content="Discover Number Rush rules, controls, strategies and answers to common questions.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://playnovagames.online/number-rush-guide.html">
+<link rel="canonical" href="https://playnovagames.online/number-rush.html">
+<meta property="og:title" content="Number Rush | PlayNova">
+<meta property="og:description" content="Select, merge and rush to your target in this free number puzzle game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/number-rush.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Number Rush",
- "url":"https://playnovagames.online/number-rush.html",
- "description":"A PlayNova number merging arcade puzzle. Select adjacent matching tiles, merge them into double-value tiles, complete Rush Targets and earn points in a timed round.",
- "genre":["Puzzle","Casual Game","Brain Game"],
- "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "author":{"@type":"Organization","name":"PlayNova"},
- "publisher":{"@type":"Organization","name":"PlayNova"},
- "playMode":"SinglePlayer",
- "inLanguage":"en"
-}
-</script>
 <style>
 :root{--bg:#090711;--panel:#12101f;--purple:#a855f7;--light:#d8b4fe;--cyan:#67e8f9;--text:#f5f3ff;--muted:#a5a0bd;--border:rgba(216,180,254,.14)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#21113d 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}.container{width:min(950px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#090711eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--light)}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:12px}.navlinks a:hover{color:#fff}
-.hero{text-align:center;padding:42px 0 25px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--light);font-weight:800}h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1.5px;line-height:1.15;margin:12px 0;font-weight:900}h1 span{background:linear-gradient(90deg,var(--light),var(--cyan));color:transparent;background-clip:text}.hero p{max-width:690px;margin:0 auto;color:var(--muted);font-size:14px}
-.action{display:flex;justify-content:center;margin:22px 0 36px}.play-btn{display:inline-flex;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#9333ea,#7c3aed);font-weight:800;font-size:12px}
-.section{max-width:820px;margin:0 auto 25px}.section h2{font-size:24px;line-height:1.3;margin:0 0 14px;font-weight:900}.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:13px}.card h3{color:var(--light);font-size:16px;margin:0 0 9px}.card p,.card li{font-size:13px;color:var(--muted)}.card ul,.card ol{padding-left:21px}.card li{margin:6px 0}.controls-table{width:100%;border-collapse:collapse;font-size:12px}.controls-table th,.controls-table td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border)}.controls-table th{color:var(--light)}.controls-table td{color:var(--muted)}
-.faq{padding:14px 0;border-bottom:1px solid var(--border)}.faq:last-child{border-bottom:0}.faq h3{color:#fff;font-size:14px;margin:0 0 6px}.faq p{margin:0}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.game{display:block;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px;transition:.2s}.game:hover{border-color:var(--purple);transform:translateY(-2px)}.game strong{display:block;font-size:12px}.game span{font-size:10px;color:var(--muted)}
-footer{border-top:1px solid var(--border);padding:25px 0;text-align:center;color:var(--muted);font-size:10px;margin-top:35px}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.footer-links a:hover{color:#fff}
-@media(max-width:600px){.nav{min-height:58px}.logo{font-size:20px}.navlinks{gap:10px;font-size:10px}.hero{padding:30px 0 20px}.card{padding:17px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.section h2{font-size:21px}.controls-table th,.controls-table td{padding:10px 7px}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#21113d 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.container{width:min(960px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,7,17,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--light)}
+.navlinks{display:flex;gap:18px;color:var(--muted);font-size:12px}.navlinks a:hover{color:#fff}
+.hero{text-align:center;padding:30px 0 22px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--light);font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1.8px;margin:10px 0;font-weight:900}h1 span{background:linear-gradient(90deg,var(--light),var(--cyan));color:transparent;background-clip:text}
+.game-shell{width:min(570px,100%);margin:0 auto 36px;padding:18px;background:linear-gradient(145deg,#171329,#0e0c19);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 70px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.stat{background:#0b0915;border:1px solid var(--border);border-radius:12px;padding:11px 6px;text-align:center}.stat-label{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}.stat-value{font-size:22px;font-weight:900}
+.target{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;margin-bottom:12px;border-radius:13px;background:linear-gradient(90deg,#a855f726,#67e8f914);border:1px solid #a855f744}.target small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}.target-number{font-size:27px;font-weight:900;color:var(--cyan)}.target-hint{text-align:right;color:var(--light);font-size:10px;line-height:1.5}
+.board-wrap{position:relative}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px;background:#080711;border:1px solid #a855f733;border-radius:15px;touch-action:manipulation}
+.tile{aspect-ratio:1;min-width:0;border:1px solid #d8b4fe12;border-radius:9px;background:#171426;color:#e9d5ff;font-size:clamp(14px,3.8vw,23px);font-weight:900;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,border .12s}
+.tile:active{transform:scale(.94)}.tile.empty{background:#100e1c;color:transparent}.tile.selected{border:2px solid var(--cyan);background:#67e8f925;box-shadow:0 0 16px #67e8f933}
+.tile.v2{background:#201633}.tile.v4{background:#2a1d49}.tile.v8{background:#39205c;color:#f3e8ff}.tile.v16{background:#512b83;color:white}.tile.v32{background:#7138a8;color:white}.tile.v64{background:#7c3aed;color:white}.tile.v128{background:#9333ea;color:white}.tile.v256,.tile.v512,.tile.v1024{background:linear-gradient(135deg,#9333ea,#0891b2);color:white;font-size:clamp(12px,3vw,19px)}.tile.v2048{background:linear-gradient(135deg,#f0abfc,#67e8f9);color:#090711;font-size:clamp(11px,2.7vw,17px)}
+.message{min-height:30px;text-align:center;color:var(--light);font-size:11px;padding:10px 0 2px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.btn{border:1px solid var(--border);background:#201a32;color:white;padding:11px 5px;border-radius:10px;font-size:10px;font-weight:800}.btn:hover{border-color:var(--purple);background:#2b2043}.btn.primary{background:linear-gradient(135deg,#9333ea,#7c3aed);border:0}.btn.active{border-color:var(--cyan);color:var(--cyan)}
+.powerups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.powerup{border:1px solid #67e8f926;background:#67e8f90c;color:#a5f3fc;padding:10px 3px;border-radius:9px;font-size:10px;font-weight:800}.powerup:disabled{opacity:.35;cursor:not-allowed}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#080711e8;backdrop-filter:blur(7px);border-radius:15px;z-index:5;padding:18px}.overlay.show{display:flex}.overlay-card{text-align:center;max-width:290px}.overlay-card h2{font-size:27px;margin:0 0 9px}.overlay-card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 17px}
+.game-footer-actions{display:flex;justify-content:center;margin-top:13px}.guide-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;border:1px solid #a855f766;background:#a855f718;color:var(--light);font-weight:800;font-size:12px}.guide-btn:hover{background:#a855f72c}
+footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:10px}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.footer-links a:hover{color:#fff}
+@media(max-width:560px){.nav{min-height:58px}.logo{font-size:20px}.navlinks{gap:10px;font-size:10px}.hero{padding:25px 0 18px}.game-shell{padding:11px;border-radius:17px}.board{gap:5px;padding:6px}.tile{border-radius:7px}.stat-value{font-size:19px}.btn{font-size:9px;padding:10px 3px}.powerup{font-size:9px}.target{padding:10px 12px}}
+@media(max-width:350px){.navlinks{gap:7px}.tile{font-size:13px}}
+
+/* SINGLE-FILE GUIDE VIEW */
+.guide-screen{padding-bottom:25px}
+.guide-screen[hidden]{display:none!important}
+.guide-action{display:flex;justify-content:center;margin:0 0 25px}
+.guide-section{max-width:850px;margin:0 auto 25px}
+.guide-section h2{font-size:24px;line-height:1.3;margin:0 0 14px;font-weight:900}
+.guide-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:13px}
+.guide-card h3{color:var(--purple-light);font-size:15px;margin:0 0 8px}
+.guide-card p,.guide-card li{font-size:13px;color:var(--muted);line-height:1.8}
+.guide-card ul,.guide-card ol{padding-left:21px}
+.guide-card li{margin:5px 0}
+.guide-faq{padding:13px 0;border-bottom:1px solid var(--border)}
+.guide-faq:last-child{border-bottom:0}
+.guide-faq h3{color:#fff;font-size:13px;margin:0 0 6px}
+.guide-faq p{margin:0}
+@media(max-width:600px){.guide-card{padding:17px}.guide-section h2{font-size:21px}}
+
 </style>
 </head>
 <body>
-<header><div class="container nav"><a href="index.html" class="logo">PLAY<span>NOVA</span></a><nav class="navlinks"><a href="index.html">Home</a><a href="index.html#games">Games</a><a href="number-rush.html">Play Game</a></nav></div></header>
+<header><div class="container nav">
+<a href="index.html" class="logo">PLAY<span>NOVA</span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#games">Games</a><a href="#guide" id="navGuide">How to Play</a></nav>
+</div></header>
 <main class="container">
-<section class="hero"><div class="eyebrow">PlayNova Game Guide</div><h1>NUMBER <span>RUSH</span></h1><p>Number Rush is a fast-paced number merging arcade puzzle. Select two matching tiles that touch horizontally or vertically, merge them into a larger number, and complete changing Rush Targets before your 60-second round ends.</p></section>
-<div class="action"><a class="play-btn" href="number-rush.html">← Back to Number Rush</a></div>
-<section class="section"><h2>About Number Rush</h2><div class="card"><h3>A quick puzzle with tactical choices</h3><p>Number Rush uses a 5 × 5 board. Unlike swipe-to-slide number puzzles, you choose a tile and then choose a matching tile directly beside it. The pair combines into one tile with twice the value, while a new tile appears in an available space.</p><p>Each round lasts 60 seconds. A Rush Target changes after you complete it, rewarding you with bonus points. Use your three one-time power-ups to manage the board and extend your round.</p></div></section>
-<section class="section"><h2>How to Play</h2><div class="card"><ol><li>Open the game and press <strong>Start Game</strong>.</li><li>Select any number tile on the board.</li><li>Select a second tile with the same value that is directly above, below, left or right of the first tile.</li><li>The two tiles merge into one tile with double their value.</li><li>Earn points for each merge. Create the current Rush Target to receive a target bonus.</li><li>Keep merging until the timer reaches zero. Your final score is compared with your saved best score.</li></ol><p><strong>Important:</strong> Diagonal tiles are not adjacent for this game. Matching tiles cannot merge if another tile separates them.</p></div></section>
-<section class="section"><h2>Controls</h2><div class="card"><table class="controls-table"><thead><tr><th>Device</th><th>Action</th></tr></thead><tbody><tr><td>Desktop / Laptop</td><td>Click the first tile, then click a matching adjacent tile.</td></tr><tr><td>Mobile / Tablet</td><td>Tap the first tile, then tap a matching adjacent tile.</td></tr><tr><td>Pause</td><td>Press Pause to stop the timer; press Resume to continue.</td></tr><tr><td>Fullscreen</td><td>Use the Fullscreen button where your browser supports it.</td></tr></tbody></table></div></section>
-<section class="section"><h2>Rules &amp; Scoring</h2><div class="card"><ul><li>Board size: 5 columns × 5 rows.</li><li>Each round starts with 60 seconds and 7 number tiles.</li><li>Two equal adjacent tiles merge into one tile worth twice the original value.</li><li>Each merge adds the new tile value to your score.</li><li>Completing the Rush Target awards an additional target bonus.</li><li>The target sequence cycles through 8, 16, 32, 64 and 128.</li><li>Shuffle, Remove and +10 Seconds can each be used once per round.</li><li>Your best score is stored locally in the browser on that device.</li></ul></div></section>
-<section class="section"><h2>Power-Ups</h2><div class="card"><h3>Shuffle ×1</h3><p>Mix the existing tiles across the board to create new potential matches.</p><h3>Remove ×1</h3><p>Remove the lowest-value tile to open up a space.</p><h3>+10 Seconds ×1</h3><p>Add ten seconds to the current round. Save it for a moment when you can make several useful merges.</p></div></section>
-<section class="section"><h2>Tips &amp; Strategies</h2><div class="card"><ul><li><strong>Look before selecting:</strong> scan the board for a pair that helps you reach the current target.</li><li><strong>Keep spaces open:</strong> empty cells give newly spawned tiles somewhere to appear.</li><li><strong>Plan target merges:</strong> when the target is 32, consider how smaller pairs can build toward 32.</li><li><strong>Use Shuffle when stuck:</strong> don't spend it while several good pairs are already available.</li><li><strong>Use Remove strategically:</strong> remove a low tile that blocks useful merges or crowds the board.</li><li><strong>Save extra time:</strong> activate +10 seconds when you are ready to continue a strong chain.</li><li><strong>Pause to think:</strong> the timer pauses with the game, so use Pause when you need a break.</li></ul></div></section>
-<section class="section" id="faqs"><h2>Number Rush FAQs</h2><div class="card">
-<div class="faq"><h3>1. Is Number Rush the same as 2048?</h3><p>No. Number Rush uses a select-and-merge mechanic: choose two equal adjacent tiles. It also includes a 60-second round, changing targets, target bonuses and one-use power-ups. It does not use the standard 2048 swipe-to-slide movement.</p></div>
-<div class="faq"><h3>2. Is Number Rush free?</h3><p>Yes. It is free to play in a supported web browser.</p></div>
-<div class="faq"><h3>3. Can I play on a phone?</h3><p>Yes. The board supports touch taps and the layout adjusts to smaller screens.</p></div>
-<div class="faq"><h3>4. Which tiles can merge?</h3><p>Two tiles with the same number can merge if they are directly next to each other horizontally or vertically.</p></div>
-<div class="faq"><h3>5. How do I earn bonus points?</h3><p>Merge tiles to create the current Rush Target. Completing that value awards a target bonus.</p></div>
-<div class="faq"><h3>6. Does the game save my best score?</h3><p>Yes. The best score is saved in your browser's local storage. It may not transfer to another browser or device, and clearing browser data can remove it.</p></div>
-<div class="faq"><h3>7. Can I turn off audio?</h3><p>Yes. Sound effects and background music have separate controls on the game page.</p></div>
-<div class="faq"><h3>8. How long is a round?</h3><p>A standard round lasts 60 seconds. The +10 Seconds power-up can be used once to extend it.</p></div>
-</div></section>
-<section class="section"><h2>More Games by PlayNova</h2><div class="games">
-<a class="game" href="nova-2048.html"><strong>Nova 2048</strong><span>Number Puzzle</span></a>
-<a class="game" href="match-3.html"><strong>Match 3</strong><span>Match Puzzle</span></a>
-<a class="game" href="nova-blocks.html"><strong>Nova Blocks</strong><span>Block Puzzle</span></a>
-<a class="game" href="solitaire.html"><strong>Solitaire</strong><span>Card Game</span></a>
-<a class="game" href="typing-challenge.html"><strong>Typing Challenge</strong><span>Skill Game</span></a>
-<a class="game" href="city-tycoon.html"><strong>City Tycoon</strong><span>Strategy Game</span></a>
-<a class="game" href="neon-dash.html"><strong>Neon Dash</strong><span>Arcade Game</span></a>
-<a class="game" href="snake-dash.html"><strong>Snake Dash</strong><span>Classic Arcade</span></a>
-<a class="game" href="neon-road-rush.html"><strong>Neon Road Rush</strong><span>Racing Game</span></a>
-<a class="game" href="fruit-merge-mania.html"><strong>Fruit Merge Mania</strong><span>Merge Puzzle</span></a>
-<a class="game" href="neon-space-invaders.html"><strong>Neon Space Invaders</strong><span>Space Arcade</span></a>
-<a class="game" href="index.html#games"><strong>Explore All Games</strong><span>PlayNova Arcade</span></a>
-</div></section>
-<div class="action"><a class="play-btn" href="number-rush.html">Play Number Rush Now →</a></div>
+<section class="hero"><div class="eyebrow">PlayNova Original Puzzle</div><h1>NUMBER <span>RUSH</span></h1></section>
+<section class="game-shell" id="game" aria-label="Number Rush gameplay">
+<div class="stats">
+<div class="stat"><div class="stat-label">Score</div><div class="stat-value" id="score">0</div></div>
+<div class="stat"><div class="stat-label">Time</div><div class="stat-value" id="time">60</div></div>
+<div class="stat"><div class="stat-label">Best</div><div class="stat-value" id="best">0</div></div>
+</div>
+<div class="target"><div><small>RUSH TARGET</small><div class="target-number" id="target">8</div></div><div class="target-hint">Merge tiles<br>to hit the target!</div></div>
+<div class="board-wrap"><div class="board" id="board" role="group" aria-label="5 by 5 number board"></div>
+<div class="overlay show" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">Ready to Rush?</h2><p id="overlayText">Select two adjacent matching tiles, merge them and complete targets before time runs out.</p><button class="btn primary" id="overlayButton">Start Game</button></div></div>
+</div>
+<div class="message" id="message" aria-live="polite">Press Start to begin.</div>
+<div class="controls"><button class="btn primary" id="startBtn">▶ Start</button><button class="btn" id="pauseBtn">Ⅱ Pause</button><button class="btn" id="restartBtn">↻ Restart</button></div>
+<div class="controls"><button class="btn active" id="soundBtn">Sound ON</button><button class="btn" id="musicBtn">Music OFF</button><button class="btn" id="fullscreenBtn">Fullscreen</button></div>
+<div class="powerups"><button class="powerup" id="shuffleBtn">Shuffle ×1</button><button class="powerup" id="removeBtn">Remove ×1</button><button class="powerup" id="timeBtn">+10 Seconds ×1</button></div>
+<div class="game-footer-actions"><button class="guide-btn" id="openGuide" type="button">How to Play &amp; Game Details ↗</button></div>
+</section>
 </main>
+
+<section id="guideScreen" class="container guide-screen" hidden>
+  <section class="hero">
+    <div class="eyebrow">PlayNova Game Guide</div>
+    <h1>NUMBER <span>RUSH</span></h1>
+    <p>Learn the rules, controls and strategies for Number Rush.</p>
+  </section>
+  <div class="guide-action"><button class="btn primary" id="backToGame">← Back to Game</button></div>
+
+  <section class="guide-section">
+    <h2>About Number Rush</h2>
+    <div class="guide-card">
+      <h3>A fast-paced number merging puzzle</h3>
+      <p>Number Rush is a PlayNova arcade puzzle played on a 5 × 5 board. Select a number tile, then select an equal tile directly beside it horizontally or vertically. The pair merges into one tile with twice the value, and a new tile appears in an available space.</p>
+      <p>Each round lasts 60 seconds. Complete the changing Rush Target to earn bonus points. Use your one-time power-ups strategically and try to beat your best score.</p>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>How to Play</h2>
+    <div class="guide-card">
+      <ol>
+        <li>Press Start Game to begin the 60-second round.</li>
+        <li>Select any number tile.</li>
+        <li>Select a second tile with the same value directly above, below, left or right.</li>
+        <li>The pair merges into one tile with double the value.</li>
+        <li>Earn points for merges and extra points for completing the Rush Target.</li>
+        <li>Continue merging before the timer reaches zero.</li>
+      </ol>
+      <p><strong>Remember:</strong> Diagonal tiles do not count as adjacent. Number Rush uses select-and-merge gameplay, not 2048-style swipe-to-slide movement.</p>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Controls</h2>
+    <div class="guide-card">
+      <p><strong>Desktop:</strong> Click the first tile, then click an equal adjacent tile.</p>
+      <p><strong>Mobile:</strong> Tap the first tile, then tap an equal adjacent tile.</p>
+      <p><strong>Pause:</strong> Use Pause to stop the timer; press Resume to continue.</p>
+      <p><strong>Fullscreen:</strong> Use the Fullscreen button where supported by your browser.</p>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Rules &amp; Scoring</h2>
+    <div class="guide-card">
+      <ul>
+        <li>Board size: 5 × 5.</li>
+        <li>Round starts with 60 seconds and 7 number tiles.</li>
+        <li>Two equal adjacent tiles merge into a tile worth twice the value.</li>
+        <li>Each merge adds the new tile value to your score.</li>
+        <li>Completing the Rush Target gives a bonus.</li>
+        <li>Targets cycle through 8, 16, 32, 64 and 128.</li>
+        <li>Shuffle, Remove and +10 Seconds can each be used once per round.</li>
+        <li>Your best score is saved locally in this browser.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Power-Ups</h2>
+    <div class="guide-card">
+      <h3>Shuffle ×1</h3><p>Mix the existing tiles across the board to create new possible matches.</p>
+      <h3>Remove ×1</h3><p>Remove the lowest-value tile and open a space.</p>
+      <h3>+10 Seconds ×1</h3><p>Add ten seconds to your round. Save it for a useful scoring moment.</p>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Tips &amp; Strategies</h2>
+    <div class="guide-card">
+      <ul>
+        <li>Scan the board for pairs that help you build toward the target.</li>
+        <li>Keep empty spaces available for newly spawned tiles.</li>
+        <li>Plan smaller merges when working toward a larger target.</li>
+        <li>Use Shuffle only when the board is difficult to work with.</li>
+        <li>Use Remove when a low tile is crowding the board.</li>
+        <li>Save the time power-up for a moment when you can continue making merges.</li>
+        <li>Pause whenever you need more time to think.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Number Rush FAQs</h2>
+    <div class="guide-card">
+      <div class="guide-faq"><h3>1. Is Number Rush the same as 2048?</h3><p>No. Number Rush uses a select-and-merge mechanic, a 60-second timer, changing targets, bonus scoring and one-use power-ups. It does not use standard 2048 swipe-to-slide movement.</p></div>
+      <div class="guide-faq"><h3>2. Is Number Rush free?</h3><p>Yes. It is free to play in a supported web browser.</p></div>
+      <div class="guide-faq"><h3>3. Can I play on mobile?</h3><p>Yes. The board supports touch taps and the layout adjusts for smaller screens.</p></div>
+      <div class="guide-faq"><h3>4. Which tiles can merge?</h3><p>Two equal tiles can merge when directly next to each other horizontally or vertically.</p></div>
+      <div class="guide-faq"><h3>5. How do I earn bonus points?</h3><p>Create the current Rush Target by merging tiles. Completing it awards bonus points.</p></div>
+      <div class="guide-faq"><h3>6. Does the game save my best score?</h3><p>Yes. It is stored in browser local storage on this device. Clearing browser data may erase it.</p></div>
+      <div class="guide-faq"><h3>7. Can I turn off audio?</h3><p>Yes. Sound effects and music have separate controls on the game screen.</p></div>
+      <div class="guide-faq"><h3>8. How long is a round?</h3><p>A standard round is 60 seconds. The +10 Seconds power-up can be used once.</p></div>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>More Games by PlayNova</h2>
+    <div class="games-grid">
+      <a class="game-link" href="nova-2048.html"><strong>Nova 2048</strong><span>Number Puzzle</span></a>
+      <a class="game-link" href="match-3.html"><strong>Match 3</strong><span>Match Puzzle</span></a>
+      <a class="game-link" href="nova-blocks.html"><strong>Nova Blocks</strong><span>Block Puzzle</span></a>
+      <a class="game-link" href="solitaire.html"><strong>Solitaire</strong><span>Card Game</span></a>
+      <a class="game-link" href="typing-challenge.html"><strong>Typing Challenge</strong><span>Skill Game</span></a>
+      <a class="game-link" href="city-tycoon.html"><strong>City Tycoon</strong><span>Strategy Game</span></a>
+      <a class="game-link" href="neon-dash.html"><strong>Neon Dash</strong><span>Arcade Game</span></a>
+      <a class="game-link" href="snake-dash.html"><strong>Snake Dash</strong><span>Classic Arcade</span></a>
+      <a class="game-link" href="neon-road-rush.html"><strong>Neon Road Rush</strong><span>Racing Game</span></a>
+      <a class="game-link" href="fruit-merge-mania.html"><strong>Fruit Merge Mania</strong><span>Merge Puzzle</span></a>
+      <a class="game-link" href="neon-space-invaders.html"><strong>Neon Space Invaders</strong><span>Space Arcade</span></a>
+      <a class="game-link" href="index.html#games"><strong>Explore All Games</strong><span>PlayNova Arcade</span></a>
+    </div>
+  </section>
+  <div class="guide-action"><button class="btn primary" id="backToGameBottom">← Back to Game</button></div>
+</section>
+
 <footer><div class="container"><a href="index.html" class="logo">PLAY<span>NOVA</span></a><p>PlayNova – A New World of Play</p><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div><p>© <span id="year"></span> PlayNova. All rights reserved.</p></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+"use strict";
+const SIZE=5, TOTAL=25, ROUND_SECONDS=60;
+const $=id=>document.getElementById(id);
+const boardEl=$("board"), overlay=$("overlay"), msg=$("message");
+let board=[],selected=null,score=0,timeLeft=ROUND_SECONDS,target=8;
+let running=false,started=false,paused=false,ended=false,timer=null;
+let shuffleUsed=false,removeUsed=false,timeUsed=false,soundOn=true,musicOn=false;
+let audioCtx=null,musicNodes=[];
+let best=0;try{best=Number(localStorage.getItem("numberRushBest")||0)}catch(e){}
+$("best").textContent=best;$("year").textContent=new Date().getFullYear();
+function audio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq=420,duration=.1,type="sine",volume=.055){if(!soundOn)return;const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration)}
+function startMusic(){if(musicOn)return;const c=audio();if(!c)return;musicOn=true;musicNodes=[];[110,164.81,220].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.value=i===0?.018:.008;o.connect(g);g.connect(c.destination);o.start();musicNodes.push(o)});$("musicBtn").textContent="Music ON";$("musicBtn").classList.add("active")}
+function stopMusic(){musicOn=false;musicNodes.forEach(o=>{try{o.stop()}catch(e){}});musicNodes=[];$("musicBtn").textContent="Music OFF";$("musicBtn").classList.remove("active")}
+function randValue(){return Math.random()<.8?2:4}
+function emptyIndex(){const a=[];board.forEach((v,i)=>{if(!v)a.push(i)});return a.length?a[Math.floor(Math.random()*a.length)]:-1}
+function spawn(){const i=emptyIndex();if(i<0)return false;board[i]=randValue();return true}
+function newBoard(){board=Array(TOTAL).fill(0);for(let i=0;i<7;i++)spawn()}
+function neighbors(i){const r=Math.floor(i/SIZE),c=i%SIZE,a=[];if(r)a.push(i-SIZE);if(r<SIZE-1)a.push(i+SIZE);if(c)a.push(i-1);if(c<SIZE-1)a.push(i+1);return a}
+function adjacent(a,b){return neighbors(a).includes(b)}
+function render(){boardEl.innerHTML="";board.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="tile"+(!v?" empty":"");if(v){b.textContent=v;b.setAttribute("aria-label","Tile "+v);if(v<=2048)b.classList.add("v"+v)}else b.setAttribute("aria-label","Empty tile");if(selected===i)b.classList.add("selected");b.addEventListener("click",()=>tileClick(i));boardEl.appendChild(b)});$("score").textContent=score;$("time").textContent=timeLeft;$("target").textContent=target;$("best").textContent=best;$("shuffleBtn").disabled=shuffleUsed||!running;$("removeBtn").disabled=removeUsed||!running;$("timeBtn").disabled=timeUsed||!running}
+function showOverlay(title,text,button){$("overlayTitle").textContent=title;$("overlayText").textContent=text;$("overlayButton").textContent=button;overlay.classList.add("show")}
+function reset(){clearInterval(timer);score=0;timeLeft=ROUND_SECONDS;target=8;selected=null;running=false;started=false;paused=false;ended=false;shuffleUsed=removeUsed=timeUsed=false;newBoard();$("pauseBtn").textContent="Ⅱ Pause";msg.textContent="Press Start to begin your Number Rush.";showOverlay("Ready to Rush?","Select two adjacent matching tiles, merge them and complete targets before time runs out.","Start Game");render()}
+function start(){if(ended)reset();if(paused){resume();return}if(started)return;started=running=true;overlay.classList.remove("show");msg.textContent="Rush begins! Find matching adjacent tiles.";runTimer();render()}
+function runTimer(){clearInterval(timer);timer=setInterval(()=>{if(!running||paused)return;timeLeft--;if(timeLeft<=0){timeLeft=0;finish()}render()},1000)}
+function pause(){if(!running||ended)return;paused=true;running=false;clearInterval(timer);showOverlay("Game Paused","Your score and board are saved for this round. Resume when ready.","Resume Game");$("pauseBtn").textContent="▶ Resume";msg.textContent="Game paused.";render()}
+function resume(){if(!paused||ended)return;paused=false;running=true;overlay.classList.remove("show");$("pauseBtn").textContent="Ⅱ Pause";runTimer();render()}
+function finish(){clearInterval(timer);running=false;paused=false;ended=true;selected=null;if(score>best){best=score;try{localStorage.setItem("numberRushBest",String(best))}catch(e){}}showOverlay("Rush Complete!","You scored "+score+" points. Play again to beat your best score.","Play Again");msg.textContent="Time's up! Final score: "+score;tone(180,.28,"sawtooth",.045);render()}
+function tileClick(i){if(!running||paused||ended){if(!started&&!ended)msg.textContent="Press Start Game first.";return}if(!board[i]){selected=null;render();return}if(selected===null){selected=i;msg.textContent="Now select a matching tile beside it.";tone(420,.06);render();return}if(selected===i){selected=null;render();return}const a=selected,b=i,v1=board[a],v2=board[b];if(v1===v2&&adjacent(a,b)){merge(a,b);return}selected=i;msg.textContent=v1===v2?"Matching tiles must be next to each other.":"Choose a matching tile beside this number.";render()}
+function merge(a,b){const old=board[a],value=old*2;board[a]=value;board[b]=0;selected=null;score+=value;if(value===target){score+=target*5;msg.textContent="TARGET COMPLETE! +"+target*5+" bonus points!";tone(740,.22,"triangle",.08);nextTarget()}else{msg.textContent=old+" + "+old+" = "+value;tone(280+Math.min(value*5,900),.13,"triangle",.07)}spawn();if(score>best){best=score;try{localStorage.setItem("numberRushBest",String(best))}catch(e){}}render();if(!hasMoves())finish()}
+function nextTarget(){const list=[8,16,32,64,128],i=list.indexOf(target);target=list[(i+1)%list.length]}
+function hasMoves(){for(let i=0;i<TOTAL;i++){if(board[i]===0)continue;for(const n of neighbors(i))if(board[i]===board[n])return true}return false}
+function shuffle(){if(!running||shuffleUsed)return;const values=board.filter(Boolean);for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]]}board=Array(TOTAL).fill(0);values.forEach((v,i)=>board[i]=v);selected=null;shuffleUsed=true;msg.textContent="Board shuffled! Find a new pair.";tone(520,.12,"triangle");render()}
+function remove(){if(!running||removeUsed)return;let candidates=board.map((v,i)=>({v,i})).filter(x=>x.v>0).sort((a,b)=>a.v-b.v);if(!candidates.length)return;board[candidates[0].i]=0;removeUsed=true;selected=null;msg.textContent="Lowest tile removed. Use the space wisely.";tone(350,.12);render()}
+function addTime(){if(!running||timeUsed)return;timeLeft+=10;timeUsed=true;msg.textContent="10 seconds added! Keep rushing.";tone(660,.18,"triangle");render()}
+$("startBtn").addEventListener("click",start);$("overlayButton").addEventListener("click",()=>paused?resume():start());$("pauseBtn").addEventListener("click",()=>paused?resume():pause());$("restartBtn").addEventListener("click",reset);
+$("shuffleBtn").addEventListener("click",shuffle);$("removeBtn").addEventListener("click",remove);$("timeBtn").addEventListener("click",addTime);
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"Sound ON":"Sound OFF";$("soundBtn").classList.toggle("active",soundOn);if(soundOn)tone(500,.08)});
+$("musicBtn").addEventListener("click",()=>musicOn?stopMusic():startMusic());
+$("fullscreenBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement){await $("game").requestFullscreen();$("fullscreenBtn").textContent="Exit Fullscreen"}else{await document.exitFullscreen();$("fullscreenBtn").textContent="Fullscreen"}}catch(e){msg.textContent="Fullscreen is not supported in this browser."}});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("fullscreenBtn").textContent="Fullscreen"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&running)pause()});
+reset();
+
+/* GUIDE VIEW: one HTML file, two clean screens */
+const gameMain = document.querySelector("main.container");
+const guideScreen = document.getElementById("guideScreen");
+function showGuide(){
+  gameMain.hidden = true;
+  guideScreen.hidden = false;
+  window.scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"",location.pathname+"#guide");
+}
+function showGame(){
+  guideScreen.hidden = true;
+  gameMain.hidden = false;
+  window.scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"",location.pathname);
+}
+document.getElementById("openGuide").addEventListener("click",showGuide);
+document.getElementById("navGuide").addEventListener("click",e=>{e.preventDefault();showGuide()});
+document.getElementById("backToGame").addEventListener("click",showGame);
+document.getElementById("backToGameBottom").addEventListener("click",showGame);
+if(location.hash==="#guide")showGuide();
+
+</script>
 </body>
 </html>
