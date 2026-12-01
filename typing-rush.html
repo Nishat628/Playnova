@@ -5,9 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080914">
+
 <title>Typing Rush - Free Online Typing Game | PlayNova</title>
 <meta name="description" content="Play Typing Rush by PlayNova. Improve your typing speed, WPM and accuracy with timed typing challenges and endless practice.">
 <link rel="canonical" href="https://playnovagames.online/typing-rush.html">
+
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -22,74 +24,356 @@
  "author":{"@type":"Organization","name":"PlayNova"}
 }
 </script>
+
 <style>
-:root{--bg:#080914;--panel:#111326;--cyan:#45e8ff;--purple:#b66bff;--green:#65f5bd;--pink:#ff62c5;--red:#ff657d;--text:#f6f4ff;--muted:#9da4c4;--line:#303451}
+:root{
+ --bg:#080914;
+ --panel:#111326;
+ --cyan:#45e8ff;
+ --purple:#b66bff;
+ --green:#65f5bd;
+ --pink:#ff62c5;
+ --red:#ff657d;
+ --text:#f6f4ff;
+ --muted:#9da4c4;
+ --line:#303451;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:15px 10px 30px;background:radial-gradient(ellipse at top,#27204e,#0c0d1d 48%,#070811);color:var(--text);font-family:Arial,system-ui,sans-serif}
-button,select{font:inherit}button{cursor:pointer}
+body{
+ margin:0;
+ padding:15px 10px 30px;
+ background:radial-gradient(ellipse at top,#27204e,#0c0d1d 48%,#070811);
+ color:var(--text);
+ font-family:Arial,system-ui,sans-serif;
+}
+button,select{font:inherit}
+button{cursor:pointer}
 .wrap{max-width:950px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.brand{font-size:19px;font-weight:900;letter-spacing:3px}.brand span{color:var(--purple)}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+.brand{font-size:19px;font-weight:900;letter-spacing:3px}
+.brand span{color:var(--purple)}
 .top small{color:var(--muted);letter-spacing:1px}
-.game{background:linear-gradient(145deg,#17172d,#0d1020);border:1px solid #393454;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0009}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-h1{font-size:30px;margin:0}.heading h1 span{color:var(--cyan)}
+.game{
+ background:linear-gradient(145deg,#17172d,#0d1020);
+ border:1px solid #393454;
+ border-radius:22px;
+ padding:20px;
+ box-shadow:0 20px 60px #0009;
+}
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:18px;
+}
+h1{font-size:30px;margin:0}
+.heading h1 span{color:var(--cyan)}
 .heading p{color:var(--muted);font-size:13px}
-.badge{background:#a855f71a;border:1px solid #654b8d;color:#e4c9ff;padding:8px 12px;border-radius:30px;font-size:10px;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:15px}
-.stat{background:#191c35;border:1px solid var(--line);border-radius:13px;padding:12px}
-.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:6px}
-.stat strong{font-size:25px}.stat em{font-style:normal;color:var(--cyan);font-size:11px}
-.controls{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
-.control{background:#0d1020;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;align-items:center;gap:7px}
+.badge{
+ background:#a855f71a;
+ border:1px solid #654b8d;
+ color:#e4c9ff;
+ padding:8px 12px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:bold;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ margin-bottom:15px;
+}
+.stat{
+ background:#191c35;
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:12px;
+}
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+.stat strong{font-size:25px}
+.stat em{
+ font-style:normal;
+ color:var(--cyan);
+ font-size:11px;
+}
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:14px;
+}
+.control{
+ background:#0d1020;
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:8px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
 .control label{font-size:11px;color:var(--muted)}
-select{background:#171a30;color:white;border:1px solid #393d5d;border-radius:7px;padding:7px;font-size:12px}
-.btn{background:#1a1c34;color:white;border:1px solid #484266;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:bold}
+select{
+ background:#171a30;
+ color:white;
+ border:1px solid #393d5d;
+ border-radius:7px;
+ padding:7px;
+ font-size:12px;
+}
+.btn{
+ background:#1a1c34;
+ color:white;
+ border:1px solid #484266;
+ border-radius:10px;
+ padding:10px 13px;
+ font-size:12px;
+ font-weight:bold;
+}
 .btn:hover{border-color:var(--cyan)}
-.primary{background:linear-gradient(110deg,#8b42df,#6338c8);border-color:#b878ff}
+.primary{
+ background:linear-gradient(110deg,#8b42df,#6338c8);
+ border-color:#b878ff;
+}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.arena{position:relative;background:radial-gradient(ellipse at top,#20234a,#101426 65%,#0b0e1c);border:1px solid #343958;border-radius:17px;padding:24px;min-height:235px;overflow:hidden}
-.statusline{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:10px}
-.status{color:var(--green);font-size:10px;font-weight:bold;letter-spacing:1.5px}
-.progress{width:160px;height:5px;background:#292d49;border-radius:20px;overflow:hidden}
-.progress div{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}
-.prompt{font-size:clamp(19px,3.5vw,26px);line-height:1.9;font-weight:bold;overflow-wrap:anywhere;min-height:110px}
-.prompt span{color:#858cae}.prompt span.done{color:var(--green)}
-.prompt span.current{color:white;background:#45e8ff30;border-bottom:2px solid var(--cyan)}
-.helper{font-size:11px;color:var(--muted);margin-top:12px}
-#typingInput{position:absolute;opacity:0;width:1px;height:1px}
-.actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px}
+.arena{
+ position:relative;
+ background:radial-gradient(ellipse at top,#20234a,#101426 65%,#0b0e1c);
+ border:1px solid #343958;
+ border-radius:17px;
+ padding:24px;
+ min-height:235px;
+ overflow:hidden;
+}
+.statusline{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+ gap:10px;
+}
+.status{
+ color:var(--green);
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+}
+.progress{
+ width:160px;
+ height:5px;
+ background:#292d49;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress div{
+ height:100%;
+ width:100%;
+ background:linear-gradient(90deg,var(--cyan),var(--purple));
+}
+.prompt{
+ font-size:clamp(19px,3.5vw,26px);
+ line-height:1.9;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+ min-height:110px;
+}
+.prompt span{color:#858cae}
+.prompt span.done{color:var(--green)}
+.prompt span.current{
+ color:white;
+ background:#45e8ff30;
+ border-bottom:2px solid var(--cyan);
+}
+.helper{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:12px;
+}
+#typingInput{
+ position:absolute;
+ opacity:0;
+ width:1px;
+ height:1px;
+}
+.actions{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:14px;
+}
 .action-group{display:flex;flex-wrap:wrap;gap:8px}
-.keyboard{margin-top:16px;padding:13px;background:#0c0f1e;border:1px solid #282d48;border-radius:14px}
-.keyboard-title{color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:10px}
+.keyboard{
+ margin-top:16px;
+ padding:13px;
+ background:#0c0f1e;
+ border:1px solid #282d48;
+ border-radius:14px;
+}
+.keyboard-title{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:10px;
+}
 .keyrows{display:flex;flex-direction:column;gap:5px}
 .keyrow{display:flex;justify-content:center;gap:4px}
-.key{flex:1;max-width:42px;height:28px;display:grid;place-items:center;background:#20243d;border:1px solid #343956;border-bottom-width:3px;border-radius:5px;color:#aab1d0;font-size:9px}
+.key{
+ flex:1;
+ max-width:42px;
+ height:28px;
+ display:grid;
+ place-items:center;
+ background:#20243d;
+ border:1px solid #343956;
+ border-bottom-width:3px;
+ border-radius:5px;
+ color:#aab1d0;
+ font-size:9px;
+}
 .key.space{max-width:240px;flex:5}
 .key.active{background:var(--cyan);color:#06131b}
 .key.bad{background:var(--red);color:white}
-.results{display:none;margin-top:15px;padding:20px;border:1px solid #654b8d;border-radius:16px;background:linear-gradient(140deg,#201a3c,#10152b)}
+.results{
+ display:none;
+ margin-top:15px;
+ padding:20px;
+ border:1px solid #654b8d;
+ border-radius:16px;
+ background:linear-gradient(140deg,#201a3c,#10152b);
+}
 .results h2{margin:0 0 8px}
-.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.result-box{background:#0d1022;border:1px solid #393354;border-radius:10px;padding:12px}
-.result-box small{display:block;color:var(--muted);font-size:10px}
-.result-box strong{font-size:22px;display:block;margin-top:6px}
-.guide{display:none;margin-top:15px;padding:22px;background:#101326;border:1px solid #343958;border-radius:17px}
-.guide h2{color:white}.guide h3{color:#dfc7ff;margin-top:20px}
-.guide p,.guide li{color:#b8bfd9;font-size:13px;line-height:1.8}
-footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+.result-box{
+ background:#0d1022;
+ border:1px solid #393354;
+ border-radius:10px;
+ padding:12px;
+}
+.result-box small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+}
+.result-box strong{
+ font-size:22px;
+ display:block;
+ margin-top:6px;
+}
+.guide{
+ display:none;
+ margin-top:15px;
+ padding:22px;
+ background:#101326;
+ border:1px solid #343958;
+ border-radius:17px;
+}
+.guide h2{color:white}
+.guide h3{color:#dfc7ff;margin-top:20px}
+.guide p,.guide li{
+ color:#b8bfd9;
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* PlayNova related games */
+.related-games{
+ margin-top:25px;
+ padding:18px;
+ background:linear-gradient(145deg,#19152e,#111629);
+ border:1px solid #51416f;
+ border-radius:15px;
+}
+.related-games h3{
+ margin:0 0 8px;
+ color:#e5ccff;
+}
+.related-games p{
+ margin:0 0 14px;
+ color:var(--muted);
+ font-size:12px;
+}
+.game-links{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+.game-link{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ background:#0c1021;
+ border:1px solid #343958;
+ border-radius:10px;
+ color:#e8e5ff;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
+ transition:.2s;
+}
+.game-link:hover{
+ border-color:var(--cyan);
+ background:#182039;
+ transform:translateY(-2px);
+}
+.game-link span{
+ color:var(--cyan);
+ font-size:16px;
+}
+.home-link{
+ display:inline-block;
+ margin-top:14px;
+ color:var(--cyan);
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
+}
+.home-link:hover{text-decoration:underline}
+
+footer{
+ text-align:center;
+ color:#777f9f;
+ font-size:11px;
+ margin-top:16px;
+}
+
 @media(max-width:600px){
- body{padding:9px 7px 25px}.game{padding:13px}
+ body{padding:9px 7px 25px}
+ .game{padding:13px}
  .stats{grid-template-columns:repeat(2,1fr)}
- .heading h1{font-size:24px}.heading p{font-size:11px}
+ .heading h1{font-size:24px}
+ .heading p{font-size:11px}
  .badge{font-size:8px;padding:7px}
- .arena{padding:17px}.prompt{font-size:19px}
+ .arena{padding:17px}
+ .prompt{font-size:19px}
  .result-grid{grid-template-columns:repeat(2,1fr)}
  .control{flex:1;justify-content:space-between}
- .key{height:24px;font-size:8px}.keyboard{padding:9px 5px}
+ .key{height:24px;font-size:8px}
+ .keyboard{padding:9px 5px}
+ .guide{padding:16px}
+ .game-links{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -99,6 +383,7 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
 </header>
 
 <main class="game" id="gameView">
+
 <div class="heading">
  <div>
   <h1>Typing <span>Rush</span></h1>
@@ -108,10 +393,22 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
 </div>
 
 <section class="stats">
- <div class="stat"><small>SPEED</small><strong id="wpm">0</strong> <em>WPM</em></div>
- <div class="stat"><small>ACCURACY</small><strong id="accuracy">100</strong> <em>%</em></div>
- <div class="stat"><small>TIME LEFT</small><strong id="time">60</strong> <em id="unit">SEC</em></div>
- <div class="stat"><small>COMBO</small><strong id="combo">0</strong> <em>×</em></div>
+ <div class="stat">
+  <small>SPEED</small>
+  <strong id="wpm">0</strong> <em>WPM</em>
+ </div>
+ <div class="stat">
+  <small>ACCURACY</small>
+  <strong id="accuracy">100</strong> <em>%</em>
+ </div>
+ <div class="stat">
+  <small>TIME LEFT</small>
+  <strong id="time">60</strong> <em id="unit">SEC</em>
+ </div>
+ <div class="stat">
+  <small>COMBO</small>
+  <strong id="combo">0</strong> <em>×</em>
+ </div>
 </section>
 
 <div class="controls">
@@ -124,6 +421,7 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
    <option value="endless">Endless</option>
   </select>
  </div>
+
  <div class="control">
   <label>Level</label>
   <select id="level">
@@ -132,19 +430,32 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
    <option value="expert">Expert</option>
   </select>
  </div>
+
  <button class="btn" id="sound">Sound: On</button>
 </div>
 
 <section class="arena" id="arena">
  <div class="statusline">
   <span class="status" id="status">READY TO RACE</span>
-  <div class="progress"><div id="bar"></div></div>
+  <div class="progress">
+   <div id="bar"></div>
+  </div>
  </div>
+
  <div class="prompt" id="prompt">
   Press <span style="color:var(--cyan)">Start Race</span> to begin your challenge.
  </div>
- <div class="helper" id="helper">Click this panel to focus typing after starting.</div>
- <input id="typingInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the displayed text">
+
+ <div class="helper" id="helper">
+  Click this panel to focus typing after starting.
+ </div>
+
+ <input
+  id="typingInput"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+  aria-label="Type the displayed text">
 </section>
 
 <div class="actions">
@@ -153,6 +464,7 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
   <button class="btn" id="pause" disabled>Pause</button>
   <button class="btn" id="restart">Restart</button>
  </div>
+
  <div class="action-group">
   <button class="btn" id="how">How to Play</button>
   <button class="btn" id="fullscreen">Fullscreen</button>
@@ -167,105 +479,256 @@ footer{text-align:center;color:#777f9f;font-size:11px;margin-top:16px}
 <section class="results" id="results">
  <h2 id="resultTitle">Race Complete!</h2>
  <p>Your typing report is ready.</p>
+
  <div class="result-grid">
-  <div class="result-box"><small>FINAL WPM</small><strong id="finalWpm">0</strong></div>
-  <div class="result-box"><small>ACCURACY</small><strong id="finalAccuracy">0%</strong></div>
-  <div class="result-box"><small>CORRECT CHARS</small><strong id="finalCorrect">0</strong></div>
-  <div class="result-box"><small>MISTAKES</small><strong id="finalMistakes">0</strong></div>
+  <div class="result-box">
+   <small>FINAL WPM</small>
+   <strong id="finalWpm">0</strong>
+  </div>
+  <div class="result-box">
+   <small>ACCURACY</small>
+   <strong id="finalAccuracy">0%</strong>
+  </div>
+  <div class="result-box">
+   <small>CORRECT CHARS</small>
+   <strong id="finalCorrect">0</strong>
+  </div>
+  <div class="result-box">
+   <small>MISTAKES</small>
+   <strong id="finalMistakes">0</strong>
+  </div>
  </div>
+
  <br>
  <button class="btn primary" id="again">Race Again</button>
  <button class="btn" id="copy">Copy Results</button>
 </section>
+
 </main>
 
+<!-- HOW TO PLAY / DESCRIPTION PAGE -->
 <section class="guide" id="guide">
+
 <h2>How to Play Typing Rush</h2>
-<p>Typing Rush is a free online typing practice game by PlayNova. Race against a timer, type each passage accurately and build a higher words-per-minute (WPM) score. Choose your preferred time mode and difficulty. Live results help you track typing speed, accuracy and combo during each round.</p>
+
+<p>
+Typing Rush is a free online typing practice game by PlayNova.
+Race against a timer, type each passage accurately and build a
+higher words-per-minute (WPM) score. Choose your preferred time
+mode and difficulty. Live results help you track typing speed,
+accuracy and combo during each round.
+</p>
 
 <h3>How to Start</h3>
 <ol>
-<li>Select 30, 60, 120 seconds or Endless Mode.</li>
-<li>Choose Beginner, Intermediate or Expert difficulty.</li>
-<li>Press Start Race.</li>
-<li>Type the highlighted passage using your keyboard.</li>
-<li>Complete the passage to receive another challenge.</li>
-<li>Review your results when the race ends.</li>
+ <li>Select 30, 60, 120 seconds or Endless Mode.</li>
+ <li>Choose Beginner, Intermediate or Expert difficulty.</li>
+ <li>Press Start Race.</li>
+ <li>Type the highlighted passage using your keyboard.</li>
+ <li>Complete the passage to receive another challenge.</li>
+ <li>Review your results when the race ends.</li>
 </ol>
 
 <h3>Rules and Scoring</h3>
 <ul>
-<li>WPM uses five correctly typed characters as one standard word.</li>
-<li>Accuracy compares correct keystrokes with total keystrokes.</li>
-<li>Correct consecutive typing increases your combo.</li>
-<li>A typing mistake resets your combo.</li>
-<li>Timed games finish when the countdown reaches zero.</li>
-<li>Endless Mode has no countdown.</li>
+ <li>WPM uses five correctly typed characters as one standard word.</li>
+ <li>Accuracy compares correct keystrokes with total keystrokes.</li>
+ <li>Correct consecutive typing increases your combo.</li>
+ <li>A typing mistake resets your combo.</li>
+ <li>Timed games finish when the countdown reaches zero.</li>
+ <li>Endless Mode has no countdown.</li>
 </ul>
 
 <h3>Desktop Controls</h3>
-<p>Use your physical keyboard to type the displayed passage. Use Pause, Restart and Fullscreen buttons whenever required.</p>
+<p>
+Use your physical keyboard to type the displayed passage.
+Use Pause, Restart and Fullscreen buttons whenever required.
+</p>
 
 <h3>Mobile Controls</h3>
-<p>Tap Start Race and use your phone's on-screen keyboard. If the keyboard does not appear, tap the game panel. Landscape orientation may provide more typing space.</p>
+<p>
+Tap Start Race and use your phone's on-screen keyboard.
+If the keyboard does not appear, tap the game panel.
+Landscape orientation may provide more typing space.
+</p>
 
 <h3>Tips to Improve</h3>
 <ul>
-<li>Focus on accuracy before increasing speed.</li>
-<li>Practise regularly in short sessions.</li>
-<li>Keep your eyes on the displayed passage.</li>
-<li>Maintain a smooth typing rhythm.</li>
+ <li>Focus on accuracy before increasing speed.</li>
+ <li>Practise regularly in short sessions.</li>
+ <li>Keep your eyes on the displayed passage.</li>
+ <li>Maintain a smooth typing rhythm.</li>
 </ul>
 
 <h3>Frequently Asked Questions</h3>
-<p><b>What is WPM?</b><br>WPM means words per minute. Five correctly typed characters count as one standard word.</p>
-<p><b>Can I practise without a timer?</b><br>Yes. Choose Endless Mode.</p>
-<p><b>Does Typing Rush work on mobile?</b><br>Yes. The game supports mobile browsers and on-screen keyboards.</p>
-<p><b>How is accuracy calculated?</b><br>It is the percentage of correct keystrokes out of all keystrokes.</p>
-<p><b>Is my best score saved?</b><br>Your best WPM is stored locally in your browser on the device you use.</p>
+
+<p>
+<b>What is WPM?</b><br>
+WPM means words per minute. Five correctly typed characters
+count as one standard word.
+</p>
+
+<p>
+<b>Can I practise without a timer?</b><br>
+Yes. Choose Endless Mode.
+</p>
+
+<p>
+<b>Does Typing Rush work on mobile?</b><br>
+Yes. The game supports mobile browsers and on-screen keyboards.
+</p>
+
+<p>
+<b>How is accuracy calculated?</b><br>
+It is the percentage of correct keystrokes out of all keystrokes.
+</p>
+
+<p>
+<b>Is my best score saved?</b><br>
+Your best WPM is stored locally in your browser on the device you use.
+</p>
+
+<!-- MORE PLAYNOVA GAMES -->
+<div class="related-games">
+
+ <h3>More Games by PlayNova</h3>
+
+ <p>
+ Enjoy more free online arcade, puzzle, racing and skill games.
+ Choose another game and continue playing!
+ </p>
+
+ <div class="game-links">
+
+  <a class="game-link" href="nova-2048.html">
+   Nova 2048 <span>↗</span>
+  </a>
+
+  <a class="game-link" href="match-3.html">
+   Match 3 <span>↗</span>
+  </a>
+
+  <a class="game-link" href="city-tycoon.html">
+   City Tycoon <span>↗</span>
+  </a>
+
+  <a class="game-link" href="solitaire.html">
+   Solitaire <span>↗</span>
+  </a>
+
+  <a class="game-link" href="nova-blocks.html">
+   Nova Blocks <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-dash.html">
+   Neon Dash <span>↗</span>
+  </a>
+
+  <a class="game-link" href="snake-dash.html">
+   Snake Dash <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-road-rush.html">
+   Neon Road Rush <span>↗</span>
+  </a>
+
+  <a class="game-link" href="fruit-merge-mania.html">
+   Fruit Merge Mania <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-space-invaders.html">
+   Neon Space Invaders <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-moto-rush.html">
+   Neon Moto Rush <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-drift-legends.html">
+   Neon Drift Legends <span>↗</span>
+  </a>
+
+  <a class="game-link" href="number-rush.html">
+   Number Rush <span>↗</span>
+  </a>
+
+  <a class="game-link" href="neon-connect.html">
+   Neon Connect <span>↗</span>
+  </a>
+
+ </div>
+
+ <a class="home-link" href="index.html">
+  ← Explore All PlayNova Games
+ </a>
+
+</div>
+
+<br>
 <button class="btn primary" id="back">Back to Game</button>
+
 </section>
 
-<footer>© <span id="year"></span> PlayNova · A New World of Play</footer>
+<footer>
+ © <span id="year"></span> PlayNova · A New World of Play
+</footer>
+
 </div>
 
 <script>
 (()=>{
 "use strict";
+
 const $=id=>document.getElementById(id);
 
 const passages={
  beginner:[
- "Small steps every day can lead to big results.",
- "Practice makes progress so keep going and stay calm.",
- "A quick brown fox jumps over the lazy dog.",
- "Learn new skills and enjoy the journey."
+  "Small steps every day can lead to big results.",
+  "Practice makes progress so keep going and stay calm.",
+  "A quick brown fox jumps over the lazy dog.",
+  "Learn new skills and enjoy the journey."
  ],
  intermediate:[
- "Great things happen when patience meets consistent effort.",
- "A focused mind can turn a difficult challenge into an exciting adventure.",
- "Build your confidence one accurate keystroke at a time.",
- "Every new challenge is a chance to improve your skills."
+  "Great things happen when patience meets consistent effort.",
+  "A focused mind can turn a difficult challenge into an exciting adventure.",
+  "Build your confidence one accurate keystroke at a time.",
+  "Every new challenge is a chance to improve your skills."
  ],
  expert:[
- "Precision, rhythm, and concentration transform ordinary practice into measurable progress.",
- "Technology rewards curious minds that experiment, adapt, and keep learning.",
- "A professional typist balances accuracy with speed under pressure.",
- "Complex ideas become clearer when expressed with care and confidence."
+  "Precision, rhythm, and concentration transform ordinary practice into measurable progress.",
+  "Technology rewards curious minds that experiment, adapt, and keep learning.",
+  "A professional typist balances accuracy with speed under pressure.",
+  "Complex ideas become clearer when expressed with care and confidence."
  ]
 };
 
-let running=false,paused=false,soundOn=true;
-let timer=null,startedAt=0,elapsed=0,duration=60,remaining=60;
-let target="",position=0,correct=0,mistakes=0,total=0,combo=0,passageIndex=0,audio=null;
+let running=false;
+let paused=false;
+let soundOn=true;
+let timer=null;
+let startedAt=0;
+let elapsed=0;
+let duration=60;
+let remaining=60;
+let target="";
+let position=0;
+let correct=0;
+let mistakes=0;
+let total=0;
+let combo=0;
+let passageIndex=0;
+let audio=null;
+
 let best=Number(localStorage.getItem("pnTypingRushBest")||0);
 
 function buildKeyboard(){
  const root=$("keys");
  root.innerHTML="";
+
  ["1234567890","qwertyuiop","asdfghjkl","zxcvbnm"].forEach(row=>{
   const line=document.createElement("div");
   line.className="keyrow";
+
   [...row].forEach(ch=>{
    const key=document.createElement("div");
    key.className="key";
@@ -273,37 +736,52 @@ function buildKeyboard(){
    key.textContent=ch;
    line.appendChild(key);
   });
+
   root.appendChild(line);
  });
+
  const line=document.createElement("div");
  line.className="keyrow";
+
  const space=document.createElement("div");
  space.className="key space";
  space.dataset.key=" ";
  space.textContent="SPACE";
+
  line.appendChild(space);
  root.appendChild(line);
 }
 
 function beep(freq=600,ms=50){
  if(!soundOn)return;
+
  try{
   audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+
   if(audio.state==="suspended")audio.resume();
+
   const osc=audio.createOscillator();
   const gain=audio.createGain();
+
   osc.frequency.value=freq;
   gain.gain.setValueAtTime(.04,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+ms/1000);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audio.currentTime+ms/1000
+  );
+
   osc.connect(gain);
   gain.connect(audio.destination);
+
   osc.start();
   osc.stop(audio.currentTime+ms/1000);
  }catch(e){}
 }
 
 function getDuration(){
- return $("mode").value==="endless"?Infinity:Number($("mode").value);
+ return $("mode").value==="endless"
+  ?Infinity
+  :Number($("mode").value);
 }
 
 function setStatus(text,color="var(--green)"){
@@ -314,218 +792,361 @@ function setStatus(text,color="var(--green)"){
 function render(){
  const box=$("prompt");
  box.innerHTML="";
+
  [...target].forEach((ch,i)=>{
   const span=document.createElement("span");
   span.textContent=ch===" "?"\u00a0":ch;
-  if(i<position)span.className="done";
-  else if(i===position)span.className="current";
+
+  if(i<position){
+   span.className="done";
+  }else if(i===position){
+   span.className="current";
+  }
+
   box.appendChild(span);
  });
 }
 
 function nextPassage(){
  const list=passages[$("level").value];
+
  target=list[passageIndex++%list.length];
  position=0;
  $("typingInput").value="";
+
  render();
 }
 
 function update(){
  const minutes=Math.max(elapsed/60000,1/60);
  const wpm=Math.round(correct/5/minutes);
- const accuracy=total?Math.round(correct/total*100):100;
+ const accuracy=total
+  ?Math.round(correct/total*100)
+  :100;
+
  $("wpm").textContent=wpm;
  $("accuracy").textContent=accuracy;
  $("combo").textContent=combo;
- $("time").textContent=Number.isFinite(remaining)?Math.max(0,Math.ceil(remaining)):"∞";
- $("unit").textContent=Number.isFinite(remaining)?"SEC":"OPEN";
- $("bar").style.width=Number.isFinite(duration)?Math.max(0,remaining/duration*100)+"%":"100%";
+
+ $("time").textContent=Number.isFinite(remaining)
+  ?Math.max(0,Math.ceil(remaining))
+  :"∞";
+
+ $("unit").textContent=Number.isFinite(remaining)
+  ?"SEC"
+  :"OPEN";
+
+ $("bar").style.width=Number.isFinite(duration)
+  ?Math.max(0,remaining/duration*100)+"%"
+  :"100%";
 }
 
 function reset(){
  clearInterval(timer);
  timer=null;
+
  running=false;
  paused=false;
  elapsed=0;
+
  duration=getDuration();
  remaining=duration;
+
  correct=0;
  mistakes=0;
  total=0;
  combo=0;
  position=0;
  passageIndex=0;
+
  target="Press Start Race and begin your typing challenge.";
+
  render();
+
  $("typingInput").value="";
  $("results").style.display="none";
+
  $("start").disabled=false;
  $("pause").disabled=true;
  $("pause").textContent="Pause";
- $("helper").textContent="Click this panel to focus typing after starting.";
+
+ $("helper").textContent=
+  "Click this panel to focus typing after starting.";
+
  setStatus("READY TO RACE");
  update();
 }
 
 function start(){
  if(running)return;
+
  if(paused){
   paused=false;
   running=true;
+
   startedAt=Date.now()-elapsed;
+
   $("pause").textContent="Pause";
   setStatus("RACE RESUMED","var(--cyan)");
+
   $("typingInput").focus();
+
   timer=setInterval(tick,100);
   return;
  }
+
  reset();
+
  duration=getDuration();
  remaining=duration;
+
  nextPassage();
+
  startedAt=Date.now();
  running=true;
+
  $("start").disabled=true;
  $("pause").disabled=false;
+
  setStatus("RACE IN PROGRESS","var(--cyan)");
- $("helper").textContent="Type the highlighted passage. Complete it to get the next one.";
+
+ $("helper").textContent=
+  "Type the highlighted passage. Complete it to get the next one.";
+
  $("typingInput").focus();
+
  tick();
  timer=setInterval(tick,100);
 }
 
 function tick(){
  if(!running)return;
+
  elapsed=Date.now()-startedAt;
+
  if(Number.isFinite(duration)){
   remaining=Math.max(0,duration-elapsed/1000);
-  if(remaining<=0){update();finish();return;}
+
+  if(remaining<=0){
+   update();
+   finish();
+   return;
+  }
  }
+
  update();
 }
 
 function finish(){
  running=false;
  paused=false;
+
  clearInterval(timer);
  timer=null;
+
  $("typingInput").blur();
  $("start").disabled=false;
  $("pause").disabled=true;
+
  setStatus("RACE COMPLETE","var(--purple)");
- const wpm=Math.round(correct/5/Math.max(elapsed/60000,1/60));
- const accuracy=total?Math.round(correct/total*100):0;
+
+ const wpm=Math.round(
+  correct/5/Math.max(elapsed/60000,1/60)
+ );
+
+ const accuracy=total
+  ?Math.round(correct/total*100)
+  :0;
+
  if(wpm>best){
   best=wpm;
-  localStorage.setItem("pnTypingRushBest",String(best));
+
+  localStorage.setItem(
+   "pnTypingRushBest",
+   String(best)
+  );
+
   $("resultTitle").textContent="New Personal Best!";
  }else{
   $("resultTitle").textContent="Race Complete!";
  }
+
  $("finalWpm").textContent=wpm;
  $("finalAccuracy").textContent=accuracy+"%";
  $("finalCorrect").textContent=correct;
  $("finalMistakes").textContent=mistakes;
+
  $("results").style.display="block";
+
  beep(750,180);
 }
 
 function keyFeedback(ch,ok){
- document.querySelectorAll(".key").forEach(k=>k.classList.remove("active","bad"));
- const key=[...document.querySelectorAll(".key")].find(k=>k.dataset.key===ch.toLowerCase());
+ document.querySelectorAll(".key").forEach(k=>{
+  k.classList.remove("active","bad");
+ });
+
+ const key=[...document.querySelectorAll(".key")]
+  .find(k=>k.dataset.key===ch.toLowerCase());
+
  if(key){
   key.classList.add(ok?"active":"bad");
-  setTimeout(()=>key.classList.remove("active","bad"),130);
+
+  setTimeout(()=>{
+   key.classList.remove("active","bad");
+  },130);
  }
 }
 
 function typeText(){
  const input=$("typingInput");
+
  if(!running||!input.value)return;
+
  const ch=input.value.slice(-1);
  const expected=target[position];
+
  total++;
+
  if(ch===expected){
   correct++;
   combo++;
   position++;
+
   beep(500+Math.min(combo,12)*20,35);
   keyFeedback(ch,true);
  }else{
   mistakes++;
   combo=0;
+
   beep(170,70);
   keyFeedback(ch,false);
  }
+
  input.value="";
- if(position>=target.length)nextPassage();
- else render();
+
+ if(position>=target.length){
+  nextPassage();
+ }else{
+  render();
+ }
+
  update();
 }
 
 function showGuide(show){
  $("gameView").style.display=show?"none":"block";
  $("guide").style.display=show?"block":"none";
- window.scrollTo({top:0,behavior:"smooth"});
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 }
 
 $("start").onclick=start;
+
 $("pause").onclick=()=>{
  if(running){
   running=false;
   paused=true;
+
   clearInterval(timer);
   timer=null;
+
   elapsed=Date.now()-startedAt;
-  remaining=Number.isFinite(duration)?Math.max(0,duration-elapsed/1000):Infinity;
+
+  remaining=Number.isFinite(duration)
+   ?Math.max(0,duration-elapsed/1000)
+   :Infinity;
+
   $("pause").textContent="Resume";
+
   setStatus("RACE PAUSED","var(--pink)");
+
   $("typingInput").blur();
   update();
- }else if(paused)start();
+
+ }else if(paused){
+  start();
+ }
 };
+
 $("restart").onclick=reset;
-$("again").onclick=()=>{reset();start()};
+
+$("again").onclick=()=>{
+ reset();
+ start();
+};
+
 $("mode").onchange=reset;
 $("level").onchange=reset;
+
 $("sound").onclick=()=>{
  soundOn=!soundOn;
- $("sound").textContent="Sound: "+(soundOn?"On":"Off");
+
+ $("sound").textContent=
+  "Sound: "+(soundOn?"On":"Off");
+
  if(soundOn)beep();
 };
+
 $("how").onclick=()=>showGuide(true);
 $("back").onclick=()=>showGuide(false);
-$("arena").onclick=()=>{if(running)$("typingInput").focus()};
+
+$("arena").onclick=()=>{
+ if(running)$("typingInput").focus();
+};
+
 $("typingInput").addEventListener("input",typeText);
+
 $("typingInput").addEventListener("keydown",e=>{
- if(["Backspace","ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();
+ if(["Backspace","ArrowLeft","ArrowRight"].includes(e.key)){
+  e.preventDefault();
+ }
 });
+
 $("fullscreen").onclick=async()=>{
  try{
-  if(!document.fullscreenElement)await $("gameView").requestFullscreen();
-  else await document.exitFullscreen();
+  if(!document.fullscreenElement){
+   await $("gameView").requestFullscreen();
+  }else{
+   await document.exitFullscreen();
+  }
  }catch(e){}
 };
+
 $("copy").onclick=async()=>{
  const report=`Typing Rush Results
 WPM: ${$("finalWpm").textContent}
 Accuracy: ${$("finalAccuracy").textContent}
 Correct: ${$("finalCorrect").textContent}
 Mistakes: ${$("finalMistakes").textContent}`;
+
  try{
   await navigator.clipboard.writeText(report);
+
   $("copy").textContent="Copied!";
-  setTimeout(()=>$("copy").textContent="Copy Results",1500);
+
+  setTimeout(()=>{
+   $("copy").textContent="Copy Results";
+  },1500);
+
  }catch(e){}
 };
+
 document.addEventListener("visibilitychange",()=>{
- if(document.hidden&&running)$("pause").click();
+ if(document.hidden&&running){
+  $("pause").click();
+ }
 });
+
 buildKeyboard();
+
 $("year").textContent=new Date().getFullYear();
+
 reset();
+
 })();
 </script>
 </body>
