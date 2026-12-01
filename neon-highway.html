@@ -114,6 +114,10 @@ canvas{display:block;width:100%;height:100%}
 #leftBtn:active,#rightBtn:active{background:#63358b}
 
 #gameOver,#pauseScreen{z-index:12}
+#startScreen{z-index:15}
+#startScreen .panel{border-color:#a45bd3}
+.start-subtitle{color:#c9b5dd;font-size:12px;line-height:1.8;margin:10px 0 20px}
+.start-icon{font-size:42px;margin:12px 0}
 
 @media(min-width:800px){
  .controls{bottom:25px;padding:0 35px}
@@ -142,7 +146,7 @@ canvas{display:block;width:100%;height:100%}
 <header class="topbar">
  <div class="logo">PLAY<span>NOVA</span></div>
  <div class="top-actions">
-  <button class="small-btn" id="soundBtn">SOUND ON</button>
+  <button class="small-btn" id="soundBtn">SOUND OFF</button>
   <button class="small-btn" id="howBtn">HOW TO PLAY</button>
   <button class="small-btn" id="pauseBtn">PAUSE</button>
   <button class="small-btn" id="fullBtn">FULLSCREEN</button>
@@ -155,7 +159,23 @@ canvas{display:block;width:100%;height:100%}
  <div class="stat"><small>SPEED</small><strong id="speed">0</strong></div>
 </div>
 
-<!-- HOW TO PLAY PANEL -->
+<!-- START SCREEN -->
+
+<div class="overlay" id="startScreen" style="display:flex">
+ <div class="panel">
+  <div class="eyebrow">PLAYNOVA ARCADE RACING</div>
+  <div class="start-icon">🏎️</div>
+  <h1>NEON <span>HIGHWAY</span></h1>
+  <p class="start-subtitle">
+   Ready to race through the neon city?<br>
+   Dodge traffic, collect coins and boost your speed!
+  </p>
+  <button class="main-btn" id="startBtn">START RACING</button>
+  <button class="guide-btn" id="startGuideBtn">HOW TO PLAY</button>
+ </div>
+</div>
+
+<!-- HOW TO PLAY -->
 
 <div class="overlay" id="guideScreen">
  <div class="panel">
@@ -201,7 +221,7 @@ canvas{display:block;width:100%;height:100%}
    </p>
   </div>
 
-  <button class="main-btn" id="closeGuideBtn">BACK TO RACING</button>
+  <button class="main-btn" id="closeGuideBtn">BACK</button>
 
   <div class="more-games">
    <h3>MORE PLAYNOVA GAMES</h3>
@@ -470,18 +490,19 @@ function spawnCoin(){
 
 /* GAME STATE */
 
-let running=true;
+let running=false;
+let gameStarted=false;
 let paused=false;
 let gameEnded=false;
 let score=0;
 let coinCount=0;
-let speed=30;
+let speed=0;
 let nitro=false;
 let lane=0;
 let targetX=0;
 let trafficTimer=0;
 let coinTimer=0;
-let soundOn=true;
+let soundOn=false;
 let audioContext=null;
 let engineOscillator=null;
 let engineOscillator2=null;
@@ -494,6 +515,7 @@ const scoreEl=document.getElementById("score");
 const coinsEl=document.getElementById("coins");
 const speedEl=document.getElementById("speed");
 const nitroBtn=document.getElementById("nitroBtn");
+const soundBtn=document.getElementById("soundBtn");
 
 /* ENGINE SOUND */
 
@@ -556,7 +578,7 @@ function updateEngineSound(){
  if(!audioContext||!engineMaster)return;
 
  const now=audioContext.currentTime;
- const audible=running&&!paused&&!gameEnded&&soundOn;
+ const audible=gameStarted&&running&&!paused&&!gameEnded&&soundOn;
  const volume=audible?0.22:0;
 
  engineMaster.gain.setTargetAtTime(volume,now,.08);
@@ -577,7 +599,7 @@ function stopEngine(){
 }
 
 function beep(frequency=600,duration=.08){
- if(!soundOn)return;
+ if(!soundOn||!gameStarted)return;
 
  try{
   setupAudio();
@@ -610,7 +632,7 @@ function updateHUD(){
 /* NITRO */
 
 function setNitro(value){
- nitro=value&&running&&!paused&&!gameEnded;
+ nitro=value&&gameStarted&&running&&!paused&&!gameEnded;
  nitroBtn.classList.toggle("active",nitro);
  updateEngineSound();
 }
@@ -630,7 +652,7 @@ addEventListener("pointerup",()=>setNitro(false));
 /* STEERING */
 
 function steer(direction){
- if(!running||paused||gameEnded)return;
+ if(!gameStarted||!running||paused||gameEnded)return;
  lane=Math.max(-1,Math.min(1,lane+direction));
  targetX=lane*4;
  beep(300,.04);
@@ -650,6 +672,8 @@ document.getElementById("rightBtn").addEventListener("pointerdown",e=>{
 
 addEventListener("keydown",e=>{
  if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
+
+ if(!gameStarted)return;
 
  if(["ArrowLeft","a","A"].includes(e.key))steer(-1);
  if(["ArrowRight","d","D"].includes(e.key))steer(1);
@@ -685,6 +709,8 @@ function startGame(){
  nitro=false;
  paused=false;
  gameEnded=false;
+ gameStarted=true;
+ running=true;
 
  car.position.x=0;
  car.rotation.z=0;
@@ -692,16 +718,17 @@ function startGame(){
 
  nitroBtn.classList.remove("active");
 
+ document.getElementById("startScreen").style.display="none";
  document.getElementById("gameOver").style.display="none";
  document.getElementById("pauseScreen").style.display="none";
  document.getElementById("guideScreen").style.display="none";
+
  document.getElementById("pauseBtn").textContent="PAUSE";
 
- running=true;
  lastTime=performance.now();
 
  updateHUD();
- updateEngineSound();
+ startEngine();
 }
 
 /* GAME OVER */
@@ -733,7 +760,7 @@ function endGame(){
 /* PAUSE */
 
 function togglePause(){
- if(gameEnded)return;
+ if(!gameStarted||gameEnded||!running)return;
 
  paused=!paused;
  nitro=false;
@@ -752,15 +779,23 @@ function togglePause(){
 
 /* HOW TO PLAY */
 
-function openGuide(){
- const wasRunning=running&&!paused&&!gameEnded;
+let guideReturnScreen="start";
 
- if(wasRunning){
+function openGuide(){
+ if(document.getElementById("startScreen").style.display==="flex"){
+  guideReturnScreen="start";
+ }else if(gameEnded){
+  guideReturnScreen="gameOver";
+ }else if(paused){
+  guideReturnScreen="pause";
+ }else{
+  guideReturnScreen="running";
   paused=true;
   stopEngine();
   document.getElementById("pauseBtn").textContent="RESUME";
  }
 
+ document.getElementById("startScreen").style.display="none";
  document.getElementById("pauseScreen").style.display="none";
  document.getElementById("gameOver").style.display="none";
  document.getElementById("guideScreen").style.display="flex";
@@ -769,7 +804,27 @@ function openGuide(){
 function closeGuide(){
  document.getElementById("guideScreen").style.display="none";
 
- if(!gameEnded){
+ if(guideReturnScreen==="start"){
+  gameStarted=false;
+  running=false;
+  paused=false;
+  document.getElementById("startScreen").style.display="flex";
+  stopEngine();
+ }
+ else if(guideReturnScreen==="pause"){
+  paused=true;
+  running=true;
+  document.getElementById("pauseScreen").style.display="flex";
+  document.getElementById("pauseBtn").textContent="RESUME";
+  stopEngine();
+ }
+ else if(guideReturnScreen==="gameOver"){
+  gameEnded=true;
+  running=false;
+  document.getElementById("gameOver").style.display="flex";
+  stopEngine();
+ }
+ else{
   paused=false;
   running=true;
   lastTime=performance.now();
@@ -778,6 +833,8 @@ function closeGuide(){
  }
 }
 
+document.getElementById("startBtn").onclick=startGame;
+document.getElementById("startGuideBtn").onclick=openGuide;
 document.getElementById("howBtn").onclick=openGuide;
 document.getElementById("closeGuideBtn").onclick=closeGuide;
 document.getElementById("gameOverGuideBtn").onclick=openGuide;
@@ -791,14 +848,16 @@ document.getElementById("resumeBtn").onclick=togglePause;
 
 /* SOUND */
 
-document.getElementById("soundBtn").onclick=async()=>{
+soundBtn.onclick=async()=>{
  soundOn=!soundOn;
-
- document.getElementById("soundBtn").textContent=
-  soundOn?"SOUND ON":"SOUND OFF";
+ soundBtn.textContent=soundOn?"SOUND ON":"SOUND OFF";
 
  if(soundOn){
-  startEngine();
+  setupAudio();
+  if(audioContext&&audioContext.state==="suspended"){
+   await audioContext.resume();
+  }
+  updateEngineSound();
   beep(650,.1);
  }else{
   stopEngine();
@@ -829,7 +888,7 @@ function collision(a,b,rangeX=1.45,rangeZ=2.15){
 /* UPDATE */
 
 function update(delta){
- if(!running||paused||gameEnded)return;
+ if(!gameStarted||!running||paused||gameEnded)return;
 
  delta=Math.min(delta,.04);
 
@@ -914,9 +973,8 @@ function update(delta){
 function animate(time){
  requestAnimationFrame(animate);
 
- const delta=Math.min((time-lastTime)/1000,.04);
-
- if(running&&!paused&&!gameEnded){
+ if(gameStarted&&running&&!paused&&!gameEnded){
+  const delta=Math.min((time-lastTime)/1000,.04);
   lastTime=time;
   update(delta);
  }
