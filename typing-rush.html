@@ -454,6 +454,14 @@ footer{
   </select>
  </div>
 
+ <div class="control">
+  <label for="caseMode">Case</label>
+  <select id="caseMode">
+   <option value="any" selected>Any (g = G)</option>
+   <option value="strict">Strict (G ≠ g)</option>
+  </select>
+ </div>
+
  <button class="btn" id="sound">Sound: On</button>
 </div>
 
@@ -482,7 +490,7 @@ footer{
   aria-label="Type the displayed text">
 
  <div class="helper" id="helper">
-  Keyboard aane par box ko scroll karke samne layein aur type karein.
+  Har letter type hote hi highlight aage badhega.
  </div>
 </section>
 
@@ -746,14 +754,13 @@ let total=0;
 let combo=0;
 let passageIndex=0;
 let audio=null;
-let processedCount=0;
+let isHandlingInput=false;
 
 let best=Number(localStorage.getItem("pnTypingRushBest")||0);
 
 function focusTypingInput(){
  const input=$("typingInput");
  input.value="";
- processedCount=0;
  input.focus();
 }
 
@@ -849,7 +856,6 @@ function nextPassage(){
  target=list[passageIndex++%list.length];
  position=0;
  $("typingInput").value="";
- processedCount=0;
 
  render();
 }
@@ -895,7 +901,6 @@ function reset(){
  combo=0;
  position=0;
  passageIndex=0;
- processedCount=0;
 
  target="Press Start Race and begin your typing challenge.";
 
@@ -1036,6 +1041,13 @@ function keyFeedback(ch,ok){
  }
 }
 
+function isCharMatch(typed,expected){
+ if($("caseMode").value==="strict"){
+  return typed===expected;
+ }
+ return typed.toLowerCase()===expected.toLowerCase();
+}
+
 function processChar(ch){
  if(!running||!ch||position>=target.length)return;
 
@@ -1043,7 +1055,7 @@ function processChar(ch){
 
  total++;
 
- if(ch===expected){
+ if(isCharMatch(ch,expected)){
   correct++;
   combo++;
   position++;
@@ -1068,21 +1080,18 @@ function processChar(ch){
 }
 
 function handleInputSync(){
+ if(isHandlingInput||!running)return;
+
  const input=$("typingInput");
- if(!running)return;
+ const val=input.value;
+ if(!val)return;
 
- const chars=[...input.value];
- if(chars.length>processedCount){
-  const freshChars=chars.slice(processedCount);
-  freshChars.forEach(ch=>processChar(ch));
-  processedCount=chars.length;
- }
+ isHandlingInput=true;
+ const chars=[...val];
+ input.value="";
+ isHandlingInput=false;
 
- // Keep box clean so it doesn't accumulate long suggestions
- if(chars.length>=16){
-  input.value="";
-  processedCount=0;
- }
+ chars.forEach(ch=>processChar(ch));
 }
 
 function showGuide(show){
@@ -1151,7 +1160,6 @@ $("how").onclick=()=>showGuide(true);
 $("back").onclick=()=>showGuide(false);
 
 $("typingInput").addEventListener("input",handleInputSync);
-$("typingInput").addEventListener("keyup",handleInputSync);
 
 $("typingInput").addEventListener("keydown",e=>{
  if(["Backspace","ArrowLeft","ArrowRight"].includes(e.key)){
