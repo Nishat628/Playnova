@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,6 +64,20 @@ button{cursor:pointer}
  padding:20px;
  box-shadow:0 20px 60px #0009;
 }
+
+/* Fullscreen fix so scrolling & mobile keyboard never hide typing area */
+.game:fullscreen,
+.game:-webkit-full-screen{
+ width:100vw;
+ height:100dvh;
+ max-width:none;
+ border-radius:0;
+ border:none;
+ overflow-y:auto;
+ -webkit-overflow-scrolling:touch;
+ padding-bottom:120px;
+}
+
 .heading{
  display:flex;
  justify-content:space-between;
@@ -154,14 +167,14 @@ select{
  border:1px solid #343958;
  border-radius:17px;
  padding:24px;
- min-height:235px;
+ min-height:210px;
  overflow:hidden;
 }
 .statusline{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:22px;
+ margin-bottom:18px;
  gap:10px;
 }
 .status{
@@ -187,7 +200,7 @@ select{
  line-height:1.9;
  font-weight:bold;
  overflow-wrap:anywhere;
- min-height:110px;
+ min-height:100px;
 }
 .prompt span{color:#858cae}
 .prompt span.done{color:var(--green)}
@@ -203,9 +216,16 @@ select{
 }
 #typingInput{
  position:absolute;
- opacity:0;
- width:1px;
- height:1px;
+ left:0;
+ bottom:0;
+ opacity:0.01;
+ width:100%;
+ height:44px;
+ font-size:16px;
+ border:none;
+ background:transparent;
+ color:transparent;
+ pointer-events:none;
 }
 .actions{
  display:flex;
@@ -362,8 +382,8 @@ footer{
  .heading h1{font-size:24px}
  .heading p{font-size:11px}
  .badge{font-size:8px;padding:7px}
- .arena{padding:17px}
- .prompt{font-size:19px}
+ .arena{padding:15px;min-height:175px}
+ .prompt{font-size:19px;line-height:1.75}
  .result-grid{grid-template-columns:repeat(2,1fr)}
  .control{flex:1;justify-content:space-between}
  .key{height:24px;font-size:8px}
@@ -413,7 +433,7 @@ footer{
 
 <div class="controls">
  <div class="control">
-  <label>Mode</label>
+  <label for="mode">Mode</label>
   <select id="mode">
    <option value="30">30 Seconds</option>
    <option value="60" selected>60 Seconds</option>
@@ -423,7 +443,7 @@ footer{
  </div>
 
  <div class="control">
-  <label>Level</label>
+  <label for="level">Level</label>
   <select id="level">
    <option value="beginner">Beginner</option>
    <option value="intermediate" selected>Intermediate</option>
@@ -447,12 +467,16 @@ footer{
  </div>
 
  <div class="helper" id="helper">
-  Click this panel to focus typing after starting.
+  Tap this box after starting if your keyboard hides the text.
  </div>
 
  <input
   id="typingInput"
+  type="text"
+  inputmode="text"
+  enterkeyhint="done"
   autocomplete="off"
+  autocorrect="off"
   autocapitalize="off"
   spellcheck="false"
   aria-label="Type the displayed text">
@@ -718,8 +742,28 @@ let total=0;
 let combo=0;
 let passageIndex=0;
 let audio=null;
+let isComposing=false;
 
 let best=Number(localStorage.getItem("pnTypingRushBest")||0);
+
+function scrollArenaIntoView(){
+ setTimeout(()=>{
+  $("arena").scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+ },180);
+}
+
+function focusTypingInput(){
+ const input=$("typingInput");
+ try{
+  input.focus({preventScroll:true});
+ }catch(e){
+  input.focus();
+ }
+ scrollArenaIntoView();
+}
 
 function buildKeyboard(){
  const root=$("keys");
@@ -871,7 +915,7 @@ function reset(){
  $("pause").textContent="Pause";
 
  $("helper").textContent=
-  "Click this panel to focus typing after starting.";
+  "Tap this box after starting if your keyboard hides the text.";
 
  setStatus("READY TO RACE");
  update();
@@ -889,7 +933,7 @@ function start(){
   $("pause").textContent="Pause";
   setStatus("RACE RESUMED","var(--cyan)");
 
-  $("typingInput").focus();
+  focusTypingInput();
 
   timer=setInterval(tick,100);
   return;
@@ -913,7 +957,7 @@ function start(){
  $("helper").textContent=
   "Type the highlighted passage. Complete it to get the next one.";
 
- $("typingInput").focus();
+ focusTypingInput();
 
  tick();
  timer=setInterval(tick,100);
@@ -998,12 +1042,9 @@ function keyFeedback(ch,ok){
  }
 }
 
-function typeText(){
- const input=$("typingInput");
+function processChar(ch){
+ if(!running||!ch||position>=target.length)return;
 
- if(!running||!input.value)return;
-
- const ch=input.value.slice(-1);
  const expected=target[position];
 
  total++;
@@ -1023,8 +1064,6 @@ function typeText(){
   keyFeedback(ch,false);
  }
 
- input.value="";
-
  if(position>=target.length){
   nextPassage();
  }else{
@@ -1032,6 +1071,18 @@ function typeText(){
  }
 
  update();
+}
+
+function typeText(){
+ if(isComposing)return;
+
+ const input=$("typingInput");
+ if(!running||!input.value)return;
+
+ const chars=[...input.value];
+ input.value="";
+
+ chars.forEach(ch=>processChar(ch));
 }
 
 function showGuide(show){
@@ -1042,6 +1093,14 @@ function showGuide(show){
   top:0,
   behavior:"smooth"
  });
+}
+
+function syncFullscreenButton(){
+ const isFs=Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+ $("fullscreen").textContent=isFs?"Exit Fullscreen":"Fullscreen";
+ if(isFs&&running){
+  focusTypingInput();
+ }
 }
 
 $("start").onclick=start;
@@ -1095,8 +1154,19 @@ $("how").onclick=()=>showGuide(true);
 $("back").onclick=()=>showGuide(false);
 
 $("arena").onclick=()=>{
- if(running)$("typingInput").focus();
+ if(running){
+  focusTypingInput();
+ }
 };
+
+$("typingInput").addEventListener("compositionstart",()=>{
+ isComposing=true;
+});
+
+$("typingInput").addEventListener("compositionend",()=>{
+ isComposing=false;
+ typeText();
+});
 
 $("typingInput").addEventListener("input",typeText);
 
@@ -1107,14 +1177,28 @@ $("typingInput").addEventListener("keydown",e=>{
 });
 
 $("fullscreen").onclick=async()=>{
+ const el=$("gameView");
+ const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+
  try{
-  if(!document.fullscreenElement){
-   await $("gameView").requestFullscreen();
+  if(!fsEl){
+   if(el.requestFullscreen){
+    await el.requestFullscreen();
+   }else if(el.webkitRequestFullscreen){
+    await el.webkitRequestFullscreen();
+   }
   }else{
-   await document.exitFullscreen();
+   if(document.exitFullscreen){
+    await document.exitFullscreen();
+   }else if(document.webkitExitFullscreen){
+    await document.webkitExitFullscreen();
+   }
   }
  }catch(e){}
 };
+
+document.addEventListener("fullscreenchange",syncFullscreenButton);
+document.addEventListener("webkitfullscreenchange",syncFullscreenButton);
 
 $("copy").onclick=async()=>{
  const report=`Typing Rush Results
