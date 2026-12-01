@@ -3,13 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="Play free online puzzle, arcade, strategy, racing and skill games on PlayNova. Explore browser games and enjoy exciting challenges.">
-<link rel="canonical" href="https://playnovagames.online/">
-<title>PlayNova | Discover Your Next Game</title>
 
-<!-- Google Analytics -->
+<title>PlayNova – Play Free Online Games</title>
+<meta name="description" content="Discover free online puzzle, arcade, strategy, racing and skill games at PlayNova. Play exciting browser games and explore new adventures.">
+<link rel="canonical" href="https://playnovagames.online/">
+
+<meta property="og:title" content="PlayNova – A New World of Play">
+<meta property="og:description" content="Discover exciting free online games on PlayNova.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -18,15 +23,18 @@ gtag('js', new Date());
 gtag('config', 'G-T97V3MGW7D');
 </script>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
   --bg:#090711;
   --panel:#151020;
+  --panel2:#1b1428;
   --purple:#a855f7;
   --light:#d8b4fe;
-  --muted:#b7abd0;
+  --muted:#a99bbd;
   --border:#30213f;
 }
 
@@ -36,9 +44,7 @@ gtag('config', 'G-T97V3MGW7D');
   box-sizing:border-box;
 }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   background:var(--bg);
@@ -47,16 +53,14 @@ body {
   overflow-x:hidden;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
 
 /* HEADER */
 
 header {
-  height:76px;
-  padding:0 7%;
+  height:72px;
+  padding:0 6%;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -64,180 +68,326 @@ header {
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:100;
+  backdrop-filter:blur(15px);
 }
 
 .logo {
-  font-size:27px;
+  font-size:25px;
   font-weight:900;
-  letter-spacing:-1px;
+  letter-spacing:-1.3px;
 }
 
-.logo span,
-.footer-logo span {
-  color:var(--purple);
-}
+.logo span,.footer-logo span { color:var(--purple); }
 
 nav {
   display:flex;
-  gap:25px;
+  align-items:center;
+  gap:26px;
 }
 
 nav a {
   font-size:13px;
   color:#c9bfd6;
+  transition:.2s;
 }
 
-nav a:hover {
-  color:var(--light);
-}
+nav a:hover { color:#d8b4fe; }
 
-.nav-btn {
-  background:#251434;
-  border:1px solid #70419c;
-  padding:10px 17px;
+.header-btn {
+  padding:11px 19px;
+  border:1px solid #7540a1;
   border-radius:8px;
-  font-size:12px;
-  font-weight:700;
+  background:#251434;
+  font-size:11px;
+  font-weight:800;
 }
 
 /* HERO */
 
 .hero {
-  min-height:520px;
-  padding:100px 20px 90px;
-  text-align:center;
-  background:radial-gradient(
-    ellipse at 50% 0%,
-    #54218b 0%,
-    #21102f 35%,
-    #090711 75%
-  );
+  position:relative;
+  overflow:hidden;
+  min-height:445px;
+  display:flex;
+  align-items:center;
+  padding:65px 8%;
+  background:
+    radial-gradient(ellipse at 75% 25%,#57218c 0%,transparent 42%),
+    radial-gradient(ellipse at 15% 90%,#25103d 0%,transparent 48%),
+    #0d0916;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  border:1px solid #b56af022;
+  border-radius:50%;
+  right:7%;
+  top:20px;
+  box-shadow:0 0 0 45px #b56af00a,0 0 0 90px #b56af008;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:650px;
 }
 
 .hero-label {
   display:inline-block;
-  border:1px solid #7742a0;
-  background:#251333;
   color:#e4c5ff;
+  background:#6b2ca033;
+  border:1px solid #a855f766;
   border-radius:30px;
-  padding:9px 17px;
-  font-size:11px;
+  padding:9px 15px;
+  font-size:10px;
+  font-weight:800;
   letter-spacing:2px;
-  margin-bottom:27px;
-}
-
-.hero h1 {
-  font-size:clamp(43px,8vw,78px);
-  font-weight:900;
-  line-height:1.08;
-  letter-spacing:-3px;
   margin-bottom:22px;
 }
 
+.hero h1 {
+  font-size:clamp(43px,7vw,76px);
+  font-weight:900;
+  line-height:1.06;
+  letter-spacing:-3px;
+  margin-bottom:19px;
+}
+
 .hero h1 span {
-  background:linear-gradient(90deg,#c084fc,#e9a8ff);
+  background:linear-gradient(90deg,#c084fc,#f0abfc);
   -webkit-background-clip:text;
   color:transparent;
 }
 
 .hero p {
-  max-width:590px;
-  margin:0 auto 32px;
-  color:#c3b6d1;
-  font-size:15px;
+  max-width:510px;
+  color:#c1b5cf;
+  font-size:14px;
   line-height:1.9;
+  margin-bottom:27px;
+}
+
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  flex-wrap:wrap;
 }
 
 .primary-btn {
   display:inline-block;
-  padding:15px 28px;
-  background:linear-gradient(100deg,#8739d5,#bd67f5);
+  padding:15px 24px;
   border-radius:9px;
-  font-size:13px;
+  background:linear-gradient(100deg,#8739d5,#bd67f5);
+  font-size:12px;
   font-weight:800;
-  box-shadow:0 8px 35px #9b45e64d;
+  box-shadow:0 8px 30px #9b45e64d;
   transition:.25s;
 }
 
-.primary-btn:hover {
-  transform:translateY(-3px);
+.primary-btn:hover { transform:translateY(-3px); }
+
+.secondary-btn {
+  display:inline-block;
+  padding:14px 22px;
+  border:1px solid #65447e;
+  border-radius:9px;
+  color:#e4d4f3;
+  font-size:12px;
+  font-weight:700;
 }
 
-/* STATS */
+.hero-decoration {
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:radial-gradient(circle,#a855f733,transparent 68%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:125px;
+  filter:drop-shadow(0 0 35px #a855f755);
+  z-index:1;
+}
 
-.stats {
+/* QUICK INFO */
+
+.info-strip {
   display:flex;
   justify-content:center;
-  gap:65px;
-  padding:25px 15px;
-  border-top:1px solid #2c1d3b;
-  border-bottom:1px solid #2c1d3b;
+  gap:55px;
+  padding:20px;
   background:#100c19;
+  border-top:1px solid #30213f;
+  border-bottom:1px solid #30213f;
 }
 
-.stat strong {
-  display:block;
-  text-align:center;
-  font-size:19px;
-  color:#d8b4fe;
-}
-
-.stat small {
-  display:block;
-  margin-top:5px;
-  color:var(--muted);
+.info-item {
+  color:#cbbbd9;
   font-size:11px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
 
-/* GAMES SECTION */
-
-.games {
-  max-width:1200px;
-  margin:auto;
-  padding:85px 7%;
-}
-
-.section-top {
-  text-align:center;
-  margin-bottom:35px;
-}
-
-.eyebrow {
+.info-item span {
   color:#c084fc;
+  font-size:17px;
+}
+
+/* MAIN CONTENT */
+
+.container {
+  max-width:1250px;
+  margin:auto;
+  padding:55px 6%;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.section-heading h2 {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.7px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+  line-height:1.6;
+}
+
+.section-link {
+  color:#d8b4fe;
   font-size:11px;
   font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:12px;
+  white-space:nowrap;
 }
 
-.section-top h2 {
-  font-size:34px;
-  margin-bottom:12px;
+/* ORIGINALS HORIZONTAL ROW */
+
+.originals-section {
+  padding-top:48px;
 }
 
-.section-top p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+.originals-row {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:165px;
+  gap:15px;
+  overflow-x:auto;
+  padding:5px 2px 18px;
+  scrollbar-width:thin;
+  scrollbar-color:#7540a1 #171120;
 }
 
-/* SEARCH */
+.original-card {
+  min-width:0;
+  transition:.25s;
+}
+
+.original-card:hover { transform:translateY(-5px); }
+
+.original-card .game-thumb {
+  border-radius:15px;
+}
+
+.original-card .game-title {
+  font-size:12px;
+}
+
+/* FEATURED GAME */
+
+.featured-section { padding-top:25px; }
+
+.featured {
+  min-height:260px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  overflow:hidden;
+  border:1px solid #53316e;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 85% 30%,#7333a455,transparent 45%),
+    linear-gradient(110deg,#21132f,#120d1c);
+}
+
+.featured-content {
+  padding:38px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+.featured-label {
+  color:#d8b4fe;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:900;
+  margin-bottom:15px;
+}
+
+.featured h2 {
+  font-size:clamp(25px,4vw,39px);
+  line-height:1.15;
+  margin-bottom:13px;
+}
+
+.featured p {
+  max-width:410px;
+  color:#b9acc7;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:22px;
+}
+
+.featured-art {
+  min-height:260px;
+  overflow:hidden;
+}
+
+.featured-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* POPULAR GAMES */
+
+.popular-section { padding-top:65px; }
 
 .search-wrap {
-  max-width:510px;
-  margin:0 auto 25px;
+  max-width:500px;
+  margin:0 auto 22px;
 }
 
 .search-wrap input {
   width:100%;
-  background:#171120;
-  border:1px solid #463052;
+  padding:15px 18px;
   border-radius:10px;
-  padding:16px 18px;
-  color:white;
+  border:1px solid #463052;
+  background:#171120;
+  color:#fff;
   outline:none;
-  font-size:13px;
+  font-size:12px;
 }
 
 .search-wrap input:focus {
@@ -245,111 +395,77 @@ nav a:hover {
   box-shadow:0 0 0 3px #a855f722;
 }
 
-/* FILTERS */
-
 .filters {
   display:flex;
-  justify-content:center;
   flex-wrap:wrap;
-  gap:10px;
+  justify-content:center;
+  gap:9px;
   margin-bottom:28px;
 }
 
 .filter {
-  padding:10px 17px;
   border:1px solid #392746;
   border-radius:30px;
   background:#171120;
   color:#c7b9d3;
+  padding:10px 17px;
   font-size:11px;
   cursor:pointer;
   transition:.2s;
 }
 
-.filter:hover {
-  border-color:#a855f7;
-  color:white;
-}
+.filter:hover { border-color:#a855f7; color:#fff; }
 
 .filter.active {
   background:#702cb0;
   border-color:#b56af0;
-  color:white;
-}
-
-/* GAME GRID */
-
-.arcade-wrapper {
-  padding:16px;
-  background:rgba(24,17,38,.72);
-  border:1px solid #3c2752;
-  border-radius:22px;
-  box-shadow:0 14px 36px rgba(0,0,0,.35);
-}
-
-.section-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:14px 0 18px;
-  font-size:18px;
-  font-weight:800;
+  color:#fff;
 }
 
 .game-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px 14px;
+  gap:23px 16px;
 }
 
-/* GAME CARD */
+/* GAME CARDS */
 
 .game-card {
   display:block;
   min-width:0;
-  color:#fff;
-  transition:transform .25s ease;
+  transition:transform .25s;
 }
 
-.game-card:hover {
-  transform:translateY(-5px);
-}
-
-/* IMAGE ONLY THUMBNAIL */
+.game-card:hover { transform:translateY(-5px); }
 
 .game-thumb {
   width:100%;
   aspect-ratio:1/1;
   overflow:hidden;
-  background:#151020;
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:16px;
-  box-shadow:0 8px 20px rgba(0,0,0,.32);
+  border-radius:15px;
+  background:#171120;
+  border:1px solid #ffffff20;
+  box-shadow:0 8px 22px #0005;
 }
 
-.game-thumb svg,
-.game-thumb img.game-thumbnail {
+.game-thumb img {
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
-  transition:transform .35s ease;
+  transition:transform .35s;
 }
 
-.game-card:hover .game-thumb svg,
-.game-card:hover .game-thumb img.game-thumbnail {
+.game-card:hover .game-thumb img {
   transform:scale(1.06);
 }
 
-/* TITLE BELOW IMAGE */
-
 .game-title {
   display:block;
-  margin-top:9px;
-  font-size:13px;
-  font-weight:700;
-  line-height:1.4;
+  margin-top:10px;
   color:#fff;
+  font-size:13px;
+  font-weight:800;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -358,60 +474,68 @@ nav a:hover {
 .play-now {
   display:block;
   margin-top:10px;
-  padding:10px 12px;
+  padding:11px 8px;
   text-align:center;
-  background:linear-gradient(100deg,#8739d5,#bd67f5);
+  border:1px solid #70419c;
+  background:#251434;
   border-radius:8px;
-  color:#fff;
-  font-size:11px;
-  font-weight:800;
-  box-shadow:0 5px 15px #9b45f633;
+  color:#e9d5ff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+
+.game-card:hover .play-now {
+  background:linear-gradient(100deg,#8739d5,#bd67f5);
+  border-color:#bd67f5;
 }
 
 .empty {
   display:none;
   text-align:center;
+  padding:45px 15px;
   color:var(--muted);
-  padding:35px;
+  font-size:13px;
 }
 
 /* ABOUT */
 
 .about {
-  margin:0 7% 80px;
-  padding:55px 25px;
+  margin:20px 6% 70px;
+  padding:48px 25px;
   text-align:center;
   border:1px solid #392547;
-  border-radius:17px;
+  border-radius:18px;
   background:linear-gradient(120deg,#21132f,#120d1c);
 }
 
 .about h2 {
-  font-size:28px;
-  margin-bottom:15px;
+  font-size:26px;
+  margin-bottom:14px;
 }
 
 .about p {
   max-width:650px;
   margin:auto;
   color:#b9acc7;
-  font-size:13px;
+  font-size:12px;
   line-height:1.9;
 }
 
 /* FOOTER */
 
 footer {
-  padding:35px 7%;
+  padding:38px 6%;
   text-align:center;
   border-top:1px solid #30213f;
   background:#0e0a16;
 }
 
 .footer-logo {
-  font-size:22px;
+  font-size:23px;
   font-weight:900;
-  margin-bottom:12px;
+  margin-bottom:10px;
 }
 
 footer p {
@@ -424,110 +548,130 @@ footer p {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:16px;
-  margin:12px 0;
+  gap:18px;
+  margin:17px 0;
 }
 
 .footer-links a {
   color:#b9acc7;
-  font-size:12px;
+  font-size:11px;
 }
 
-.footer-links a:hover {
-  color:#fff;
+.footer-links a:hover { color:#fff; }
+
+/* TABLET */
+
+@media(max-width:800px) {
+  .hero-decoration {
+    right:3%;
+    opacity:.45;
+  }
+
+  .featured {
+    grid-template-columns:1fr .8fr;
+  }
+
+  .featured-content { padding:25px; }
 }
 
 /* MOBILE */
 
 @media(max-width:600px) {
   header {
+    height:65px;
     padding:0 5%;
-    height:67px;
-    gap:10px;
   }
 
-  .logo {
-    font-size:18px;
-    flex-shrink:0;
-  }
+  .logo { font-size:19px; }
 
-  nav {
-    gap:10px;
-  }
+  nav { gap:12px; }
 
-  nav a {
-    font-size:11px;
-    white-space:nowrap;
-  }
+  nav a { font-size:10px; }
 
-  .nav-btn {
-    display:none;
-  }
+  .header-btn { display:none; }
 
   .hero {
-    padding:85px 20px 75px;
-    min-height:440px;
+    min-height:410px;
+    padding:75px 6%;
   }
 
   .hero h1 {
+    font-size:44px;
     letter-spacing:-2px;
   }
 
-  .hero p {
-    font-size:13px;
+  .hero p { font-size:12px; }
+
+  .hero-decoration {
+    right:-45px;
+    top:65%;
+    font-size:95px;
+    opacity:.22;
   }
 
-  .stats {
-    gap:28px;
+  .info-strip {
+    gap:15px;
+    justify-content:space-around;
+    padding:17px 8px;
   }
 
-  .stat strong {
-    font-size:14px;
-  }
-
-  .stat small {
+  .info-item {
     font-size:9px;
+    gap:5px;
   }
 
-  .games {
-    padding:60px 5%;
+  .info-item span { font-size:14px; }
+
+  .container { padding:42px 5%; }
+
+  .section-heading h2 { font-size:21px; }
+
+  .section-heading p { font-size:10px; }
+
+  .originals-row { grid-auto-columns:135px; gap:12px; }
+
+  .featured {
+    grid-template-columns:1fr;
   }
 
-  .section-top h2 {
-    font-size:27px;
-  }
+  .featured-content { padding:25px; }
 
-  .arcade-wrapper {
-    padding:12px;
-    border-radius:18px;
-  }
+  .featured-art { min-height:190px; max-height:220px; }
 
-  .game-grid {
-    gap:14px 10px;
-  }
+  .featured h2 { font-size:27px; }
 
-  .game-thumb {
-    border-radius:12px;
-  }
+  .featured p { font-size:11px; }
+
+  .game-grid { gap:17px 10px; }
+
+  .game-thumb { border-radius:11px; }
 
   .game-title {
-    font-size:11.5px;
+    font-size:11px;
     margin-top:7px;
   }
 
-  .about {
-    margin:0 5% 55px;
+  .play-now {
+    padding:9px 5px;
+    font-size:9px;
+    margin-top:8px;
   }
+
+  .filter { padding:9px 13px; font-size:10px; }
+
+  .about { margin:10px 5% 50px; padding:35px 20px; }
+
+  .about h2 { font-size:22px; }
+
+  .footer-links { gap:13px; }
 }
 
 @media(max-width:360px) {
-  .game-grid {
-    gap:12px 8px;
-  }
-
-  .game-title {
-    font-size:10.5px;
-  }
+  nav { gap:8px; }
+  nav a { font-size:9px; }
+  .hero h1 { font-size:38px; }
+  .game-grid { gap:14px 8px; }
+  .game-title { font-size:10px; }
 }
 </style>
 </head>
@@ -535,52 +679,114 @@ footer p {
 <body>
 
 <header>
-  <a href="#" class="logo">PLAY<span>NOVA</span></a>
+  <a href="/" class="logo">PLAY<span>NOVA</span></a>
+
   <nav>
-    <a href="#">Home</a>
+    <a href="/">Home</a>
     <a href="#games">Games</a>
     <a href="#about">About</a>
     <a href="contact.html">Contact</a>
     <a href="privacy-policy.html">Privacy</a>
   </nav>
-  <a href="#games" class="nav-btn">EXPLORE</a>
+
+  <a href="#games" class="header-btn">EXPLORE GAMES</a>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-  <div class="hero-label">✦ YOUR NEXT ADVENTURE STARTS HERE ✦</div>
-  <h1>ENTER A NEW<br>WORLD OF <span>PLAY.</span></h1>
-  <p>
-    Discover exciting games, challenge your mind,
-    beat your high scores and explore endless
-    possibilities in the world of PlayNova.
-  </p>
-  <a href="#games" class="primary-btn">EXPLORE GAMES &nbsp; →</a>
+  <div class="hero-content">
+    <div class="hero-label">✦ WELCOME TO PLAYNOVA ✦</div>
+
+    <h1>YOUR WORLD.<br>YOUR <span>GAME.</span></h1>
+
+    <p>
+      Discover exciting online games, test your skills,
+      challenge your mind and explore new adventures.
+      Your next favourite game is waiting.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#games" class="primary-btn">EXPLORE GAMES →</a>
+      <a href="#originals" class="secondary-btn">OUR ORIGINALS</a>
+    </div>
+  </div>
+
+  <div class="hero-decoration">🎮</div>
 </section>
 
-<section class="stats">
-  <div class="stat">
-    <strong>FREE</strong>
-    <small>Gaming Experience</small>
+<!-- INFO STRIP -->
+
+<section class="info-strip">
+  <div class="info-item"><span>✦</span> Free to Play</div>
+  <div class="info-item"><span>⚡</span> Instant Play</div>
+  <div class="info-item"><span>◈</span> New Adventures</div>
+</section>
+
+<!-- PLAYNOVA ORIGINALS -->
+
+<section class="container originals-section" id="originals">
+
+  <div class="section-heading">
+    <div>
+      <h2>PlayNova Originals</h2>
+      <p>Discover games from the PlayNova universe.</p>
+    </div>
+    <a href="#games" class="section-link">VIEW ALL →</a>
   </div>
-  <div class="stat">
-    <strong>NEW GAMES</strong>
-    <small>Fresh Adventures</small>
-  </div>
-  <div class="stat">
-    <strong>ANYTIME</strong>
-    <small>Play Your Way</small>
+
+  <div class="originals-row" id="originalsRow"></div>
+
+</section>
+
+<!-- FEATURED GAME -->
+
+<section class="container featured-section">
+
+  <div class="featured">
+
+    <div class="featured-content">
+      <div class="featured-label">✦ FEATURED GAME</div>
+
+      <h2>Typing Challenge</h2>
+
+      <p>
+        Test your typing speed, improve your accuracy
+        and challenge yourself to beat your best score.
+        Are your fingers fast enough?
+      </p>
+
+      <a href="typing-challenge.html" class="primary-btn">
+        PLAY NOW →
+      </a>
+    </div>
+
+    <div class="featured-art">
+      <img
+        src="1796046104914.jpg"
+        alt="Typing Challenge game artwork"
+        loading="lazy">
+    </div>
+
   </div>
 </section>
 
-<section class="games" id="games">
-  <div class="section-top">
-    <div class="eyebrow">DISCOVER YOUR NEXT CHALLENGE</div>
-    <h2>Explore Our Games</h2>
-    <p>Choose your adventure. Your world of play awaits.</p>
+<!-- POPULAR GAMES -->
+
+<section class="container popular-section" id="games">
+
+  <div class="section-heading">
+    <div>
+      <h2>Explore Games</h2>
+      <p>Find your next challenge and start playing.</p>
+    </div>
   </div>
 
   <div class="search-wrap">
-    <input id="search" type="search" placeholder="Search your favourite game...">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search your favourite game...">
   </div>
 
   <div class="filters">
@@ -592,33 +798,34 @@ footer p {
     <button class="filter" data-filter="racing">Racing</button>
   </div>
 
-  <div class="arcade-wrapper">
-    <div class="section-header">
-      <span>PlayNova Games</span>
-    </div>
+  <div class="game-grid" id="gameGrid"></div>
 
-    <div class="game-grid" id="gameGrid"></div>
-
-    <div class="empty" id="empty">
-      No games found. Try another search.
-    </div>
+  <div class="empty" id="empty">
+    No games found. Try another search.
   </div>
+
 </section>
 
+<!-- ABOUT -->
+
 <section class="about" id="about">
-  <h2>Welcome to PlayNova</h2>
+  <h2>A New World of Play</h2>
+
   <p>
-    PlayNova is a growing online gaming destination
-    built for players who love challenges, creativity
-    and fun. Discover new adventures and enjoy a
-    world designed around play.
+    PlayNova is an online gaming destination for players
+    who enjoy fun, creativity and exciting challenges.
+    Explore original gaming experiences, discover new
+    adventures and enjoy playing anytime.
   </p>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="footer-logo">PLAY<span>NOVA</span></div>
+
   <p>A New World of Play.</p>
-  <p>© 2026 PlayNova. All rights reserved.</p>
+
   <div class="footer-links">
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
@@ -626,518 +833,134 @@ footer p {
     <a href="terms.html">Terms &amp; Conditions</a>
     <a href="disclaimer.html">Disclaimer</a>
   </div>
+
+  <p>© 2026 PlayNova. All rights reserved.</p>
 </footer>
 
 <script>
+
+/* GAME DATABASE */
+
 const games = [
-  {
-    name:"Nova 2048",
-    file:"nova-2048.html",
-    category:"puzzle",
-    colors:["#ff2a85","#7c3aed","#00e5ff"],
-    shape:"tiles",
-    image:"1796035382570.jpg"
-  },
-  {
-    name:"City Tycoon",
-    file:"city-tycoon.html",
-    category:"strategy",
-    colors:["#00d2ff","#3a7bd5","#6d28d9"],
-    shape:"city",
-    image:"1796035388565.jpg"
-  },
-  {
-    name:"Neon Dash",
-    file:"neon-dash.html",
-    category:"arcade",
-    colors:["#ff0080","#7928ca","#00f5d4"],
-    shape:"dash",
-    image:"1796035392419.jpg"
-  },
-  {
-    name:"Typing Challenge",
-    file:"typing-challenge.html",
-    category:"skill",
-    colors:["#ff2a85","#7c3aed","#00e5ff"],
-    shape:"keys",
-    image:"1796046104914.jpg"
-  },
-  {
-    name:"Match 3",
-    file:"match-3.html",
-    category:"puzzle",
-    colors:["#ff2e93","#5b21b6","#fde047"],
-    shape:"gems",
-    image:"1796035401464.jpg"
-  },
-  {
-    name:"Solitaire",
-    file:"solitaire.html",
-    category:"puzzle",
-    colors:["#10b981","#0284c7","#fef08a"],
-    shape:"cards",
-    image:"1796035406780.jpg"
-  },
-  {
-    name:"Snake Dash",
-    file:"snake-dash.html",
-    category:"arcade",
-    colors:["#3b0764","#06b6d4","#4ade80"],
-    shape:"snake",
-    image:"1796035410470.jpg"
-  },
-  {
-    name:"Neon Brick Breaker",
-    file:"brick-breaker.html",
-    category:"skill",
-    colors:["#4c1d95","#db2777","#00f5d4"],
-    shape:"bricks",
-    image:"1796035414593.jpg"
-  },
-  {
-    name:"Color Reflex Rush",
-    file:"color-reflex.html",
-    category:"skill",
-    colors:["#2e1065","#7c3aed","#00e5ff"],
-    shape:"colors",
-    image:"1796035418284.jpg"
-  },
-  {
-    name:"Hexa Stack VS",
-    file:"hexa-stack-vs.html",
-    category:"puzzle",
-    colors:["#2563eb","#9333ea","#fde047"],
-    shape:"hex",
-    image:"1796035422164.jpg"
-  },
-  {
-    name:"Block Blast",
-    file:"block-blast.html",
-    category:"puzzle",
-    colors:["#3b0764","#1d4ed8","#4ade80"],
-    shape:"blocks",
-    image:"1796035426727.jpg"
-  },
-  {
-    name:"Neon Road Rush",
-    file:"neon-road-rush.html",
-    category:"arcade",
-    colors:["#31105f","#0f172a","#ff2e93"],
-    shape:"road",
-    image:"1796035430501.jpg"
-  },
-  {
-    name:"Fruit Merge Mania",
-    file:"fruit-merge-mania.html",
-    category:"puzzle",
-    colors:["#9d174d","#4c1d95","#4ade80"],
-    shape:"fruit",
-    image:"1796035434912.jpg"
-  },
-  {
-    name:"Bubble Shooter",
-    file:"bubble-shooter.html",
-    category:"arcade",
-    colors:["#5b21b6","#1e1b4b","#00e5ff"],
-    shape:"bubbles",
-    image:"1796035438655.jpg"
-  },
-  {
-    name:"Neon Space Invaders",
-    file:"neon-space-invaders.html",
-    category:"arcade",
-    colors:["#3b0764","#090d26","#00e5ff"],
-    shape:"space",
-    image:"file_00000000f5648211b0e0e81e1c1be934.png"
-  },
-  {
-    name:"Nova Lane Hopper",
-    file:"lane-hopper.html",
-    category:"arcade",
-    colors:["#1d4ed8","#7c3aed","#fde047"],
-    shape:"lanes",
-    image:"1796035451269.jpg"
-  },
-  {
-    name:"Stack Tower",
-    file:"stack-tower.html",
-    category:"skill",
-    colors:["#1e1b4b","#4c1d95","#00e5ff"],
-    shape:"tower",
-    image:"1796035452430.jpg"
-  },
-  {
-    name:"Swarm Surge",
-    file:"swarm-surge.html",
-    category:"skill",
-    colors:["#31105f","#0e7490","#fb923c"],
-    shape:"swarm",
-    image:"1796035458449.jpg"
-  },
-  {
-    name:"Neon Space Shooter",
-    file:"neon-space-shooter.html",
-    category:"arcade",
-    colors:["#090d26","#3b0764","#00e5ff"],
-    shape:"shooter",
-    image:"1796039231730.jpg"
-  },
-  {
-    name:"Neon Tower Defense",
-    file:"neon-tower-defense.html",
-    category:"strategy",
-    colors:["#1a1032","#3b2861","#22d3ee"],
-    shape:"tower",
-    image:"1796055906330.jpg"
-  },
-  {
-    name:"Neon Drift Legends",
-    file:"neon-drift-legends.html",
-    category:"racing",
-    colors:["#050610","#7c3aed","#22d3ee"],
-    shape:"drift",
-    image:"1796059464893.jpg"
-  },
-  {
-    name:"Neon Moto Rush",
-    file:"neon-moto-rush.html",
-    category:"racing",
-    colors:["#080914","#a855f7","#22d3ee"],
-    shape:"moto",
-    image:"1796062325037.jpg"
-  },
-  {
-    name:"Number Rush",
-    file:"number-rush.html",
-    category:"puzzle",
-    colors:["#090711","#a855f7","#67e8f9"],
-    shape:"tiles",
-    image:"1796124209907.jpg"
-  },
-  {
-    name:"Neon Connect",
-    file:"neon-connect.html",
-    category:"puzzle",
-    colors:["#080711","#a855f7","#45e8ff"],
-    shape:"connect",
-    image:"1796127283855.jpg"
-  },
-  {
-    name:"Typing Rush",
-    file:"typing-rush.html",
-    category:"skill",
-    colors:["#5b21b6","#1e1b4b","#45e8ff"],
-    shape:"keyboard",
-    image:"1796129055550.jpg"
-  }
+
+  {name:"Nova 2048",file:"nova-2048.html",category:"puzzle",image:"1796035382570.jpg"},
+  {name:"City Tycoon",file:"city-tycoon.html",category:"strategy",image:"1796035388565.jpg"},
+  {name:"Neon Dash",file:"neon-dash.html",category:"arcade",image:"1796035392419.jpg"},
+  {name:"Typing Challenge",file:"typing-challenge.html",category:"skill",image:"1796046104914.jpg"},
+  {name:"Match 3",file:"match-3.html",category:"puzzle",image:"1796035401464.jpg"},
+  {name:"Solitaire",file:"solitaire.html",category:"puzzle",image:"1796035406780.jpg"},
+  {name:"Snake Dash",file:"snake-dash.html",category:"arcade",image:"1796035410470.jpg"},
+  {name:"Neon Brick Breaker",file:"brick-breaker.html",category:"skill",image:"1796035414593.jpg"},
+  {name:"Color Reflex Rush",file:"color-reflex.html",category:"skill",image:"1796035418284.jpg"},
+  {name:"Hexa Stack VS",file:"hexa-stack-vs.html",category:"puzzle",image:"1796035422164.jpg"},
+  {name:"Block Blast",file:"block-blast.html",category:"puzzle",image:"1796035426727.jpg"},
+  {name:"Neon Road Rush",file:"neon-road-rush.html",category:"arcade",image:"1796035430501.jpg"},
+  {name:"Fruit Merge Mania",file:"fruit-merge-mania.html",category:"puzzle",image:"1796035434912.jpg"},
+  {name:"Bubble Shooter",file:"bubble-shooter.html",category:"arcade",image:"1796035438655.jpg"},
+  {name:"Neon Space Invaders",file:"neon-space-invaders.html",category:"arcade",image:"file_00000000f5648211b0e0e81e1c1be934.png"},
+  {name:"Nova Lane Hopper",file:"lane-hopper.html",category:"arcade",image:"1796035451269.jpg"},
+  {name:"Stack Tower",file:"stack-tower.html",category:"skill",image:"1796035452430.jpg"},
+  {name:"Swarm Surge",file:"swarm-surge.html",category:"skill",image:"1796035458449.jpg"},
+  {name:"Neon Space Shooter",file:"neon-space-shooter.html",category:"arcade",image:"1796039231730.jpg"},
+  {name:"Neon Tower Defense",file:"neon-tower-defense.html",category:"strategy",image:"1796055906330.jpg"},
+  {name:"Neon Drift Legends",file:"neon-drift-legends.html",category:"racing",image:"1796059464893.jpg"},
+  {name:"Neon Moto Rush",file:"neon-moto-rush.html",category:"racing",image:"1796062325037.jpg"},
+  {name:"Number Rush",file:"number-rush.html",category:"puzzle",image:"1796124209907.jpg"},
+  {name:"Neon Connect",file:"neon-connect.html",category:"puzzle",image:"1796127283855.jpg"},
+  {name:"Typing Rush",file:"typing-rush.html",category:"skill",image:"1796129055550.jpg"}
+
 ];
 
-function artwork(game,index) {
-  if(game.image) {
-    return `<img src="${game.image}" alt="${game.name}" class="game-thumbnail" loading="lazy" decoding="async">`;
-  }
+/* CREATE GAME CARD */
 
-  const id = "gradient" + index;
-  const c1 = game.colors[0];
-  const c2 = game.colors[1];
-  const accent = game.colors[2];
+function createGameCard(game, extraClass="") {
 
-  let shapes = "";
-
-  if(game.shape === "tiles") {
-    shapes = `
-      <g fill="${accent}" stroke="#fff" stroke-width="8">
-        <rect x="65" y="75" width="125" height="125" rx="22"/>
-        <rect x="210" y="75" width="125" height="125" rx="22"/>
-        <rect x="65" y="220" width="125" height="125" rx="22"/>
-        <rect x="210" y="220" width="125" height="125" rx="22"/>
-      </g>
-      <g fill="#fff" opacity=".3">
-        <circle cx="125" cy="135" r="25"/>
-        <circle cx="270" cy="280" r="25"/>
-      </g>`;
-  }
-
-  else if(game.shape === "city") {
-    shapes = `
-      <circle cx="300" cy="95" r="60" fill="#fde047"/>
-      <g stroke="#fff" stroke-width="8">
-        <rect x="55" y="210" width="95" height="210" rx="12" fill="#ff4d8d"/>
-        <rect x="175" y="125" width="125" height="295" rx="12" fill="#facc15"/>
-        <rect x="325" y="245" width="100" height="175" rx="12" fill="#22d3ee"/>
-      </g>
-      <g fill="#fff">
-        <path d="M80 245h20v30H80zm45 0h20v30h-20z
-                 M200 160h25v35h-25zm45 0h25v35h-25z
-                 M200 220h25v35h-25zm45 0h25v35h-25z"/>
-      </g>`;
-  }
-
-  else if(game.shape === "dash") {
-    shapes = `
-      <path d="M0 300L400 170M0 390L400 260"
-        stroke="#fff" stroke-width="12" opacity=".2"/>
-      <path d="M0 330H400" stroke="${accent}" stroke-width="10"/>
-      <rect x="125" y="210" width="120" height="145"
-        rx="28" fill="${accent}" stroke="#fff" stroke-width="10"/>
-      <polygon points="300,210 365,350 235,350"
-        fill="#fde047" stroke="#fff" stroke-width="10"/>`;
-  }
-
-  else if(game.shape === "keys") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <rect x="45" y="100" width="95" height="80" rx="16" fill="#fff"/>
-        <rect x="155" y="100" width="95" height="80" rx="16" fill="${accent}"/>
-        <rect x="265" y="100" width="95" height="80" rx="16" fill="#4ade80"/>
-        <rect x="100" y="200" width="95" height="80" rx="16" fill="#22d3ee"/>
-        <rect x="210" y="200" width="95" height="80" rx="16" fill="#fb7185"/>
-      </g>`;
-  }
-
-  else if(game.shape === "gems") {
-    shapes = `
-      <circle cx="130" cy="135" r="75" fill="#fde047" stroke="#fff" stroke-width="10"/>
-      <rect x="220" y="65" width="145" height="145" rx="30" fill="#00e5ff" stroke="#fff" stroke-width="10"/>
-      <polygon points="130,235 205,310 130,385 55,310"
-        fill="#4ade80" stroke="#fff" stroke-width="10"/>
-      <circle cx="300" cy="310" r="75" fill="#fb923c" stroke="#fff" stroke-width="10"/>`;
-  }
-
-  else if(game.shape === "cards") {
-    shapes = `
-      <g transform="rotate(-12 190 250)">
-        <rect x="75" y="80" width="210" height="330" rx="25"
-          fill="#fef08a" stroke="#fff" stroke-width="10"/>
-        <path d="M180 170c-65-65-130 25 0 120 130-95 65-185 0-120"
-          fill="#ef4444"/>
-      </g>
-      <g transform="rotate(10 280 250)">
-        <rect x="190" y="110" width="210" height="330" rx="25"
-          fill="#fff" stroke="#fde047" stroke-width="10"/>
-        <polygon points="295,190 365,280 295,370 225,280" fill="#111827"/>
-      </g>`;
-  }
-
-  else if(game.shape === "snake") {
-    shapes = `
-      <path d="M65 330H180V150H340"
-        fill="none" stroke="#4ade80" stroke-width="65"
-        stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M65 330H180V150H340"
-        fill="none" stroke="#ecfccb" stroke-width="15"
-        stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="350" cy="150" r="38" fill="#fde047" stroke="#fff" stroke-width="8"/>`;
-  }
-
-  else if(game.shape === "bricks") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <rect x="45" y="100" width="90" height="48" rx="12" fill="#00f5d4"/>
-        <rect x="155" y="100" width="90" height="48" rx="12" fill="#fde047"/>
-        <rect x="265" y="100" width="90" height="48" rx="12" fill="#ff4d8d"/>
-        <rect x="100" y="165" width="90" height="48" rx="12" fill="#38bdf8"/>
-        <rect x="210" y="165" width="90" height="48" rx="12" fill="#4ade80"/>
-        <rect x="85" y="350" width="230" height="35" rx="18" fill="#fde047"/>
-      </g>
-      <circle cx="300" cy="270" r="22" fill="#fff"/>`;
-  }
-
-  else if(game.shape === "colors") {
-    shapes = `
-      <g stroke="#fff" stroke-width="10">
-        <rect x="45" y="45" width="140" height="140" rx="28" fill="#00e5ff"/>
-        <rect x="215" y="45" width="140" height="140" rx="28" fill="#ff2e93"/>
-        <rect x="45" y="215" width="140" height="140" rx="28" fill="#4ade80"/>
-        <rect x="215" y="215" width="140" height="140" rx="28" fill="#fde047"/>
-      </g>`;
-  }
-
-  else if(game.shape === "hex") {
-    shapes = `
-      <polygon points="200,45 345,125 345,285 200,365 55,285 55,125"
-        fill="#fde047" stroke="#fff" stroke-width="10"/>
-      <polygon points="200,95 300,150 300,260 200,315 100,260 100,150"
-        fill="#ff2e93"/>
-      <polygon points="200,140 255,170 255,240 200,270 145,240 145,170"
-        fill="#00e5ff"/>`;
-  }
-
-  else if(game.shape === "blocks") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <rect x="55" y="65" width="100" height="100" rx="18" fill="#00e5ff"/>
-        <rect x="175" y="65" width="100" height="100" rx="18" fill="#fde047"/>
-        <rect x="295" y="65" width="100" height="100" rx="18" fill="#4ade80"/>
-        <rect x="175" y="185" width="100" height="100" rx="18" fill="#ff2e93"/>
-        <rect x="295" y="185" width="100" height="100" rx="18" fill="#fb923c"/>
-        <rect x="55" y="305" width="220" height="75" rx="18" fill="#c084fc"/>
-      </g>`;
-  }
-
-  else if(game.shape === "road") {
-    shapes = `
-      <path d="M110 0L180 400M290 0L220 400"
-        stroke="#ff2e93" stroke-width="12"/>
-      <path d="M200 0V400" stroke="#fde047"
-        stroke-width="10" stroke-dasharray="35 25"/>
-      <rect x="145" y="220" width="110" height="155"
-        rx="25" fill="#00e5ff" stroke="#fff" stroke-width="10"/>
-      <rect x="165" y="240" width="70" height="45"
-        rx="12" fill="#1e293b"/>`;
-  }
-
-  else if(game.shape === "fruit") {
-    shapes = `
-      <g stroke="#fff" stroke-width="10">
-        <circle cx="130" cy="150" r="85" fill="#fb7185"/>
-        <circle cx="290" cy="160" r="75" fill="#fde047"/>
-        <circle cx="210" cy="320" r="105" fill="#4ade80"/>
-      </g>
-      <path d="M210 220Q235 120 315 115"
-        fill="none" stroke="#4ade80" stroke-width="20"
-        stroke-linecap="round"/>`;
-  }
-
-  else if(game.shape === "bubbles") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <circle cx="100" cy="110" r="58" fill="#00e5ff"/>
-        <circle cx="200" cy="110" r="58" fill="#ff2e93"/>
-        <circle cx="300" cy="110" r="58" fill="#fde047"/>
-        <circle cx="150" cy="220" r="52" fill="#4ade80"/>
-        <circle cx="250" cy="220" r="52" fill="#fb923c"/>
-        <circle cx="200" cy="340" r="70" fill="#00e5ff"/>
-      </g>`;
-  }
-
-  else if(game.shape === "space") {
-    shapes = `
-      <g fill="#fff">
-        <circle cx="70" cy="70" r="6"/>
-        <circle cx="340" cy="100" r="7"/>
-        <circle cx="100" cy="300" r="5"/>
-        <circle cx="330" cy="350" r="6"/>
-      </g>
-      <g stroke="#fff" stroke-width="10">
-        <path d="M100 100L165 185H35Z" fill="#ff2e93"/>
-        <path d="M300 100L365 185H235Z" fill="#fde047"/>
-        <path d="M200 200L110 370 200 325 290 370Z" fill="#00e5ff"/>
-      </g>`;
-  }
-
-  else if(game.shape === "lanes") {
-    shapes = `
-      <path d="M135 0V400M265 0V400"
-        stroke="#fff" stroke-opacity=".3"
-        stroke-width="7" stroke-dasharray="20 20"/>
-      <rect x="35" y="100" width="90" height="45"
-        rx="18" fill="#ff2e93" stroke="#fff" stroke-width="8"/>
-      <rect x="275" y="190" width="90" height="45"
-        rx="18" fill="#fde047" stroke="#fff" stroke-width="8"/>
-      <circle cx="200" cy="320" r="55"
-        fill="#00e5ff" stroke="#fff" stroke-width="10"/>`;
-  }
-
-  else if(game.shape === "tower") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <rect x="55" y="315" width="290" height="65" rx="15" fill="#00e5ff"/>
-        <rect x="85" y="245" width="230" height="60" rx="15" fill="#38bdf8"/>
-        <rect x="115" y="175" width="170" height="60" rx="15" fill="#fde047"/>
-        <rect x="145" y="105" width="110" height="60" rx="15" fill="#ff2e93"/>
-      </g>`;
-  }
-
-  else if(game.shape === "swarm") {
-    shapes = `
-      <g stroke="#fff" stroke-width="8">
-        <circle cx="200" cy="200" r="65" fill="#00e5ff"/>
-        <circle cx="80" cy="85" r="38" fill="#ff2e93"/>
-        <circle cx="320" cy="90" r="38" fill="#fde047"/>
-        <circle cx="85" cy="330" r="38" fill="#4ade80"/>
-        <circle cx="320" cy="325" r="38" fill="#fb923c"/>
-      </g>
-      <g stroke="#fff" stroke-width="7" opacity=".6">
-        <path d="M110 110L155 155M290 115L245 155M115 300L155 245M285 295L245 245"/>
-      </g>`;
-  }
-
-  else if(game.shape === "shooter") {
-    shapes = `
-      <g fill="#fff" opacity=".85">
-        <circle cx="65" cy="65" r="4"/>
-        <circle cx="330" cy="85" r="5"/>
-        <circle cx="90" cy="250" r="4"/>
-        <circle cx="340" cy="310" r="4"/>
-        <circle cx="250" cy="55" r="3"/>
-      </g>
-      <g stroke="#fff" stroke-width="8" stroke-linejoin="round">
-        <path d="M90 125L145 195H35Z" fill="#ff2e93"/>
-        <path d="M310 125L365 195H255Z" fill="#fde047"/>
-        <path d="M200 150L105 345L200 300L295 345Z" fill="#00e5ff"/>
-      </g>
-      <path d="M200 300V360"
-        stroke="#00e5ff" stroke-width="18"
-        stroke-linecap="round" opacity=".5"/>
-      <circle cx="200" cy="220" r="22"
-        fill="#fff" opacity=".9"/>`;
-  }
-
-  return `
-  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"
-       role="img" aria-label="${game.name} artwork">
-    <defs>
-      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${c1}"/>
-        <stop offset="55%" stop-color="${c2}"/>
-        <stop offset="100%" stop-color="${accent}"/>
-      </linearGradient>
-    </defs>
-    <rect width="400" height="400" fill="url(#${id})"/>
-    <circle cx="55" cy="55" r="45" fill="#fff" opacity=".12"/>
-    <circle cx="355" cy="340" r="75" fill="#fff" opacity=".10"/>
-    <circle cx="330" cy="65" r="18" fill="#fff" opacity=".15"/>
-    ${shapes}
-  </svg>`;
-}
-
-const gameGrid = document.getElementById("gameGrid");
-
-games.forEach((game,index) => {
   const card = document.createElement("a");
 
   card.href = game.file;
-  card.className = "game-card game-item";
+  card.className = "game-card " + extraClass;
+
+  const thumb = document.createElement("div");
+  thumb.className = "game-thumb";
+
+  const img = document.createElement("img");
+  img.src = game.image;
+  img.alt = game.name + " game artwork";
+  img.loading = "lazy";
+  img.decoding = "async";
+
+  thumb.appendChild(img);
+
+  const title = document.createElement("span");
+  title.className = "game-title";
+  title.textContent = game.name;
+
+  card.appendChild(thumb);
+  card.appendChild(title);
+
+  if(!extraClass.includes("original-card")) {
+    const play = document.createElement("span");
+    play.className = "play-now";
+    play.textContent = "PLAY NOW →";
+    card.appendChild(play);
+  }
+
+  return card;
+}
+
+/* POPULAR GAMES GRID */
+
+const gameGrid = document.getElementById("gameGrid");
+
+games.forEach(game => {
+  const card = createGameCard(game);
   card.dataset.category = game.category;
   card.dataset.name = game.name.toLowerCase();
-
-  card.innerHTML = `
-    <div class="game-thumb">
-      ${artwork(game,index)}
-    </div>
-    <span class="game-title">${game.name}</span>
-    <span class="play-now">PLAY NOW →</span>
-  `;
-
   gameGrid.appendChild(card);
+});
+
+/* PLAYNOVA ORIGINALS ROW */
+
+const originalsRow = document.getElementById("originalsRow");
+
+const originalNames = [
+  "Nova 2048",
+  "Neon Dash",
+  "Neon Space Shooter",
+  "Neon Moto Rush",
+  "Typing Rush",
+  "Fruit Merge Mania",
+  "Neon Drift Legends",
+  "Neon Space Invaders"
+];
+
+originalNames.forEach(name => {
+  const game = games.find(item => item.name === name);
+  if(game) {
+    originalsRow.appendChild(
+      createGameCard(game,"original-card")
+    );
+  }
 });
 
 /* SEARCH AND FILTER */
 
 const search = document.getElementById("search");
 const filters = document.querySelectorAll(".filter");
-const cards = document.querySelectorAll(".game-item");
+const cards = document.querySelectorAll("#gameGrid .game-card");
 const empty = document.getElementById("empty");
 
 let activeFilter = "all";
 
 function updateGames() {
+
   const term = search.value.toLowerCase().trim();
   let visible = 0;
 
   cards.forEach(card => {
-    const matchesName = card.dataset.name.includes(term);
+
+    const matchesName =
+      card.dataset.name.includes(term);
 
     const matchesCategory =
       activeFilter === "all" ||
@@ -1148,6 +971,7 @@ function updateGames() {
     card.style.display = show ? "" : "none";
 
     if(show) visible++;
+
   });
 
   empty.style.display = visible ? "none" : "block";
@@ -1156,15 +980,23 @@ function updateGames() {
 search.addEventListener("input",updateGames);
 
 filters.forEach(button => {
+
   button.addEventListener("click",() => {
-    filters.forEach(item => item.classList.remove("active"));
+
+    filters.forEach(item =>
+      item.classList.remove("active")
+    );
 
     button.classList.add("active");
+
     activeFilter = button.dataset.filter;
 
     updateGames();
+
   });
+
 });
+
 </script>
 
 </body>
