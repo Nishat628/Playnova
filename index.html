@@ -590,4 +590,413 @@ footer p {
   .header-btn { display:none; }
 
   .hero {
-    
+    min-height:410px;
+    padding:75px 6%;
+  }
+
+  .hero h1 {
+    font-size:44px;
+    letter-spacing:-2px;
+  }
+
+  .hero p { font-size:12px; }
+
+  .hero-decoration {
+    right:-45px;
+    top:65%;
+    font-size:95px;
+    opacity:.22;
+  }
+
+  .info-strip {
+    gap:15px;
+    justify-content:space-around;
+    padding:17px 8px;
+  }
+
+  .info-item {
+    font-size:9px;
+    gap:5px;
+  }
+
+  .info-item span { font-size:14px; }
+
+  .container { padding:42px 5%; }
+
+  .section-heading h2 { font-size:21px; }
+
+  .section-heading p { font-size:10px; }
+
+  .originals-row { grid-auto-columns:135px; gap:12px; }
+
+  .featured {
+    grid-template-columns:1fr;
+  }
+
+  .featured-content { padding:25px; }
+
+  .featured-art { min-height:190px; max-height:220px; }
+
+  .featured h2 { font-size:27px; }
+
+  .featured p { font-size:11px; }
+
+  .game-grid { gap:17px 10px; }
+
+  .game-thumb { border-radius:11px; }
+
+  .game-title {
+    font-size:11px;
+    margin-top:7px;
+  }
+
+  .play-now {
+    padding:9px 5px;
+    font-size:9px;
+    margin-top:8px;
+  }
+
+  .filter { padding:9px 13px; font-size:10px; }
+
+  .about { margin:10px 5% 50px; padding:35px 20px; }
+
+  .about h2 { font-size:22px; }
+
+  .footer-links { gap:13px; }
+}
+
+@media(max-width:360px) {
+  nav { gap:8px; }
+  nav a { font-size:9px; }
+  .hero h1 { font-size:38px; }
+  .game-grid { gap:14px 8px; }
+  .game-title { font-size:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="/" class="logo">PLAY<span>NOVA</span></a>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy</a>
+  </nav>
+
+  <a href="#games" class="header-btn">EXPLORE GAMES</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">✦ WELCOME TO PLAYNOVA ✦</div>
+
+    <h1>YOUR WORLD.<br>YOUR <span>GAME.</span></h1>
+
+    <p>
+      Discover exciting online games, test your skills,
+      challenge your mind and explore new adventures.
+      Your next favourite game is waiting.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#games" class="primary-btn">EXPLORE GAMES →</a>
+      <a href="#originals" class="secondary-btn">OUR ORIGINALS</a>
+    </div>
+  </div>
+
+  <div class="hero-decoration">🎮</div>
+</section>
+
+<!-- INFO STRIP -->
+
+<section class="info-strip">
+  <div class="info-item"><span>✦</span> Free to Play</div>
+  <div class="info-item"><span>⚡</span> Instant Play</div>
+  <div class="info-item"><span>◈</span> New Adventures</div>
+</section>
+
+<!-- PLAYNOVA ORIGINALS -->
+
+<section class="container originals-section" id="originals">
+
+  <div class="section-heading">
+    <div>
+      <h2>PlayNova Originals</h2>
+      <p>Discover games from the PlayNova universe.</p>
+    </div>
+    <a href="#games" class="section-link">VIEW ALL →</a>
+  </div>
+
+  <div class="originals-row" id="originalsRow"></div>
+
+</section>
+
+<!-- FEATURED GAME -->
+
+<section class="container featured-section">
+
+  <div class="featured">
+
+    <div class="featured-content">
+      <div class="featured-label">✦ FEATURED GAME</div>
+
+      <h2>Typing Challenge</h2>
+
+      <p>
+        Test your typing speed, improve your accuracy
+        and challenge yourself to beat your best score.
+        Are your fingers fast enough?
+      </p>
+
+      <a href="typing-challenge.html" class="primary-btn">
+        PLAY NOW →
+      </a>
+    </div>
+
+    <div class="featured-art">
+      <img
+        src="1796046104914.jpg"
+        alt="Typing Challenge game artwork"
+        loading="lazy">
+    </div>
+
+  </div>
+</section>
+
+<!-- POPULAR GAMES -->
+
+<section class="container popular-section" id="games">
+
+  <div class="section-heading">
+    <div>
+      <h2>Explore Games</h2>
+      <p>Find your next challenge and start playing.</p>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search your favourite game...">
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All Games</button>
+    <button class="filter" data-filter="puzzle">Puzzle</button>
+    <button class="filter" data-filter="strategy">Strategy</button>
+    <button class="filter" data-filter="skill">Skill</button>
+    <button class="filter" data-filter="arcade">Arcade</button>
+    <button class="filter" data-filter="racing">Racing</button>
+  </div>
+
+  <div class="game-grid" id="gameGrid"></div>
+
+  <div class="empty" id="empty">
+    No games found. Try another search.
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <h2>A New World of Play</h2>
+
+  <p>
+    PlayNova is an online gaming destination for players
+    who enjoy fun, creativity and exciting challenges.
+    Explore original gaming experiences, discover new
+    adventures and enjoy playing anytime.
+  </p>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">PLAY<span>NOVA</span></div>
+
+  <p>A New World of Play.</p>
+
+  <div class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+
+  <p>© 2026 PlayNova. All rights reserved.</p>
+</footer>
+
+<script>
+
+/* GAME DATABASE */
+
+const games = [
+
+  {name:"Nova 2048",file:"nova-2048.html",category:"puzzle",image:"1796035382570.jpg"},
+  {name:"City Tycoon",file:"city-tycoon.html",category:"strategy",image:"1796035388565.jpg"},
+  {name:"Neon Dash",file:"neon-dash.html",category:"arcade",image:"1796035392419.jpg"},
+  {name:"Typing Challenge",file:"typing-challenge.html",category:"skill",image:"1796046104914.jpg"},
+  {name:"Match 3",file:"match-3.html",category:"puzzle",image:"1796035401464.jpg"},
+  {name:"Solitaire",file:"solitaire.html",category:"puzzle",image:"1796035406780.jpg"},
+  {name:"Snake Dash",file:"snake-dash.html",category:"arcade",image:"1796035410470.jpg"},
+  {name:"Neon Brick Breaker",file:"brick-breaker.html",category:"skill",image:"1796035414593.jpg"},
+  {name:"Color Reflex Rush",file:"color-reflex.html",category:"skill",image:"1796035418284.jpg"},
+  {name:"Hexa Stack VS",file:"hexa-stack-vs.html",category:"puzzle",image:"1796035422164.jpg"},
+  {name:"Block Blast",file:"block-blast.html",category:"puzzle",image:"1796035426727.jpg"},
+  {name:"Neon Road Rush",file:"neon-road-rush.html",category:"arcade",image:"1796035430501.jpg"},
+  {name:"Fruit Merge Mania",file:"fruit-merge-mania.html",category:"puzzle",image:"1796035434912.jpg"},
+  {name:"Bubble Shooter",file:"bubble-shooter.html",category:"arcade",image:"1796035438655.jpg"},
+  {name:"Neon Space Invaders",file:"neon-space-invaders.html",category:"arcade",image:"file_00000000f5648211b0e0e81e1c1be934.png"},
+  {name:"Nova Lane Hopper",file:"lane-hopper.html",category:"arcade",image:"1796035451269.jpg"},
+  {name:"Stack Tower",file:"stack-tower.html",category:"skill",image:"1796035452430.jpg"},
+  {name:"Swarm Surge",file:"swarm-surge.html",category:"skill",image:"1796035458449.jpg"},
+  {name:"Neon Space Shooter",file:"neon-space-shooter.html",category:"arcade",image:"1796039231730.jpg"},
+  {name:"Neon Tower Defense",file:"neon-tower-defense.html",category:"strategy",image:"1796055906330.jpg"},
+  {name:"Neon Drift Legends",file:"neon-drift-legends.html",category:"racing",image:"1796059464893.jpg"},
+  {name:"Neon Moto Rush",file:"neon-moto-rush.html",category:"racing",image:"1796062325037.jpg"},
+  {name:"Number Rush",file:"number-rush.html",category:"puzzle",image:"1796124209907.jpg"},
+  {name:"Neon Connect",file:"neon-connect.html",category:"puzzle",image:"1796127283855.jpg"},
+  {name:"Typing Rush",file:"typing-rush.html",category:"skill",image:"1796129055550.jpg"}
+
+];
+
+/* CREATE GAME CARD */
+
+function createGameCard(game, extraClass="") {
+
+  const card = document.createElement("a");
+
+  card.href = game.file;
+  card.className = "game-card " + extraClass;
+
+  const thumb = document.createElement("div");
+  thumb.className = "game-thumb";
+
+  const img = document.createElement("img");
+  img.src = game.image;
+  img.alt = game.name + " game artwork";
+  img.loading = "lazy";
+  img.decoding = "async";
+
+  thumb.appendChild(img);
+
+  const title = document.createElement("span");
+  title.className = "game-title";
+  title.textContent = game.name;
+
+  card.appendChild(thumb);
+  card.appendChild(title);
+
+  if(!extraClass.includes("original-card")) {
+    const play = document.createElement("span");
+    play.className = "play-now";
+    play.textContent = "PLAY NOW →";
+    card.appendChild(play);
+  }
+
+  return card;
+}
+
+/* POPULAR GAMES GRID */
+
+const gameGrid = document.getElementById("gameGrid");
+
+games.forEach(game => {
+  const card = createGameCard(game);
+  card.dataset.category = game.category;
+  card.dataset.name = game.name.toLowerCase();
+  gameGrid.appendChild(card);
+});
+
+/* PLAYNOVA ORIGINALS ROW */
+
+const originalsRow = document.getElementById("originalsRow");
+
+const originalNames = [
+  "Nova 2048",
+  "Neon Dash",
+  "Neon Space Shooter",
+  "Neon Moto Rush",
+  "Typing Rush",
+  "Fruit Merge Mania",
+  "Neon Drift Legends",
+  "Neon Space Invaders"
+];
+
+originalNames.forEach(name => {
+  const game = games.find(item => item.name === name);
+  if(game) {
+    originalsRow.appendChild(
+      createGameCard(game,"original-card")
+    );
+  }
+});
+
+/* SEARCH AND FILTER */
+
+const search = document.getElementById("search");
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll("#gameGrid .game-card");
+const empty = document.getElementById("empty");
+
+let activeFilter = "all";
+
+function updateGames() {
+
+  const term = search.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+
+    const matchesName =
+      card.dataset.name.includes(term);
+
+    const matchesCategory =
+      activeFilter === "all" ||
+      card.dataset.category === activeFilter;
+
+    const show = matchesName && matchesCategory;
+
+    card.style.display = show ? "" : "none";
+
+    if(show) visible++;
+
+  });
+
+  empty.style.display = visible ? "none" : "block";
+}
+
+search.addEventListener("input",updateGames);
+
+filters.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    filters.forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+
+    updateGames();
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
