@@ -1056,4 +1056,151 @@
           isoGridEl.appendChild(slot);
         });
 
-        tray
+        trayRowEl.innerHTML = "";
+        tray.forEach((piece, idx) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "tray-item";
+          if (!piece) {
+            item.classList.add("used");
+          } else {
+            if (idx === selectedTray) item.classList.add("selected");
+            const top = piece[piece.length - 1];
+            const dia = document.createElement("div");
+            dia.className = "tray-diamond";
+            dia.style.background = top.color;
+            dia.textContent = top.symbol;
+            item.appendChild(dia);
+
+            const cnt = document.createElement("span");
+            cnt.className = "tray-count";
+            cnt.textContent = piece.length + " tiles";
+            item.appendChild(cnt);
+
+            item.addEventListener("click", () => {
+              selectedTray = idx;
+              draw();
+            });
+          }
+          trayRowEl.appendChild(item);
+        });
+      }
+
+      function newGame() {
+        board = Array.from({ length: SLOTS }, () => []);
+        youScore = 0;
+        oppScore = 0;
+        myTurn = true;
+        over = false;
+        refillTray();
+        statusStripEl.textContent = "Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge & 10 tiles blast!";
+        draw();
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document.getElementById("dailyBtn").addEventListener("click", () => {
+        refreshHud();
+        openModal("dailyModal");
+      });
+
+      document.getElementById("optionsBtn").addEventListener("click", () => {
+        detailBox.style.display = "none";
+        openModal("optionsModal");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(el => {
+        el.addEventListener("click", () => closeModal(el.getAttribute("data-close")));
+      });
+
+      function showDetail(title, msg) {
+        detailBox.style.display = "block";
+        detailBox.innerHTML = "<strong>" + title + "</strong><div style='margin-top:4px;'>" + msg + "</div>";
+      }
+
+      document.getElementById("toggleSoundBtn").addEventListener("click", () => {
+        data.sound = !data.sound;
+        document.getElementById("soundStatus").textContent = data.sound ? "ON" : "OFF";
+        persist();
+      });
+
+      document.getElementById("toggleHintsBtn").addEventListener("click", () => {
+        data.hints = !data.hints;
+        document.getElementById("hintsStatus").textContent = data.hints ? "ON" : "OFF";
+        persist();
+        draw();
+      });
+
+      document.getElementById("optHelpBtn").addEventListener("click", () => {
+        showDetail("Help", "Pick a stack below and tap any board slot where total tiles stay 10 or fewer. Matching neighbor top colors merge into your stack, and 10 tiles blast for +100 points. First to " + GOAL + " wins!");
+      });
+
+      document.getElementById("helpQuickBtn").addEventListener("click", () => {
+        detailBox.style.display = "none";
+        openModal("optionsModal");
+        showDetail("How to Play", "Select a stack below and place it on any slot up to 10 tiles. Matching neighbor colors merge automatically, and 10 tiles blast for +100 bonus points. Reach " + GOAL + " points first!");
+      });
+
+      document.getElementById("optAboutBtn").addEventListener("click", () => {
+        showDetail("About Game", "Hexa Stack VS on PlayNova features 3D-style stacked color tiles, VS scoring, Daily Challenges, and fullscreen support.");
+      });
+
+      document.getElementById("optPrivacyBtn").addEventListener("click", () => {
+        showDetail("Privacy Rights & Preferences", "Stars, streak, and settings are saved locally in your browser. See the Privacy Policy link below for full details.");
+      });
+
+      document.getElementById("optAdsBtn").addEventListener("click", () => {
+        showDetail("Ad Preferences", "Play directly in your browser. Check Privacy Policy below for ad consent and cookie options.");
+      });
+
+      document.getElementById("newMatchBtn").addEventListener("click", newGame);
+
+      function syncViewport() {
+        const vv = window.visualViewport;
+        const h = vv ? Math.round(vv.height) : window.innerHeight;
+        gameStage.style.setProperty("--stage-height", h + "px");
+      }
+
+      fsBtn.addEventListener("click", async () => {
+        syncViewport();
+        try {
+          if (!document.fullscreenElement) {
+            await gameStage.requestFullscreen();
+            fsBtn.textContent = "✕ Exit";
+          } else {
+            await document.exitFullscreen();
+            fsBtn.textContent = "⛶ Fullscreen";
+          }
+        } catch (err) {
+          const exp = gameStage.classList.toggle("mobile-expanded");
+          fsBtn.textContent = exp ? "✕ Exit" : "⛶ Fullscreen";
+        }
+        syncViewport();
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) {
+          gameStage.classList.remove("mobile-expanded");
+          fsBtn.textContent = "⛶ Fullscreen";
+        }
+        syncViewport();
+      });
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncViewport);
+        window.visualViewport.addEventListener("scroll", syncViewport);
+      }
+      window.addEventListener("resize", syncViewport);
+
+      syncViewport();
+      newGame();
+    })();
+  </script>
+</body>
+</html>
