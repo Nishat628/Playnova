@@ -75,7 +75,7 @@ button{cursor:pointer}
  border:none;
  overflow-y:auto;
  -webkit-overflow-scrolling:touch;
- padding-bottom:120px;
+ padding-bottom:140px;
 }
 
 .heading{
@@ -166,16 +166,14 @@ select{
  background:radial-gradient(ellipse at top,#20234a,#101426 65%,#0b0e1c);
  border:1px solid #343958;
  border-radius:17px;
- padding:24px;
- min-height:210px;
- overflow:hidden;
- cursor:text;
+ padding:20px;
+ min-height:200px;
 }
 .statusline{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:18px;
+ margin-bottom:14px;
  gap:10px;
 }
 .status{
@@ -198,10 +196,10 @@ select{
 }
 .prompt{
  font-size:clamp(19px,3.5vw,26px);
- line-height:1.9;
+ line-height:1.85;
  font-weight:bold;
  overflow-wrap:anywhere;
- min-height:100px;
+ min-height:85px;
  user-select:none;
 }
 .prompt span{color:#858cae}
@@ -211,22 +209,26 @@ select{
  background:#45e8ff30;
  border-bottom:2px solid var(--cyan);
 }
+#typingInput{
+ display:block;
+ width:100%;
+ margin-top:12px;
+ padding:10px 12px;
+ font-size:16px;
+ color:var(--text);
+ background:#0b0e1d;
+ border:1px solid #3d4369;
+ border-radius:10px;
+ outline:none;
+}
+#typingInput:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 2px #45e8ff26;
+}
 .helper{
  font-size:11px;
  color:var(--muted);
- margin-top:12px;
-}
-#typingInput{
- position:absolute;
- left:0;
- bottom:0;
- opacity:0.01;
- width:100%;
- height:48px;
- font-size:16px;
- border:none;
- background:transparent;
- color:transparent;
+ margin-top:8px;
 }
 .actions{
  display:flex;
@@ -383,7 +385,7 @@ footer{
  .heading h1{font-size:24px}
  .heading p{font-size:11px}
  .badge{font-size:8px;padding:7px}
- .arena{padding:15px;min-height:175px}
+ .arena{padding:14px;min-height:170px}
  .prompt{font-size:19px;line-height:1.75}
  .result-grid{grid-template-columns:repeat(2,1fr)}
  .control{flex:1;justify-content:space-between}
@@ -467,20 +469,21 @@ footer{
   Press <span style="color:var(--cyan)">Start Race</span> to begin your challenge.
  </div>
 
- <div class="helper" id="helper">
-  Tap this box after starting if your keyboard hides the text.
- </div>
-
  <input
   id="typingInput"
   type="text"
   inputmode="text"
   enterkeyhint="done"
+  placeholder="Start Race dabakar yahan type karein..."
   autocomplete="off"
   autocorrect="off"
   autocapitalize="none"
   spellcheck="false"
   aria-label="Type the displayed text">
+
+ <div class="helper" id="helper">
+  Keyboard aane par box ko scroll karke samne layein aur type karein.
+ </div>
 </section>
 
 <div class="actions">
@@ -743,28 +746,15 @@ let total=0;
 let combo=0;
 let passageIndex=0;
 let audio=null;
-let lastValue="";
+let processedCount=0;
 
 let best=Number(localStorage.getItem("pnTypingRushBest")||0);
-
-function scrollArenaIntoView(){
- setTimeout(()=>{
-  $("arena").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
- },180);
-}
 
 function focusTypingInput(){
  const input=$("typingInput");
  input.value="";
- lastValue="";
- try{
-  input.focus({preventScroll:true});
- }catch(e){
-  input.focus();
- }
+ processedCount=0;
+ input.focus();
 }
 
 function buildKeyboard(){
@@ -859,7 +849,7 @@ function nextPassage(){
  target=list[passageIndex++%list.length];
  position=0;
  $("typingInput").value="";
- lastValue="";
+ processedCount=0;
 
  render();
 }
@@ -905,13 +895,13 @@ function reset(){
  combo=0;
  position=0;
  passageIndex=0;
+ processedCount=0;
 
  target="Press Start Race and begin your typing challenge.";
 
  render();
 
  $("typingInput").value="";
- lastValue="";
  $("results").style.display="none";
 
  $("start").disabled=false;
@@ -919,7 +909,7 @@ function reset(){
  $("pause").textContent="Pause";
 
  $("helper").textContent=
-  "Tap this box after starting if your keyboard hides the text.";
+  "Start Race dabakar box mein type karein.";
 
  setStatus("READY TO RACE");
  update();
@@ -938,7 +928,6 @@ function start(){
   setStatus("RACE RESUMED","var(--cyan)");
 
   focusTypingInput();
-  scrollArenaIntoView();
 
   timer=setInterval(tick,100);
   return;
@@ -960,10 +949,9 @@ function start(){
  setStatus("RACE IN PROGRESS","var(--cyan)");
 
  $("helper").textContent=
-  "Type the highlighted passage. Complete it to get the next one.";
+  "Highlighted text type karein. Pura passage khatam hone par agla aayega.";
 
  focusTypingInput();
- scrollArenaIntoView();
 
  tick();
  timer=setInterval(tick,100);
@@ -1079,33 +1067,21 @@ function processChar(ch){
  update();
 }
 
-function typeText(){
+function handleInputSync(){
  const input=$("typingInput");
  if(!running)return;
 
- const val=input.value;
- if(!val){
-  lastValue="";
-  return;
+ const chars=[...input.value];
+ if(chars.length>processedCount){
+  const freshChars=chars.slice(processedCount);
+  freshChars.forEach(ch=>processChar(ch));
+  processedCount=chars.length;
  }
 
- let added="";
- if(val.startsWith(lastValue)){
-  added=val.slice(lastValue.length);
- }else{
-  added=val.slice(-1);
- }
-
- if(added){
-  [...added].forEach(ch=>processChar(ch));
- }
-
- // Keep input short so mobile keyboards don't get stuck in word suggestions
- if(val.length>24){
-  input.value=val.slice(-1);
-  lastValue=input.value;
- }else{
-  lastValue=val;
+ // Keep box clean so it doesn't accumulate long suggestions
+ if(chars.length>=16){
+  input.value="";
+  processedCount=0;
  }
 }
 
@@ -1122,10 +1098,6 @@ function showGuide(show){
 function syncFullscreenButton(){
  const isFs=Boolean(document.fullscreenElement||document.webkitFullscreenElement);
  $("fullscreen").textContent=isFs?"Exit Fullscreen":"Fullscreen";
- if(isFs&&running){
-  focusTypingInput();
-  scrollArenaIntoView();
- }
 }
 
 $("start").onclick=start;
@@ -1178,14 +1150,8 @@ $("sound").onclick=()=>{
 $("how").onclick=()=>showGuide(true);
 $("back").onclick=()=>showGuide(false);
 
-$("arena").onclick=()=>{
- if(running){
-  focusTypingInput();
-  scrollArenaIntoView();
- }
-};
-
-$("typingInput").addEventListener("input",typeText);
+$("typingInput").addEventListener("input",handleInputSync);
+$("typingInput").addEventListener("keyup",handleInputSync);
 
 $("typingInput").addEventListener("keydown",e=>{
  if(["Backspace","ArrowLeft","ArrowRight"].includes(e.key)){
