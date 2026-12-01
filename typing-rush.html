@@ -722,19 +722,25 @@ const passages={
   "Small steps every day can lead to big results.",
   "Practice makes progress so keep going and stay calm.",
   "A quick brown fox jumps over the lazy dog.",
-  "Learn new skills and enjoy the journey."
+  "Learn new skills and enjoy the journey.",
+  "Stay sharp and type each word with care.",
+  "Good habits grow when you show up daily."
  ],
  intermediate:[
   "Great things happen when patience meets consistent effort.",
   "A focused mind can turn a difficult challenge into an exciting adventure.",
   "Build your confidence one accurate keystroke at a time.",
-  "Every new challenge is a chance to improve your skills."
+  "Every new challenge is a chance to improve your skills.",
+  "Fast fingers follow a calm and steady rhythm.",
+  "Keep your eyes ahead and trust your muscle memory."
  ],
  expert:[
   "Precision, rhythm, and concentration transform ordinary practice into measurable progress.",
   "Technology rewards curious minds that experiment, adapt, and keep learning.",
   "A professional typist balances accuracy with speed under pressure.",
-  "Complex ideas become clearer when expressed with care and confidence."
+  "Complex ideas become clearer when expressed with care and confidence.",
+  "Consistent daily drills turn hesitation into effortless speed.",
+  "Mastery comes from correcting small mistakes before they become habits."
  ]
 };
 
@@ -752,7 +758,7 @@ let correct=0;
 let mistakes=0;
 let total=0;
 let combo=0;
-let passageIndex=0;
+let lastPassageIndex=-1;
 let audio=null;
 let isHandlingInput=false;
 
@@ -852,8 +858,14 @@ function render(){
 
 function nextPassage(){
  const list=passages[$("level").value];
+ let nextIdx=Math.floor(Math.random()*list.length);
 
- target=list[passageIndex++%list.length];
+ if(list.length>1&&nextIdx===lastPassageIndex){
+  nextIdx=(nextIdx+1)%list.length;
+ }
+
+ lastPassageIndex=nextIdx;
+ target=list[nextIdx];
  position=0;
  $("typingInput").value="";
 
@@ -900,7 +912,6 @@ function reset(){
  total=0;
  combo=0;
  position=0;
- passageIndex=0;
 
  target="Press Start Race and begin your typing challenge.";
 
@@ -954,7 +965,7 @@ function start(){
  setStatus("RACE IN PROGRESS","var(--cyan)");
 
  $("helper").textContent=
-  "Highlighted text type karein. Pura passage khatam hone par agla aayega.";
+  "Highlighted text type karein. Pura passage khatam hone par naya aayega.";
 
  focusTypingInput();
 
