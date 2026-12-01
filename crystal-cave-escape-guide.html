@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+
+<title>Crystal Cave Escape Guide – How to Play, Controls & Tips | PlayNova</title>
+
+<meta name="description" content="Read the complete Crystal Cave Escape guide. Learn the controls, jumping techniques, crystal collection rules, survival tips and how to reach the golden portal in this free PlayNova platform game.">
+
+<meta name="keywords" content="Crystal Cave Escape guide, how to play Crystal Cave Escape, platform game guide, crystal cave game tips, free online platform game, PlayNova">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="PlayNova">
+
+<link rel="canonical" href="https://playnovagames.online/crystal-cave-escape-guide.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crystal Cave Escape – Complete Game Guide | PlayNova">
+<meta property="og:description" content="Learn how to play, collect crystals, avoid spikes and escape the mysterious cave.">
+<meta property="og:url" content="https://playnovagames.online/crystal-cave-escape-guide.html">
+<meta property="og:site_name" content="PlayNova">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Crystal Cave Escape – Complete Game Guide",
+  "description": "A complete guide to Crystal Cave Escape, including controls, gameplay instructions, rules, tips and frequently asked questions.",
+  "mainEntityOfPage": "https://playnovagames.online/crystal-cave-escape-guide.html",
+  "author": {
+    "@type": "Organization",
+    "name": "PlayNova"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova"
+  }
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#090711;
+  --panel:#171124;
+  --purple:#a855f7;
+  --light:#d8b4fe;
+  --muted:#c9bbd7;
+}
+
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+header{
+  background:#100b1b;
+  border-bottom:1px solid #39244e;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  color:#b66aff;
+}
+
+nav{
+  display:flex;
+  gap:19px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  font-size:13px;
+  color:#cbbbd9;
+}
+
+nav a:hover{
+  color:#fff;
+}
+
+.container{
+  width:min(900px,92%);
+  margin:35px auto 55px;
+}
+
+.hero{
+  text-align:center;
+  padding:42px 22px;
+  border:1px solid #583775;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at top,#42205e 0%,transparent 65%),
+    linear-gradient(145deg,#211432,#100d20);
+  box-shadow:0 15px 50px #0006;
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  color:#d8a8ff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+h1{
+  font-size:clamp(30px,7vw,48px);
+  line-height:1.13;
+  margin-bottom:15px;
+}
+
+.hero p{
+  color:#d1c2df;
+  max-width:650px;
+  margin:0 auto 22px;
+  font-size:15px;
+}
+
+.play-btn{
+  display:inline-block;
+  background:linear-gradient(100deg,#8439d0,#c05cf4);
+  color:#fff;
+  padding:13px 25px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 7px 25px #a855f744;
+}
+
+.play-btn:hover{
+  filter:brightness(1.12);
+}
+
+.content{
+  background:#151020;
+  border:1px solid #30213f;
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:18px;
+}
+
+h2{
+  color:#d8b4fe;
+  font-size:22px;
+  margin-bottom:13px;
+}
+
+h3{
+  color:#fff;
+  font-size:16px;
+  margin:18px 0 7px;
+}
+
+p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+ul,ol{
+  padding-left:22px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+li{
+  margin-bottom:9px;
+}
+
+strong{
+  color:#fff;
+}
+
+.control-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.control{
+  padding:15px;
+  background:#21152e;
+  border:1px solid #51336b;
+  border-radius:11px;
+}
+
+.control b{
+  display:block;
+  color:#e6c9ff;
+  margin-bottom:5px;
+}
+
+.control span{
+  color:#c9bbd7;
+  font-size:13px;
+}
+
+.faq{
+  padding:14px 0;
+  border-bottom:1px solid #352443;
+}
+
+.faq:last-child{
+  border-bottom:0;
+}
+
+.faq h3{
+  margin:0 0 6px;
+  color:#e5c9ff;
+}
+
+.related{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.related a{
+  display:block;
+  padding:15px;
+  border:1px solid #51336b;
+  background:#21152e;
+  border-radius:10px;
+  color:#e4caff;
+  font-size:13px;
+  font-weight:800;
+}
+
+.related a:hover{
+  background:#352044;
+}
+
+.bottom-action{
+  text-align:center;
+  padding:30px 15px;
+  border:1px solid #583775;
+  border-radius:17px;
+  background:#171124;
+}
+
+.bottom-action h2{
+  margin-bottom:10px;
+}
+
+footer{
+  padding:25px 15px;
+  text-align:center;
+  background:#100b1b;
+  border-top:1px solid #30213f;
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-bottom:12px;
+}
+
+.footer-links a{
+  color:#c5b3d5;
+  font-size:12px;
+}
+
+footer p{
+  font-size:11px;
+  margin:0;
+}
+
+@media(max-width:550px){
+  header{
+    justify-content:center;
+  }
+
+  nav{
+    justify-content:center;
+    gap:13px;
+  }
+
+  .container{
+    margin-top:20px;
+  }
+
+  .hero{
+    padding:32px 17px;
+  }
+
+  .content{
+    padding:19px;
+  }
+
+  .control-grid,
+  .related{
+    grid-template-columns:1fr;
+  }
+
+  h2{
+    font-size:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">PLAY<span>NOVA</span></a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#games">All Games</a>
+    <a href="crystal-cave-escape.html">Play Game</a>
+    <a href="neon-highway.html">Neon Highway</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">PLAYNOVA GAME GUIDE</div>
+
+    <h1>Crystal Cave Escape</h1>
+
+    <p>
+      Welcome to Crystal Cave Escape, an exciting platform adventure
+      where you explore mysterious caves, jump across floating
+      platforms, collect glowing crystals and avoid dangerous traps.
+      Your mission is to survive the journey and reach the golden
+      exit portal.
+    </p>
+
+    <a class="play-btn" href="crystal-cave-escape.html">
+      PLAY CRYSTAL CAVE ESCAPE →
+    </a>
+  </section>
+
+  <section class="content">
+    <h2>About Crystal Cave Escape</h2>
+
+    <p>
+      Crystal Cave Escape is an original browser-based platform
+      adventure from PlayNova. Take control of a brave explorer and
+      travel through a mysterious underground world filled with
+      floating platforms, glowing gems and dangerous obstacles.
+    </p>
+
+    <p>
+      Every level challenges your timing, movement and jumping skills.
+      Collect purple crystals to increase your score, avoid pink
+      spikes and make your way towards the glowing golden portal.
+    </p>
+
+    <p>
+      The game is designed for both desktop and mobile browsers.
+      You can use keyboard controls on a computer or on-screen
+      buttons on a touchscreen device.
+    </p>
+  </section>
+
+  <section class="content">
+    <h2>How to Play Crystal Cave Escape</h2>
+
+    <ol>
+      <li>Press <strong>Start Adventure</strong> to begin.</li>
+      <li>Move left and right to explore the cave.</li>
+      <li>Jump carefully across floating platforms and gaps.</li>
+      <li>Collect glowing purple crystals to earn bonus points.</li>
+      <li>Avoid pink spikes and dangerous drops.</li>
+      <li>Reach the golden portal to complete the current level.</li>
+      <li>Complete all three levels to escape the cave.</li>
+    </ol>
+  </section>
+
+  <section class="content">
+    <h2>Game Controls</h2>
+
+    <p>
+      Choose the control method that is most comfortable for your
+      device.
+    </p>
+
+    <div class="control-grid">
+
+      <div class="control">
+        <b>Move Left</b>
+        <span>Left Arrow or A key</span>
+      </div>
+
+      <div class="control">
+        <b>Move Right</b>
+        <span>Right Arrow or D key</span>
+      </div>
+
+      <div class="control">
+        <b>Jump</b>
+        <span>Spacebar or Up Arrow</span>
+      </div>
+
+      <div class="control">
+        <b>Mobile Movement</b>
+        <span>Use the left and right on-screen arrows.</span>
+      </div>
+
+      <div class="control">
+        <b>Mobile Jump</b>
+        <span>Tap the centre Jump button.</span>
+      </div>
+
+      <div class="control">
+        <b>Pause</b>
+        <span>Use the Pause button in the game header.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>Game Rules</h2>
+
+    <ul>
+      <li>You begin the adventure with three lives.</li>
+      <li>Each collected crystal adds 100 points.</li>
+      <li>Reaching the next level adds a 500-point bonus.</li>
+      <li>Touching dangerous spikes costs a life.</li>
+      <li>Falling into a deep gap also costs a life.</li>
+      <li>Temporary invincibility protects you briefly after taking damage.</li>
+      <li>The adventure ends when you lose all your lives.</li>
+      <li>Reach the final portal after completing three levels to win.</li>
+    </ul>
+  </section>
+
+  <section class="content">
+    <h2>Tips to Improve Your Score</h2>
+
+    <h3>1. Time Your Jumps</h3>
+    <p>
+      Do not rush towards every platform. Watch your position and
+      jump when you are close enough to make a safe landing.
+    </p>
+
+    <h3>2. Collect Crystals Carefully</h3>
+    <p>
+      Purple crystals increase your score. Try to collect them
+      whenever you can do so without risking an unnecessary fall.
+    </p>
+
+    <h3>3. Watch for Pink Spikes</h3>
+    <p>
+      Spikes are dangerous obstacles. Keep an eye on the platform
+      ahead and plan your movement before approaching them.
+    </p>
+
+    <h3>4. Use All Your Lives Wisely</h3>
+    <p>
+      You have three lives. Avoid careless jumps and use the
+      temporary protection after damage to regain control.
+    </p>
+
+    <h3>5. Stay Focused Near the Exit</h3>
+    <p>
+      Look for the glowing golden portal. Reaching it is the key
+      to progressing through the cave.
+    </p>
+  </section>
+
+  <section class="content">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+      <h3>Is Crystal Cave Escape free to play?</h3>
+      <p>
+        Yes. Crystal Cave Escape is a free browser game available
+        on PlayNova.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>Can I play Crystal Cave Escape on my phone?</h3>
+      <p>
+        Yes. The game supports mobile browsers and includes
+        touchscreen movement and jump controls.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How do I jump in the game?</h3>
+      <p>
+        On a computer, press Spacebar or the Up Arrow.
+        On a mobile device, tap the centre Jump button.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How many lives do I get?</h3>
+      <p>
+        You start with three lives. Avoid spikes and deep gaps
+        to keep your adventure going.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How can I earn more points?</h3>
+      <p>
+        Collect glowing crystals for 100 points each and reach
+        new levels to receive a level completion bonus.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How do I complete a level?</h3>
+      <p>
+        Find and reach the glowing golden portal at the end
+        of the cave section.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>Does the game have sound?</h3>
+      <p>
+        Yes. You can turn the game's sound effects on or off
+        using the Sound button.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>What happens when I lose all my lives?</h3>
+      <p>
+        The game ends and displays your final score.
+        You can start a new adventure using the Try Again button.
+      </p>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>Discover More PlayNova Games</h2>
+
+    <p>
+      Enjoy more original browser games from PlayNova.
+      Explore new challenges and discover your next favourite game.
+    </p>
+
+    <div class="related">
+      <a href="neon-dash.html">Neon Dash →</a>
+      <a href="neon-highway.html">Neon Highway →</a>
+      <a href="index.html#games">Explore All Games →</a>
+      <a href="index.html">PlayNova Home →</a>
+    </div>
+  </section>
+
+  <section class="bottom-action">
+    <h2>Ready for Your Adventure?</h2>
+
+    <p>
+      Enter the mysterious cave, collect magical crystals
+      and find your way to freedom.
+    </p>
+
+    <a class="play-btn" href="crystal-cave-escape.html">
+      PLAY NOW →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#games">Games</a>
+    <a href="crystal-cave-escape.html">Play Game</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <p>© 2026 PlayNova. A New World of Play.</p>
+</footer>
+
+</body>
+</html>
