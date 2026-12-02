@@ -421,17 +421,34 @@ const defaults={
  }
 };
 
+function cloneDefaults(){
+ return {
+  level:defaults.level,
+  completed:{},
+  stars:{},
+  chests:{},
+  daily:{},
+  stats:{...defaults.stats},
+  settings:{...defaults.settings}
+ };
+}
+
 let save=loadSave();
 function loadSave(){
  try{
   const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!raw)return structuredClone(defaults);
+  const base=cloneDefaults();
+  if(!raw)return base;
   return {
-   ...defaults,...raw,
-   stats:{...defaults.stats,...(raw.stats||{})},
-   settings:{...defaults.settings,...(raw.settings||{})}
+   ...base,...raw,
+   completed:{...(raw.completed||{})},
+   stars:{...(raw.stars||{})},
+   chests:{...(raw.chests||{})},
+   daily:{...(raw.daily||{})},
+   stats:{...base.stats,...(raw.stats||{})},
+   settings:{...base.settings,...(raw.settings||{})}
   };
- }catch(e){return structuredClone(defaults)}
+ }catch(e){return cloneDefaults()}
 }
 function persist(){
  try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}
@@ -765,8 +782,8 @@ function onColumnTap(col){
  hinted=null;
  if(selected&&moveStack(selected,{type:"column",col}))return;
  const cards=tableau[col];
- if(cards.length&&cards.at(-1).face){
-  selected={type:"column",col,index:cards.length-1,card:cards.at(-1)};
+ if(cards.length&&cards[cards.length-1].face){
+  selected={type:"column",col,index:cards.length-1,card:cards[cards.length-1]};
   render();
  }
 }
@@ -778,7 +795,7 @@ function updateHeader(){
 
 function findHint(){
  for(let c=0;c<7;c++){
-  const pile=tableau[c],top=pile.at(-1);
+  const pile=tableau[c],top=pile[pile.length-1];
   if(top){
    for(let f=0;f<4;f++)if(canFoundation(top,foundations[f]))return {type:"toFnd",src:{type:"column",col:c,index:pile.length-1,card:top},f};
   }
@@ -787,7 +804,8 @@ function findHint(){
    if(idx===0&&pile[idx].rank===13)continue;
    for(let d=0;d<7;d++){
     if(c===d)continue;
-    if(canStack(pile[idx],tableau[d].at(-1)||null)){
+    const dPile=tableau[d];
+    if(canStack(pile[idx],dPile[dPile.length-1]||null)){
      return {type:"toCol",src:{type:"column",col:c,index:idx,card:pile[idx]},d};
     }
    }
@@ -796,7 +814,10 @@ function findHint(){
  const wc=topWaste();
  if(wc){
   for(let f=0;f<4;f++)if(canFoundation(wc,foundations[f]))return {type:"toFnd",src:{type:"waste",card:wc},f};
-  for(let d=0;d<7;d++)if(canStack(wc,tableau[d].at(-1)||null))return {type:"toCol",src:{type:"waste",card:wc},d};
+  for(let d=0;d<7;d++){
+   const dPile=tableau[d];
+   if(canStack(wc,dPile[dPile.length-1]||null))return {type:"toCol",src:{type:"waste",card:wc},d};
+  }
  }
  if(stock.length||waste.length)return {type:"stock"};
  return null;
@@ -816,7 +837,8 @@ function runHint(){
  if(h.type==="toFnd"){
   toast("Hint: Place "+cName+" onto a Foundation pile");
  }else{
-  const targetTop=tableau[h.d].at(-1);
+  const dPile=tableau[h.d];
+  const targetTop=dPile[dPile.length-1];
   toast("Hint: Place "+cName+" onto "+(targetTop?cardLabel(targetTop):"an empty column (K)"));
  }
  playTone(680);
@@ -886,4 +908,193 @@ function openSettings(){
    <button class="set-row" data-set-toggle="autoComplete"><span>Auto Complete</span>${chk("autoComplete")}</button>
    <button class="set-row" data-set-toggle="autoHints"><span>Auto Hints</span>${chk("autoHints")}</button>
    <button class="set-row" data-set-toggle="tapMove"><span>Tap to Move</span>${chk("tapMove")}</button>
-   <div class="set-
+   <div class="set-row"><span>Language</span><select data-set-sel="language">
+    <option value="en" ${s.language==="en"?"selected":""}>English</option>
+    <option value="ur" ${s.language==="ur"?"selected":""}>Urdu</option>
+   </select></div>
+  </div>
+  <div class="settings-section-title">Visual Style</div>
+  <div class="settings-group">
+   <button class="set-row" data-set-toggle="timeMoves"><span>Time/Moves</span>${chk("timeMoves")}</button>
+   <button class="set-row" data-set-toggle="showScore"><span>Show Score</span>${chk("showScore")}</button>
+   <button class="set-row" data-set-toggle="cardSpots"><span>Display Card Spots</span>${chk("cardSpots")}</button>
+   <button class="set-row" data-set-toggle="collectAnim"><span>Animation of collecting cards</span>${chk("collectAnim")}</button>
+   <button class="set-row" data-set-toggle="leftHanded"><span>Left Handed</span>${chk("leftHanded")}</button>
+   <button class="set-row" data-set-toggle="victoryAnim"><span>Victory Animation</span>${chk("victoryAnim")}</button>
+   <button class="set-row" data-set-toggle="showBooster"><span>Show Booster Button</span>${chk("showBooster")}</button>
+   <button class="set-row" data-set-toggle="showUndoHide"><span>Show Undo when menu hides</span>${chk("showUndoHide")}</button>
+   <button class="set-row" data-set-toggle="showHintHide"><span>Show Hint when menu hides</span>${chk("showHintHide")}</button>
+  </div>
+  <div class="settings-section-title">Information</div>
+  <div class="settings-group">
+   <button class="link-row" data-info="tutorial"><span>Tutorial</span><span>›</span></button>
+   <button class="link-row" data-info="rules"><span>Rules</span><span>›</span></button>
+   <button class="link-row" data-info="faq"><span>FAQ</span><span>›</span></button>
+   <button class="link-row" data-info="privacy"><span>Privacy Policy</span><span>›</span></button>
+   <button class="link-row" data-info="rate"><span>Rate Us</span><span>›</span></button>
+   <button class="link-row" data-info="contact"><span>Contact Us</span><span>›</span></button>
+  </div>
+  <div class="ver-foot">V5.0.0.20261202 · PlayNova</div>`);
+ const d3=modalContent.querySelector("[data-set-draw]");
+ if(d3){
+  const is3=s.draw===3;
+  d3.innerHTML=`<span>Deal 3 cards</span><span class="chk ${is3?"on":""}">${is3?"✓":""}</span>`;
+ }
+}
+
+function openJourney(){
+ let html='<div class="journey"><div class="journey-path">';
+ for(let n=1;n<=500;n++){
+  if(n>1&&(n-1)%3===0){
+   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} ·${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
+  }
+  const unlocked=n<=Math.max(save.level,1);
+  const done=!!save.completed[n];
+  const cls=done?"completed":n===save.level?"current":unlocked?"":"locked";
+  html+=`<button class="lvl-btn ${cls}" data-lvl="${n}" ${unlocked?"":"disabled"}>${done?"✓":n}</button>`;
+ }
+ html+='</div></div>';
+ openModal("Solitaire Journey",html);
+ setTimeout(()=>{
+  const cur=modalContent.querySelector(".current");
+  if(cur)cur.scrollIntoView({block:"center"});
+ },40);
+}
+
+function openDaily(){
+ const now=new Date();
+ const firstDay=new Date(calYear,calMonth,1).getDay();
+ const totalDays=new Date(calYear,calMonth+1,0).getDate();
+ const isCurMonth=calYear===now.getFullYear()&&calMonth===now.getMonth();
+ const todayNum=now.getDate();
+ const pad=n=>String(n).padStart(2,"0");
+ const mStr=`${calYear}-${pad(calMonth+1)}`;
+ const doneCount=Object.keys(save.daily).filter(k=>k.startsWith(mStr)).length;
+
+ let grid="";
+ ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>{grid+=`<div class="cal-dow">${d}</div>`});
+ for(let i=0;i<firstDay;i++)grid+="<div></div>";
+ for(let d=1;d<=totalDays;d++){
+  const k=`${mStr}-${pad(d)}`;
+  const done=!!save.daily[k];
+  const isToday=isCurMonth&&d===todayNum;
+  const playable=!isCurMonth||d<=todayNum;
+  const tag=d%7===4?'<span class="tag-hard">HARD</span>':d%7===0?'<span class="tag-master">MASTER</span>':"";
+  grid+=`<button class="cal-day ${done?"done":""} ${isToday?"today":""}" data-calday="${d}" ${playable?"":"disabled"}>${d}${done?"✓":""}${tag}</button>`;
+ }
+
+ openModal("Daily Challenge",`
+  <div class="trophy-banner">
+   <div class="trophy-icon">🏆</div>
+   <div>${doneCount}/${totalDays} Completed</div>
+   <div class="trophy-track"><div class="trophy-fill" style="width:${Math.min(100,doneCount/totalDays*100)}%"></div></div>
+  </div>
+  <div class="cal-nav">
+   <button data-calprev="1">‹</button>
+   <span>${new Date(calYear,calMonth,1).toLocaleString("en",{month:"short"})} ${calYear}</span>
+   <button data-calnext="1">›</button>
+  </div>
+  <div class="cal-grid">${grid}</div>
+  <button class="start-green-btn" data-startdaily="${isCurMonth?todayNum:1}">Start Game</button>`);
+}
+
+const tutSlides=[
+ {
+  cards:[["K","♥",true],["A","♠",false],["A","♦",false],["A","",false,true]],
+  text:"The goal of Solitaire is to move all cards to the foundation piles. Stacking them by suit in order from A to K."
+ },
+ {
+  cards:[["Q","♥",true],["J","♠",false],["10","♦",false],["9","♣",false]],
+  text:"On the tableau, arrange cards in descending order while alternating red and black colors."
+ },
+ {
+  cards:[["K","♠",false],["Q","♥",true],["J","♣",false],["10","♦",true]],
+  text:"Empty tableau columns can be filled with a King or a valid sequence starting with a King."
+ },
+ {
+  cards:[["24","",false,true],["A","♠",false],["A","♥",true],["2","♠",false]],
+  text:"Tap the stock pile to draw cards into the waste box and uncover hidden cards across all 500+ levels."
+ }
+];
+
+function openTutorial(){
+ tutStep=0;renderTutorial();
+}
+function renderTutorial(){
+ const s=tutSlides[tutStep];
+ const cardsHtml=s.cards.map(([r,suit,red,back])=>{
+  if(back)return `<div class="mini-card back">✦</div>`;
+  return `<div class="mini-card ${red?"red":""}"><span>${r}</span><span>${suit}</span></div>`;
+ }).join("");
+ const dotsHtml=tutSlides.map((_,i)=>`<span class="tut-dot ${i===tutStep?"active":""}"></span>`).join("");
+ openModal("Tutorial",`
+  <div class="tut-board">
+   <div class="tut-row">${cardsHtml}</div>
+  </div>
+  <p class="tut-text">${s.text}</p>
+  <div class="tut-dots">${dotsHtml}</div>
+  <div class="tut-nav">
+   <button class="arrow-btn" data-tut="prev">‹</button>
+   <button class="continue-btn" data-tut="next">${tutStep===tutSlides.length-1?"Done":"Continue"}</button>
+   <button class="arrow-btn" data-tut="next">›</button>
+  </div>`);
+}
+
+function showWin(){
+ if(save.settings.victoryAnim)toast("Level cleared! Moves: "+moves+" · Score: "+score);
+ openModal("Level Complete!",`
+  <p style="text-align:center;font-size:32px;color:#ffd43b">★ ★ ★</p>
+  <p style="text-align:center">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
+  <div class="play-menu-frame">
+   <button class="menu-pill-btn lime" data-win="next">Next Level</button>
+   <button class="menu-pill-btn amber" data-win="journey">Solitaire Journey</button>
+   <button class="menu-pill-btn lime" data-win="replay">Replay</button>
+  </div>`);
+}
+
+modalContent.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+
+ if(b.dataset.play){
+  const act=b.dataset.play;closeModal();
+  if(act==="winning"){level=save.level;newDeal(levelSeed(level),false,null)}
+  if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
+  if(act==="journey"){openJourney()}
+  if(act==="replay"){newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey)}
+ }
+
+ if(b.dataset.setToggle){
+  const k=b.dataset.setToggle;
+  save.settings[k]=!save.settings[k];
+  persist();applyTheme();render();openSettings();
+ }
+ if(b.dataset.setDraw){
+  save.settings.draw=save.settings.draw===3?1:3;
+  persist();updateHeader();openSettings();
+ }
+ if(b.dataset.setCycle){
+  const k=b.dataset.setCycle;
+  if(k==="style"){save.settings.style=save.settings.style==="classic"?"royal":"classic";persist();openSettings()}
+  if(k==="stats"){openModal("Statistics",`<p>Games Played: <strong>${save.stats.played}</strong></p><p>Games Won: <strong>${save.stats.won}</strong></p><p>Best Moves: <strong>${save.stats.bestMoves!==null?save.stats.bestMoves:"—"}</strong></p><p>Best Score: <strong>${save.stats.bestScore!==null?save.stats.bestScore:"—"}</strong></p>`)}
+  if(k==="rewards"){openModal("Event Rewards",`<p>Levels Cleared: <strong>${Object.keys(save.completed).length}</strong> / 500</p><p>Daily Challenges Won: <strong>${Object.keys(save.daily).length}</strong></p>`)}
+ }
+
+ if(b.dataset.info){
+  const info=b.dataset.info;
+  if(info==="tutorial")openTutorial();
+  else if(info==="rules")openModal("Solitaire Rules",`
+   <h3>1. Objective</h3>
+   <p>Move all 52 cards into the 4 foundation piles at the top left, ordered by suit from Ace (A) to King (K).</p>
+   <h3>2. Tableau Building</h3>
+   <p>Arrange cards in descending order (K, Q, J, 10, 9, 8, 7, 6, 5, 4, 3, 2, A) while alternating red (♥ ♦) and black (♠ ♣) colors.</p>
+   <h3>3. Moving Stacks &amp; Kings</h3>
+   <p>You can move a single face-up card or an ordered face-up run onto a valid target card. Empty columns can only be filled with a King or a run starting with a King.</p>
+   <h3>4. Stock, Waste &amp; Hints</h3>
+   <p>Tap the stock pile to draw cards into the waste box. Tap Hints to highlight a suggested card without auto-moving it, or tap Undo to step back.</p>`);
+  else if(info==="faq")openModal("Frequently Asked Questions",`
+   <h3>Are there 500+ levels?</h3>
+   <p>Yes! Solitaire Journey offers 500 progressive levels plus milestone reward chests every few stages.</p>
+   <h3>Does Hint move cards automatically?</h3>
+   <p>No. Hints highlights a recommended card or stock draw so you can place it yourself.</p>
+   <h3>How do I switch 1-card and 3-card draw?</h3>
+   <p>In Settings, tap "Deal 3 cards" to toggle between drawing 1 card and 
