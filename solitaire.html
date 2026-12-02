@@ -959,7 +959,7 @@ function openJourney(){
  let html='<div class="journey"><div class="journey-path">';
  for(let n=1;n<=500;n++){
   if(n>1&&(n-1)%3===0){
-   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} ·${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
+   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} · ${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
   }
   const unlocked=n<=Math.max(save.level,1);
   const done=!!save.completed[n];
@@ -1049,4 +1049,171 @@ function renderTutorial(){
   <div class="tut-nav">
    <button class="arrow-btn" data-tut="prev">‹</button>
    <button class="continue-btn" data-tut="next">${tutStep===tutSlides.length-1?"Done":"Continue"}</button>
-   <button class="
+   <button class="arrow-btn" data-tut="next">›</button>
+  </div>`);
+}
+
+function showWin(){
+ if(save.settings.victoryAnim)toast("Level cleared! Moves: "+moves+" · Score: "+score);
+ openModal("Level Complete!",`
+  <p style="text-align:center;font-size:32px;color:#ffd43b">★ ★ ★</p>
+  <p style="text-align:center">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
+  <div class="play-menu-frame">
+   <button class="menu-pill-btn lime" data-win="next">Next Level</button>
+   <button class="menu-pill-btn amber" data-win="journey">Solitaire Journey</button>
+   <button class="menu-pill-btn lime" data-win="replay">Replay</button>
+  </div>`);
+}
+
+modalContent.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+
+ if(b.dataset.play){
+  const act=b.dataset.play;closeModal();
+  if(act==="winning"){level=save.level;newDeal(levelSeed(level),false,null)}
+  if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
+  if(act==="journey"){openJourney()}
+  if(act==="replay"){newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey)}
+ }
+
+ if(b.dataset.setToggle){
+  const k=b.dataset.setToggle;
+  save.settings[k]=!save.settings[k];
+  persist();applyTheme();render();openSettings();
+ }
+ if(b.dataset.setDraw){
+  save.settings.draw=save.settings.draw===3?1:3;
+  persist();updateHeader();openSettings();
+ }
+ if(b.dataset.setCycle){
+  const k=b.dataset.setCycle;
+  if(k==="style"){save.settings.style=save.settings.style==="classic"?"royal":"classic";persist();openSettings()}
+  if(k==="stats"){openModal("Statistics",`<p>Games Played: <strong>${save.stats.played}</strong></p><p>Games Won: <strong>${save.stats.won}</strong></p><p>Best Moves: <strong>${save.stats.bestMoves??"—"}</strong></p><p>Best Score: <strong>${save.stats.bestScore??"—"}</strong></p>`)}
+  if(k==="rewards"){openModal("Event Rewards",`<p>Levels Cleared: <strong>${Object.keys(save.completed).length}</strong> / 500</p><p>Daily Challenges Won: <strong>${Object.keys(save.daily).length}</strong></p>`)}
+ }
+
+ if(b.dataset.info){
+  const info=b.dataset.info;
+  if(info==="tutorial")openTutorial();
+  else if(info==="rules")openModal("Solitaire Rules",`
+   <h3>1. Objective</h3>
+   <p>Move all 52 cards into the 4 foundation piles at the top left, ordered by suit from Ace (A) to King (K).</p>
+   <h3>2. Tableau Building</h3>
+   <p>Arrange cards in descending order (K, Q, J, 10, 9, 8, 7, 6, 5, 4, 3, 2, A) while alternating red (♥ ♦) and black (♠ ♣) colors.</p>
+   <h3>3. Moving Stacks &amp; Kings</h3>
+   <p>You can move a single face-up card or an ordered face-up run onto a valid target card. Empty columns can only be filled with a King or a run starting with a King.</p>
+   <h3>4. Stock, Waste &amp; Hints</h3>
+   <p>Tap the stock pile to draw cards into the waste box. Tap Hints to highlight a suggested card without auto-moving it, or tap Undo to step back.</p>`);
+  else if(info==="faq")openModal("Frequently Asked Questions",`
+   <h3>Are there 500+ levels?</h3>
+   <p>Yes! Solitaire Journey offers 500 progressive levels plus milestone reward chests every few stages.</p>
+   <h3>Does Hint move cards automatically?</h3>
+   <p>No. Hints highlights a recommended card or stock draw so you can place it yourself.</p>
+   <h3>How do I switch 1-card and 3-card draw?</h3>
+   <p>In Settings, tap "Deal 3 cards" to toggle between drawing 1 card and 3 cards at a time.</p>
+   <h3>Is my game progress saved?</h3>
+   <p>Yes, your level progress, stars, chests, daily challenges, and preferences are saved in your browser's local storage.</p>`);
+  else if(info==="privacy")openModal("Privacy Policy",`<p>PlayNova Classic Solitaire runs directly in your browser and stores save data locally in localStorage without requiring a login or account.</p>`);
+  else if(info==="rate")openModal("Rate Us",`<p>Enjoying PlayNova Classic Solitaire? Share it with friends or explore more free games on PlayNova.</p>`);
+  else if(info==="contact")openModal("Contact Us",`<p>PlayNova Arcade · https://playnovagames.online/</p>`);
+ }
+
+ if(b.dataset.tut){
+  if(b.dataset.tut==="prev"){tutStep=(tutStep-1+tutSlides.length)%tutSlides.length;renderTutorial()}
+  if(b.dataset.tut==="next"){
+   if(tutStep===tutSlides.length-1)closeModal();
+   else{tutStep++;renderTutorial()}
+  }
+ }
+
+ if(b.dataset.chest){
+  const cNum=+b.dataset.chest;
+  save.chests[cNum]=true;persist();
+  toast("Reward chest claimed!");openJourney();
+ }
+ if(b.dataset.lvl){
+  level=+b.dataset.lvl;closeModal();
+  newDeal(levelSeed(level),false,null);
+ }
+
+ if(b.dataset.calprev){calMonth--;if(calMonth<0){calMonth=11;calYear--}openDaily()}
+ if(b.dataset.calnext){calMonth++;if(calMonth>11){calMonth=0;calYear++}openDaily()}
+ if(b.dataset.calday){
+  const d=+b.dataset.calday;
+  const k=`${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const seed=(Number(`${calYear}${calMonth+1}${d}`)*977)>>>0;
+  closeModal();newDeal(seed,true,k);
+ }
+ if(b.dataset.startdaily){
+  const now=new Date();
+  const k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const seed=(Number(`${now.getFullYear()}${now.getMonth()+1}${now.getDate()}`)*977)>>>0;
+  closeModal();newDeal(seed,true,k);
+ }
+
+ if(b.dataset.win){
+  const w=b.dataset.win;closeModal();
+  if(w==="next"){level=Math.min(500,level+1);newDeal(levelSeed(level),false,null)}
+  if(w==="journey")openJourney();
+  if(w==="replay")newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey);
+ }
+});
+
+modalContent.addEventListener("change",e=>{
+ const sel=e.target.closest("select[data-set-sel]");
+ if(!sel)return;
+ save.settings[sel.dataset.setSel]=sel.value;
+ persist();
+});
+
+function applyTheme(){
+ const themes={
+  teal:["#0d6e6e","#138282","#084e50"],
+  emerald:["#0c6b48","#14855c","#074830"],
+  midnight:["#163b66","#21538c","#0c2442"]
+ };
+ const t=themes[save.settings.theme]||themes.teal;
+ document.documentElement.style.setProperty("--felt",t[0]);
+ document.documentElement.style.setProperty("--felt2",t[1]);
+ document.documentElement.style.setProperty("--felt3",t[2]);
+}
+
+$("stock").addEventListener("click",drawStock);
+$("levelPill").addEventListener("click",openJourney);
+document.querySelector(".bottom-nav").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const act=b.dataset.action;
+ if(act==="settings")openSettings();
+ if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
+ if(act==="play")openPlayMenu();
+ if(act==="hint")runHint();
+ if(act==="undo")undo();
+});
+
+let toastTimer;
+function toast(msg){
+ const el=$("toast");el.textContent=msg;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
+}
+function playTone(freq){
+ if(!save.settings.sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+  osc.frequency.value=freq;osc.type="sine";
+  g.gain.setValueAtTime(.03,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.07);
+  osc.connect(g);g.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+.07);
+ }catch(_){}
+}
+
+applyTheme();
+level=Math.max(1,Math.min(500,save.level||1));
+newDeal(levelSeed(level),false,null);
+</script>
+</body>
+</html>
