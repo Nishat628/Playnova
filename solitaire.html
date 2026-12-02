@@ -560,7 +560,7 @@ function moveStack(source,dest){
  const lead=cards[0];
 
  if(dest.type==="column"){
-  const target=tableau[dest.col].at(-1)||null;
+  const target=tableau[dest.col][tableau[dest.col].length-1]||null;
   if(!canStack(lead,target))return false;
   if(source.type==="foundation"&&cards.length!==1)return false;
   saveHistory();
@@ -946,7 +946,7 @@ function openJourney(){
  let html='<div class="journey"><div class="journey-path">';
  for(let n=1;n<=500;n++){
   if(n>1&&(n-1)%3===0){
-   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} ·${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
+   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} · ${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
   }
   const unlocked=n<=Math.max(save.level,1);
   const done=!!save.completed[n];
@@ -1063,38 +1063,3 @@ modalContent.addEventListener("click",e=>{
   if(act==="replay"){newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey)}
  }
 
- if(b.dataset.setToggle){
-  const k=b.dataset.setToggle;
-  save.settings[k]=!save.settings[k];
-  persist();applyTheme();render();openSettings();
- }
- if(b.dataset.setDraw){
-  save.settings.draw=save.settings.draw===3?1:3;
-  persist();updateHeader();openSettings();
- }
- if(b.dataset.setCycle){
-  const k=b.dataset.setCycle;
-  if(k==="style"){save.settings.style=save.settings.style==="classic"?"royal":"classic";persist();openSettings()}
-  if(k==="stats"){openModal("Statistics",`<p>Games Played: <strong>${save.stats.played}</strong></p><p>Games Won: <strong>${save.stats.won}</strong></p><p>Best Moves: <strong>${save.stats.bestMoves!==null?save.stats.bestMoves:"—"}</strong></p><p>Best Score: <strong>${save.stats.bestScore!==null?save.stats.bestScore:"—"}</strong></p>`)}
-  if(k==="rewards"){openModal("Event Rewards",`<p>Levels Cleared: <strong>${Object.keys(save.completed).length}</strong> / 500</p><p>Daily Challenges Won: <strong>${Object.keys(save.daily).length}</strong></p>`)}
- }
-
- if(b.dataset.info){
-  const info=b.dataset.info;
-  if(info==="tutorial")openTutorial();
-  else if(info==="rules")openModal("Solitaire Rules",`
-   <h3>1. Objective</h3>
-   <p>Move all 52 cards into the 4 foundation piles at the top left, ordered by suit from Ace (A) to King (K).</p>
-   <h3>2. Tableau Building</h3>
-   <p>Arrange cards in descending order (K, Q, J, 10, 9, 8, 7, 6, 5, 4, 3, 2, A) while alternating red (♥ ♦) and black (♠ ♣) colors.</p>
-   <h3>3. Moving Stacks &amp; Kings</h3>
-   <p>You can move a single face-up card or an ordered face-up run onto a valid target card. Empty columns can only be filled with a King or a run starting with a King.</p>
-   <h3>4. Stock, Waste &amp; Hints</h3>
-   <p>Tap the stock pile to draw cards into the waste box. Tap Hints to highlight a suggested card without auto-moving it, or tap Undo to step back.</p>`);
-  else if(info==="faq")openModal("Frequently Asked Questions",`
-   <h3>Are there 500+ levels?</h3>
-   <p>Yes! Solitaire Journey offers 500 progressive levels plus milestone reward chests every few stages.</p>
-   <h3>Does Hint move cards automatically?</h3>
-   <p>No. Hints highlights a recommended card or stock draw so you can place it yourself.</p>
-   <h3>How do I switch 1-card and 3-card draw?</h3>
-   <p>In Settings, tap "Deal 3 cards" to toggle between drawing 1 card and 
