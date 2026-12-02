@@ -16,9 +16,10 @@ gtag('config','G-T97V3MGW7D');
 </script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#100d20;--panel:#1c1830;--board:#292340;--empty:#38314e;--text:#fff;--muted:#aaa2bd;--purple:#956cff;--line:#45385e}
+:root{color-scheme:dark;--bg:#100d20;--panel:#1c1830;--board:#292340;--empty:#38314e;--text:#fff;--muted:#aaa2bd;--purple:#956cff;--line:#45385e}
 body{margin:0;background:radial-gradient(ellipse at top,#30244d,var(--bg) 65%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;padding:16px 12px 30px}
 button,a{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c4a7ff;outline-offset:3px}
 .app{width:100%;max-width:470px;margin:auto}
 header{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
 .brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ba9aff,#6742dc);display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 7px 20px #6742dc55}
@@ -30,7 +31,8 @@ h1{font-size:50px;letter-spacing:-4px;margin:0;font-weight:900;line-height:1}.ta
 .buttons{display:flex;gap:8px;margin-bottom:12px}
 .action{flex:1;border:1px solid #443858;background:var(--panel);color:white;border-radius:11px;padding:12px 7px;font-size:11px;font-weight:800;transition:transform .15s,filter .15s}
 .primary{background:linear-gradient(135deg,#a57bff,#6943dc);border:0;box-shadow:0 6px 18px #6943dc35}.action:active,.icon:active{transform:scale(.97)}
-.board{position:relative;background:var(--board);padding:9px;border-radius:17px;border:1px solid #493c62;box-shadow:0 15px 40px #0005;touch-action:none}
+.action:disabled{cursor:not-allowed;filter:grayscale(.5)}
+.board{position:relative;background:var(--board);padding:9px;border-radius:17px;border:1px solid #493c62;box-shadow:0 15px 40px #0005;touch-action:none;user-select:none;-webkit-user-select:none}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cell{aspect-ratio:1;border-radius:10px;background:var(--empty);display:grid;place-items:center;overflow:hidden}
 .tile{height:100%;width:100%;display:grid;place-items:center;border-radius:10px;font-size:clamp(22px,7vw,36px);font-weight:900;animation:pop .13s ease-out;user-select:none}
 @keyframes pop{from{transform:scale(.72);opacity:.5}to{transform:scale(1);opacity:1}}
@@ -46,26 +48,29 @@ h1{font-size:50px;letter-spacing:-4px;margin:0;font-weight:900;line-height:1}.ta
 .guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.guide-head h2{margin:0;font-size:23px}.close-guide{border:1px solid #54416d;background:#261c37;color:white;border-radius:9px;padding:9px 12px;font-weight:800}
 .guide-panel h3{font-size:14px;color:#d5c3ff;margin:18px 0 7px}.guide-panel p,.guide-panel li{font-size:13px;color:#bcb1ce;line-height:1.75}.guide-panel ul{padding-left:20px}.guide-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.guide-links a{display:block;padding:10px;background:#292340;border:1px solid #45385e;border-radius:9px;color:#e6dcff;font-size:12px;font-weight:700;text-decoration:none}
 .guide-links a:hover{border-color:#a855f7;background:#35264b}
+.faq-item{border:1px solid #3e3154;background:#211a31;border-radius:10px;padding:12px;margin:8px 0}.faq-item h4{font-size:12px;color:#e8dcff;margin:0 0 5px}.faq-item p{margin:0;font-size:12px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);background:#8f69f2;color:white;padding:11px 18px;border-radius:30px;font-size:12px;font-weight:bold;opacity:0;transition:.2s;pointer-events:none;z-index:70;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
 footer{text-align:center;font-size:10px;color:#817790;margin:23px 0 0;letter-spacing:.5px}footer a{color:#c9b8f4;text-decoration:none;margin:0 7px}
-body.light{--bg:#f3efff;--panel:#fff;--board:#dcd3ed;--empty:#c9bfdc;--text:#282039;--muted:#716783;background:#f3efff;color:var(--text)}body.light .icon,body.light .action:not(.primary){color:var(--text)}body.light .guide-panel{background:#fff}body.light .guide-panel p,body.light .guide-panel li{color:#665b79}
-@media(max-width:350px){.grid{gap:6px}.board{padding:7px}h1{font-size:43px}.scorebox{min-width:60px;padding:7px}.scores{gap:4px}.top{align-items:center}}
+body.light{color-scheme:light;--bg:#f3efff;--panel:#fff;--board:#dcd3ed;--empty:#c9bfdc;--text:#282039;--muted:#716783;--line:#c9bddb;background:#f3efff;color:var(--text)}
+body.light .icon,body.light .action:not(.primary){color:var(--text)}body.light .guide-panel{background:#fff}body.light .guide-panel p,body.light .guide-panel li{color:#665b79}body.light .faq-item{background:#f5f0ff;border-color:#d7cce7}body.light .faq-item h4{color:#3e3154}
+@media(max-width:350px){.grid{gap:6px}.board{padding:7px}h1{font-size:43px}.scorebox{min-width:60px;padding:7px}.scores{gap:4px}.top{align-items:center}.guide-panel{padding:16px}.guide-head h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main class="app">
 <header>
- <div class="brand"><div class="logo">P</div><div><div class="brandname">Play<span>Nova</span></div><div class="subbrand">PUZZLE ARCADE</div></div></div>
+ <div class="brand"><div class="logo" aria-hidden="true">P</div><div><div class="brandname">Play<span>Nova</span></div><div class="subbrand">PUZZLE ARCADE</div></div></div>
  <div><button class="icon" id="sound" aria-label="Toggle sound" title="Sound">♫</button><button class="icon" id="theme" aria-label="Toggle theme" title="Theme">☼</button></div>
 </header>
 <div class="top">
  <div><h1>2048</h1><div class="tagline">Merge numbers. Reach the goal.</div></div>
- <div class="scores"><div class="scorebox"><div class="scorelabel">SCORE</div><div class="score" id="score">0</div></div><div class="scorebox"><div class="scorelabel">BEST</div><div class="score" id="best">0</div></div></div>
+ <div class="scores"><div class="scorebox"><div class="scorelabel">SCORE</div><div class="score" id="score" aria-live="polite">0</div></div><div class="scorebox"><div class="scorelabel">BEST</div><div class="score" id="best">0</div></div></div>
 </div>
-<div class="buttons"><button class="action" id="undo">↶ UNDO</button><button class="action primary" id="new">＋ NEW GAME</button></div>
-<div id="milestone-banner" style="display:none;margin-bottom:8px;padding:7px 10px;border-radius:8px;text-align:center;font-size:12px;font-weight:700;background:#34264c;color:#e9d5ff"></div>
-<div class="board" id="board">
- <div class="grid" id="grid" aria-label="2048 game board"></div>
+<div class="buttons"><button class="action" id="undo" disabled>↶ UNDO</button><button class="action primary" id="new">＋ NEW GAME</button></div>
+<div id="milestone-banner" role="status" style="display:none;margin-bottom:8px;padding:7px 10px;border-radius:8px;text-align:center;font-size:12px;font-weight:700;background:#34264c;color:#e9d5ff"></div>
+<div class="board" id="board" aria-label="2048 game board">
+ <div class="grid" id="grid" role="grid" aria-label="4 by 4 tile board"></div>
  <div class="overlay" id="overlay"><div class="modal"><div class="emoji" id="emoji">🏆</div><h2 id="title">You Win!</h2><p id="message">Amazing! You reached 2048.</p><button class="action primary" id="continue">CONTINUE PLAYING</button><button class="action" id="restart">NEW GAME</button></div></div>
 </div>
 <div class="status"><span>Swipe or use <strong>arrow keys</strong></span><span id="move-count">Moves: 0</span></div>
@@ -77,9 +82,18 @@ body.light{--bg:#f3efff;--panel:#fff;--board:#dcd3ed;--empty:#c9bfdc;--text:#282
  <section class="guide-panel">
   <div class="guide-head"><h2 id="guide-title">Nova 2048 — How to Play</h2><button class="close-guide" id="close-guide" aria-label="Close guide">✕ CLOSE</button></div>
   <p>Nova 2048 is a number-merging puzzle. Slide tiles around the 4×4 board, combine matching values, and build your way to the 2048 tile. You can continue after reaching 2048 and aim for an even higher score.</p>
-  <h3>Controls</h3><ul><li><b>Mobile:</b> Swipe up, down, left, or right across the board.</li><li><b>Desktop:</b> Use the arrow keys or W, A, S, D.</li><li><b>Undo:</b> Reverse your last valid move.</li><li><b>New Game:</b> Start a fresh board. Your best score remains saved on this device.</li></ul>
+  <h3>Controls</h3><ul><li><b>Mobile:</b> Swipe up, down, left, or right across the board.</li><li><b>Desktop:</b> Use the arrow keys or W, A, S, D.</li><li><b>Undo:</b> Reverse your last valid move. Up to 30 previous moves are stored.</li><li><b>New Game:</b> Start a fresh board. Your best score remains saved on this device.</li><li><b>Sound / Theme:</b> Use the top-right buttons to toggle sound and switch light/dark theme.</li></ul>
   <h3>Rules</h3><ul><li>Matching tiles merge when they slide together: 2 + 2 = 4, 4 + 4 = 8, and so on.</li><li>Each successful move adds a new 2 or 4 tile.</li><li>A tile can merge only once during a move.</li><li>The game ends when the board is full and no adjacent tiles can merge.</li></ul>
   <h3>Tips for a higher score</h3><ul><li>Keep your highest tile in one corner.</li><li>Build an ordered row or column beside your highest tile.</li><li>Try not to move your largest tile away from its corner.</li><li>Use Undo if a move breaks your plan.</li></ul>
+  <h3>Frequently Asked Questions</h3>
+  <div class="faq-item"><h4>1. What is Nova 2048?</h4><p>It is a free number puzzle where you slide and merge equal tiles to build larger numbers, with 2048 as the main target.</p></div>
+  <div class="faq-item"><h4>2. How do I move the tiles?</h4><p>On mobile, swipe across the board. On desktop, use the arrow keys or W, A, S, D.</p></div>
+  <div class="faq-item"><h4>3. How do tiles merge?</h4><p>Two tiles with the same value merge into one tile with their total value. For example, 8 + 8 becomes 16.</p></div>
+  <div class="faq-item"><h4>4. Can I undo a move?</h4><p>Yes. Press Undo to restore the previous board and score. You can undo up to 30 stored moves.</p></div>
+  <div class="faq-item"><h4>5. What happens after I reach 2048?</h4><p>You can choose Continue Playing and keep merging tiles to reach higher values.</p></div>
+  <div class="faq-item"><h4>6. Is my best score saved?</h4><p>Your best score and current game are saved in this browser on this device. Clearing browser data may remove them.</p></div>
+  <div class="faq-item"><h4>7. Can I play Nova 2048 on a phone?</h4><p>Yes. The board supports touch swipes and adjusts to smaller screens.</p></div>
+  <div class="faq-item"><h4>8. Is Nova 2048 free to play?</h4><p>Yes. Play it for free online on PlayNova.</p></div>
   <h3>More PlayNova Games</h3>
   <div class="guide-links">
    <a href="city-tycoon.html">City Tycoon</a><a href="neon-dash.html">Neon Dash</a>
@@ -99,7 +113,7 @@ body.light{--bg:#f3efff;--panel:#fff;--board:#dcd3ed;--empty:#c9bfdc;--text:#282
   </div>
  </section>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -108,64 +122,154 @@ const KEY="playnova2048_save";
 let board=Array(16).fill(0),score=0,best=0,moves=0;
 let history=[],won=false,keepPlaying=false,gameOver=false;
 let soundOn=true,dark=true,audio=null,gameStartSent=false;
-const DAILY_TARGET=1024;
+const MILESTONE_TARGET=1024;
 let milestoneShown=false;
+let toastTimer=null;
+let guideReturnFocus=null;
 
+function analytics(eventName,params={}){
+ if(typeof gtag==="function")gtag("event",eventName,params);
+}
 function trackGameStart(){
  if(gameStartSent)return;
  gameStartSent=true;
- if(typeof gtag==="function")gtag("event","game_started",{game_name:"Nova 2048",game_id:"nova_2048"});
+ analytics("game_started",{game_name:"Nova 2048",game_id:"nova_2048"});
 }
 function snapshot(){return {board:[...board],score,won,keepPlaying,gameOver,moves};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({board,score,best,history:history.slice(-30),won,keepPlaying,gameOver,soundOn,dark,moves}));}catch(e){}}
-function load(){
- try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||!Array.isArray(d.board)||d.board.length!==16||!d.board.every(n=>Number.isInteger(n)&&n>=0))return false;
- board=d.board;score=Number(d.score)||0;best=Number(d.best)||0;history=Array.isArray(d.history)?d.history.slice(-30):[];won=!!d.won;keepPlaying=!!d.keepPlaying;gameOver=!!d.gameOver;soundOn=d.soundOn!==false;dark=d.dark!==false;moves=Number(d.moves)||0;return true;}catch(e){return false}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({board,score,best,history:history.slice(-30),won,keepPlaying,gameOver,soundOn,dark,moves}));}catch(e){}
 }
-function spawn(){const empty=[];board.forEach((n,i)=>{if(!n)empty.push(i)});if(!empty.length)return false;const i=empty[Math.floor(Math.random()*empty.length)];board[i]=Math.random()<.9?2:4;return true;}
-function start(){board=Array(16).fill(0);score=0;moves=0;history=[];won=false;keepPlaying=false;gameOver=false;milestoneShown=false;gameStartSent=false;spawn();spawn();hideOverlay();render();save();}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY));
+  if(!d||!Array.isArray(d.board)||d.board.length!==16||!d.board.every(n=>Number.isSafeInteger(n)&&n>=0))return false;
+  board=[...d.board];score=Math.max(0,Number(d.score)||0);best=Math.max(0,Number(d.best)||0);
+  history=Array.isArray(d.history)?d.history.filter(p=>p&&Array.isArray(p.board)&&p.board.length===16&&p.board.every(n=>Number.isSafeInteger(n)&&n>=0)).slice(-30):[];
+  won=!!d.won;keepPlaying=!!d.keepPlaying;gameOver=!!d.gameOver;soundOn=d.soundOn!==false;dark=d.dark!==false;moves=Math.max(0,Number(d.moves)||0);
+  if(score>best)best=score;
+  return true;
+ }catch(e){return false}
+}
+function spawn(){
+ const empty=[];board.forEach((n,i)=>{if(!n)empty.push(i)});
+ if(!empty.length)return false;
+ const i=empty[Math.floor(Math.random()*empty.length)];board[i]=Math.random()<.9?2:4;return true;
+}
+function start(){
+ board=Array(16).fill(0);score=0;moves=0;history=[];won=false;keepPlaying=false;gameOver=false;milestoneShown=false;gameStartSent=false;
+ $("milestone-banner").style.display="none";spawn();spawn();hideOverlay();render();save();
+}
 function render(){
- $("grid").innerHTML="";
- board.forEach(n=>{const cell=document.createElement("div");cell.className="cell";if(n){const tile=document.createElement("div");tile.className="tile "+(n<=2048?"v"+n:"vhigh");tile.textContent=n;cell.appendChild(tile)}$("grid").appendChild(cell)});
+ const grid=$("grid");grid.innerHTML="";
+ board.forEach((n,index)=>{
+  const cell=document.createElement("div");cell.className="cell";cell.setAttribute("role","gridcell");cell.setAttribute("aria-label",n?`Tile ${n}`:"Empty");
+  if(n){const tile=document.createElement("div");tile.className="tile "+(n<=2048?"v"+n:"vhigh");tile.textContent=n;cell.appendChild(tile)}
+  grid.appendChild(cell);
+ });
  $("score").textContent=score;$("best").textContent=best;$("move-count").textContent="Moves: "+moves;
  $("undo").disabled=!history.length;$("undo").style.opacity=history.length?1:.45;
- $("sound").textContent=soundOn?"♫":"♪";$("theme").textContent=dark?"☼":"☾";document.body.classList.toggle("light",!dark);
+ $("sound").textContent=soundOn?"♫":"♪";$("sound").setAttribute("aria-pressed",String(soundOn));
+ $("theme").textContent=dark?"☼":"☾";$("theme").setAttribute("aria-pressed",String(!dark));document.body.classList.toggle("light",!dark);
  if(gameOver)showOverlay("over");else if(won&&!keepPlaying)showOverlay("win");else hideOverlay();
 }
-function playSound(freq=420){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.connect(gain);gain.connect(audio.destination);osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.06,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);osc.start();osc.stop(audio.currentTime+.12);}catch(e){}}
-function toast(text){const t=$("toast");t.textContent=text;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1500);}
-function checkMilestone(){if(milestoneShown||Math.max(...board)<DAILY_TARGET)return;milestoneShown=true;const b=$("milestone-banner");b.textContent="Milestone reached: "+DAILY_TARGET+" tile!";b.style.display="block";toast("Great! You reached "+DAILY_TARGET+"!");setTimeout(()=>b.style.display="none",3000);}
+function playSound(freq=420){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const osc=audio.createOscillator(),gain=audio.createGain();osc.connect(gain);gain.connect(audio.destination);
+  osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.045,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.1);osc.start();osc.stop(audio.currentTime+.1);
+ }catch(e){}
+}
+function toast(text){
+ const t=$("toast");t.textContent=text;t.classList.add("show");
+ if(toastTimer)clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),1600);
+}
+function checkMilestone(){
+ if(milestoneShown||Math.max(...board)<MILESTONE_TARGET)return;
+ milestoneShown=true;const b=$("milestone-banner");b.textContent="Milestone reached: "+MILESTONE_TARGET+" tile!";b.style.display="block";
+ toast("Great! You reached "+MILESTONE_TARGET+"!");
+ analytics("game_milestone",{game_name:"Nova 2048",milestone:MILESTONE_TARGET});
+ setTimeout(()=>b.style.display="none",3000);
+}
 function move(direction){
  if(gameOver||(won&&!keepPlaying))return;
  const next=[...board];let gained=0;
  for(let line=0;line<4;line++){
-  const ids=[];for(let k=0;k<4;k++){let r,c;if(direction==="left"){r=line;c=k}else if(direction==="right"){r=line;c=3-k}else if(direction==="up"){r=k;c=line}else{r=3-k;c=line}ids.push(r*4+c)}
+  const ids=[];
+  for(let k=0;k<4;k++){
+   let r,c;
+   if(direction==="left"){r=line;c=k}else if(direction==="right"){r=line;c=3-k}else if(direction==="up"){r=k;c=line}else{r=3-k;c=line}
+   ids.push(r*4+c);
+  }
   const values=ids.map(i=>board[i]).filter(n=>n!==0),merged=[];
-  for(let i=0;i<values.length;i++){if(values[i]===values[i+1]){const value=values[i]*2;merged.push(value);gained+=value;i++}else merged.push(values[i])}
+  for(let i=0;i<values.length;i++){
+   if(values[i]===values[i+1]){const value=values[i]*2;merged.push(value);gained+=value;i++}
+   else merged.push(values[i]);
+  }
   while(merged.length<4)merged.push(0);ids.forEach((id,k)=>next[id]=merged[k]);
  }
  if(next.every((n,i)=>n===board[i]))return;
  history.push(snapshot());if(history.length>30)history.shift();
  board=next;score+=gained;moves++;best=Math.max(best,score);spawn();trackGameStart();playSound(gained?650:350);
- if(gained)toast("+"+gained+" points");if(!won&&board.includes(2048)){won=true;if(typeof gtag==="function")gtag("event","game_won",{game_name:"Nova 2048",score:score})}
- checkMilestone();gameOver=!canMove();render();save();
+ if(gained)toast("+"+gained+" points");
+ if(!won&&board.includes(2048)){won=true;analytics("game_won",{game_name:"Nova 2048",score:score,moves:moves});}
+ checkMilestone();gameOver=!canMove();
+ if(gameOver)analytics("game_over",{game_name:"Nova 2048",score:score,moves:moves});
+ render();save();
 }
-function canMove(){if(board.some(n=>n===0))return true;for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;if(c<3&&board[i]===board[i+1])return true;if(r<3&&board[i]===board[i+4])return true}return false;}
-function undo(){if(!history.length){toast("Nothing to undo");return}const p=history.pop();board=[...p.board];score=p.score;won=p.won;keepPlaying=p.keepPlaying;gameOver=p.gameOver;moves=p.moves||Math.max(0,moves-1);render();save();toast("Move undone");}
-function showOverlay(type){$("overlay").classList.add("show");if(type==="win"){$("emoji").textContent="🏆";$("title").textContent="You Win!";$("message").textContent="Fantastic! You created the 2048 tile."; $("continue").style.display="block"}else{$("emoji").textContent="🎮";$("title").textContent="Game Over!";$("message").textContent="No more moves available. Try again!";$("continue").style.display="none"}}
+function canMove(){
+ if(board.some(n=>n===0))return true;
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;if(c<3&&board[i]===board[i+1])return true;if(r<3&&board[i]===board[i+4])return true}
+ return false;
+}
+function undo(){
+ if(!history.length){toast("Nothing to undo");return}
+ const p=history.pop();board=[...p.board];score=p.score;won=p.won;keepPlaying=p.keepPlaying;gameOver=p.gameOver;moves=Number.isInteger(p.moves)?p.moves:Math.max(0,moves-1);
+ render();save();toast("Move undone");
+}
+function showOverlay(type){
+ $("overlay").classList.add("show");
+ if(type==="win"){
+  $("emoji").textContent="🏆";$("title").textContent="You Win!";$("message").textContent="Fantastic! You created the 2048 tile.";$("continue").style.display="block";
+ }else{
+  $("emoji").textContent="🎮";$("title").textContent="Game Over!";$("message").textContent="No more moves available. Try again!";$("continue").style.display="none";
+ }
+}
 function hideOverlay(){$("overlay").classList.remove("show")}
 $("new").onclick=()=>{if(confirm("Start a new game? Your current game will be replaced.")){start();toast("New game started")}};
-$("restart").onclick=start;$("continue").onclick=()=>{keepPlaying=true;hideOverlay();render();save()};$("undo").onclick=undo;
+$("restart").onclick=()=>{start();toast("New game started")};
+$("continue").onclick=()=>{keepPlaying=true;hideOverlay();render();save()};
+$("undo").onclick=undo;
 $("sound").onclick=()=>{soundOn=!soundOn;render();save();toast(soundOn?"Sound on":"Sound off")};
 $("theme").onclick=()=>{dark=!dark;render();save()};
 const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
-document.addEventListener("keydown",e=>{const dir=keys[e.key];if(dir&&!$("guide-overlay").classList.contains("show")){e.preventDefault();move(dir)}if(e.key==="z"&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}if(e.key==="Escape")closeGuide()});
-let startX=0,startY=0;
-$("board").addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.target.closest(".overlay"))return;startX=e.clientX;startY=e.clientY});
-$("board").addEventListener("pointerup",e=>{if(e.target.closest("button")||e.target.closest(".overlay"))return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?"right":"left");else move(dy>0?"down":"up")});
+document.addEventListener("keydown",e=>{
+ const dir=keys[e.key]||keys[e.key.toLowerCase()];
+ if(dir&&!$("guide-overlay").classList.contains("show")){e.preventDefault();move(dir)}
+ if((e.key==="z"||e.key==="Z")&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}
+ if(e.key==="Escape"){closeGuide();if(gameOver||won)hideOverlay()}
+});
+let startX=0,startY=0,pointerId=null;
+$("board").addEventListener("pointerdown",e=>{
+ if(e.target.closest("button")||e.target.closest(".overlay"))return;
+ startX=e.clientX;startY=e.clientY;pointerId=e.pointerId;
+ try{$("board").setPointerCapture(pointerId)}catch(err){}
+});
+$("board").addEventListener("pointerup",e=>{
+ if(pointerId!==e.pointerId||e.target.closest("button")||e.target.closest(".overlay")){pointerId=null;return}
+ const dx=e.clientX-startX,dy=e.clientY-startY;pointerId=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+ if(Math.abs(dx)>Math.abs(dy))move(dx>0?"right":"left");else move(dy>0?"down":"up");
+});
+$("board").addEventListener("pointercancel",()=>{pointerId=null});
 $("board").addEventListener("contextmenu",e=>e.preventDefault());
-function openGuide(){$("guide-overlay").classList.add("show");document.body.style.overflow="hidden";$("close-guide").focus()}
-function closeGuide(){$("guide-overlay").classList.remove("show");document.body.style.overflow=""}
+function openGuide(){guideReturnFocus=document.activeElement;$("guide-overlay").classList.add("show");document.body.style.overflow="hidden";$("close-guide").focus()}
+function closeGuide(){
+ const wasOpen=$("guide-overlay").classList.contains("show");$("guide-overlay").classList.remove("show");document.body.style.overflow="";
+ if(wasOpen&&guideReturnFocus&&typeof guideReturnFocus.focus==="function")guideReturnFocus.focus();
+}
 $("open-guide").onclick=openGuide;$("close-guide").onclick=closeGuide;
 $("guide-overlay").addEventListener("click",e=>{if(e.target===$("guide-overlay"))closeGuide()});
 if(!load())start();else{render();save()}
