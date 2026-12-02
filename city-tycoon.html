@@ -1,637 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Play City Tycoon online free on PlayNova. Build houses, shops, parks, and power hubs, grow population and happiness, and boost your city income in your browser." />
-  <title>City Tycoon — PlayNova Arcade</title>
-  <style>
-    :root {
-      --bg: #0b0914;
-      --panel: #151126;
-      --panel-2: #1d1734;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f5f3ff;
-      --muted: #a79ec7;
-      --accent: #8b5cf6;
-      --accent-2: #ec4899;
-      --good: #34d399;
-      --warn: #fbbf24;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      flex: 0 0 auto;
-    }
-
-    .brand h1 {
-      font-size: 1.1rem;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      font-size: 0.72rem;
-      letter-spacing: 1px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .back-btn {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .stat {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .stat-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-top: 3px;
-      color: #ffffff;
-    }
-
-    .stat-value.good { color: var(--good); }
-    .stat-value.warn { color: var(--warn); }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      flex: 1 1 auto;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn.secondary {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn.danger {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-
-    .tools {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tools-title {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .tool-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .tool-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .tool-btn.active {
-      border-color: #a855f7;
-      box-shadow: 0 0 0 1px #a855f7, 0 8px 20px rgba(139, 92, 246, 0.25);
-      background: #251d42;
-    }
-
-    .tool-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .tool-cost {
-      font-size: 0.8rem;
-      color: var(--good);
-    }
-
-    .tool-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .city-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-    }
-
-    .city-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-
-    .plot {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      background: #100c1e;
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 4px;
-      text-align: center;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-
-    .plot:hover {
-      border-color: rgba(168, 85, 247, 0.65);
-    }
-
-    .plot:active {
-      transform: scale(0.96);
-    }
-
-    .plot.built {
-      border-style: solid;
-      border-color: rgba(139, 92, 246, 0.45);
-      background: #1d1636;
-    }
-
-    .plot-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    .plot-lvl {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .status-msg {
-      min-height: 20px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (max-width: 420px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .tool-list {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b27">
+<title>City Tycoon – Build & Grow Your City Online | PlayNova</title>
+<meta name="description" content="Play City Tycoon free online on PlayNova. Build houses, shops, parks and power hubs, upgrade buildings, complete city levels, grow your population and earn city income.">
+<link rel="canonical" href="https://playnovagames.online/city-tycoon.html">
+<meta property="og:title" content="City Tycoon – Free City Builder | PlayNova">
+<meta property="og:description" content="Build a colorful city, upgrade structures, unlock milestones and grow your income in this free browser city-building game.">
+<meta property="og:url" content="https://playnovagames.online/city-tycoon.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-T97V3MGW7D');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"City Tycoon","url":"https://playnovagames.online/city-tycoon.html","description":"A free browser city-building game. Build and upgrade houses, shops, parks and power hubs to grow your city, population and income.","genre":["Simulation","Strategy","City Building"],"gamePlatform":["Web Browser","Mobile Browser","Desktop"],"applicationCategory":"Game","operatingSystem":"Any"}</script>
+<style>
+:root{color-scheme:dark;--bg:#10091f;--panel:#1b1230;--line:#4b356d;--text:#fff;--muted:#c0b3d8;--pink:#ff4fbc;--purple:#a855f7;--cyan:#32e6ff;--lime:#b8ff5c;--gold:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#45205e,transparent 35%),radial-gradient(ellipse at 100% 15%,#142e5b,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px;display:flex;justify-content:center;overflow-x:hidden}
+button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.app{width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px}
+.top-bar,.stats-grid,.actions,.tools,.city-card,.progress-card,.seo-card{background:linear-gradient(145deg,#211437,#171027);border:1px solid #ffffff18;border-radius:17px;box-shadow:0 12px 35px #0002}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+.brand{display:flex;align-items:center;gap:9px}.badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff63c3,#9c4dff 55%,#35dfff);display:grid;place-items:center;font-weight:950;box-shadow:0 7px 22px #bb42ff55}.brand h1{font-size:1.08rem}.brand p{font-size:.65rem;letter-spacing:1.3px;color:#d4c4f0;text-transform:uppercase;margin-top:3px}
+.level-pill,.back-btn{white-space:nowrap;border-radius:10px;padding:8px 9px;font-size:.72rem;font-weight:900;text-decoration:none}.level-pill{background:#30204d;border:1px solid #b779ff70;color:#e7d5ff}.back-btn{color:white;background:#302047;border:1px solid #ffffff20}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:9px}.stat{border-radius:12px;background:linear-gradient(150deg,#302047,#201630);border:1px solid #ffffff12;padding:10px 5px;text-align:center;min-width:0}.stat-label{font-size:.6rem;color:#c8b7e5;letter-spacing:.6px;text-transform:uppercase;font-weight:800}.stat-value{font-size:1rem;font-weight:950;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cash{color:var(--lime)}.income{color:var(--cyan)}.happy{color:var(--gold)}
+.progress-card{padding:12px 14px}.progress-head{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;font-weight:850;margin-bottom:8px}.progress-head span:last-child{color:#e0c8ff}.progress-track{height:10px;background:#0f0a1b;border:1px solid #ffffff12;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));border-radius:20px;transition:width .25s}.next-goal{font-size:.7rem;color:#c5b6dc;margin-top:7px;line-height:1.45}
+.actions{display:flex;gap:8px;padding:10px}.btn{flex:1;border:0;border-radius:12px;padding:11px 8px;font-size:.8rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff4fbc,#9c4dff);box-shadow:0 7px 18px #9c4dff2e}.btn.secondary{background:#2b2042;border:1px solid #ffffff22;box-shadow:none}.btn.danger{background:#401b35;border:1px solid #ff637d66;box-shadow:none;color:#ffb0c0}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{padding:12px;display:flex;flex-direction:column;gap:10px}.section-title{font-size:.76rem;color:#d5c5ef;text-transform:uppercase;letter-spacing:1px;font-weight:900}.tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool-btn{border:1px solid #ffffff19;border-radius:13px;padding:10px;background:linear-gradient(145deg,#302044,#211632);color:white;text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0}.tool-btn.active{border-color:#e879ff;box-shadow:0 0 0 1px #e879ff,0 8px 20px #a855f733;background:linear-gradient(145deg,#4a2868,#2c1b48)}.tool-top{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.8rem;font-weight:900}.tool-cost{color:var(--lime);white-space:nowrap;font-size:.75rem}.tool-meta{font-size:.68rem;color:#c6b8dd;line-height:1.4}
+.city-card{padding:11px}.city-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.plot{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#151023,#0e0a18);border:1px dashed #ffffff28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:3px;text-align:center;color:white;min-width:0;overflow:hidden}.plot:active,.tool-btn:active,.btn:active{transform:scale(.97)}.plot.built{border-style:solid;border-color:#ffffff38;box-shadow:inset 0 0 12px #ffffff08}.plot.house{background:linear-gradient(145deg,#3d2a6a,#26204d)}.plot.shop{background:linear-gradient(145deg,#71305e,#3e204f)}.plot.park{background:linear-gradient(145deg,#1b6a56,#16433d)}.plot.tower{background:linear-gradient(145deg,#1e6380,#23375f)}.plot.landmark{background:linear-gradient(145deg,#8a4b26,#522b4f)}.plot-icon{font-size:clamp(1.1rem,5vw,1.65rem);line-height:1.05}.plot-lvl{font-size:.6rem;font-weight:950;color:white;background:#10091f8c;border:1px solid #ffffff22;border-radius:7px;padding:2px 5px}.plot-name{font-size:.5rem;font-weight:800;color:#f0e8ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status-msg{min-height:24px;font-size:.78rem;color:#d1c1e9;text-align:center;line-height:1.5;padding:0 5px}.guide-btn{width:100%;border:1px solid #ba75ff80;border-radius:13px;padding:14px;background:linear-gradient(110deg,#4a2371,#30205d 55%,#163c59);color:white;font-size:.84rem;font-weight:950;box-shadow:0 8px 24px #9c4dff25}
+.seo-card{padding:18px;line-height:1.7}.seo-card h2{font-size:1.1rem;color:#f5eaff;margin-bottom:8px}.seo-card p,.seo-card li{font-size:.8rem;color:#cfc2e5}.seo-card p{margin-bottom:10px}.seo-card h3{font-size:.88rem;color:#e0c0ff;margin:15px 0 6px}.seo-card ul{padding-left:20px}.seo-card li{margin:5px 0}
+.guide-overlay{position:fixed;inset:0;display:none;z-index:100;background:#080510ef;backdrop-filter:blur(10px);padding:14px;overflow:auto}.guide-overlay.show{display:block}.guide-panel{max-width:720px;margin:16px auto;background:linear-gradient(145deg,#211532,#151020);border:1px solid #8f59c966;border-radius:20px;padding:18px;box-shadow:0 24px 80px #0008}.guide-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.guide-head h2{font-size:1.12rem}.close-guide{background:#342342;border:1px solid #ffffff20;color:white;border-radius:10px;padding:9px 12px;font-size:.76rem;font-weight:900}
+.guide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}.guide-tab{border:1px solid #ffffff20;background:#2a1d3e;color:#d9c9ee;border-radius:10px;padding:10px 6px;font-size:.76rem;font-weight:900}.guide-tab.active{background:linear-gradient(135deg,#9e4de8,#ed4db4);border-color:transparent;color:white}.guide-section{display:none}.guide-section.active{display:block}.guide-section h3{font-size:.9rem;color:#f0d6ff;margin:16px 0 7px}.guide-section p,.guide-section li{font-size:.8rem;color:#cdbfe0;line-height:1.75}.guide-section ul{padding-left:20px}.faq-item{border:1px solid #ffffff17;background:#281b3a;border-radius:11px;margin:8px 0;overflow:hidden}.faq-question{width:100%;border:0;background:transparent;color:#f6eaff;text-align:left;padding:12px;font-size:.8rem;font-weight:900;display:flex;justify-content:space-between;gap:10px}.faq-answer{display:none;padding:0 12px 12px;color:#cdbfe0;font-size:.78rem;line-height:1.7}.faq-item.open .faq-answer{display:block}.game-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.game-links a{padding:11px;border:1px solid #ffffff18;background:#2a1d3e;border-radius:10px;color:#f2e8ff;text-decoration:none;font-size:.78rem;font-weight:850}.game-links a:hover{border-color:#b96cff;background:#392650}.guide-footer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:13px;border-top:1px solid #ffffff18}.guide-footer-links a{color:#d8b4fe;text-decoration:none;font-size:.76rem;font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);background:linear-gradient(135deg,#a855f7,#e749a8);color:white;padding:11px 17px;border-radius:30px;font-size:.78rem;font-weight:900;opacity:0;transition:.2s;pointer-events:none;z-index:150;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)} 
+footer{text-align:center;font-size:.68rem;color:#a99abf;margin:8px 0 0}footer a{color:#d8b4fe;text-decoration:none;margin:0 6px}
+@media(max-width:400px){body{padding:10px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-list{grid-template-columns:1fr}.city-grid{gap:5px}.plot{border-radius:9px}.plot-name{font-size:.46rem}.guide-panel{padding:13px}.guide-head h2{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <main class="app">
-    <header class="top-bar">
-      <div class="brand">
-        <div class="badge">CT</div>
-        <div>
-          <h1>City Tycoon</h1>
-          <p>PlayNova Arcade</p>
-        </div>
-      </div>
-      <a href="index.html" class="back-btn">← Games</a>
-    </header>
+<main class="app">
+<header class="top-bar"><div class="brand"><div class="badge" aria-hidden="true">CT</div><div><h1>City Tycoon</h1><p>PlayNova City Builder</p></div></div><div class="level-pill" id="levelPill">CITY LV. 1</div><a href="index.html" class="back-btn">← Games</a></header>
+<section class="stats-grid" aria-label="City statistics">
+<div class="stat"><div class="stat-label">Cash</div><div id="cashEl" class="stat-value cash">$250</div></div><div class="stat"><div class="stat-label">Income / sec</div><div id="incomeEl" class="stat-value income">+$0</div></div><div class="stat"><div class="stat-label">Population</div><div id="popEl" class="stat-value">0</div></div><div class="stat"><div class="stat-label">Happiness</div><div id="happyEl" class="stat-value happy">100%</div></div>
+</section>
+<section class="progress-card"><div class="progress-head"><span>CITY GROWTH</span><span id="progressText">0 / 3 XP</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="next-goal" id="nextGoal">Build structures to earn city XP.</div></section>
+<div class="actions"><button id="boostBtn" class="btn" type="button">⚡ City Grant +$50</button><button id="resetBtn" class="btn danger" type="button">Reset City</button></div>
+<section class="tools"><div class="section-title">Build menu · Choose a structure</div><div id="toolList" class="tool-list"></div></section>
+<section class="city-card" aria-label="Your city plots"><div id="cityGrid" class="city-grid"></div></section>
+<div id="statusMsg" class="status-msg" role="status" aria-live="polite">Choose a building, then tap an empty plot to start.</div>
+<button class="guide-btn" id="open-guide" type="button">CITY GUIDE · DESCRIPTION · FAQS · MORE GAMES ↗</button>
+<section class="seo-card"><h2>Play City Tycoon Online – Free City Building Game</h2><p>Play City Tycoon free online on PlayNova and create a colorful city from the ground up. Build houses, shops, parks and power hubs, upgrade structures, expand your population and balance citizen happiness with your city’s growing income. This browser-based city builder is designed for quick play on mobile and desktop.</p><h3>Build, Upgrade and Reach New City Levels</h3><p>Every building and upgrade contributes to your city’s growth. Earn city experience, reach new levels and unlock additional building options. Residential buildings grow population, commercial buildings generate revenue, parks improve happiness and power hubs provide high income.</p><h3>City Tycoon Strategy Tips</h3><ul><li>Build a balanced mix of homes, shops and parks.</li><li>Upgrade buildings when the cost fits your budget.</li><li>Use parks to support happiness and income.</li><li>Complete city milestones to unlock structures and rewards.</li></ul></section>
+<footer>© 2026 PLAYNOVA · <a href="index.html">ALL GAMES</a> · <a href="privacy-policy.html">PRIVACY</a> · <a href="contact.html">CONTACT</a></footer>
+</main>
 
-    <section class="stats-grid">
-      <div class="stat">
-        <div class="stat-label">Cash</div>
-        <div id="cashEl" class="stat-value good">$250</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Income / s</div>
-        <div id="incomeEl" class="stat-value">+$0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Population</div>
-        <div id="popEl" class="stat-value">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Happiness</div>
-        <div id="happyEl" class="stat-value warn">100%</div>
-      </div>
-    </section>
-
-    <div class="actions">
-      <button id="boostBtn" class="btn" type="button">⚡ Collect Bonus (+$50)</button>
-      <button id="resetBtn" class="btn danger" type="button">Reset City</button>
-    </div>
-
-    <section class="tools">
-      <div class="tools-title">Select Building or Tool (Tap built tile to upgrade)</div>
-      <div id="toolList" class="tool-list"></div>
-    </section>
-
-    <section class="city-card">
-      <div id="cityGrid" class="city-grid"></div>
-    </section>
-
-    <div id="statusMsg" class="status-msg">Tap any empty plot to build your first structure.</div>
-
-    <section aria-label="Play City Tycoon Online on PlayNova" style="width:100%;flex-basis:100%;grid-column:1 / -1;box-sizing:border-box;background:#151126;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;margin-top:4px;line-height:1.65;color:#f5f3ff">
-      <h2 style="font-size:18px;margin:0 0 8px">Play City Tycoon Online — Free Browser City Builder</h2>
-      <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">
-        Play City Tycoon online for free on PlayNova and build your own thriving city right in your mobile or desktop browser. Manage a 5x5 grid of plots, construct houses, nova shops, neon parks, and power hubs, and balance population growth, citizen happiness, and per-second cash income as your town expands.
-      </p>
-
-      <h3 style="font-size:14px;margin:14px 0 6px;color:#c4b5fd">How to Play &amp; Controls</h3>
-      <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">
-        Select a building or tool card, then tap or click any empty plot on the city grid to build. Tap an already built structure to upgrade its level, use the bonus button for extra cash, or select demolish to clear a plot with a partial refund.
-      </p>
-
-      <h3 style="font-size:14px;margin:14px 0 6px;color:#c4b5fd">Smart City Strategy Tips</h3>
-      <ul style="font-size:13px;color:#cbd5e1;margin:6px 0 14px;padding-left:18px">
-        <li style="margin-bottom:6px">Balance high-earning shops and power hubs with neon parks to keep happiness high and protect your income rate.</li>
-        <li style="margin-bottom:6px">Upgrade profitable plots steadily so your per-second revenue compounds faster.</li>
-        <li>Demolish low-value buildings only when you need space or partial funds for stronger upgrades.</li>
-      </ul>
-
-      <h3 style="font-size:14px;margin:14px 0 8px;color:#c4b5fd">More Games on PlayNova</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <a href="index.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Home</a>
-        <a href="nova-2048.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Nova 2048</a>
-        <a href="match-3.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Match 3</a>
-        <a href="solitaire.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Solitaire</a>
-        <a href="typing-challenge.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Typing Challenge</a>
-      </div>
-
-      <div style="margin-top:14px;font-size:12px;color:#cbd5e1">
-        <a href="About.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">About</a>
-        <a href="contact.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">Contact</a>
-        <a href="privacy-policy.html" style="color:#c4b5fd;text-decoration:none">Privacy Policy</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const STORAGE_KEY = "playnova_city_tycoon_v1";
-    const GRID_SIZE = 25;
-
-    const BUILDINGS = {
-      house: {
-        name: "House",
-        icon: "🏠",
-        cost: 80,
-        income: 6,
-        pop: 10,
-        happyDelta: 0,
-        desc: "+$6/s • +10 Pop"
-      },
-      shop: {
-        name: "Nova Shop",
-        icon: "🛍️",
-        cost: 160,
-        income: 18,
-        pop: 2,
-        happyDelta: -3,
-        desc: "+$18/s • -3% Happy"
-      },
-      park: {
-        name: "Neon Park",
-        icon: "🌳",
-        cost: 120,
-        income: 4,
-        pop: 0,
-        happyDelta: 8,
-        desc: "+$4/s • +8% Happy"
-      },
-      tower: {
-        name: "Power Hub",
-        icon: "⚡",
-        cost: 300,
-        income: 36,
-        pop: 5,
-        happyDelta: -4,
-        desc: "+$36/s • -4% Happy"
-      },
-      bulldoze: {
-        name: "Demolish",
-        icon: "🧹",
-        cost: 0,
-        income: 0,
-        pop: 0,
-        happyDelta: 0,
-        desc: "Refund 50% of build cost"
-      }
-    };
-
-    let state = {
-      cash: 250,
-      selectedTool: "house",
-      grid: Array.from({ length: GRID_SIZE }, () => null)
-    };
-
-    const cashEl = document.getElementById("cashEl");
-    const incomeEl = document.getElementById("incomeEl");
-    const popEl = document.getElementById("popEl");
-    const happyEl = document.getElementById("happyEl");
-    const toolListEl = document.getElementById("toolList");
-    const cityGridEl = document.getElementById("cityGrid");
-    const statusMsgEl = document.getElementById("statusMsg");
-    const boostBtn = document.getElementById("boostBtn");
-    const resetBtn = document.getElementById("resetBtn");
-
-    function loadGame() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (typeof parsed.cash === "number" && Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE) {
-          state.cash = parsed.cash;
-          state.selectedTool = BUILDINGS[parsed.selectedTool] ? parsed.selectedTool : "house";
-          state.grid = parsed.grid;
-        }
-      } catch (_) {}
-    }
-
-    function saveGame() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    function computeMetrics() {
-      let pop = 0;
-      let rawIncome = 0;
-      let happy = 100;
-
-      for (const cell of state.grid) {
-        if (!cell) continue;
-        const b = BUILDINGS[cell.type];
-        if (!b) continue;
-        const mult = 1 + (cell.level - 1) * 0.45;
-        pop += Math.round(b.pop * (1 + (cell.level - 1) * 0.35));
-        rawIncome += b.income * mult;
-        happy += b.happyDelta;
-      }
-
-      happy = Math.max(30, Math.min(130, happy));
-      const happyFactor = happy / 100;
-      const incomePerSec = Math.floor(rawIncome * happyFactor);
-
-      return { pop, incomePerSec, happy };
-    }
-
-    function upgradeCost(cell) {
-      const base = BUILDINGS[cell.type].cost;
-      return Math.round(base * Math.pow(1.65, cell.level));
-    }
-
-    function renderTools() {
-      toolListEl.innerHTML = "";
-      Object.entries(BUILDINGS).forEach(([key, b]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `tool-btn ${state.selectedTool === key ? "active" : ""}`;
-        btn.innerHTML = `
-          <div class="tool-top">
-            <span>${b.icon} ${b.name}</span>
-            <span class="tool-cost">${key === "bulldoze" ? "Refund" : "$" + b.cost}</span>
-          </div>
-          <div class="tool-meta">${b.desc}</div>
-        `;
-        btn.addEventListener("click", () => {
-          state.selectedTool = key;
-          saveGame();
-          renderTools();
-          statusMsgEl.textContent =
-            key === "bulldoze"
-              ? "Demolish selected: tap a built plot to clear it."
-              : `${b.name} selected ($${b.cost}). Tap an empty plot to build.`;
-        });
-        toolListEl.appendChild(btn);
-      });
-    }
-
-    function renderGrid() {
-      cityGridEl.innerHTML = "";
-      state.grid.forEach((cell, idx) => {
-        const plot = document.createElement("button");
-        plot.type = "button";
-        plot.className = `plot ${cell ? "built" : ""}`;
-
-        if (cell) {
-          const b = BUILDINGS[cell.type];
-          plot.innerHTML = `
-            <span class="plot-icon">${b.icon}</span>
-            <span class="plot-lvl">Lv.${cell.level}</span>
-          `;
-        } else {
-          plot.innerHTML = `<span class="plot-lvl">+</span>`;
-        }
-
-        plot.addEventListener("click", () => handlePlotClick(idx));
-        cityGridEl.appendChild(plot);
-      });
-    }
-
-    function renderStats() {
-      const { pop, incomePerSec, happy } = computeMetrics();
-      cashEl.textContent = `$${Math.floor(state.cash).toLocaleString()}`;
-      incomeEl.textContent = `+$${incomePerSec}`;
-      popEl.textContent = pop.toLocaleString();
-      happyEl.textContent = `${happy}%`;
-    }
-
-    function renderAll() {
-      renderStats();
-      renderTools();
-      renderGrid();
-    }
-
-    function handlePlotClick(idx) {
-      const cell = state.grid[idx];
-      const tool = state.selectedTool;
-
-      if (tool === "bulldoze") {
-        if (!cell) {
-          statusMsgEl.textContent = "This plot is already empty.";
-          return;
-        }
-        const refund = Math.round(BUILDINGS[cell.type].cost * 0.5 * cell.level);
-        state.cash += refund;
-        state.grid[idx] = null;
-        statusMsgEl.textContent = `Demolished ${BUILDINGS[cell.type].name} (+$${refund} refund).`;
-        saveGame();
-        renderAll();
-        return;
-      }
-
-      if (!cell) {
-        const b = BUILDINGS[tool];
-        if (state.cash < b.cost) {
-          statusMsgEl.textContent = `Not enough cash for ${b.name} (need $${b.cost}).`;
-          return;
-        }
-        state.cash -= b.cost;
-        state.grid[idx] = { type: tool, level: 1 };
-        statusMsgEl.textContent = `Built ${b.name} Lv.1!`;
-        saveGame();
-        renderAll();
-        return;
-      }
-
-      const cost = upgradeCost(cell);
-      if (state.cash < cost) {
-        statusMsgEl.textContent = `Need $${cost} to upgrade ${BUILDINGS[cell.type].name} to Lv.${cell.level + 1}.`;
-        return;
-      }
-
-      state.cash -= cost;
-      cell.level += 1;
-      statusMsgEl.textContent = `Upgraded ${BUILDINGS[cell.type].name} to Lv.${cell.level}!`;
-      saveGame();
-      renderAll();
-    }
-
-    boostBtn.addEventListener("click", () => {
-      state.cash += 50;
-      statusMsgEl.textContent = "Collected +$50 city grant!";
-      saveGame();
-      renderStats();
-    });
-
-    resetBtn.addEventListener("click", () => {
-      state = {
-        cash: 250,
-        selectedTool: "house",
-        grid: Array.from({ length: GRID_SIZE }, () => null)
-      };
-      statusMsgEl.textContent = "City reset to fresh start ($250).";
-      saveGame();
-      renderAll();
-    });
-
-    setInterval(() => {
-      const { incomePerSec } = computeMetrics();
-      if (incomePerSec > 0) {
-        state.cash += incomePerSec;
-        saveGame();
-        renderStats();
-      }
-    }, 1000);
-
-    loadGame();
-    renderAll();
-  </script>
+<div class="guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="guide-panel">
+<div class="guide-head"><h2 id="guideTitle">City Tycoon — Player Guide</h2><button class="close-guide" id="closeGuide" type="button">✕ CLOSE</button></div>
+<div class="guide-tabs" role="tablist"><button class="guide-tab active" data-tab="description" role="tab" aria-selected="true">Description</button><button class="guide-tab" data-tab="faqs" role="tab" aria-selected="false">FAQs</button><button class="guide-tab" data-tab="games" role="tab" aria-selected="false">More Games</button></div>
+<section class="guide-section active" id="section-description" role="tabpanel"><h3>About City Tycoon</h3><p>City Tycoon is a free city-building and management game by PlayNova. Start with a small budget and a 5×5 city map. Construct different buildings, upgrade each plot, grow your population and earn money every second. Develop a thriving city while maintaining citizen happiness.</p><h3>How to Play</h3><ul><li>Select a building from the Build Menu.</li><li>Tap or click an empty plot to construct it.</li><li>Tap a built plot to upgrade it. Upgrade costs increase with level.</li><li>Earn city XP from building and upgrading. Reach the XP target to level up.</li><li>New city levels unlock structures and a cash reward.</li><li>Select Demolish to remove a building and receive a partial refund.</li><li>City Grant gives a small cash bonus when its cooldown ends.</li></ul><h3>Building Roles</h3><p><b>House:</b> increases population. <b>Nova Shop:</b> provides income. <b>Neon Park:</b> improves happiness. <b>Power Hub:</b> provides high income but can reduce happiness. <b>Skyline Tower:</b> a high-level landmark with strong income and population.</p><h3>Controls</h3><p>Mobile: tap building cards and plots. Desktop: click cards and plots. Use the guide tabs to read FAQs or discover more PlayNova games.</p></section>
+<section class="guide-section" id="section-faqs" role="tabpanel"><h3>Frequently Asked Questions</h3>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">Is City Tycoon free to play? <span>＋</span></button><div class="faq-answer">Yes. City Tycoon is free to play in your browser on PlayNova.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">How do I build a structure? <span>＋</span></button><div class="faq-answer">Choose a building card, then tap or click an empty plot. You need enough cash to pay its cost.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">How do I upgrade a building? <span>＋</span></button><div class="faq-answer">Tap or click a plot with a building. If you have enough money, it upgrades to the next level.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">How do city levels work? <span>＋</span></button><div class="faq-answer">Building and upgrading earns city XP. Reach the next XP target to level up, unlock structures and receive a cash reward.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">How can I increase city income? <span>＋</span></button><div class="faq-answer">Build shops and power hubs, upgrade profitable structures and maintain citizen happiness. Happiness affects your income multiplier.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">What does a Neon Park do? <span>＋</span></button><div class="faq-answer">Neon Parks increase city happiness, which helps your city earn more income overall.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">Can I demolish a building? <span>＋</span></button><div class="faq-answer">Yes. Select Demolish and tap a built plot to receive a partial refund.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">Does the game save my city? <span>＋</span></button><div class="faq-answer">Your city saves in local browser storage on this device. Clearing browser data or changing browsers may remove or hide the save.</div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false">Can I play on mobile? <span>＋</span></button><div class="faq-answer">Yes. The city grid and controls adapt to mobile screens. Tap plots to build and upgrade.</div></div>
+</section>
+<section class="guide-section" id="section-games" role="tabpanel"><h3>Play More Free Games on PlayNova</h3><p>Take a break from city management and explore puzzle, arcade, racing and skill games.</p><div class="game-links">
+<a href="nova-2048.html">Nova 2048</a><a href="neon-dash.html">Neon Dash</a><a href="typing-challenge.html">Typing Challenge</a><a href="match-3.html">Match 3</a><a href="solitaire.html">Solitaire</a><a href="snake-dash.html">Snake Dash</a><a href="brick-breaker.html">Neon Brick Breaker</a><a href="color-reflex.html">Color Reflex Rush</a><a href="hexa-stack-vs.html">Hexa Stack VS</a><a href="block-blast.html">Block Blast</a><a href="neon-road-rush.html">Neon Road Rush</a><a href="fruit-merge-mania.html">Fruit Merge Mania</a><a href="bubble-shooter.html">Bubble Shooter</a><a href="neon-space-invaders.html">Neon Space Invaders</a><a href="lane-hopper.html">Nova Lane Hopper</a><a href="stack-tower.html">Stack Tower</a><a href="swarm-surge.html">Swarm Surge</a><a href="neon-space-shooter.html">Neon Space Shooter</a><a href="neon-tower-defense.html">Neon Tower Defense</a><a href="neon-drift-legends.html">Neon Drift Legends</a><a href="neon-moto-rush.html">Neon Moto Rush</a><a href="number-rush.html">Number Rush</a><a href="neon-connect.html">Neon Connect</a><a href="typing-rush.html">Typing Rush</a><a href="neon-highway.html">Neon Highway</a><a href="crystal-cave-escape.html">Crystal Cave Escape</a><a href="index.html">Browse All Games →</a>
+</div></section>
+<div class="guide-footer-links"><a href="index.html">PlayNova Home</a><a href="About.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a></div>
+</section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const STORAGE_KEY="playnova_city_tycoon_v2",GRID_SIZE=25;
+const BUILDINGS={
+ house:{name:"House",icon:"🏠",cost:80,income:6,pop:10,happy:1,desc:"+$6/s · +10 people",unlock:1,xp:1},
+ shop:{name:"Nova Shop",icon:"🛍️",cost:160,income:18,pop:2,happy:-2,desc:"+$18/s · +2 people",unlock:1,xp:2},
+ park:{name:"Neon Park",icon:"🌳",cost:120,income:4,pop:0,happy:8,desc:"+$4/s · +8 happiness",unlock:1,xp:1},
+ tower:{name:"Power Hub",icon:"⚡",cost:300,income:36,pop:5,happy:-4,desc:"+$36/s · -4 happiness",unlock:2,xp:3},
+ landmark:{name:"Skyline Tower",icon:"🏙️",cost:850,income:95,pop:25,happy:5,desc:"+$95/s · +25 people",unlock:4,xp:5},
+ bulldoze:{name:"Demolish",icon:"🧹",cost:0,income:0,pop:0,happy:0,desc:"Clear a plot · partial refund",unlock:1,xp:0}
+};
+const LEVEL_XP=[0,3,9,18,32,50,75,105,145,195,260];
+let state={cash:250,selectedTool:"house",grid:Array.from({length:GRID_SIZE},()=>null),xp:0,cityLevel:1,bonusReadyAt:0},toastTimer=null;
+const $=id=>document.getElementById(id);
+function analytics(name,params={}){if(typeof gtag==="function")gtag("event",name,params)}
+function levelTarget(level){return LEVEL_XP[level]??(LEVEL_XP[LEVEL_XP.length-1]+(level-LEVEL_XP.length+1)*75)}
+function levelForXP(xp){let level=1;while(level<50&&xp>=levelTarget(level))level++;return level}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!d||!Array.isArray(d.grid)||d.grid.length!==GRID_SIZE)return;const valid=d.grid.every(c=>c===null||(c&&BUILDINGS[c.type]&&c.type!=="bulldoze"&&Number.isInteger(c.level)&&c.level>=1&&c.level<=100));if(!valid)return;state.cash=Math.max(0,Number(d.cash)||0);state.selectedTool=BUILDINGS[d.selectedTool]?d.selectedTool:"house";state.grid=d.grid;state.xp=Math.max(0,Number(d.xp)||0);state.cityLevel=levelForXP(state.xp);state.bonusReadyAt=Math.max(0,Number(d.bonusReadyAt)||0)}catch(e){}}
+function saveGame(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
+function computeMetrics(){let population=0,baseIncome=0,happiness=100;for(const cell of state.grid){if(!cell)continue;const b=BUILDINGS[cell.type],level=cell.level,mult=1+(level-1)*.38;population+=Math.round(b.pop*(1+(level-1)*.25));baseIncome+=b.income*mult;happiness+=b.happy*(1+(level-1)*.15)}happiness=Math.max(25,Math.min(150,Math.round(happiness)));return{population,baseIncome,income:Math.floor(baseIncome*happiness/100),happiness}}
+function upgradeCost(cell){return Math.round(BUILDINGS[cell.type].cost*Math.pow(1.58,cell.level))}
+function unlocked(type){return state.cityLevel>=BUILDINGS[type].unlock}
+function addXP(amount){if(!amount)return;const old=state.cityLevel;state.xp+=amount;state.cityLevel=levelForXP(state.xp);if(state.cityLevel>old){const reward=100+(state.cityLevel-old)*75;state.cash+=reward;statusMsg(`CITY LEVEL UP! City Level ${state.cityLevel} reached. Reward: $${reward}.`);analytics("city_level_up",{game_name:"City Tycoon",city_level:state.cityLevel});toast(`City Level ${state.cityLevel}! +$${reward}`)}}
+function renderTools(){const box=$("toolList");box.innerHTML="";Object.entries(BUILDINGS).forEach(([key,b])=>{if(!unlocked(key))return;const btn=document.createElement("button");btn.type="button";btn.className="tool-btn"+(state.selectedTool===key?" active":"");btn.innerHTML=`<div class="tool-top"><span>${b.icon} ${b.name}</span><span class="tool-cost">${key==="bulldoze"?"REFUND":"$"+b.cost}</span></div><div class="tool-meta">${b.desc}</div>`;btn.addEventListener("click",()=>{state.selectedTool=key;saveGame();renderTools();statusMsg(key==="bulldoze"?"Demolish selected: tap a built plot.":`${b.name} selected. Tap an empty plot to build.`)});box.appendChild(btn)})}
+function renderGrid(){const box=$("cityGrid");box.innerHTML="";state.grid.forEach((cell,index)=>{const plot=document.createElement("button");plot.type="button";plot.className="plot"+(cell?` built ${cell.type}`:"");if(cell){const b=BUILDINGS[cell.type];plot.setAttribute("aria-label",`${b.name}, level ${cell.level}, plot ${index+1}`);plot.innerHTML=`<span class="plot-icon">${b.icon}</span><span class="plot-lvl">LV ${cell.level}</span><span class="plot-name">${b.name}</span>`}else{plot.setAttribute("aria-label",`Empty plot ${index+1}`);plot.innerHTML='<span class="plot-icon" aria-hidden="true">＋</span><span class="plot-lvl">BUILD</span>'}plot.addEventListener("click",()=>handlePlotClick(index));box.appendChild(plot)})}
+function renderStats(){const m=computeMetrics();$("cashEl").textContent="$"+Math.floor(state.cash).toLocaleString();$("incomeEl").textContent="+$"+m.income.toLocaleString();$("popEl").textContent=m.population.toLocaleString();$("happyEl").textContent=m.happiness+"%";$("levelPill").textContent="CITY LV. "+state.cityLevel;const target=levelTarget(state.cityLevel),previous=levelTarget(state.cityLevel-1),need=Math.max(1,target-previous),progress=Math.max(0,state.xp-previous);$("progressText").textContent=`${Math.min(progress,need)} / ${need} XP`;$("progressFill").style.width=Math.min(100,progress/need*100)+"%";$("nextGoal").textContent=state.cityLevel===1?"Next: City Level 2 unlocks the Power Hub.":state.cityLevel<4?`Next: City Level ${state.cityLevel+1} · ${Math.max(0,levelTarget(state.cityLevel+1)-state.xp)} XP to go.`:`Next: City Level ${state.cityLevel+1} · Keep building and upgrading.`;const ready=Date.now()>=state.bonusReadyAt;$("boostBtn").disabled=!ready;$("boostBtn").textContent=ready?"⚡ City Grant +$50":`Grant ready in ${Math.ceil((state.bonusReadyAt-Date.now())/1000)}s`}
+function renderAll(){renderStats();renderTools();renderGrid()}
+function statusMsg(msg){$("statusMsg").textContent=msg}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
+function handlePlotClick(index){const cell=state.grid[index],tool=state.selectedTool;if(tool==="bulldoze"){if(!cell){statusMsg("This plot is already empty.");return}const refund=Math.round(BUILDINGS[cell.type].cost*.45*cell.level);state.cash+=refund;state.grid[index]=null;statusMsg(`Removed ${BUILDINGS[cell.type].name}. Refund: $${refund}.`);analytics("city_building_removed",{building_type:cell.type,level:cell.level});saveGame();renderAll();return}
+if(!cell){const b=BUILDINGS[tool];if(!b||!unlocked(tool)){statusMsg("This building is locked. Reach its city level first.");return}if(state.cash<b.cost){statusMsg(`Not enough cash. ${b.name} costs $${b.cost}.`);return}state.cash-=b.cost;state.grid[index]={type:tool,level:1};addXP(b.xp);statusMsg(`Built ${b.name} Lv.1. +${b.xp} city XP.`);analytics("city_building_built",{building_type:tool,city_level:state.cityLevel});saveGame();renderAll();return}
+const cost=upgradeCost(cell);if(state.cash<cost){statusMsg(`Need $${cost} to upgrade ${BUILDINGS[cell.type].name} to Lv.${cell.level+1}.`);return}state.cash-=cost;cell.level++;const xp=BUILDINGS[cell.type].xp+cell.level;addXP(xp);statusMsg(`Upgraded ${BUILDINGS[cell.type].name} to Lv.${cell.level}. +${xp} city XP.`);analytics("city_building_upgraded",{building_type:cell.type,building_level:cell.level});saveGame();renderAll()}
+$("boostBtn").addEventListener("click",()=>{if(Date.now()<state.bonusReadyAt)return;state.cash+=50;state.bonusReadyAt=Date.now()+30000;statusMsg("City grant collected: +$50. Another grant is ready in 30 seconds.");saveGame();renderStats();toast("City Grant +$50")});
+$("resetBtn").addEventListener("click",()=>{if(!confirm("Reset your city and saved progress? This cannot be undone."))return;state={cash:250,selectedTool:"house",grid:Array.from({length:GRID_SIZE},()=>null),xp:0,cityLevel:1,bonusReadyAt:0};saveGame();renderAll();statusMsg("Fresh city ready. Start by building a House.");toast("City reset")});
+function selectGuideTab(tab){document.querySelectorAll(".guide-tab").forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});document.querySelectorAll(".guide-section").forEach(s=>s.classList.toggle("active",s.id==="section-"+tab))}
+function openGuide(tab="description"){$("guideOverlay").classList.add("show");document.body.style.overflow="hidden";selectGuideTab(tab);$("closeGuide").focus()}
+function closeGuide(){$("guideOverlay").classList.remove("show");document.body.style.overflow=""}
+$("open-guide").addEventListener("click",()=>openGuide());$("closeGuide").addEventListener("click",closeGuide);
+document.querySelectorAll(".guide-tab").forEach(b=>b.addEventListener("click",()=>selectGuideTab(b.dataset.tab)));
+document.querySelectorAll(".faq-question").forEach(b=>b.addEventListener("click",()=>{const item=b.closest(".faq-item"),opened=item.classList.toggle("open");b.setAttribute("aria-expanded",String(opened));b.querySelector("span").textContent=opened?"−":"＋"}));
+$("guideOverlay").addEventListener("click",e=>{if(e.target===$("guideOverlay"))closeGuide()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGuide()});
+loadGame();renderAll();saveGame();setInterval(()=>{const m=computeMetrics();if(m.income>0){state.cash+=m.income;saveGame()}renderStats()},1000);
+</script>
 </body>
 </html>
