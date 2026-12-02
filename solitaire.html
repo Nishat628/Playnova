@@ -160,6 +160,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .card.movable{cursor:grab}
 
+.how-to-play-bar{
+ display:flex;justify-content:center;margin-top:12px
+}
+.how-to-play-btn{
+ display:inline-flex;align-items:center;gap:7px;
+ background:#074b4d;border:1px solid #ffffff36;border-radius:999px;
+ padding:8px 16px;font-size:12px;font-weight:800;color:#e6fff9;
+ box-shadow:0 3px 8px #001f2055
+}
+
 .bottom-nav{
  position:fixed;bottom:0;left:0;right:0;z-index:30;
  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
@@ -183,42 +193,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  font-size:15px;color:#fff
 }
 .nav-btn.play-center .play-box::after{content:"♥"}
-
-.seo-guide{
- margin-top:26px;
- background:#074648d9;
- border:1px solid #ffffff29;
- border-radius:18px;
- padding:20px 16px;
- box-shadow:0 10px 28px #001f2055
-}
-.seo-guide h2{
- font-size:20px;font-weight:900;color:#ffe066;
- margin-bottom:10px;line-height:1.3
-}
-.seo-guide h3{
- font-size:15px;font-weight:800;color:#9ef5ec;
- margin:16px 0 6px;line-height:1.35
-}
-.seo-guide p{
- font-size:13.5px;line-height:1.72;color:#e6fff9;
- margin-bottom:10px
-}
-.seo-guide ul{
- padding-left:18px;margin-bottom:12px
-}
-.seo-guide li{
- font-size:13.5px;line-height:1.68;color:#dcf7f2;
- margin-bottom:6px
-}
-.seo-links{
- display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;
- padding-top:12px;border-top:1px solid #ffffff22
-}
-.seo-links a{
- color:#ffe066;font-size:12.5px;font-weight:800;
- text-decoration:underline
-}
 
 .modal-wrap{
  position:fixed;inset:0;z-index:100;background:#03121de0;
@@ -364,6 +338,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .modal p,.modal li{font-size:13px;line-height:1.62;color:#e4f7f3;margin-bottom:8px}
 .modal h3{font-size:14px;color:#ffd43b;margin:10px 0 4px}
+.modal ul{padding-left:18px;margin-bottom:10px}
+.modal a{color:#ffe066;font-weight:700;word-break:break-word}
 .ver-foot{text-align:center;font-size:11px;color:#a8ded9;margin-top:10px;font-weight:700}
 
 .toast{
@@ -403,42 +379,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
  <div class="tableau" id="tableau"></div>
 
- <section class="seo-guide" aria-label="About Classic Solitaire, Rules and FAQ">
-  <h2>Classic Solitaire Online — 500+ Levels, Rules &amp; Strategy Guide</h2>
-  <p>
-   Welcome to <strong>Classic Solitaire</strong> on <strong>PlayNova</strong>. Play classic Klondike-style card sorting right in your mobile or desktop browser with zero downloads, large readable card numbers, 500+ progressive Solitaire Journey levels, milestone chests, and Daily Challenges.
-  </p>
-
-  <h3>How to Play &amp; Core Rules</h3>
-  <ul>
-   <li><strong>Tableau Columns:</strong> Build descending sequences from King (K) down to Ace (A) while alternating red (♥ ♦) and black (♠ ♣) suits.</li>
-   <li><strong>Empty Columns:</strong> Only a King (K) or a valid face-up sequence starting with a King can be placed into an empty tableau column.</li>
-   <li><strong>Foundation Piles:</strong> Stack all 52 cards into the four top foundation slots by matching suit from Ace (A) up to King (K).</li>
-   <li><strong>Stock &amp; Waste:</strong> Tap the stock pile on the top right to draw cards into the waste slot beside it. When the stock runs out, tap to recycle the waste pile.</li>
-   <li><strong>Hints &amp; Undo:</strong> Tapping <em>Hints</em> highlights a suggested card or stock draw so you decide the move yourself, while <em>Undo</em> lets you step back anytime.</li>
-  </ul>
-
-  <h3>Frequently Asked Questions (FAQ)</h3>
-  <p><strong>Q1: Are all 500+ Solitaire levels free to play?</strong><br>
-  Yes, every level in Solitaire Journey and every Daily Challenge is completely free to play directly in your browser.</p>
-
-  <p><strong>Q2: Does Hints automatically place my card?</strong><br>
-  No. Tapping Hints highlights the recommended card or stock pile and shows where it can go, letting you complete the move manually.</p>
-
-  <p><strong>Q3: Is my level and daily challenge progress saved?</strong><br>
-  Yes, your current level, completed stages, claimed chests, daily challenge calendar, and game settings are saved locally in your browser.</p>
-
-  <p><strong>Q4: Can I switch between 1-card and 3-card draw?</strong><br>
-  Yes, open <em>Settings</em> from the bottom bar and toggle <em>Deal 3 cards</em> whenever you want a faster or more challenging draw mode.</p>
-
-  <div class="seo-links">
-   <a href="index.html">PlayNova Home</a>
-   <a href="about.html">About PlayNova</a>
-   <a href="contact.html">Contact Us</a>
-   <a href="privacy-policy.html">Privacy Policy</a>
-   <a href="terms.html">Terms &amp; Conditions</a>
-  </div>
- </section>
+ <div class="how-to-play-bar">
+  <button class="how-to-play-btn" id="howToPlayBtn" type="button">📖 How to Play</button>
+ </div>
 </div>
 
 <nav class="bottom-nav" aria-label="Game controls">
@@ -880,6 +823,28 @@ function runHint(){
  render();
 }
 
+function openHowToPlay(){
+ openModal("How to Play",`
+  <p>Welcome to <strong>Classic Solitaire</strong> on <strong>PlayNova</strong>. Play classic Klondike-style card sorting right in your mobile or desktop browser with zero downloads, large readable card numbers, 500+ progressive Solitaire Journey levels, milestone chests, and Daily Challenges.</p>
+  <h3>Core Rules</h3>
+  <ul>
+   <li><strong>Tableau Columns:</strong> Build descending sequences from King (K) down to Ace (A) while alternating red (♥ ♦) and black (♠ ♣) suits.</li>
+   <li><strong>Empty Columns:</strong> Only a King (K) or a valid face-up sequence starting with a King can be placed into an empty tableau column.</li>
+   <li><strong>Foundation Piles:</strong> Stack all 52 cards into the four top foundation slots by matching suit from Ace (A) up to King (K).</li>
+   <li><strong>Stock &amp; Waste:</strong> Tap the stock pile on the top right to draw cards into the waste slot beside it. When the stock runs out, tap to recycle the waste pile.</li>
+   <li><strong>Hints &amp; Undo:</strong> Tapping <em>Hints</em> highlights a suggested card or stock draw so you decide the move yourself, while <em>Undo</em> lets you step back anytime.</li>
+  </ul>
+  <h3>Frequently Asked Questions (FAQ)</h3>
+  <p><strong>Are all 500+ Solitaire levels free to play?</strong><br>
+  Yes, every level in Solitaire Journey and every Daily Challenge is completely free to play directly in your browser.</p>
+  <p><strong>Does Hints automatically place my card?</strong><br>
+  No. Tapping Hints highlights the recommended card or stock pile and shows where it can go, letting you complete the move manually.</p>
+  <p><strong>Is my level and daily challenge progress saved?</strong><br>
+  Yes, your current level, completed stages, claimed chests, daily challenge calendar, and game settings are saved locally in your browser.</p>
+  <p><strong>Can I switch between 1-card and 3-card draw?</strong><br>
+  Yes, open <em>Settings</em> from the bottom bar and toggle <em>Deal 3 cards</em> whenever you want a faster or more challenging draw mode.</p>`);
+}
+
 function openModal(title,html){
  modalTitle.textContent=title;
  modalContent.innerHTML=html;
@@ -921,299 +886,4 @@ function openSettings(){
    <button class="set-row" data-set-toggle="autoComplete"><span>Auto Complete</span>${chk("autoComplete")}</button>
    <button class="set-row" data-set-toggle="autoHints"><span>Auto Hints</span>${chk("autoHints")}</button>
    <button class="set-row" data-set-toggle="tapMove"><span>Tap to Move</span>${chk("tapMove")}</button>
-   <div class="set-row"><span>Language</span><select data-set-sel="language">
-    <option value="en" ${s.language==="en"?"selected":""}>English</option>
-    <option value="ur" ${s.language==="ur"?"selected":""}>Urdu</option>
-   </select></div>
-  </div>
-  <div class="settings-section-title">Visual Style</div>
-  <div class="settings-group">
-   <button class="set-row" data-set-toggle="timeMoves"><span>Time/Moves</span>${chk("timeMoves")}</button>
-   <button class="set-row" data-set-toggle="showScore"><span>Show Score</span>${chk("showScore")}</button>
-   <button class="set-row" data-set-toggle="cardSpots"><span>Display Card Spots</span>${chk("cardSpots")}</button>
-   <button class="set-row" data-set-toggle="collectAnim"><span>Animation of collecting cards</span>${chk("collectAnim")}</button>
-   <button class="set-row" data-set-toggle="leftHanded"><span>Left Handed</span>${chk("leftHanded")}</button>
-   <button class="set-row" data-set-toggle="victoryAnim"><span>Victory Animation</span>${chk("victoryAnim")}</button>
-   <button class="set-row" data-set-toggle="showBooster"><span>Show Booster Button</span>${chk("showBooster")}</button>
-   <button class="set-row" data-set-toggle="showUndoHide"><span>Show Undo when menu hides</span>${chk("showUndoHide")}</button>
-   <button class="set-row" data-set-toggle="showHintHide"><span>Show Hint when menu hides</span>${chk("showHintHide")}</button>
-  </div>
-  <div class="settings-section-title">Information</div>
-  <div class="settings-group">
-   <button class="link-row" data-info="tutorial"><span>Tutorial</span><span>›</span></button>
-   <button class="link-row" data-info="rules"><span>Rules</span><span>›</span></button>
-   <button class="link-row" data-info="faq"><span>FAQ</span><span>›</span></button>
-   <button class="link-row" data-info="privacy"><span>Privacy Policy</span><span>›</span></button>
-   <button class="link-row" data-info="rate"><span>Rate Us</span><span>›</span></button>
-   <button class="link-row" data-info="contact"><span>Contact Us</span><span>›</span></button>
-  </div>
-  <div class="ver-foot">V5.0.0.20261202 · PlayNova</div>`);
- const d3=modalContent.querySelector("[data-set-draw]");
- if(d3){
-  const is3=s.draw===3;
-  d3.innerHTML=`<span>Deal 3 cards</span><span class="chk ${is3?"on":""}">${is3?"✓":""}</span>`;
- }
-}
-
-function openJourney(){
- let html='<div class="journey"><div class="journey-path">';
- for(let n=1;n<=500;n++){
-  if(n>1&&(n-1)%3===0){
-   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} · ${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
-  }
-  const unlocked=n<=Math.max(save.level,1);
-  const done=!!save.completed[n];
-  const cls=done?"completed":n===save.level?"current":unlocked?"":"locked";
-  html+=`<button class="lvl-btn ${cls}" data-lvl="${n}" ${unlocked?"":"disabled"}>${done?"✓":n}</button>`;
- }
- html+='</div></div>';
- openModal("Solitaire Journey",html);
- setTimeout(()=>{
-  const cur=modalContent.querySelector(".current");
-  if(cur)cur.scrollIntoView({block:"center"});
- },40);
-}
-
-function openDaily(){
- const now=new Date();
- const firstDay=new Date(calYear,calMonth,1).getDay();
- const totalDays=new Date(calYear,calMonth+1,0).getDate();
- const isCurMonth=calYear===now.getFullYear()&&calMonth===now.getMonth();
- const todayNum=now.getDate();
- const pad=n=>String(n).padStart(2,"0");
- const mStr=`${calYear}-${pad(calMonth+1)}`;
- const doneCount=Object.keys(save.daily).filter(k=>k.startsWith(mStr)).length;
-
- let grid="";
- ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>{grid+=`<div class="cal-dow">${d}</div>`});
- for(let i=0;i<firstDay;i++)grid+="<div></div>";
- for(let d=1;d<=totalDays;d++){
-  const k=`${mStr}-${pad(d)}`;
-  const done=!!save.daily[k];
-  const isToday=isCurMonth&&d===todayNum;
-  const playable=!isCurMonth||d<=todayNum;
-  const tag=d%7===4?'<span class="tag-hard">HARD</span>':d%7===0?'<span class="tag-master">MASTER</span>':"";
-  grid+=`<button class="cal-day ${done?"done":""} ${isToday?"today":""}" data-calday="${d}" ${playable?"":"disabled"}>${d}${done?"✓":""}${tag}</button>`;
- }
-
- openModal("Daily Challenge",`
-  <div class="trophy-banner">
-   <div class="trophy-icon">🏆</div>
-   <div>${doneCount}/${totalDays} Completed</div>
-   <div class="trophy-track"><div class="trophy-fill" style="width:${Math.min(100,doneCount/totalDays*100)}%"></div></div>
-  </div>
-  <div class="cal-nav">
-   <button data-calprev="1">‹</button>
-   <span>${new Date(calYear,calMonth,1).toLocaleString("en",{month:"short"})} ${calYear}</span>
-   <button data-calnext="1">›</button>
-  </div>
-  <div class="cal-grid">${grid}</div>
-  <button class="start-green-btn" data-startdaily="${isCurMonth?todayNum:1}">Start Game</button>`);
-}
-
-const tutSlides=[
- {
-  cards:[["K","♥",true],["A","♠",false],["A","♦",false],["A","",false,true]],
-  text:"The goal of Solitaire is to move all cards to the foundation piles. Stacking them by suit in order from A to K."
- },
- {
-  cards:[["Q","♥",true],["J","♠",false],["10","♦",false],["9","♣",false]],
-  text:"On the tableau, arrange cards in descending order while alternating red and black colors."
- },
- {
-  cards:[["K","♠",false],["Q","♥",true],["J","♣",false],["10","♦",true]],
-  text:"Empty tableau columns can be filled with a King or a valid sequence starting with a King."
- },
- {
-  cards:[["24","",false,true],["A","♠",false],["A","♥",true],["2","♠",false]],
-  text:"Tap the stock pile to draw cards into the waste box and uncover hidden cards across all 500+ levels."
- }
-];
-
-function openTutorial(){
- tutStep=0;renderTutorial();
-}
-function renderTutorial(){
- const s=tutSlides[tutStep];
- const cardsHtml=s.cards.map(([r,suit,red,back])=>{
-  if(back)return `<div class="mini-card back">✦</div>`;
-  return `<div class="mini-card ${red?"red":""}"><span>${r}</span><span>${suit}</span></div>`;
- }).join("");
- const dotsHtml=tutSlides.map((_,i)=>`<span class="tut-dot ${i===tutStep?"active":""}"></span>`).join("");
- openModal("Tutorial",`
-  <div class="tut-board">
-   <div class="tut-row">${cardsHtml}</div>
-  </div>
-  <p class="tut-text">${s.text}</p>
-  <div class="tut-dots">${dotsHtml}</div>
-  <div class="tut-nav">
-   <button class="arrow-btn" data-tut="prev">‹</button>
-   <button class="continue-btn" data-tut="next">${tutStep===tutSlides.length-1?"Done":"Continue"}</button>
-   <button class="arrow-btn" data-tut="next">›</button>
-  </div>`);
-}
-
-function showWin(){
- if(save.settings.victoryAnim)toast("Level cleared! Moves: "+moves+" · Score: "+score);
- openModal("Level Complete!",`
-  <p style="text-align:center;font-size:32px;color:#ffd43b">★ ★ ★</p>
-  <p style="text-align:center">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
-  <div class="play-menu-frame">
-   <button class="menu-pill-btn lime" data-win="next">Next Level</button>
-   <button class="menu-pill-btn amber" data-win="journey">Solitaire Journey</button>
-   <button class="menu-pill-btn lime" data-win="replay">Replay</button>
-  </div>`);
-}
-
-modalContent.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
-
- if(b.dataset.play){
-  const act=b.dataset.play;closeModal();
-  if(act==="winning"){level=save.level;newDeal(levelSeed(level),false,null)}
-  if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
-  if(act==="journey"){openJourney()}
-  if(act==="replay"){newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey)}
- }
-
- if(b.dataset.setToggle){
-  const k=b.dataset.setToggle;
-  save.settings[k]=!save.settings[k];
-  persist();applyTheme();render();openSettings();
- }
- if(b.dataset.setDraw){
-  save.settings.draw=save.settings.draw===3?1:3;
-  persist();updateHeader();openSettings();
- }
- if(b.dataset.setCycle){
-  const k=b.dataset.setCycle;
-  if(k==="style"){save.settings.style=save.settings.style==="classic"?"royal":"classic";persist();openSettings()}
-  if(k==="stats"){openModal("Statistics",`<p>Games Played: <strong>${save.stats.played}</strong></p><p>Games Won: <strong>${save.stats.won}</strong></p><p>Best Moves: <strong>${save.stats.bestMoves??"—"}</strong></p><p>Best Score: <strong>${save.stats.bestScore??"—"}</strong></p>`)}
-  if(k==="rewards"){openModal("Event Rewards",`<p>Levels Cleared: <strong>${Object.keys(save.completed).length}</strong> / 500</p><p>Daily Challenges Won: <strong>${Object.keys(save.daily).length}</strong></p>`)}
- }
-
- if(b.dataset.info){
-  const info=b.dataset.info;
-  if(info==="tutorial")openTutorial();
-  else if(info==="rules")openModal("Solitaire Rules",`
-   <h3>1. Objective</h3>
-   <p>Move all 52 cards into the 4 foundation piles at the top left, ordered by suit from Ace (A) to King (K).</p>
-   <h3>2. Tableau Building</h3>
-   <p>Arrange cards in descending order (K, Q, J, 10, 9, 8, 7, 6, 5, 4, 3, 2, A) while alternating red (♥ ♦) and black (♠ ♣) colors.</p>
-   <h3>3. Moving Stacks &amp; Kings</h3>
-   <p>You can move a single face-up card or an ordered face-up run onto a valid target card. Empty columns can only be filled with a King or a run starting with a King.</p>
-   <h3>4. Stock, Waste &amp; Hints</h3>
-   <p>Tap the stock pile to draw cards into the waste box. Tap Hints to highlight a suggested card without auto-moving it, or tap Undo to step back.</p>`);
-  else if(info==="faq")openModal("Frequently Asked Questions",`
-   <h3>Are there 500+ levels?</h3>
-   <p>Yes! Solitaire Journey offers 500 progressive levels plus milestone reward chests every few stages.</p>
-   <h3>Does Hint move cards automatically?</h3>
-   <p>No. Hints highlights a recommended card or stock draw so you can place it yourself.</p>
-   <h3>How do I switch 1-card and 3-card draw?</h3>
-   <p>In Settings, tap "Deal 3 cards" to toggle between drawing 1 card and 3 cards at a time.</p>
-   <h3>Is my game progress saved?</h3>
-   <p>Yes, your level progress, stars, chests, daily challenges, and preferences are saved in your browser's local storage.</p>`);
-  else if(info==="privacy")openModal("Privacy Policy",`<p>PlayNova Classic Solitaire runs directly in your browser and stores save data locally in localStorage without requiring a login or account.</p>`);
-  else if(info==="rate")openModal("Rate Us",`<p>Enjoying PlayNova Classic Solitaire? Share it with friends or explore more free games on PlayNova.</p>`);
-  else if(info==="contact")openModal("Contact Us",`<p>PlayNova Arcade · https://playnovagames.online/</p>`);
- }
-
- if(b.dataset.tut){
-  if(b.dataset.tut==="prev"){tutStep=(tutStep-1+tutSlides.length)%tutSlides.length;renderTutorial()}
-  if(b.dataset.tut==="next"){
-   if(tutStep===tutSlides.length-1)closeModal();
-   else{tutStep++;renderTutorial()}
-  }
- }
-
- if(b.dataset.chest){
-  const cNum=+b.dataset.chest;
-  save.chests[cNum]=true;persist();
-  toast("Reward chest claimed!");openJourney();
- }
- if(b.dataset.lvl){
-  level=+b.dataset.lvl;closeModal();
-  newDeal(levelSeed(level),false,null);
- }
-
- if(b.dataset.calprev){calMonth--;if(calMonth<0){calMonth=11;calYear--}openDaily()}
- if(b.dataset.calnext){calMonth++;if(calMonth>11){calMonth=0;calYear++}openDaily()}
- if(b.dataset.calday){
-  const d=+b.dataset.calday;
-  const k=`${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-  const seed=(Number(`${calYear}${calMonth+1}${d}`)*977)>>>0;
-  closeModal();newDeal(seed,true,k);
- }
- if(b.dataset.startdaily){
-  const now=new Date();
-  const k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-  const seed=(Number(`${now.getFullYear()}${now.getMonth()+1}${now.getDate()}`)*977)>>>0;
-  closeModal();newDeal(seed,true,k);
- }
-
- if(b.dataset.win){
-  const w=b.dataset.win;closeModal();
-  if(w==="next"){level=Math.min(500,level+1);newDeal(levelSeed(level),false,null)}
-  if(w==="journey")openJourney();
-  if(w==="replay")newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey);
- }
-});
-
-modalContent.addEventListener("change",e=>{
- const sel=e.target.closest("select[data-set-sel]");
- if(!sel)return;
- save.settings[sel.dataset.setSel]=sel.value;
- persist();
-});
-
-function applyTheme(){
- const themes={
-  teal:["#0d6e6e","#138282","#084e50"],
-  emerald:["#0c6b48","#14855c","#074830"],
-  midnight:["#163b66","#21538c","#0c2442"]
- };
- const t=themes[save.settings.theme]||themes.teal;
- document.documentElement.style.setProperty("--felt",t[0]);
- document.documentElement.style.setProperty("--felt2",t[1]);
- document.documentElement.style.setProperty("--felt3",t[2]);
-}
-
-$("stock").addEventListener("click",drawStock);
-$("levelPill").addEventListener("click",openJourney);
-document.querySelector(".bottom-nav").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- const act=b.dataset.action;
- if(act==="settings")openSettings();
- if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
- if(act==="play")openPlayMenu();
- if(act==="hint")runHint();
- if(act==="undo")undo();
-});
-
-let toastTimer;
-function toast(msg){
- const el=$("toast");el.textContent=msg;el.classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-function playTone(freq){
- if(!save.settings.sound)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  if(!audioCtx)audioCtx=new AC();
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
-  osc.frequency.value=freq;osc.type="sine";
-  g.gain.setValueAtTime(.03,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.07);
-  osc.connect(g);g.connect(audioCtx.destination);
-  osc.start();osc.stop(audioCtx.currentTime+.07);
- }catch(_){}
-}
-
-applyTheme();
-level=Math.max(1,Math.min(500,save.level||1));
-newDeal(levelSeed(level),false,null);
-</script>
-</body>
-</html>
+   <div class="set-
