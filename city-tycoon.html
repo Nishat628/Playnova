@@ -54,6 +54,10 @@ gtag('config','G-T97V3MGW7D');
   padding:0;
   -webkit-tap-highlight-color:transparent;
 }
+html{
+  min-height:100%;
+  background:var(--bg);
+}
 body{
   min-height:100vh;
   background:
@@ -513,6 +517,31 @@ footer a{
   text-decoration:none;
   margin:0 6px;
 }
+
+/* Fullscreen now applies to the complete document, not only the game panel */
+html:fullscreen{
+  background:#10091f;
+  overflow:auto;
+}
+html:fullscreen body{
+  min-height:100%;
+  padding:12px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+html:fullscreen .app{
+  max-width:1200px;
+  min-height:100%;
+}
+html:fullscreen #cityScene{
+  height:min(52vh,600px);
+}
+html:fullscreen .scene-card{
+  overflow:visible;
+}
+html:fullscreen .guide-overlay{
+  position:fixed;
+}
 @media(max-width:600px){
   body{padding:9px}
   .top-bar{flex-wrap:wrap}
@@ -521,6 +550,8 @@ footer a{
   .tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   #cityScene{height:350px}
   .scene-head h2{font-size:.74rem}
+  html:fullscreen body{padding:8px}
+  html:fullscreen #cityScene{height:42vh;min-height:250px}
 }
 @media(max-width:380px){
   .level-pill{display:none}
@@ -611,7 +642,7 @@ footer a{
     <button id="zoomIn" type="button">＋ Zoom</button>
     <button id="zoomOut" type="button">− Zoom</button>
     <button id="resetView" type="button">Reset View</button>
-    <button id="fullscreenBtn" type="button">⛶ Fullscreen</button>
+    <button id="fullscreenBtn" type="button">⛶ Full Page</button>
   </div>
 
   <p class="scene-tip">
@@ -625,7 +656,7 @@ footer a{
 </div>
 
 <button class="guide-btn" id="open-guide" type="button">
-  CITY GUIDE · DESCRIPTION · FAQS · MORE GAMES ↗
+  CITY GUIDE · FAQS · MORE GAMES ↗
 </button>
 
 <footer>
@@ -636,7 +667,6 @@ footer a{
 </footer>
 </main>
 
-<!-- Guide content is hidden until the Guide button is clicked -->
 <div class="guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
 <section class="guide-panel">
 
@@ -646,12 +676,12 @@ footer a{
   </div>
 
   <div class="guide-tabs" role="tablist">
-    <button class="guide-tab active" data-tab="description" role="tab" aria-selected="true">Description</button>
+    <button class="guide-tab active" data-tab="about" role="tab" aria-selected="true">About</button>
     <button class="guide-tab" data-tab="faqs" role="tab" aria-selected="false">FAQs</button>
     <button class="guide-tab" data-tab="games" role="tab" aria-selected="false">More Games</button>
   </div>
 
-  <section class="guide-section active" id="section-description" role="tabpanel">
+  <section class="guide-section active" id="section-about" role="tabpanel">
     <h3>About City Tycoon</h3>
     <p>
       City Tycoon is a free 3D city-building and management game by PlayNova.
@@ -880,8 +910,6 @@ const BUILDINGS={
   }
 };
 
-const LEVEL_XP=[0,3,9,18,32,50,75,105,145,195,260];
-
 let state={
   cash:250,
   selectedTool:"house",
@@ -922,6 +950,8 @@ function levelTarget(level){
     (level-LEVEL_XP.length+1)*75
   );
 }
+
+const LEVEL_XP=[0,3,9,18,32,50,75,105,145,195,260];
 
 function levelForXP(xp){
   let level=1;
@@ -1025,7 +1055,7 @@ function addXP(amount){
   }
 }
 
-/* ---------------- THREE.JS CITY ---------------- */
+/* THREE.JS CITY */
 
 const canvas=$("cityScene");
 
@@ -1094,29 +1124,25 @@ scene.add(cyanLight);
 const cityGroup=new THREE.Group();
 scene.add(cityGroup);
 
-const groundMaterial=new THREE.MeshStandardMaterial({
-  color:0x171127,
-  roughness:.88,
-  metalness:.12
-});
-
 const ground=new THREE.Mesh(
   new THREE.PlaneGeometry(60,60),
-  groundMaterial
+  new THREE.MeshStandardMaterial({
+    color:0x171127,
+    roughness:.88,
+    metalness:.12
+  })
 );
 ground.rotation.x=-Math.PI/2;
 ground.position.y=-.18;
 ground.receiveShadow=true;
 cityGroup.add(ground);
 
-const roadMaterial=new THREE.MeshStandardMaterial({
-  color:0x252039,
-  roughness:.8
-});
-
 const road=new THREE.Mesh(
   new THREE.PlaneGeometry(14,14),
-  roadMaterial
+  new THREE.MeshStandardMaterial({
+    color:0x252039,
+    roughness:.8
+  })
 );
 road.rotation.x=-Math.PI/2;
 road.position.y=-.12;
@@ -1151,12 +1177,6 @@ const tileMaterials={
     color:0x28203b,
     roughness:.85,
     metalness:.1
-  }),
-  selected:new THREE.MeshStandardMaterial({
-    color:0x57347d,
-    roughness:.75,
-    emissive:0x4b1c78,
-    emissiveIntensity:.35
   })
 };
 
@@ -1195,7 +1215,6 @@ function createPlot(index){
   );
 
   border.position.set(pos.x,.055,pos.z);
-  border.userData.plotIndex=index;
   cityGroup.add(border);
 }
 
@@ -1224,7 +1243,7 @@ function addBox(group,w,h,d,color,y,roughness=.65){
   return mesh;
 }
 
-function addGlow(group,w,h,d,color,y){
+function addGlow(group,w,h,d,color,y,x=0,z=0){
   const mesh=new THREE.Mesh(
     new THREE.BoxGeometry(w,h,d),
     new THREE.MeshBasicMaterial({
@@ -1234,17 +1253,17 @@ function addGlow(group,w,h,d,color,y){
     })
   );
 
-  mesh.position.y=y;
+  mesh.position.set(x,y,z);
   group.add(mesh);
 }
 
-function addCylinder(group,radius,height,color,y){
+function addCylinder(group,radius,height,color,y,x=0,z=0){
   const mesh=new THREE.Mesh(
     new THREE.CylinderGeometry(radius,radius,height,8),
     material(color,.7,.2)
   );
 
-  mesh.position.y=y;
+  mesh.position.set(x,y,z);
   mesh.castShadow=true;
   group.add(mesh);
   return mesh;
@@ -1266,8 +1285,8 @@ function createHouse(group,level,color){
   roof.castShadow=true;
   group.add(roof);
 
-  addGlow(group,.17,.35,.05,0x32e6ff,height*.55);
-  addGlow(group,.17,.35,.05,0xffd166,height*.55);
+  addGlow(group,.17,.35,.05,0x32e6ff,height*.55,-.28,.49);
+  addGlow(group,.17,.35,.05,0xffd166,height*.55,.28,.49);
 }
 
 function createShop(group,level,color){
@@ -1277,8 +1296,8 @@ function createShop(group,level,color){
   addBox(group,1.32,.18,1.1,0x321d50,height+.12,.5);
 
   addBox(group,1.3,.25,.15,0xff4fbc,height*.72,.4);
-  addGlow(group,.55,.4,.05,0x32e6ff,height*.42);
-  addGlow(group,.55,.4,.05,0xffd166,height*.42);
+  addGlow(group,.55,.4,.05,0x32e6ff,height*.42,-.3,.54);
+  addGlow(group,.55,.4,.05,0xffd166,height*.42,.3,.54);
 }
 
 function createPark(group,level){
@@ -1290,7 +1309,7 @@ function createPark(group,level){
     const x=(i-1)*.38;
     const z=(i%2===0)?-.25:.25;
 
-    addCylinder(group,.09,.55,0x76502e,.45);
+    addCylinder(group,.09,.55,0x76502e,.45,x,z);
 
     const tree=new THREE.Mesh(
       new THREE.ConeGeometry(.32+level*.015,.75+level*.05,7),
@@ -1309,14 +1328,13 @@ function createPowerHub(group,level){
   const height=1.7+level*.25;
 
   addBox(group,1.05,height,.95,0x246a8b,height/2+.08,.35);
-
   addBox(group,1.12,.12,1.02,0x32e6ff,height+.12,.3);
 
-  addGlow(group,.12,height*.7,.08,0x32e6ff,height*.55);
-  addGlow(group,.12,height*.7,.08,0xa855f7,height*.55);
+  addGlow(group,.12,height*.7,.08,0x32e6ff,height*.55,-.3,.49);
+  addGlow(group,.12,height*.7,.08,0xa855f7,height*.55,.3,.49);
 
-  const antenna=addCylinder(group,.07,.8,0xb5f5ff,height+.55);
-  antenna.position.x=.25;
+  const antenna=addCylinder(group,.07,.8,0xb5f5ff,height+.55,.25,0);
+  antenna.position.y=height+.55;
 
   const ring=new THREE.Mesh(
     new THREE.TorusGeometry(.45,.05,8,24),
@@ -1335,11 +1353,10 @@ function createLandmark(group,level){
   addBox(group,.72,height*.65,.72,0xa855f7,height+height*.32,.3);
   addBox(group,.48,height*.35,.48,0xe879ff,height+height*.82,.25);
 
-  addGlow(group,.08,height*.75,.08,0x32e6ff,height*.45);
-  addGlow(group,.08,height*.75,.08,0xff4fbc,height*.45);
+  addGlow(group,.08,height*.75,.08,0x32e6ff,height*.45,-.3,.49);
+  addGlow(group,.08,height*.75,.08,0xff4fbc,height*.45,.3,.49);
 
-  const top=addCylinder(group,.18,.25,0xffd166,height+height*1.05);
-  top.position.y=height+height*1.05;
+  addCylinder(group,.18,.25,0xffd166,height+height*1.05);
 }
 
 function createBuildingMesh(index,cell){
@@ -1363,21 +1380,27 @@ function createBuildingMesh(index,cell){
   return group;
 }
 
+function disposeGroup(group){
+  if(!group)return;
+
+  cityGroup.remove(group);
+
+  group.traverse(obj=>{
+    if(obj.geometry)obj.geometry.dispose();
+
+    if(obj.material){
+      if(Array.isArray(obj.material)){
+        obj.material.forEach(m=>m.dispose());
+      }else{
+        obj.material.dispose();
+      }
+    }
+  });
+}
+
 function rebuildBuilding(index){
   if(buildingGroups[index]){
-    cityGroup.remove(buildingGroups[index]);
-
-    buildingGroups[index].traverse(obj=>{
-      if(obj.geometry)obj.geometry.dispose();
-      if(obj.material){
-        if(Array.isArray(obj.material)){
-          obj.material.forEach(m=>m.dispose());
-        }else{
-          obj.material.dispose();
-        }
-      }
-    });
-
+    disposeGroup(buildingGroups[index]);
     buildingGroups[index]=null;
   }
 
@@ -1395,7 +1418,7 @@ function rebuildCity(){
   }
 }
 
-/* ---------------- CAMERA / TOUCH ---------------- */
+/* CAMERA AND TOUCH CONTROLS */
 
 let dragging=false;
 let pointerStartX=0;
@@ -1417,7 +1440,7 @@ canvas.addEventListener("pointerdown",e=>{
   lastPointerX=e.clientX;
   lastPointerY=e.clientY;
 
-  canvas.setPointerCapture(e.pointerId);
+  try{canvas.setPointerCapture(e.pointerId)}catch(error){}
 });
 
 canvas.addEventListener("pointermove",e=>{
@@ -1479,7 +1502,7 @@ function selectPlotFromPointer(e){
   }
 }
 
-/* ---------------- GAME UI ---------------- */
+/* GAME UI */
 
 function renderTools(){
   const box=$("toolList");
@@ -1658,7 +1681,7 @@ function handlePlotClick(index){
   renderAll();
 }
 
-/* ---------------- BUTTONS ---------------- */
+/* BUTTONS */
 
 $("boostBtn").addEventListener("click",()=>{
   if(Date.now()<state.bonusReadyAt)return;
@@ -1718,21 +1741,46 @@ $("resetView").addEventListener("click",()=>{
   updateCamera();
 });
 
-$("fullscreenBtn").addEventListener("click",async()=>{
-  const sceneCard=document.querySelector(".scene-card");
+/* FULLSCREEN: COMPLETE PAGE */
 
+const fullscreenBtn=$("fullscreenBtn");
+
+function updateFullscreenButton(){
+  const isFullscreen=!!document.fullscreenElement;
+  fullscreenBtn.textContent=isFullscreen
+    ?"⛶ Exit Full Page"
+    :"⛶ Full Page";
+
+  requestAnimationFrame(resizeRenderer);
+}
+
+fullscreenBtn.addEventListener("click",async()=>{
   try{
     if(!document.fullscreenElement){
-      await sceneCard.requestFullscreen();
+      /* Request fullscreen on the whole HTML document */
+      await document.documentElement.requestFullscreen();
     }else{
       await document.exitFullscreen();
     }
   }catch(error){
-    toast("Fullscreen is not supported here.");
+    toast("Full page fullscreen is not supported by this browser.");
   }
 });
 
-/* ---------------- GUIDE ---------------- */
+document.addEventListener("fullscreenchange",()=>{
+  updateFullscreenButton();
+  statusMsg(
+    document.fullscreenElement
+    ?"Full page fullscreen is active. All game controls remain available."
+    :"Fullscreen closed. Normal page layout restored."
+  );
+});
+
+document.addEventListener("fullscreenerror",()=>{
+  toast("Fullscreen could not be started.");
+});
+
+/* GUIDE */
 
 function selectGuideTab(tab){
   document.querySelectorAll(".guide-tab").forEach(button=>{
@@ -1749,7 +1797,7 @@ function selectGuideTab(tab){
   });
 }
 
-function openGuide(tab="description"){
+function openGuide(tab="about"){
   $("guideOverlay").classList.add("show");
   document.body.style.overflow="hidden";
   selectGuideTab(tab);
@@ -1791,7 +1839,7 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-/* ---------------- RESIZE / LOOP ---------------- */
+/* RESIZE AND RENDER LOOP */
 
 function resizeRenderer(){
   const width=canvas.clientWidth;
@@ -1806,13 +1854,18 @@ function resizeRenderer(){
 
 window.addEventListener("resize",resizeRenderer);
 
+if("ResizeObserver" in window){
+  const resizeObserver=new ResizeObserver(resizeRenderer);
+  resizeObserver.observe(canvas);
+}
+
 function animate(){
   requestAnimationFrame(animate);
-
   renderer.render(scene,camera);
 }
 
-/* Passive city income */
+/* PASSIVE CITY INCOME */
+
 function incomeLoop(){
   const now=Date.now();
   const elapsed=Math.min(2,(now-lastIncomeTime)/1000);
@@ -1828,7 +1881,8 @@ function incomeLoop(){
   renderStats();
 }
 
-/* Start game */
+/* START */
+
 loadGame();
 renderAll();
 saveGame();
