@@ -4,9 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0d6e6e">
-<title>Classic Solitaire | PlayNova</title>
-<meta name="description" content="Play Classic Solitaire free online at PlayNova with 500+ progressive levels, daily challenges, and smooth mobile touch controls.">
+<title>Classic Solitaire – Play Free Online at PlayNova | 500+ Levels</title>
+<meta name="description" content="Play Classic Solitaire free online on PlayNova. Enjoy 500+ progressive levels, daily challenges, big readable card numbers, undo, smart hints, rules, and FAQs on mobile and desktop.">
+<meta name="keywords" content="Classic Solitaire, PlayNova Solitaire, free online solitaire, solitaire journey, daily solitaire challenge, klondike solitaire mobile">
 <link rel="canonical" href="https://nishat628.github.io/Playnova/solitaire.html">
+<meta property="og:title" content="Classic Solitaire – Play Free Online at PlayNova">
+<meta property="og:description" content="500+ progressive levels, daily challenges, and smooth touch controls in Classic Solitaire at PlayNova.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nishat628.github.io/Playnova/solitaire.html">
 
 <style>
 :root{
@@ -17,7 +22,7 @@
  --back2:#147373;
  --gold:#f6c744;
  --ivory:#fffdf6;
- --cardW:clamp(40px,12.2vw,66px);
+ --cardW:clamp(42px,12.4vw,68px);
  --cardH:calc(var(--cardW)*1.44);
  --gap:clamp(3px,1vw,8px);
 }
@@ -30,7 +35,7 @@ body{
 button{font:inherit;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.app{max-width:720px;margin:auto;padding:10px 8px 92px}
+.app{max-width:740px;margin:auto;padding:10px 8px 92px}
 
 .topbar{
  display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -58,15 +63,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
  gap:var(--gap);align-items:start;margin-bottom:18px
 }
-.foundation-slot{
+.foundation-slot,.waste-slot{
  width:100%;height:var(--cardH);border-radius:8px;
  background:#ffffff14;border:1px solid #ffffff2b;
  display:grid;place-items:center;position:relative;
  box-shadow:inset 0 2px 6px #00232444
 }
-.foundation-slot.no-outline{background:transparent;border-color:transparent;box-shadow:none}
-.foundation-slot .ace-mark{
- font-size:clamp(22px,6.5vw,36px);font-weight:900;color:#ffffff33;user-select:none
+.foundation-slot.no-outline,.waste-slot.no-outline{
+ background:transparent;border-color:transparent;box-shadow:none
+}
+.foundation-slot .ace-mark,.waste-slot .waste-mark{
+ font-size:clamp(22px,6.5vw,34px);font-weight:900;color:#ffffff33;user-select:none
 }
 .stock-wrap{width:100%;position:relative}
 .stock-slot{
@@ -75,13 +82,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  display:grid;place-items:center;position:relative;cursor:pointer
 }
 .stock-count{
- position:absolute;top:2px;left:4px;z-index:10;
- font-size:11px;font-weight:900;color:#fff;
- text-shadow:0 1px 3px #000a
-}
-.waste-mini{
- font-size:10px;text-align:center;color:#c9ede6;margin-top:4px;
- min-height:13px;font-weight:700
+ position:absolute;top:3px;left:5px;z-index:10;
+ font-size:12px;font-weight:900;color:#fff;
+ background:#053739cc;padding:1px 5px;border-radius:6px;
+ text-shadow:0 1px 2px #000
 }
 
 .tableau{
@@ -102,6 +106,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  user-select:none;-webkit-user-select:none;touch-action:none;
  font-weight:900;overflow:hidden
 }
+.foundation-slot .card,.waste-slot .card{position:relative;width:100%;height:100%}
 .card.red{color:#d92638}
 .card.black{color:#16202a}
 .card.face-down-edge{
@@ -120,28 +125,38 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  font-size:clamp(16px,4.8vw,26px);opacity:.85
 }
 .card-top{
- position:absolute;top:3px;left:4px;
- display:flex;flex-direction:column;align-items:center;
+ position:absolute;top:2px;left:3px;right:3px;
+ display:flex;align-items:center;justify-content:space-between;
  line-height:1;gap:1px
 }
-.card-rank{font-size:clamp(14px,4.2vw,22px);letter-spacing:-.5px}
-.card-suit-sm{font-size:clamp(11px,3.2vw,16px)}
+.card-rank{
+ font-size:clamp(17px,5.1vw,27px);
+ letter-spacing:-.8px;font-weight:900
+}
+.card-suit-sm{
+ font-size:clamp(14px,4vw,20px);
+ font-weight:900
+}
 .card-suit-lg{
- position:absolute;right:4px;bottom:4px;
- font-size:clamp(18px,5.4vw,30px);line-height:1
+ position:absolute;right:4px;bottom:3px;
+ font-size:clamp(20px,5.8vw,32px);line-height:1
 }
 .card-court{
  position:absolute;right:3px;bottom:3px;
- width:clamp(22px,6.4vw,34px);height:clamp(22px,6.4vw,34px);
+ width:clamp(24px,6.8vw,36px);height:clamp(24px,6.8vw,36px);
  border-radius:6px;
  background:linear-gradient(135deg,#ffe28a,#e59b24);
  border:1px solid #b56b12;
  display:grid;place-items:center;
- font-size:clamp(12px,3.6vw,18px);color:#4a1c1c;
+ font-size:clamp(13px,3.8vw,19px);color:#4a1c1c;
  box-shadow:inset 0 1px 0 #fff7cc
 }
 .card.selected{
  outline:3px solid var(--gold);outline-offset:1px;z-index:40!important
+}
+.card.hinted{
+ outline:3px dashed #7ef9ff;outline-offset:1px;z-index:39!important;
+ box-shadow:0 0 14px #7ef9ff99
 }
 .card.movable{cursor:grab}
 
@@ -168,6 +183,42 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  font-size:15px;color:#fff
 }
 .nav-btn.play-center .play-box::after{content:"♥"}
+
+.seo-guide{
+ margin-top:26px;
+ background:#074648d9;
+ border:1px solid #ffffff29;
+ border-radius:18px;
+ padding:20px 16px;
+ box-shadow:0 10px 28px #001f2055
+}
+.seo-guide h2{
+ font-size:20px;font-weight:900;color:#ffe066;
+ margin-bottom:10px;line-height:1.3
+}
+.seo-guide h3{
+ font-size:15px;font-weight:800;color:#9ef5ec;
+ margin:16px 0 6px;line-height:1.35
+}
+.seo-guide p{
+ font-size:13.5px;line-height:1.72;color:#e6fff9;
+ margin-bottom:10px
+}
+.seo-guide ul{
+ padding-left:18px;margin-bottom:12px
+}
+.seo-guide li{
+ font-size:13.5px;line-height:1.68;color:#dcf7f2;
+ margin-bottom:6px
+}
+.seo-links{
+ display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;
+ padding-top:12px;border-top:1px solid #ffffff22
+}
+.seo-links a{
+ color:#ffe066;font-size:12.5px;font-weight:800;
+ text-decoration:underline
+}
 
 .modal-wrap{
  position:fixed;inset:0;z-index:100;background:#03121de0;
@@ -290,10 +341,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .tut-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
 .mini-card{
- width:36px;height:50px;border-radius:6px;background:#fffdf6;
+ width:38px;height:52px;border-radius:6px;background:#fffdf6;
  border:1px solid #ccc;display:flex;flex-direction:column;
- align-items:flex-start;justify-content:space-between;padding:3px;
- font-size:12px;font-weight:900;color:#16202a
+ align-items:flex-start;justify-content:space-between;padding:3px 4px;
+ font-size:13px;font-weight:900;color:#16202a
 }
 .mini-card.red{color:#d92638}
 .mini-card.back{background:var(--back2);color:#fff;align-items:center;justify-content:center}
@@ -311,7 +362,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  background:linear-gradient(180deg,#6ad628,#3ea110);
  color:#fff;font-size:15px;font-weight:900;box-shadow:0 3px 0 #266908
 }
-.modal p,.modal li{font-size:13px;line-height:1.6;color:#e4f7f3;margin-bottom:8px}
+.modal p,.modal li{font-size:13px;line-height:1.62;color:#e4f7f3;margin-bottom:8px}
 .modal h3{font-size:14px;color:#ffd43b;margin:10px 0 4px}
 .ver-foot{text-align:center;font-size:11px;color:#a8ded9;margin-top:10px;font-weight:700}
 
@@ -319,7 +370,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  position:fixed;left:50%;bottom:84px;transform:translateX(-50%);
  background:#072730f2;border:1px solid #76cbc6;color:#fff;
  padding:9px 15px;border-radius:12px;font-size:12px;font-weight:700;
- z-index:200;display:none;max-width:90%;text-align:center
+ z-index:200;display:none;max-width:92%;text-align:center
 }
 .toast.show{display:block}
 </style>
@@ -340,16 +391,54 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="foundation-slot" data-foundation="2"><span class="ace-mark">A</span></div>
   <div class="foundation-slot" data-foundation="3"><span class="ace-mark">A</span></div>
   <div></div>
-  <div></div>
+  <div class="waste-slot" id="wasteSlot" aria-label="Waste pile">
+   <span class="waste-mark">🃏</span>
+  </div>
   <div class="stock-wrap">
    <div class="stock-slot" id="stock" aria-label="Stock pile">
     <span class="stock-count" id="stockNum">24</span>
    </div>
-   <div class="waste-mini" id="wasteLabel"></div>
   </div>
  </div>
 
  <div class="tableau" id="tableau"></div>
+
+ <section class="seo-guide" aria-label="About Classic Solitaire, Rules and FAQ">
+  <h2>Classic Solitaire Online — 500+ Levels, Rules &amp; Strategy Guide</h2>
+  <p>
+   Welcome to <strong>Classic Solitaire</strong> on <strong>PlayNova</strong>. Play classic Klondike-style card sorting right in your mobile or desktop browser with zero downloads, large readable card numbers, 500+ progressive Solitaire Journey levels, milestone chests, and Daily Challenges.
+  </p>
+
+  <h3>How to Play &amp; Core Rules</h3>
+  <ul>
+   <li><strong>Tableau Columns:</strong> Build descending sequences from King (K) down to Ace (A) while alternating red (♥ ♦) and black (♠ ♣) suits.</li>
+   <li><strong>Empty Columns:</strong> Only a King (K) or a valid face-up sequence starting with a King can be placed into an empty tableau column.</li>
+   <li><strong>Foundation Piles:</strong> Stack all 52 cards into the four top foundation slots by matching suit from Ace (A) up to King (K).</li>
+   <li><strong>Stock &amp; Waste:</strong> Tap the stock pile on the top right to draw cards into the waste slot beside it. When the stock runs out, tap to recycle the waste pile.</li>
+   <li><strong>Hints &amp; Undo:</strong> Tapping <em>Hints</em> highlights a suggested card or stock draw so you decide the move yourself, while <em>Undo</em> lets you step back anytime.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions (FAQ)</h3>
+  <p><strong>Q1: Are all 500+ Solitaire levels free to play?</strong><br>
+  Yes, every level in Solitaire Journey and every Daily Challenge is completely free to play directly in your browser.</p>
+
+  <p><strong>Q2: Does Hints automatically place my card?</strong><br>
+  No. Tapping Hints highlights the recommended card or stock pile and shows where it can go, letting you complete the move manually.</p>
+
+  <p><strong>Q3: Is my level and daily challenge progress saved?</strong><br>
+  Yes, your current level, completed stages, claimed chests, daily challenge calendar, and game settings are saved locally in your browser.</p>
+
+  <p><strong>Q4: Can I switch between 1-card and 3-card draw?</strong><br>
+  Yes, open <em>Settings</em> from the bottom bar and toggle <em>Deal 3 cards</em> whenever you want a faster or more challenging draw mode.</p>
+
+  <div class="seo-links">
+   <a href="index.html">PlayNova Home</a>
+   <a href="about.html">About PlayNova</a>
+   <a href="contact.html">Contact Us</a>
+   <a href="privacy-policy.html">Privacy Policy</a>
+   <a href="terms.html">Terms &amp; Conditions</a>
+  </div>
+ </section>
 </div>
 
 <nav class="bottom-nav" aria-label="Game controls">
@@ -411,7 +500,7 @@ const RANKS=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 const COURT_ICON={11:"⚔",12:"👑",13:"♛"};
 
 let stock=[],waste=[],tableau=[],foundations=[[],[],[],[]];
-let selected=null,history=[],moves=0,score=0,level=save.level;
+let selected=null,hinted=null,history=[],moves=0,score=0,level=save.level;
 let dailyMode=false,dailyKey=null,gameWon=false,dragData=null;
 let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
 let tutStep=0,audioCtx=null;
@@ -455,7 +544,7 @@ function newDeal(seed=levelSeed(level),isDaily=false,dKey=null){
   }
  }
  stock=deck;waste=[];foundations=[[],[],[],[]];
- selected=null;history=[];moves=0;score=0;gameWon=false;
+ selected=null;hinted=null;history=[];moves=0;score=0;gameWon=false;
  dailyMode=isDaily;dailyKey=dKey;
  save.stats.played++;persist();
  updateHeader();render();
@@ -484,7 +573,8 @@ function undo(){
  if(!history.length){toast("Nothing to undo");return}
  const s=JSON.parse(history.pop());
  stock=s.stock;waste=s.waste;tableau=s.tableau;foundations=s.foundations;
- moves=s.moves;score=s.score;gameWon=s.gameWon;selected=null;
+ moves=s.moves;score=s.score;gameWon=s.gameWon;
+ selected=null;hinted=null;
  playTone(440);updateHeader();render();
 }
 
@@ -529,7 +619,7 @@ function moveStack(source,dest){
   revealSource(source);
  }else return false;
 
- moves++;selected=null;playTone(640);
+ moves++;selected=null;hinted=null;playTone(640);
  checkWin();updateHeader();render();
  return true;
 }
@@ -549,7 +639,7 @@ function drawStock(){
  }else{
   history.pop();toast("Stock is empty");return;
  }
- moves++;selected=null;playTone(520);
+ moves++;selected=null;hinted=null;playTone(520);
  updateHeader();render();
 }
 
@@ -593,6 +683,10 @@ function createCardEl(card,extra=""){
  return el;
 }
 
+function cardLabel(card){
+ return RANKS[card.rank]+SUITS[card.suit];
+}
+
 function render(){
  document.querySelectorAll(".foundation-slot").forEach((slot,i)=>{
   slot.classList.toggle("no-outline",!save.settings.cardSpots);
@@ -609,6 +703,22 @@ function render(){
   }
  });
 
+ const wasteEl=$("wasteSlot");
+ wasteEl.classList.toggle("no-outline",!save.settings.cardSpots);
+ wasteEl.innerHTML="";
+ const wc=topWaste();
+ if(wc){
+  const el=createCardEl(wc);
+  if(selected&&selected.type==="waste")el.classList.add("selected");
+  if(hinted&&hinted.type==="waste")el.classList.add("hinted");
+  wasteEl.append(el);
+  bindCard(el,{type:"waste",card:wc});
+ }else{
+  const m=document.createElement("span");
+  m.className="waste-mark";m.textContent="🃏";
+  wasteEl.append(m);
+ }
+
  const stockEl=$("stock");
  stockEl.innerHTML="";
  if(stock.length){
@@ -617,12 +727,11 @@ function render(){
  }else{
   stockEl.innerHTML='<span class="ace-mark">↻</span>';
  }
+ if(hinted&&hinted.type==="stock")stockEl.classList.add("hinted");
+ else stockEl.classList.remove("hinted");
  const cnt=document.createElement("span");
  cnt.className="stock-count";cnt.textContent=stock.length;
  stockEl.append(cnt);
-
- const wc=topWaste();
- $("wasteLabel").textContent=wc?(RANKS[wc.rank]+SUITS[wc.suit]):"";
 
  const tab=$("tableau");
  tab.innerHTML="";
@@ -635,11 +744,14 @@ function render(){
    const el=createCardEl(card,card.face&&idx<cards.length-1&&!cards[idx+1].face?"face-down-edge":"");
    el.style.top=y+"px";
    el.style.zIndex=idx+1;
-   y+=card.face?26:12;
+   y+=card.face?25:10;
    if(card.face){
     el.classList.add("movable");
     if(selected&&selected.type==="column"&&selected.col===col&&idx>=selected.index){
      el.classList.add("selected");
+    }
+    if(hinted&&hinted.type==="column"&&hinted.col===col&&idx>=hinted.index){
+     el.classList.add("hinted");
     }
     bindCard(el,{type:"column",col,index:idx,card});
    }
@@ -689,6 +801,7 @@ function bindCard(el,source){
 }
 
 function onCardTap(source){
+ hinted=null;
  if(selected){
   if(source.type==="column"&&moveStack(selected,{type:"column",col:source.col}))return;
   if(source.type==="foundation"&&moveStack(selected,{type:"foundation",foundation:source.foundation}))return;
@@ -706,6 +819,7 @@ function onCardTap(source){
 }
 
 function onColumnTap(col){
+ hinted=null;
  if(selected&&moveStack(selected,{type:"column",col}))return;
  const cards=tableau[col];
  if(cards.length&&cards.at(-1).face){
@@ -748,9 +862,22 @@ function findHint(){
 function runHint(){
  const h=findHint();
  if(!h){toast("No move found — try Undo or Replay");return}
- if(h.type==="stock")drawStock();
- else if(h.type==="toFnd")moveStack(h.src,{type:"foundation",foundation:h.f});
- else if(h.type==="toCol")moveStack(h.src,{type:"column",col:h.d});
+ if(h.type==="stock"){
+  hinted={type:"stock"};selected=null;
+  toast("Hint: Tap Stock pile to draw");
+  render();return;
+ }
+ hinted={...h.src};
+ selected={...h.src};
+ const cName=cardLabel(h.src.card);
+ if(h.type==="toFnd"){
+  toast("Hint: Place "+cName+" onto a Foundation pile");
+ }else{
+  const targetTop=tableau[h.d].at(-1);
+  toast("Hint: Place "+cName+" onto "+(targetTop?cardLabel(targetTop):"an empty column (K)"));
+ }
+ playTone(680);
+ render();
 }
 
 function openModal(title,html){
@@ -832,7 +959,7 @@ function openJourney(){
  let html='<div class="journey"><div class="journey-path">';
  for(let n=1;n<=500;n++){
   if(n>1&&(n-1)%3===0){
-   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} · ${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
+   html+=`<button class="chest-box" data-chest="${n}">🎁 Chest ${n} ·${save.chests[n]?"Opened":"Tap to Claim"}</button>`;
   }
   const unlocked=n<=Math.max(save.level,1);
   const done=!!save.completed[n];
@@ -899,7 +1026,7 @@ const tutSlides=[
  },
  {
   cards:[["24","",false,true],["A","♠",false],["A","♥",true],["2","♠",false]],
-  text:"Tap the stock pile to draw cards and uncover hidden cards across all 500+ progressive levels."
+  text:"Tap the stock pile to draw cards into the waste box and uncover hidden cards across all 500+ levels."
  }
 ];
 
@@ -922,155 +1049,4 @@ function renderTutorial(){
   <div class="tut-nav">
    <button class="arrow-btn" data-tut="prev">‹</button>
    <button class="continue-btn" data-tut="next">${tutStep===tutSlides.length-1?"Done":"Continue"}</button>
-   <button class="arrow-btn" data-tut="next">›</button>
-  </div>`);
-}
-
-function showWin(){
- if(save.settings.victoryAnim)toast("Level cleared! Moves: "+moves+" · Score: "+score);
- openModal("Level Complete!",`
-  <p style="text-align:center;font-size:32px;color:#ffd43b">★ ★ ★</p>
-  <p style="text-align:center">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
-  <div class="play-menu-frame">
-   <button class="menu-pill-btn lime" data-win="next">Next Level</button>
-   <button class="menu-pill-btn amber" data-win="journey">Solitaire Journey</button>
-   <button class="menu-pill-btn lime" data-win="replay">Replay</button>
-  </div>`);
-}
-
-modalContent.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
-
- if(b.dataset.play){
-  const act=b.dataset.play;closeModal();
-  if(act==="winning"){level=save.level;newDeal(levelSeed(level),false,null)}
-  if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
-  if(act==="journey"){openJourney()}
-  if(act==="replay"){newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey)}
- }
-
- if(b.dataset.setToggle){
-  const k=b.dataset.setToggle;
-  save.settings[k]=!save.settings[k];
-  persist();applyTheme();render();openSettings();
- }
- if(b.dataset.setDraw){
-  save.settings.draw=save.settings.draw===3?1:3;
-  persist();updateHeader();openSettings();
- }
- if(b.dataset.setCycle){
-  const k=b.dataset.setCycle;
-  if(k==="style"){save.settings.style=save.settings.style==="classic"?"royal":"classic";persist();openSettings()}
-  if(k==="stats"){openModal("Statistics",`<p>Games Played: <strong>${save.stats.played}</strong></p><p>Games Won: <strong>${save.stats.won}</strong></p><p>Best Moves: <strong>${save.stats.bestMoves??"—"}</strong></p><p>Best Score: <strong>${save.stats.bestScore??"—"}</strong></p>`)}
-  if(k==="rewards"){openModal("Event Rewards",`<p>Levels Cleared: <strong>${Object.keys(save.completed).length}</strong> / 500</p><p>Daily Challenges Won: <strong>${Object.keys(save.daily).length}</strong></p>`)}
- }
-
- if(b.dataset.info){
-  const info=b.dataset.info;
-  if(info==="tutorial")openTutorial();
-  else if(info==="rules")openModal("Rules",`<h3>Tableau</h3><p>Stack cards in descending order with alternating colors. Only Kings can fill empty columns.</p><h3>Foundations</h3><p>Build each suit from A to K to win the level.</p><h3>Stock</h3><p>Tap the stock pile to draw cards and recycle when empty.</p>`);
-  else if(info==="faq")openModal("FAQ",`<h3>Are there 500+ levels?</h3><p>Yes, Solitaire Journey includes 500 progressive levels with milestone chests.</p><h3>Is progress saved?</h3><p>Yes, levels, stars, daily challenges, and settings save locally in your browser.</p>`);
-  else if(info==="privacy")openModal("Privacy Policy",`<p>PlayNova Classic Solitaire runs in your browser and stores save data locally in localStorage without requiring a login.</p>`);
-  else if(info==="rate")openModal("Rate Us",`<p>Enjoying PlayNova Classic Solitaire? Share feedback or play more games on PlayNova.</p>`);
-  else if(info==="contact")openModal("Contact Us",`<p>PlayNova Arcade · https://nishat628.github.io/Playnova/</p>`);
- }
-
- if(b.dataset.tut){
-  if(b.dataset.tut==="prev"){tutStep=(tutStep-1+tutSlides.length)%tutSlides.length;renderTutorial()}
-  if(b.dataset.tut==="next"){
-   if(tutStep===tutSlides.length-1)closeModal();
-   else{tutStep++;renderTutorial()}
-  }
- }
-
- if(b.dataset.chest){
-  const cNum=+b.dataset.chest;
-  save.chests[cNum]=true;persist();
-  toast("Reward chest claimed!");openJourney();
- }
- if(b.dataset.lvl){
-  level=+b.dataset.lvl;closeModal();
-  newDeal(levelSeed(level),false,null);
- }
-
- if(b.dataset.calprev){calMonth--;if(calMonth<0){calMonth=11;calYear--}openDaily()}
- if(b.dataset.calnext){calMonth++;if(calMonth>11){calMonth=0;calYear++}openDaily()}
- if(b.dataset.calday){
-  const d=+b.dataset.calday;
-  const k=`${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-  const seed=(Number(`${calYear}${calMonth+1}${d}`)*977)>>>0;
-  closeModal();newDeal(seed,true,k);
- }
- if(b.dataset.startdaily){
-  const now=new Date();
-  const k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-  const seed=(Number(`${now.getFullYear()}${now.getMonth()+1}${now.getDate()}`)*977)>>>0;
-  closeModal();newDeal(seed,true,k);
- }
-
- if(b.dataset.win){
-  const w=b.dataset.win;closeModal();
-  if(w==="next"){level=Math.min(500,level+1);newDeal(levelSeed(level),false,null)}
-  if(w==="journey")openJourney();
-  if(w==="replay")newDeal(dailyMode?(Date.now()>>>0):levelSeed(level),dailyMode,dailyKey);
- }
-});
-
-modalContent.addEventListener("change",e=>{
- const sel=e.target.closest("select[data-set-sel]");
- if(!sel)return;
- save.settings[sel.dataset.setSel]=sel.value;
- persist();
-});
-
-function applyTheme(){
- const themes={
-  teal:["#0d6e6e","#138282","#084e50"],
-  emerald:["#0c6b48","#14855c","#074830"],
-  midnight:["#163b66","#21538c","#0c2442"]
- };
- const t=themes[save.settings.theme]||themes.teal;
- document.documentElement.style.setProperty("--felt",t[0]);
- document.documentElement.style.setProperty("--felt2",t[1]);
- document.documentElement.style.setProperty("--felt3",t[2]);
-}
-
-$("stock").addEventListener("click",drawStock);
-$("levelPill").addEventListener("click",openJourney);
-document.querySelector(".bottom-nav").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- const act=b.dataset.action;
- if(act==="settings")openSettings();
- if(act==="daily"){calYear=new Date().getFullYear();calMonth=new Date().getMonth();openDaily()}
- if(act==="play")openPlayMenu();
- if(act==="hint")runHint();
- if(act==="undo")undo();
-});
-
-let toastTimer;
-function toast(msg){
- const el=$("toast");el.textContent=msg;el.classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
-}
-function playTone(freq){
- if(!save.settings.sound)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  if(!audioCtx)audioCtx=new AC();
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
-  osc.frequency.value=freq;osc.type="sine";
-  g.gain.setValueAtTime(.03,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.07);
-  osc.connect(g);g.connect(audioCtx.destination);
-  osc.start();osc.stop(audioCtx.currentTime+.07);
- }catch(_){}
-}
-
-applyTheme();
-level=Math.max(1,Math.min(500,save.level||1));
-newDeal(levelSeed(level),false,null);
-</script>
-</body>
-</html>
+   <button class="
