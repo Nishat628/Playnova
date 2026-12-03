@@ -1,1206 +1,1424 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Play Hexa Stack VS free online on PlayNova. Place 3D stacked diamond color tiles, merge matching neighbor layers, trigger 10-tile blasts against your opponent, and win gold stars in Daily Challenges." />
-  <title>Hexa Stack VS — PlayNova Arcade</title>
-  <link rel="canonical" href="https://playnovagames.online/hexa-stack-vs.html" />
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger 10-tile blasts and beat your opponent.">
+<meta name="theme-color" content="#eef2f7">
+<title>Hexa Stack VS — PlayNova Arcade</title>
+<link rel="canonical" href="https://playnovagames.online/hexa-stack-vs.html">
 
-    gtag('config', 'G-T97V3MGW7D');
-  </script>
-  <style>
-    :root {
-      --bg: #eef2f7;
-      --surface: #ffffff;
-      --slot-bg: #dce3ee;
-      --slot-border: #c5d0e0;
-      --text: #162033;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-2: #f59e0b;
-      --good: #10b981;
-      --warn: #eab308;
-      --dark-stage: #0f172a;
-    }
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-T97V3MGW7D');
+</script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+<style>
+:root{
+--bg:#eef2f7;
+--surface:#fff;
+--slot-bg:#dce3ee;
+--slot-border:#c5d0e0;
+--text:#162033;
+--muted:#64748b;
+--accent:#2563eb;
+--accent-2:#f59e0b;
+--good:#10b981;
+--dark-stage:#0f172a;
+}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+-webkit-tap-highlight-color:transparent;
+}
+html,body{
+width:100%;
+max-width:100%;
+min-height:100vh;
+overflow-x:hidden;
+background:linear-gradient(180deg,#f8fafc 0%,#e6edf6 100%);
+color:var(--text);
+font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+body{
+padding:10px;
+display:flex;
+justify-content:center;
+}
+button{font-family:inherit}
+.app{
+width:100%;
+max-width:560px;
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+#game-stage{
+position:relative;
+background:var(--surface);
+border:1px solid #dbe3ef;
+border-radius:22px;
+padding:12px 12px 14px;
+box-shadow:0 10px 28px rgba(15,23,42,.08);
+display:flex;
+flex-direction:column;
+gap:10px;
+min-width:0;
+}
+.top-nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+.icon-btn{
+border:1px solid #dbe3ef;
+background:#f8fafc;
+color:var(--text);
+border-radius:12px;
+padding:7px 11px;
+font-size:.85rem;
+font-weight:700;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+gap:5px;
+text-decoration:none;
+white-space:nowrap;
+}
+.star-btn{
+border-color:rgba(234,179,8,.45);
+background:#fefce8;
+color:#a16207;
+}
+.fs-btn{
+border-color:rgba(37,99,235,.35);
+background:#eff6ff;
+color:#1d4ed8;
+}
+.vs-banner{
+display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+gap:8px;
+padding:4px 2px;
+}
+.score-col{
+display:flex;
+flex-direction:column;
+gap:4px;
+min-width:0;
+}
+.score-col.right{align-items:flex-end}
+.score-label{
+font-size:.8rem;
+font-weight:700;
+color:#3b82f6;
+}
+.score-label.opp{color:#475569}
+.score-label.turn-glow{color:#059669}
+.score-pill{
+width:100%;
+max-width:165px;
+background:#e2e8f0;
+border-radius:10px;
+padding:5px 10px;
+font-size:1rem;
+font-weight:900;
+color:#0f172a;
+border:1px solid #cbd5e1;
+}
+.score-col.right .score-pill{text-align:right}
+.vs-center{
+display:flex;
+flex-direction:column;
+align-items:center;
+line-height:1.05;
+}
+.goal-num{
+font-size:1.05rem;
+font-weight:900;
+color:#0f172a;
+}
+.vs-badge{
+font-size:1.25rem;
+font-weight:900;
+letter-spacing:.5px;
+background:linear-gradient(180deg,#fde047 0%,#f59e0b 55%,#ea580c 100%);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));
+}
+.status-strip{
+background:#f1f5f9;
+border:1px solid #e2e8f0;
+border-radius:12px;
+padding:6px 10px;
+font-size:.76rem;
+font-weight:600;
+color:#334155;
+text-align:center;
+min-height:36px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.board-arena{
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:18px;
+padding:18px 8px;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+min-height:280px;
+}
+.iso-grid{
+display:grid;
+grid-template-columns:repeat(4,62px);
+gap:10px;
+justify-content:center;
+transform:rotate(-18deg) skewX(18deg);
+transform-origin:center;
+margin:8px 0;
+}
+.iso-slot{
+width:62px;
+height:62px;
+border-radius:12px;
+background:var(--slot-bg);
+border:2px solid var(--slot-border);
+box-shadow:inset 0 3px 0 rgba(255,255,255,.65),0 4px 0 #b8c5d8;
+position:relative;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:transform .12s ease,border-color .12s ease;
+}
+.iso-slot:active{transform:translateY(2px)}
+.iso-slot.merge-ready{
+border-color:#f59e0b;
+box-shadow:0 0 0 2px rgba(245,158,11,.45),inset 0 2px 0 rgba(255,255,255,.7);
+}
+.iso-slot.full-blocked{opacity:.55}
+.stack-visual{
+position:relative;
+width:52px;
+height:52px;
+display:flex;
+align-items:center;
+justify-content:center;
+pointer-events:none;
+}
+.iso-layer{
+position:absolute;
+width:48px;
+height:48px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,.45);
+box-shadow:0 2px 0 rgba(15,23,42,.25);
+}
+.iso-top-cap{
+position:relative;
+z-index:20;
+width:48px;
+height:48px;
+border-radius:10px;
+border:1.5px solid rgba(255,255,255,.65);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:4px 6px;
+color:#fff;
+font-weight:900;
+font-size:.85rem;
+text-shadow:0 1px 2px rgba(0,0,0,.45);
+}
+.merge-tag{
+position:absolute;
+bottom:-8px;
+right:-4px;
+z-index:30;
+background:#f59e0b;
+color:#0f172a;
+font-size:.58rem;
+font-weight:900;
+padding:1px 5px;
+border-radius:999px;
+transform:skewX(-18deg) rotate(18deg);
+white-space:nowrap;
+}
+.tray-row{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+padding:6px 4px 2px;
+}
+.tray-item{
+min-height:82px;
+border-radius:14px;
+background:#f8fafc;
+border:1.5px solid #e2e8f0;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+position:relative;
+padding:8px;
+}
+.tray-item.selected{
+border-color:#2563eb;
+background:#eff6ff;
+box-shadow:0 0 0 2px rgba(37,99,235,.22);
+}
+.tray-item.used{
+opacity:.25;
+pointer-events:none;
+}
+.tray-diamond{
+width:44px;
+height:44px;
+border-radius:9px;
+border:1.5px solid rgba(255,255,255,.65);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-weight:900;
+font-size:.85rem;
+text-shadow:0 1px 2px rgba(0,0,0,.45);
+box-shadow:0 4px 0 rgba(15,23,42,.22);
+transform:rotate(-18deg) skewX(18deg);
+}
+.tray-count{
+position:absolute;
+top:5px;
+right:7px;
+font-size:.66rem;
+font-weight:800;
+color:var(--muted);
+}
+.bottom-actions{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+flex-wrap:wrap;
+}
+.btn-main{
+border:none;
+border-radius:11px;
+padding:9px 13px;
+font-size:.8rem;
+font-weight:800;
+color:#fff;
+background:#2563eb;
+cursor:pointer;
+}
+.btn-soft{
+border:1px solid #cbd5e1;
+border-radius:11px;
+padding:8px 12px;
+font-size:.8rem;
+font-weight:700;
+color:#1e293b;
+background:#f8fafc;
+cursor:pointer;
+}
+.guide-btn{
+width:100%;
+border:1px solid #bfdbfe;
+border-radius:12px;
+padding:11px 14px;
+font-size:.88rem;
+font-weight:800;
+color:#1d4ed8;
+background:linear-gradient(135deg,#eff6ff,#dbeafe);
+cursor:pointer;
+}
+.guide-btn:active{transform:scale(.99)}
 
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #f8fafc 0%, #e6edf6 100%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-    }
+/* Existing game modals */
+.modal-backdrop{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.65);
+display:none;
+align-items:center;
+justify-content:center;
+padding:14px;
+z-index:1200;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+width:100%;
+max-width:420px;
+max-height:86dvh;
+overflow-y:auto;
+background:#fff;
+color:#0f172a;
+border-radius:18px;
+padding:16px;
+display:flex;
+flex-direction:column;
+gap:12px;
+box-shadow:0 18px 40px rgba(15,23,42,.25);
+}
+.modal-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.modal-head h2{font-size:1rem;font-weight:800}
+.close-x{
+border:1px solid #cbd5e1;
+background:#f1f5f9;
+color:#0f172a;
+border-radius:8px;
+padding:4px 9px;
+font-size:.8rem;
+font-weight:800;
+cursor:pointer;
+}
+.opt-list{
+border:1px solid #e2e8f0;
+border-radius:12px;
+overflow:hidden;
+background:#f8fafc;
+}
+.opt-btn{
+width:100%;
+border:none;
+border-bottom:1px solid #e2e8f0;
+background:transparent;
+padding:11px 12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+text-align:left;
+font-size:.86rem;
+font-weight:700;
+color:#0f172a;
+cursor:pointer;
+}
+.opt-btn:last-child{border-bottom:none}
+.opt-sub{
+font-size:.74rem;
+font-weight:500;
+color:#64748b;
+margin-top:2px;
+}
+.detail-box{
+background:#f1f5f9;
+border:1px solid #cbd5e1;
+border-radius:12px;
+padding:11px;
+font-size:.8rem;
+line-height:1.5;
+color:#1e293b;
+display:none;
+}
+.star-badge{
+width:52px;
+height:52px;
+border-radius:999px;
+background:#fef9c3;
+border:2px solid #facc15;
+color:#ca8a04;
+display:grid;
+place-items:center;
+font-size:1.5rem;
+margin:0 auto;
+}
+.bar-bg{
+width:100%;
+height:8px;
+background:#e2e8f0;
+border-radius:999px;
+overflow:hidden;
+}
+.bar-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#f59e0b,#2563eb);
+}
 
-    .app {
-      width: 100%;
-      max-width: 560px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+/* How to Play popup */
+.guide-backdrop{
+position:fixed;
+inset:0;
+z-index:3000;
+background:rgba(15,23,42,.78);
+backdrop-filter:blur(5px);
+display:none;
+align-items:center;
+justify-content:center;
+padding:12px;
+}
+.guide-backdrop.open{display:flex}
+.guide-card{
+width:100%;
+max-width:560px;
+max-height:92dvh;
+background:#fff;
+color:#162033;
+border-radius:20px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+box-shadow:0 22px 65px rgba(0,0,0,.3);
+}
+.guide-head{
+padding:15px 16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+background:#eff6ff;
+border-bottom:1px solid #dbeafe;
+}
+.guide-head h2{
+font-size:1.05rem;
+font-weight:900;
+}
+.guide-close{
+border:1px solid #cbd5e1;
+background:#fff;
+color:#0f172a;
+border-radius:9px;
+padding:6px 10px;
+font-weight:900;
+cursor:pointer;
+}
+.guide-tabs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+padding:10px 12px;
+background:#f8fafc;
+border-bottom:1px solid #e2e8f0;
+}
+.guide-tab{
+border:1px solid #dbe3ef;
+background:#fff;
+color:#475569;
+border-radius:9px;
+padding:9px 5px;
+font-size:.76rem;
+font-weight:800;
+cursor:pointer;
+}
+.guide-tab.active{
+background:#2563eb;
+color:#fff;
+border-color:#2563eb;
+}
+.guide-body{
+padding:16px;
+overflow-y:auto;
+overscroll-behavior:contain;
+line-height:1.65;
+font-size:.87rem;
+}
+.guide-page[hidden]{display:none!important}
+.guide-body h3{
+font-size:.98rem;
+color:#1d4ed8;
+margin:15px 0 6px;
+}
+.guide-body h3:first-child{margin-top:0}
+.guide-body p{
+color:#475569;
+margin-bottom:9px;
+}
+.guide-body ul{
+padding-left:20px;
+margin:6px 0 12px;
+color:#475569;
+}
+.guide-body li{margin-bottom:7px}
+.guide-note{
+padding:11px 12px;
+border-radius:11px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+color:#1e40af;
+margin:10px 0;
+}
+.faq-item{
+padding:11px 0;
+border-bottom:1px solid #e2e8f0;
+}
+.faq-item:last-child{border-bottom:0}
+.faq-item strong{
+display:block;
+color:#1e293b;
+margin-bottom:4px;
+}
+.guide-footer{
+padding:10px 15px;
+border-top:1px solid #e2e8f0;
+background:#f8fafc;
+display:flex;
+justify-content:flex-end;
+}
+.guide-done{
+border:0;
+border-radius:10px;
+padding:9px 17px;
+background:#2563eb;
+color:#fff;
+font-weight:800;
+cursor:pointer;
+}
 
-    #game-stage {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid #dbe3ef;
-      border-radius: 22px;
-      padding: 12px 12px 14px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      border: 1px solid #dbe3ef;
-      background: #f8fafc;
-      color: var(--text);
-      border-radius: 12px;
-      padding: 7px 11px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .star-btn {
-      border-color: rgba(234, 179, 8, 0.45);
-      background: #fefce8;
-      color: #a16207;
-    }
-
-    .fs-btn {
-      border-color: rgba(37, 99, 235, 0.35);
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .vs-banner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 2px;
-    }
-
-    .score-col {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .score-col.right {
-      align-items: flex-end;
-    }
-
-    .score-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #3b82f6;
-    }
-
-    .score-label.opp {
-      color: #475569;
-    }
-
-    .score-label.turn-glow {
-      color: #059669;
-    }
-
-    .score-pill {
-      width: 100%;
-      max-width: 165px;
-      background: #e2e8f0;
-      border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 1rem;
-      font-weight: 900;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-    }
-
-    .score-col.right .score-pill {
-      text-align: right;
-    }
-
-    .vs-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.05;
-    }
-
-    .goal-num {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    .vs-badge {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
-    }
-
-    .status-strip {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #334155;
-      text-align: center;
-      min-height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Diamond / Isometric-style Board */
-    .board-arena {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 18px 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .iso-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 62px);
-      gap: 10px;
-      justify-content: center;
-      transform: rotate(-18deg) skewX(18deg);
-      transform-origin: center;
-      margin: 8px 0;
-    }
-
-    .iso-slot {
-      width: 62px;
-      height: 62px;
-      border-radius: 12px;
-      background: var(--slot-bg);
-      border: 2px solid var(--slot-border);
-      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65), 0 4px 0 #b8c5d8;
-      position: relative;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .iso-slot:active {
-      transform: translateY(2px);
-    }
-
-    .iso-slot.merge-ready {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    .iso-slot.full-blocked {
-      opacity: 0.55;
-    }
-
-    .stack-visual {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .iso-layer {
-      position: absolute;
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
-    }
-
-    .iso-top-cap {
-      position: relative;
-      z-index: 20;
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 0.85rem;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    }
-
-    .merge-tag {
-      position: absolute;
-      bottom: -8px;
-      right: -4px;
-      z-index: 30;
-      background: #f59e0b;
-      color: #0f172a;
-      font-size: 0.58rem;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 999px;
-      transform: skewX(-18deg) rotate(18deg);
-      white-space: nowrap;
-    }
-
-    /* Bottom 3 Selectable Diamond Stacks */
-    .tray-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 6px 4px 2px;
-    }
-
-    .tray-item {
-      min-height: 82px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      padding: 8px;
-    }
-
-    .tray-item.selected {
-      border-color: #2563eb;
-      background: #eff6ff;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
-    }
-
-    .tray-item.used {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    .tray-diamond {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.85rem;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
-      transform: rotate(-18deg) skewX(18deg);
-    }
-
-    .tray-count {
-      position: absolute;
-      top: 5px;
-      right: 7px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .bottom-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-main {
-      border: none;
-      border-radius: 11px;
-      padding: 8px 13px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #fff;
-      background: #2563eb;
-      cursor: pointer;
-    }
-
-    .btn-soft {
-      border: 1px solid #cbd5e1;
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #1e293b;
-      background: #f8fafc;
-      cursor: pointer;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 1200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-head h2 {
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .close-x {
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: #0f172a;
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .opt-list {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f8fafc;
-    }
-
-    .opt-btn {
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid #e2e8f0;
-      background: transparent;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #0f172a;
-      cursor: pointer;
-    }
-
-    .opt-btn:last-child {
-      border-bottom: none;
-    }
-
-    .opt-sub {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .detail-box {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 11px;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #1e293b;
-      display: none;
-    }
-
-    .star-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background: #fef9c3;
-      border: 2px solid #facc15;
-      color: #ca8a04;
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      margin: 0 auto;
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #2563eb);
-    }
-
-    /* Fullscreen Stage */
-    #game-stage:fullscreen,
-    #game-stage.mobile-expanded {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      width: 100vw;
-      height: var(--stage-height, 100dvh);
-      max-width: none;
-      max-height: var(--stage-height, 100dvh);
-      border-radius: 0;
-      border: none;
-      background: var(--dark-stage);
-      color: #f8fafc;
-      padding: 10px;
-      overflow-y: auto;
-      align-items: center;
-    }
-
-    #game-stage:fullscreen > *,
-    #game-stage.mobile-expanded > * {
-      width: 100%;
-      max-width: 520px;
-    }
-
-    #game-stage:fullscreen .status-strip,
-    #game-stage.mobile-expanded .status-strip,
-    #game-stage:fullscreen .board-arena,
-    #game-stage.mobile-expanded .board-arena,
-    #game-stage:fullscreen .tray-item,
-    #game-stage.mobile-expanded .tray-item {
-      background: #1e293b;
-      border-color: #334155;
-      color: #f8fafc;
-    }
-
-    #game-stage:fullscreen .score-pill,
-    #game-stage.mobile-expanded .score-pill,
-    #game-stage:fullscreen .goal-num,
-    #game-stage.mobile-expanded .goal-num {
-      color: #ffffff;
-    }
-
-    #game-stage:fullscreen .score-pill,
-    #game-stage.mobile-expanded .score-pill {
-      background: #334155;
-      border-color: #475569;
-    }
-
-    .seo-card {
-      width: 100%;
-      background: #151126;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 18px;
-      line-height: 1.65;
-      color: #f5f3ff;
-    }
-
-    .seo-card h2 { font-size: 18px; margin: 0 0 8px; }
-    .seo-card h3 { font-size: 14px; margin: 14px 0 6px; color: #c4b5fd; }
-    .seo-card p, .seo-card li { font-size: 13px; color: #cbd5e1; }
-    .seo-card ul { margin: 6px 0 14px; padding-left: 18px; }
-    .seo-card li { margin-bottom: 6px; }
-  </style>
+/* Fullscreen */
+#game-stage:fullscreen,
+#game-stage.mobile-expanded{
+position:fixed;
+inset:0;
+z-index:999;
+width:100vw;
+height:var(--stage-height,100dvh);
+max-width:none;
+max-height:var(--stage-height,100dvh);
+border-radius:0;
+border:none;
+background:var(--dark-stage);
+color:#f8fafc;
+padding:10px;
+overflow-y:auto;
+align-items:center;
+}
+#game-stage:fullscreen>*,
+#game-stage.mobile-expanded>*{
+width:100%;
+max-width:520px;
+}
+#game-stage:fullscreen .status-strip,
+#game-stage.mobile-expanded .status-strip,
+#game-stage:fullscreen .board-arena,
+#game-stage.mobile-expanded .board-arena,
+#game-stage:fullscreen .tray-item,
+#game-stage.mobile-expanded .tray-item{
+background:#1e293b;
+border-color:#334155;
+color:#f8fafc;
+}
+#game-stage:fullscreen .score-pill,
+#game-stage.mobile-expanded .score-pill,
+#game-stage:fullscreen .goal-num,
+#game-stage.mobile-expanded .goal-num{
+color:#fff;
+}
+#game-stage:fullscreen .score-pill,
+#game-stage.mobile-expanded .score-pill{
+background:#334155;
+border-color:#475569;
+}
+#game-stage:fullscreen .guide-btn,
+#game-stage.mobile-expanded .guide-btn{
+background:#1e3a8a;
+border-color:#3b82f6;
+color:#dbeafe;
+}
+@media(max-width:390px){
+body{padding:6px}
+#game-stage{padding:9px}
+.iso-grid{
+grid-template-columns:repeat(4,55px);
+gap:7px;
+}
+.iso-slot{width:55px;height:55px}
+.board-arena{padding:16px 3px}
+.icon-btn{padding:7px 8px;font-size:.76rem}
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <div id="game-stage">
-      <div class="top-nav">
-        <a href="index.html" class="icon-btn" title="Back to PlayNova">‹ Games</a>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="dailyBtn" class="icon-btn star-btn">★ Daily (<span id="starCount">0</span>)</button>
-          <button type="button" id="fullscreen-btn" class="icon-btn fs-btn">⛶ Fullscreen</button>
-          <button type="button" id="optionsBtn" class="icon-btn" title="Options">⚙</button>
-        </div>
-      </div>
-
-      <section class="vs-banner">
-        <div class="score-col">
-          <span id="youLabel" class="score-label turn-glow">You</span>
-          <div id="youScore" class="score-pill">0</div>
-        </div>
-        <div class="vs-center">
-          <span id="goalScore" class="goal-num">220</span>
-          <span class="vs-badge">VS</span>
-        </div>
-        <div class="score-col right">
-          <span id="oppLabel" class="score-label opp">Opponent</span>
-          <div id="oppScore" class="score-pill">0</div>
-        </div>
-      </section>
-
-      <div id="statusStrip" class="status-strip">
-        Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge &amp; 10 tiles blast!
-      </div>
-
-      <section class="board-arena">
-        <div id="isoGrid" class="iso-grid"></div>
-      </section>
-
-      <section id="trayRow" class="tray-row"></section>
-
-      <div class="bottom-actions">
-        <button type="button" id="newMatchBtn" class="btn-main">↻ New Match</button>
-        <button type="button" id="helpQuickBtn" class="btn-soft">? Rules</button>
-      </div>
-    </div>
-
-    <!-- Daily Challenges Modal -->
-    <div id="dailyModal" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2>Daily Challenges</h2>
-          <button type="button" class="close-x" data-close="dailyModal">✕</button>
-        </div>
-        <div class="star-badge">★</div>
-        <p style="text-align:center;font-size:0.82rem;color:#475569;">
-          Score 160+ points in a match today to win a Gold Star!
-        </p>
-        <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:800;">
-          <span id="dailyStatusText">In Progress</span>
-          <span>Best Today: <span id="todayBestText">0</span></span>
-        </div>
-        <div class="bar-bg"><div id="dailyBarFill" class="bar-fill"></div></div>
-        <div style="font-size:0.78rem;color:#475569;display:flex;justify-content:space-between;">
-          <span>Streak: <strong id="streakText">0</strong> days</span>
-          <span>Total Stars: <strong id="modalStarText">0</strong></span>
-        </div>
-        <button type="button" class="btn-main" data-close="dailyModal" style="width:100%;">Continue</button>
-      </div>
-    </div>
-
-    <!-- Options Modal -->
-    <div id="optionsModal" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2>Options</h2>
-          <button type="button" class="close-x" data-close="optionsModal">✕</button>
-        </div>
-
-        <div class="opt-list">
-          <button type="button" class="opt-btn" id="toggleSoundBtn">
-            <div>
-              <div>Sound Effects</div>
-              <div class="opt-sub">Merge &amp; blast feedback</div>
-            </div>
-            <span id="soundStatus" style="color:#059669;">ON</span>
-          </button>
-          <button type="button" class="opt-btn" id="toggleHintsBtn">
-            <div>
-              <div>Merge Highlights</div>
-              <div class="opt-sub">Show neighbor merge slots</div>
-            </div>
-            <span id="hintsStatus" style="color:#059669;">ON</span>
-          </button>
-        </div>
-
-        <div class="opt-list">
-          <button type="button" class="opt-btn" id="optHelpBtn">
-            <div>
-              <div>Help</div>
-              <div class="opt-sub">How stacks, merges &amp; 10-tile blasts work</div>
-            </div>
-            <span>›</span>
-          </button>
-          <button type="button" class="opt-btn" id="optAboutBtn">
-            <div>
-              <div>About Game</div>
-              <div class="opt-sub">Hexa Stack VS on PlayNova</div>
-            </div>
-            <span>›</span>
-          </button>
-          <button type="button" class="opt-btn" id="optPrivacyBtn">
-            <div>
-              <div>Privacy Rights &amp; Preferences</div>
-              <div class="opt-sub">Local save &amp; privacy policy info</div>
-            </div>
-            <span>›</span>
-          </button>
-        </div>
-
-        <div class="opt-list">
-          <button type="button" class="opt-btn" id="optAdsBtn">
-            <div>
-              <div>Ad Preferences</div>
-              <div class="opt-sub">Browser play &amp; ad consent details</div>
-            </div>
-            <span style="color:#d97706;">INFO</span>
-          </button>
-        </div>
-
-        <div id="detailBox" class="detail-box"></div>
-      </div>
-    </div>
-
-    <section class="seo-card" aria-label="Play Hexa Stack VS Online on PlayNova">
-      <h2>Play Hexa Stack VS Online — 3D Tile Stack Puzzle</h2>
-      <p>
-        Play Hexa Stack VS free on PlayNova. Place colorful stacked tiles onto the board, merge matching neighbor colors, trigger 10-tile blasts, and beat your opponent to the target score.
-      </p>
-      <h3>How to Play</h3>
-      <p>
-        Select one of the three stacks at the bottom and tap any board slot where total tiles stay 10 or fewer. Matching top colors on adjacent slots merge into your stack, and reaching 10 tiles blasts the stack for bonus points.
-      </p>
-      <h3>Puzzle Tips</h3>
-      <ul>
-        <li>Watch for gold-bordered slots that show an immediate neighbor color merge.</li>
-        <li>Build stacks up to 10 layers to clear space and score big bonus points.</li>
-        <li>Complete Daily Challenges to collect gold stars and maintain your streak.</li>
-      </ul>
-            <h3>More Games on PlayNova</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <a href="index.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Home</a>
-        <a href="nova-2048.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Nova 2048</a>
-        <a href="match-3.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Match 3</a>
-        <a href="city-tycoon.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">City Tycoon</a>
-        <a href="typing-challenge.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Typing Challenge</a>
-        <a href="solitaire.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Solitaire</a>
-        <a href="brick-breaker.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Neon Brick Breaker</a>
-        <a href="color-reflex.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Color Reflex Rush</a>
-        <a href="snake-dash.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Nova Snake Dash</a>
-        <a href="lane-hopper.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Nova Lane Hopper</a>
-        <a href="stack-tower.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Stack Tower</a>
-        <a href="swarm-surge.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Swarm Surge</a>
-      </div>
-
-      <div style="margin-top:14px;font-size:12px;color:#cbd5e1">
-        <a href="About.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">About</a>
-        <a href="contact.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">Contact</a>
-        <a href="privacy-policy.html" style="color:#c4b5fd;text-decoration:none">Privacy Policy</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      const COLS = 4;
-      const ROWS = 3;
-      const SLOTS = COLS * ROWS;
-      const MAX_STACK = 10;
-      const GOAL = 220;
-      const DAILY_GOAL = 160;
-      const SAVE_KEY = "playnova_hexa_iso_v1";
-
-      const TILE_TYPES = [
-        { symbol: "❖", color: "#ef4444" },
-        { symbol: "✿", color: "#2563eb" },
-        { symbol: "◆", color: "#f59e0b" },
-        { symbol: "☘", color: "#10b981" },
-        { symbol: "◎", color: "#a855f7" }
-      ];
-
-      const isoGridEl = document.getElementById("isoGrid");
-      const trayRowEl = document.getElementById("trayRow");
-      const statusStripEl = document.getElementById("statusStrip");
-      const youScoreEl = document.getElementById("youScore");
-      const oppScoreEl = document.getElementById("oppScore");
-      const youLabelEl = document.getElementById("youLabel");
-      const oppLabelEl = document.getElementById("oppLabel");
-      const goalScoreEl = document.getElementById("goalScore");
-      const starCountEl = document.getElementById("starCount");
-      const gameStage = document.getElementById("game-stage");
-      const fsBtn = document.getElementById("fullscreen-btn");
-      const detailBox = document.getElementById("detailBox");
-
-      goalScoreEl.textContent = String(GOAL);
-
-      function todayStr() {
-        const d = new Date();
-        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-      }
-
-      let data = {
-        stars: 0,
-        streak: 0,
-        lastStarDay: "",
-        day: todayStr(),
-        bestToday: 0,
-        sound: true,
-        hints: true
-      };
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
-        data = Object.assign(data, saved);
-        if (data.day !== todayStr()) {
-          data.day = todayStr();
-          data.bestToday = 0;
-        }
-      } catch (e) {}
-
-      function persist() {
-        try {
-          localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-        } catch (e) {}
-      }
-
-      let board = Array.from({ length: SLOTS }, () => []);
-      let tray = [];
-      let selectedTray = 0;
-      let youScore = 0;
-      let oppScore = 0;
-      let myTurn = true;
-      let over = false;
-
-      function randType() {
-        return TILE_TYPES[Math.floor(Math.random() * TILE_TYPES.length)];
-      }
-
-      function randStack() {
-        const count = 1 + Math.floor(Math.random() * 3);
-        const arr = [];
-        for (let i = 0; i < count; i++) {
-          arr.push(randType());
-        }
-        return arr;
-      }
-
-      function refillTray() {
-        tray = [randStack(), randStack(), randStack()];
-        selectedTray = 0;
-      }
-
-      function beep(freq) {
-        if (!data.sound) return;
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = freq;
-          gain.gain.value = 0.04;
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.08);
-        } catch (e) {}
-      }
-
-      function neighbors(idx) {
-        const r = Math.floor(idx / COLS);
-        const c = idx % COLS;
-        const out = [];
-        if (r > 0) out.push((r - 1) * COLS + c);
-        if (r < ROWS - 1) out.push((r + 1) * COLS + c);
-        if (c > 0) out.push(r * COLS + (c - 1));
-        if (c < COLS - 1) out.push(r * COLS + (c + 1));
-        return out;
-      }
-
-      function mergePreviewCount(slotIdx, topColor) {
-        if (!topColor) return 0;
-        let total = 0;
-        for (const nIdx of neighbors(slotIdx)) {
-          const st = board[nIdx];
-          if (!st.length) continue;
-          if (st[st.length - 1].color === topColor) {
-            for (let i = st.length - 1; i >= 0; i--) {
-              if (st[i].color === topColor) total++;
-              else break;
-            }
-          }
-        }
-        return total;
-      }
-
-      function placeStack(slotIdx, stackPiece, isPlayer) {
-        for (const item of stackPiece) {
-          board[slotIdx].push(item);
-        }
-
-        const topCol = board[slotIdx][board[slotIdx].length - 1].color;
-        let merged = 0;
-
-        for (const nIdx of neighbors(slotIdx)) {
-          const nStack = board[nIdx];
-          if (!nStack.length) continue;
-          if (nStack[nStack.length - 1].color === topCol) {
-            while (nStack.length > 0 && board[slotIdx].length < MAX_STACK && nStack[nStack.length - 1].color === topCol) {
-              board[slotIdx].push(nStack.pop());
-              merged++;
-            }
-          }
-        }
-
-        let pts = stackPiece.length * 10 + merged * 15;
-        let blasted = false;
-
-        if (board[slotIdx].length >= MAX_STACK) {
-          board[slotIdx] = [];
-          pts += 100;
-          blasted = true;
-          beep(740);
-        } else if (merged > 0) {
-          beep(540);
-        } else {
-          beep(410);
-        }
-
-        if (isPlayer) {
-          youScore += pts;
-          if (youScore > data.bestToday) data.bestToday = youScore;
-          if (youScore >= DAILY_GOAL && data.lastStarDay !== todayStr()) {
-            data.stars += 1;
-            data.streak += 1;
-            data.lastStarDay = todayStr();
-          }
-          persist();
-        } else {
-          oppScore += pts;
-        }
-
-        return { pts, merged, blasted };
-      }
-
-      function refreshHud() {
-        youScoreEl.textContent = String(youScore);
-        oppScoreEl.textContent = String(oppScore);
-        starCountEl.textContent = String(data.stars);
-        youLabelEl.classList.toggle("turn-glow", myTurn && !over);
-        youLabelEl.textContent = myTurn && !over ? "You • Turn" : "You";
-        oppLabelEl.textContent = !myTurn && !over ? "Opponent..." : "Opponent";
-
-        document.getElementById("todayBestText").textContent = String(data.bestToday);
-        document.getElementById("streakText").textContent = String(data.streak);
-        document.getElementById("modalStarText").textContent = String(data.stars);
-        const done = data.lastStarDay === todayStr() || data.bestToday >= DAILY_GOAL;
-        document.getElementById("dailyStatusText").textContent = done ? "Completed ★" : "In Progress";
-        document.getElementById("dailyBarFill").style.width = Math.min(100, Math.round((data.bestToday / DAILY_GOAL) * 100)) + "%";
-      }
-
-      function checkWin() {
-        if (youScore >= GOAL || oppScore >= GOAL) {
-          over = true;
-          if (youScore > oppScore) {
-            statusStripEl.textContent = "You win! " + youScore + " vs " + oppScore + " — Tap New Match to play again.";
-          } else if (oppScore > youScore) {
-            statusStripEl.textContent = "Opponent wins (" + oppScore + " vs " + youScore + ") — Tap New Match for rematch!";
-          } else {
-            statusStripEl.textContent = "Draw at " + youScore + "! Tap New Match to play again.";
-          }
-          return true;
-        }
-        return false;
-      }
-
-      function aiTurn() {
-        if (over) return;
-        const botPiece = randStack();
-        let valid = board.map((s, i) => ({ s, i })).filter(x => x.s.length + botPiece.length <= MAX_STACK);
-        if (!valid.length) {
-          board = Array.from({ length: SLOTS }, () => []);
-          valid = board.map((s, i) => ({ s, i }));
-        }
-        const pick = valid[Math.floor(Math.random() * valid.length)];
-        const res = placeStack(pick.i, botPiece, false);
-        myTurn = true;
-        if (!checkWin()) {
-          const note = res.blasted ? " 10-TILE BLAST!" : (res.merged > 0 ? " Merged +" + res.merged + "!" : "");
-          statusStripEl.textContent = "Opponent +" + res.pts + "." + note + " Your turn!";
-        }
-        draw();
-      }
-
-      function onSlotClick(idx) {
-        if (!myTurn || over) return;
-        const piece = tray[selectedTray];
-        if (!piece) return;
-        if (board[idx].length + piece.length > MAX_STACK) {
-          statusStripEl.textContent = "Max 10 tiles per stack! Choose another slot or stack.";
-          return;
-        }
-
-        const res = placeStack(idx, piece, true);
-        tray[selectedTray] = null;
-
-        if (tray.every(t => t === null)) {
-          refillTray();
-        } else {
-          const next = tray.findIndex(t => t !== null);
-          if (next !== -1) selectedTray = next;
-        }
-
-        if (checkWin()) {
-          draw();
-          return;
-        }
-
-        myTurn = false;
-        const note = res.blasted ? " 10-TILE BLAST (+100)!" : (res.merged > 0 ? " Pulled +" + res.merged + " tiles!" : "");
-        statusStripEl.textContent = "You +" + res.pts + "." + note + " Opponent turn...";
-        draw();
-        setTimeout(aiTurn, 500);
-      }
-
-      function draw() {
-        refreshHud();
-        isoGridEl.innerHTML = "";
-        const active = tray[selectedTray];
-        const activeTopColor = active ? active[active.length - 1].color : null;
-
-        board.forEach((stack, idx) => {
-          const slot = document.createElement("button");
-          slot.type = "button";
-          slot.className = "iso-slot";
-
-          const fits = active ? (stack.length + active.length <= MAX_STACK) : false;
-          const mCount = (fits && activeTopColor) ? mergePreviewCount(idx, activeTopColor) : 0;
-
-          if (active && myTurn && !over) {
-            if (!fits) slot.classList.add("full-blocked");
-            else if (data.hints && mCount > 0) slot.classList.add("merge-ready");
-          }
-
-          if (stack.length > 0) {
-            const vis = document.createElement("div");
-            vis.className = "stack-visual";
-            const visibleCount = Math.min(stack.length, 6);
-            for (let i = 0; i < visibleCount - 1; i++) {
-              const lyr = document.createElement("div");
-              lyr.className = "iso-layer";
-              lyr.style.background = stack[stack.length - visibleCount + i].color;
-              lyr.style.transform = "translateY(" + ((visibleCount - 1 - i) * -3) + "px)";
-              vis.appendChild(lyr);
-            }
-            const topItem = stack[stack.length - 1];
-            const cap = document.createElement("div");
-            cap.className = "iso-top-cap";
-            cap.style.background = topItem.color;
-            cap.style.transform = "translateY(" + ((visibleCount - 1) * -3) + "px)";
-            cap.innerHTML = "<span>" + topItem.symbol + "</span><span>" + stack.length + "</span>";
-            vis.appendChild(cap);
-            slot.appendChild(vis);
-          }
-
-          if (data.hints && fits && mCount > 0 && myTurn && !over) {
-            const tag = document.createElement("span");
-            tag.className = "merge-tag";
-            tag.textContent = "+" + mCount;
-            slot.appendChild(tag);
-          }
-
-          slot.addEventListener("click", () => onSlotClick(idx));
-          isoGridEl.appendChild(slot);
-        });
-
-        trayRowEl.innerHTML = "";
-        tray.forEach((piece, idx) => {
-          const item = document.createElement("button");
-          item.type = "button";
-          item.className = "tray-item";
-          if (!piece) {
-            item.classList.add("used");
-          } else {
-            if (idx === selectedTray) item.classList.add("selected");
-            const top = piece[piece.length - 1];
-            const dia = document.createElement("div");
-            dia.className = "tray-diamond";
-            dia.style.background = top.color;
-            dia.textContent = top.symbol;
-            item.appendChild(dia);
-
-            const cnt = document.createElement("span");
-            cnt.className = "tray-count";
-            cnt.textContent = piece.length + " tiles";
-            item.appendChild(cnt);
-
-            item.addEventListener("click", () => {
-              selectedTray = idx;
-              draw();
-            });
-          }
-          trayRowEl.appendChild(item);
-        });
-      }
-
-      function newGame() {
-        board = Array.from({ length: SLOTS }, () => []);
-        youScore = 0;
-        oppScore = 0;
-        myTurn = true;
-        over = false;
-        refillTray();
-        statusStripEl.textContent = "Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge & 10 tiles blast!";
-        draw();
-      }
-
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
-
-      document.getElementById("dailyBtn").addEventListener("click", () => {
-        refreshHud();
-        openModal("dailyModal");
-      });
-
-      document.getElementById("optionsBtn").addEventListener("click", () => {
-        detailBox.style.display = "none";
-        openModal("optionsModal");
-      });
-
-      document.querySelectorAll("[data-close]").forEach(el => {
-        el.addEventListener("click", () => closeModal(el.getAttribute("data-close")));
-      });
-
-      function showDetail(title, msg) {
-        detailBox.style.display = "block";
-        detailBox.innerHTML = "<strong>" + title + "</strong><div style='margin-top:4px;'>" + msg + "</div>";
-      }
-
-      document.getElementById("toggleSoundBtn").addEventListener("click", () => {
-        data.sound = !data.sound;
-        document.getElementById("soundStatus").textContent = data.sound ? "ON" : "OFF";
-        persist();
-      });
-
-      document.getElementById("toggleHintsBtn").addEventListener("click", () => {
-        data.hints = !data.hints;
-        document.getElementById("hintsStatus").textContent = data.hints ? "ON" : "OFF";
-        persist();
-        draw();
-      });
-
-      document.getElementById("optHelpBtn").addEventListener("click", () => {
-        showDetail("Help", "Pick a stack below and tap any board slot where total tiles stay 10 or fewer. Matching neighbor top colors merge into your stack, and 10 tiles blast for +100 points. First to " + GOAL + " wins!");
-      });
-
-      document.getElementById("helpQuickBtn").addEventListener("click", () => {
-        detailBox.style.display = "none";
-        openModal("optionsModal");
-        showDetail("How to Play", "Select a stack below and place it on any slot up to 10 tiles. Matching neighbor colors merge automatically, and 10 tiles blast for +100 bonus points. Reach " + GOAL + " points first!");
-      });
-
-      document.getElementById("optAboutBtn").addEventListener("click", () => {
-        showDetail("About Game", "Hexa Stack VS on PlayNova features 3D-style stacked color tiles, VS scoring, Daily Challenges, and fullscreen support.");
-      });
-
-      document.getElementById("optPrivacyBtn").addEventListener("click", () => {
-        showDetail("Privacy Rights & Preferences", "Stars, streak, and settings are saved locally in your browser. See the Privacy Policy link below for full details.");
-      });
-
-      document.getElementById("optAdsBtn").addEventListener("click", () => {
-        showDetail("Ad Preferences", "Play directly in your browser. Check Privacy Policy below for ad consent and cookie options.");
-      });
-
-      document.getElementById("newMatchBtn").addEventListener("click", newGame);
-
-      function syncViewport() {
-        const vv = window.visualViewport;
-        const h = vv ? Math.round(vv.height) : window.innerHeight;
-        gameStage.style.setProperty("--stage-height", h + "px");
-      }
-
-      fsBtn.addEventListener("click", async () => {
-        syncViewport();
-        try {
-          if (!document.fullscreenElement) {
-            await gameStage.requestFullscreen();
-            fsBtn.textContent = "✕ Exit";
-          } else {
-            await document.exitFullscreen();
-            fsBtn.textContent = "⛶ Fullscreen";
-          }
-        } catch (err) {
-          const exp = gameStage.classList.toggle("mobile-expanded");
-          fsBtn.textContent = exp ? "✕ Exit" : "⛶ Fullscreen";
-        }
-        syncViewport();
-      });
-
-      document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement) {
-          gameStage.classList.remove("mobile-expanded");
-          fsBtn.textContent = "⛶ Fullscreen";
-        }
-        syncViewport();
-      });
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", syncViewport);
-        window.visualViewport.addEventListener("scroll", syncViewport);
-      }
-      window.addEventListener("resize", syncViewport);
-
-      syncViewport();
-      newGame();
-    })();
-  </script>
+<main class="app">
+<div id="game-stage">
+
+<div class="top-nav">
+<a href="index.html" class="icon-btn" title="Back to PlayNova">‹ Games</a>
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+<button type="button" id="dailyBtn" class="icon-btn star-btn">★ Daily (<span id="starCount">0</span>)</button>
+<button type="button" id="fullscreen-btn" class="icon-btn fs-btn">⛶ Fullscreen</button>
+<button type="button" id="optionsBtn" class="icon-btn">⚙</button>
+</div>
+</div>
+
+<section class="vs-banner">
+<div class="score-col">
+<span id="youLabel" class="score-label turn-glow">You</span>
+<div id="youScore" class="score-pill">0</div>
+</div>
+<div class="vs-center">
+<span id="goalScore" class="goal-num">220</span>
+<span class="vs-badge">VS</span>
+</div>
+<div class="score-col right">
+<span id="oppLabel" class="score-label opp">Opponent</span>
+<div id="oppScore" class="score-pill">0</div>
+</div>
+</section>
+
+<div id="statusStrip" class="status-strip">
+Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge &amp; 10 tiles blast!
+</div>
+
+<section class="board-arena">
+<div id="isoGrid" class="iso-grid"></div>
+</section>
+
+<section id="trayRow" class="tray-row"></section>
+
+<div class="bottom-actions">
+<button type="button" id="newMatchBtn" class="btn-main">↻ New Match</button>
+<button type="button" id="helpQuickBtn" class="btn-soft">? Rules</button>
+</div>
+
+<button type="button" id="openGuideBtn" class="guide-btn">📖 How to Play &amp; Game Guide</button>
+</div>
+
+<!-- Daily Challenges Modal -->
+<div id="dailyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Daily Challenges</h2>
+<button type="button" class="close-x" data-close="dailyModal">✕</button>
+</div>
+<div class="star-badge">★</div>
+<p style="text-align:center;font-size:.82rem;color:#475569">
+Score 160+ points in a match today to win a Gold Star!
+</p>
+<div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:800">
+<span id="dailyStatusText">In Progress</span>
+<span>Best Today: <span id="todayBestText">0</span></span>
+</div>
+<div class="bar-bg"><div id="dailyBarFill" class="bar-fill"></div></div>
+<div style="font-size:.78rem;color:#475569;display:flex;justify-content:space-between">
+<span>Streak: <strong id="streakText">0</strong> days</span>
+<span>Total Stars: <strong id="modalStarText">0</strong></span>
+</div>
+<button type="button" class="btn-main" data-close="dailyModal" style="width:100%">Continue</button>
+</div>
+</div>
+
+<!-- Options Modal -->
+<div id="optionsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+<div class="modal-card">
+<div class="modal-head">
+<h2>Options</h2>
+<button type="button" class="close-x" data-close="optionsModal">✕</button>
+</div>
+
+<div class="opt-list">
+<button type="button" class="opt-btn" id="toggleSoundBtn">
+<div><div>Sound Effects</div><div class="opt-sub">Merge &amp; blast feedback</div></div>
+<span id="soundStatus" style="color:#059669">ON</span>
+</button>
+<button type="button" class="opt-btn" id="toggleHintsBtn">
+<div><div>Merge Highlights</div><div class="opt-sub">Show neighbor merge slots</div></div>
+<span id="hintsStatus" style="color:#059669">ON</span>
+</button>
+</div>
+
+<div class="opt-list">
+<button type="button" class="opt-btn" id="optHelpBtn">
+<div><div>Help / How to Play</div><div class="opt-sub">Game rules and instructions</div></div>
+<span>›</span>
+</button>
+<button type="button" class="opt-btn" id="optAboutBtn">
+<div><div>About Game</div><div class="opt-sub">Hexa Stack VS on PlayNova</div></div>
+<span>›</span>
+</button>
+<button type="button" class="opt-btn" id="optPrivacyBtn">
+<div><div>Privacy Rights &amp; Preferences</div><div class="opt-sub">Local save &amp; privacy policy info</div></div>
+<span>›</span>
+</button>
+<button type="button" class="opt-btn" id="optAdsBtn">
+<div><div>Ad Preferences</div><div class="opt-sub">Browser play &amp; ad consent details</div></div>
+<span style="color:#d97706">INFO</span>
+</button>
+</div>
+<div id="detailBox" class="detail-box"></div>
+</div>
+</div>
+
+<!-- How to Play / Description / FAQs popup -->
+<div id="guideModal" class="guide-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+<div class="guide-card">
+<div class="guide-head">
+<h2 id="guideTitle">How to Play Hexa Stack VS</h2>
+<button type="button" id="closeGuideBtn" class="guide-close" aria-label="Close guide">✕</button>
+</div>
+
+<div class="guide-tabs">
+<button type="button" class="guide-tab active" data-guide="how">How to Play</button>
+<button type="button" class="guide-tab" data-guide="about">About Game</button>
+<button type="button" class="guide-tab" data-guide="faq">FAQs</button>
+</div>
+
+<div class="guide-body">
+
+<div class="guide-page" id="guide-how">
+<h3>Game Objective</h3>
+<p>Hexa Stack VS is a colorful tile-stacking puzzle game. Your goal is to place stacks strategically, merge matching neighboring colors, create powerful 10-tile blasts and score more points than your opponent.</p>
+
+<div class="guide-note"><strong>Winning goal:</strong> Reach 220 points before your opponent to win the match.</div>
+
+<h3>How to Play</h3>
+<ul>
+<li>Look at the three available tile stacks at the bottom of the game.</li>
+<li>Tap one stack to select it. The selected stack gets a blue highlight.</li>
+<li>Tap an empty or available board slot to place your selected stack.</li>
+<li>You can place a stack only when the total number of tiles in that slot stays at 10 or fewer.</li>
+<li>When neighboring stacks have matching top colors, matching tiles automatically merge into your placed stack.</li>
+<li>When a stack reaches 10 tiles, it explodes and clears the slot, giving you a 100-point bonus.</li>
+<li>After your move, the opponent takes a turn automatically.</li>
+<li>Keep scoring until you or your opponent reaches the target score.</li>
+</ul>
+
+<h3>Controls</h3>
+<ul>
+<li><strong>Select a stack:</strong> Tap one of the three stacks at the bottom.</li>
+<li><strong>Place tiles:</strong> Tap an available slot on the board.</li>
+<li><strong>New Match:</strong> Press the New Match button to restart.</li>
+<li><strong>Rules:</strong> Open this guide to review instructions.</li>
+<li><strong>Fullscreen:</strong> Use the Fullscreen button for a larger game view.</li>
+</ul>
+
+<h3>Scoring System</h3>
+<ul>
+<li>Placing tiles: 10 points for each tile in your selected stack.</li>
+<li>Matching merge: 15 bonus points for every merged tile.</li>
+<li>10-tile blast: 100 bonus points when a stack reaches 10 tiles.</li>
+<li>Daily Challenge: Score 160 or more points in a match to earn a Gold Star.</li>
+</ul>
+
+<h3>Smart Puzzle Tips</h3>
+<ul>
+<li>Check the gold-highlighted slots before placing your stack. These show useful matching opportunities.</li>
+<li>Choose stacks carefully and look at the top color of each stack.</li>
+<li>Try to merge matching neighboring stacks to earn extra points.</li>
+<li>Build toward a 10-tile blast to gain a big bonus.</li>
+<li>Avoid filling every slot with large stacks because placement space can become limited.</li>
+<li>Use the merge highlights setting in Options to turn hints on or off.</li>
+</ul>
+
+<div class="guide-note"><strong>Pro Tip:</strong> Before every move, check the highlighted slots and compare the top color of your selected stack. A well-planned merge can help you reach the winning score faster.</div>
+</div>
+
+<div class="guide-page" id="guide-about" hidden>
+<h3>About Hexa Stack VS</h3>
+<p>Hexa Stack VS is a strategy-based tile puzzle game available on PlayNova. It combines colorful stacked tiles, automatic neighbor merging, competitive VS scoring and daily challenges.</p>
+<h3>Game Features</h3>
+<ul>
+<li>3D-inspired colorful stacked tile board.</li>
+<li>Player versus computer opponent gameplay.</li>
+<li>Automatic matching-color neighbor merges.</li>
+<li>Special 10-tile blast bonus.</li>
+<li>Daily Gold Star challenges and streak tracking.</li>
+<li>Sound effects and optional merge highlights.</li>
+<li>Mobile-friendly controls and fullscreen mode.</li>
+<li>Local browser saving for stars, streak and settings.</li>
+</ul>
+<h3>Play on PlayNova</h3>
+<p>Play more free browser games on PlayNova. No game installation is required. Open the game in your browser and start playing.</p>
+</div>
+
+<div class="guide-page" id="guide-faq" hidden>
+<h3>Frequently Asked Questions</h3>
+
+<div class="faq-item">
+<strong>1. Is Hexa Stack VS free to play?</strong>
+<p>Yes. You can play Hexa Stack VS for free on PlayNova in your web browser.</p>
+</div>
+<div class="faq-item">
+<strong>2. How do I win the match?</strong>
+<p>Reach 220 points before your opponent to win the match.</p>
+</div>
+<div class="faq-item">
+<strong>3. How do tile merges work?</strong>
+<p>When you place a stack next to a stack with the same top color, matching top tiles automatically merge into your stack.</p>
+</div>
+<div class="faq-item">
+<strong>4. What happens when a stack reaches 10 tiles?</strong>
+<p>The stack blasts and clears the slot, giving you a 100-point bonus.</p>
+</div>
+<div class="faq-item">
+<strong>5. Can I play on my mobile phone?</strong>
+<p>Yes. The game supports touch controls on mobile phones and tablets.</p>
+</div>
+<div class="faq-item">
+<strong>6. What do the gold highlights mean?</strong>
+<p>Gold-highlighted slots show where matching neighbor colors are available for a possible merge.</p>
+</div>
+<div class="faq-item">
+<strong>7. How do I earn a Gold Star?</strong>
+<p>Score at least 160 points in a match to complete the Daily Challenge and earn a Gold Star.</p>
+</div>
+<div class="faq-item">
+<strong>8. Does the game save my progress?</strong>
+<p>Your stars, streak, daily best score and settings are saved locally in your browser when local storage is available.</p>
+</div>
+<div class="faq-item">
+<strong>9. Can I restart the game?</strong>
+<p>Yes. Press New Match to start a fresh match.</p>
+</div>
+<div class="faq-item">
+<strong>10. Do I need to install anything?</strong>
+<p>No. Hexa Stack VS runs directly in your browser.</p>
+</div>
+</div>
+
+</div>
+
+<div class="guide-footer">
+<button type="button" class="guide-done" id="guideDoneBtn">Got it</button>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const COLS=4;
+const ROWS=3;
+const SLOTS=COLS*ROWS;
+const MAX_STACK=10;
+const GOAL=220;
+const DAILY_GOAL=160;
+const SAVE_KEY="playnova_hexa_iso_v1";
+
+const TILE_TYPES=[
+{symbol:"❖",color:"#ef4444"},
+{symbol:"✿",color:"#2563eb"},
+{symbol:"◆",color:"#f59e0b"},
+{symbol:"☘",color:"#10b981"},
+{symbol:"◎",color:"#a855f7"}
+];
+
+const $=id=>document.getElementById(id);
+
+const isoGridEl=$("isoGrid");
+const trayRowEl=$("trayRow");
+const statusStripEl=$("statusStrip");
+const youScoreEl=$("youScore");
+const oppScoreEl=$("oppScore");
+const youLabelEl=$("youLabel");
+const oppLabelEl=$("oppLabel");
+const goalScoreEl=$("goalScore");
+const starCountEl=$("starCount");
+const gameStage=$("game-stage");
+const fsBtn=$("fullscreen-btn");
+const detailBox=$("detailBox");
+
+goalScoreEl.textContent=String(GOAL);
+
+function todayStr(){
+const d=new Date();
+return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+let data={
+stars:0,
+streak:0,
+lastStarDay:"",
+day:todayStr(),
+bestToday:0,
+sound:true,
+hints:true
+};
+
+try{
+const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"{}");
+data=Object.assign(data,saved);
+if(data.day!==todayStr()){
+data.day=todayStr();
+data.bestToday=0;
+}
+}catch(e){}
+
+function persist(){
+try{
+localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+}catch(e){}
+}
+
+let board=Array.from({length:SLOTS},()=>[]);
+let tray=[];
+let selectedTray=0;
+let youScore=0;
+let oppScore=0;
+let myTurn=true;
+let over=false;
+
+function randType(){
+return TILE_TYPES[Math.floor(Math.random()*TILE_TYPES.length)];
+}
+
+function randStack(){
+const count=1+Math.floor(Math.random()*3);
+const arr=[];
+for(let i=0;i<count;i++)arr.push(randType());
+return arr;
+}
+
+function refillTray(){
+tray=[randStack(),randStack(),randStack()];
+selectedTray=0;
+}
+
+function beep(freq){
+if(!data.sound)return;
+try{
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
+osc.type="triangle";
+osc.frequency.value=freq;
+gain.gain.value=.04;
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime+.08);
+osc.onended=()=>ctx.close();
+}catch(e){}
+}
+
+function neighbors(idx){
+const r=Math.floor(idx/COLS);
+const c=idx%COLS;
+const out=[];
+if(r>0)out.push((r-1)*COLS+c);
+if(r<ROWS-1)out.push((r+1)*COLS+c);
+if(c>0)out.push(r*COLS+(c-1));
+if(c<COLS-1)out.push(r*COLS+(c+1));
+return out;
+}
+
+function mergePreviewCount(slotIdx,topColor){
+if(!topColor)return 0;
+let total=0;
+for(const nIdx of neighbors(slotIdx)){
+const st=board[nIdx];
+if(!st.length)continue;
+if(st[st.length-1].color===topColor){
+for(let i=st.length-1;i>=0;i--){
+if(st[i].color===topColor)total++;
+else break;
+}
+}
+}
+return total;
+}
+
+function placeStack(slotIdx,stackPiece,isPlayer){
+for(const item of stackPiece)board[slotIdx].push(item);
+
+const topCol=board[slotIdx][board[slotIdx].length-1].color;
+let merged=0;
+
+for(const nIdx of neighbors(slotIdx)){
+const nStack=board[nIdx];
+if(!nStack.length)continue;
+if(nStack[nStack.length-1].color===topCol){
+while(
+nStack.length>0&&
+board[slotIdx].length<MAX_STACK&&
+nStack[nStack.length-1].color===topCol
+){
+board[slotIdx].push(nStack.pop());
+merged++;
+}
+}
+}
+
+let pts=stackPiece.length*10+merged*15;
+let blasted=false;
+
+if(board[slotIdx].length>=MAX_STACK){
+board[slotIdx]=[];
+pts+=100;
+blasted=true;
+beep(740);
+}else if(merged>0){
+beep(540);
+}else{
+beep(410);
+}
+
+if(isPlayer){
+youScore+=pts;
+if(youScore>data.bestToday)data.bestToday=youScore;
+if(youScore>=DAILY_GOAL&&data.lastStarDay!==todayStr()){
+data.stars+=1;
+data.streak+=1;
+data.lastStarDay=todayStr();
+}
+persist();
+}else{
+oppScore+=pts;
+}
+return{pts,merged,blasted};
+}
+
+function refreshHud(){
+youScoreEl.textContent=String(youScore);
+oppScoreEl.textContent=String(oppScore);
+starCountEl.textContent=String(data.stars);
+youLabelEl.classList.toggle("turn-glow",myTurn&&!over);
+youLabelEl.textContent=myTurn&&!over?"You • Turn":"You";
+oppLabelEl.textContent=!myTurn&&!over?"Opponent...":"Opponent";
+
+$("todayBestText").textContent=String(data.bestToday);
+$("streakText").textContent=String(data.streak);
+$("modalStarText").textContent=String(data.stars);
+
+const done=data.lastStarDay===todayStr()||data.bestToday>=DAILY_GOAL;
+$("dailyStatusText").textContent=done?"Completed ★":"In Progress";
+$("dailyBarFill").style.width=Math.min(100,Math.round((data.bestToday/DAILY_GOAL)*100))+"%";
+
+$("soundStatus").textContent=data.sound?"ON":"OFF";
+$("hintsStatus").textContent=data.hints?"ON":"OFF";
+}
+
+function checkWin(){
+if(youScore>=GOAL||oppScore>=GOAL){
+over=true;
+if(youScore>oppScore){
+statusStripEl.textContent="You win! "+youScore+" vs "+oppScore+" — Tap New Match to play again.";
+}else if(oppScore>youScore){
+statusStripEl.textContent="Opponent wins ("+oppScore+" vs "+youScore+") — Tap New Match for rematch!";
+}else{
+statusStripEl.textContent="Draw at "+youScore+"! Tap New Match to play again.";
+}
+return true;
+}
+return false;
+}
+
+function aiTurn(){
+if(over)return;
+const botPiece=randStack();
+let valid=board.map((s,i)=>({s,i})).filter(x=>x.s.length+botPiece.length<=MAX_STACK);
+if(!valid.length){
+board=Array.from({length:SLOTS},()=>[]);
+valid=board.map((s,i)=>({s,i}));
+}
+const pick=valid[Math.floor(Math.random()*valid.length)];
+const res=placeStack(pick.i,botPiece,false);
+myTurn=true;
+if(!checkWin()){
+const note=res.blasted?" 10-TILE BLAST!":(res.merged>0?" Merged +"+res.merged+"!":"");
+statusStripEl.textContent="Opponent +"+res.pts+"."+note+" Your turn!";
+}
+draw();
+}
+
+function onSlotClick(idx){
+if(!myTurn||over)return;
+const piece=tray[selectedTray];
+if(!piece)return;
+
+if(board[idx].length+piece.length>MAX_STACK){
+statusStripEl.textContent="Max 10 tiles per stack! Choose another slot or stack.";
+return;
+}
+
+const res=placeStack(idx,piece,true);
+tray[selectedTray]=null;
+
+if(tray.every(t=>t===null)){
+refillTray();
+}else{
+const next=tray.findIndex(t=>t!==null);
+if(next!==-1)selectedTray=next;
+}
+
+if(checkWin()){
+draw();
+return;
+}
+
+myTurn=false;
+const note=res.blasted?" 10-TILE BLAST (+100)!":(res.merged>0?" Pulled +"+res.merged+" tiles!":"");
+statusStripEl.textContent="You +"+res.pts+"."+note+" Opponent turn...";
+draw();
+setTimeout(aiTurn,500);
+}
+
+function draw(){
+refreshHud();
+isoGridEl.innerHTML="";
+const active=tray[selectedTray];
+const activeTopColor=active?active[active.length-1].color:null;
+
+board.forEach((stack,idx)=>{
+const slot=document.createElement("button");
+slot.type="button";
+slot.className="iso-slot";
+slot.setAttribute("aria-label","Board slot "+(idx+1));
+
+const fits=active?(stack.length+active.length<=MAX_STACK):false;
+const mCount=(fits&&activeTopColor)?mergePreviewCount(idx,activeTopColor):0;
+
+if(active&&myTurn&&!over){
+if(!fits)slot.classList.add("full-blocked");
+else if(data.hints&&mCount>0)slot.classList.add("merge-ready");
+}
+
+if(stack.length>0){
+const vis=document.createElement("div");
+vis.className="stack-visual";
+const visibleCount=Math.min(stack.length,6);
+
+for(let i=0;i<visibleCount-1;i++){
+const lyr=document.createElement("div");
+lyr.className="iso-layer";
+lyr.style.background=stack[stack.length-visibleCount+i].color;
+lyr.style.transform="translateY("+((visibleCount-1-i)*-3)+"px)";
+vis.appendChild(lyr);
+}
+
+const topItem=stack[stack.length-1];
+const cap=document.createElement("div");
+cap.className="iso-top-cap";
+cap.style.background=topItem.color;
+cap.style.transform="translateY("+((visibleCount-1)*-3)+"px)";
+cap.innerHTML="<span>"+topItem.symbol+"</span><span>"+stack.length+"</span>";
+vis.appendChild(cap);
+slot.appendChild(vis);
+}
+
+if(data.hints&&fits&&mCount>0&&myTurn&&!over){
+const tag=document.createElement("span");
+tag.className="merge-tag";
+tag.textContent="+"+mCount;
+slot.appendChild(tag);
+}
+
+slot.addEventListener("click",()=>onSlotClick(idx));
+isoGridEl.appendChild(slot);
+});
+
+trayRowEl.innerHTML="";
+tray.forEach((piece,idx)=>{
+const item=document.createElement("button");
+item.type="button";
+item.className="tray-item";
+
+if(!piece){
+item.classList.add("used");
+item.disabled=true;
+}else{
+if(idx===selectedTray)item.classList.add("selected");
+const top=piece[piece.length-1];
+const dia=document.createElement("div");
+dia.className="tray-diamond";
+dia.style.background=top.color;
+dia.textContent=top.symbol;
+item.appendChild(dia);
+
+const cnt=document.createElement("span");
+cnt.className="tray-count";
+cnt.textContent=piece.length+" tiles";
+item.appendChild(cnt);
+
+item.setAttribute("aria-label","Select stack with "+piece.length+" tiles");
+item.addEventListener("click",()=>{
+selectedTray=idx;
+draw();
+});
+}
+trayRowEl.appendChild(item);
+});
+}
+
+function newGame(){
+board=Array.from({length:SLOTS},()=>[]);
+youScore=0;
+oppScore=0;
+myTurn=true;
+over=false;
+refillTray();
+statusStripEl.textContent="Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge & 10 tiles blast!";
+draw();
+}
+
+function openModal(id){
+$(id).classList.add("open");
+}
+function closeModal(id){
+$(id).classList.remove("open");
+}
+
+$("dailyBtn").addEventListener("click",()=>{
+refreshHud();
+openModal("dailyModal");
+});
+
+$("optionsBtn").addEventListener("click",()=>{
+detailBox.style.display="none";
+openModal("optionsModal");
+});
+
+document.querySelectorAll("[data-close]").forEach(el=>{
+el.addEventListener("click",()=>closeModal(el.getAttribute("data-close")));
+});
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+backdrop.addEventListener("click",e=>{
+if(e.target===backdrop)backdrop.classList.remove("open");
+});
+});
+
+function showDetail(title,msg){
+detailBox.style.display="block";
+detailBox.innerHTML="<strong>"+title+"</strong><div style='margin-top:4px;'>"+msg+"</div>";
+}
+
+$("toggleSoundBtn").addEventListener("click",()=>{
+data.sound=!data.sound;
+$("soundStatus").textContent=data.sound?"ON":"OFF";
+persist();
+});
+
+$("toggleHintsBtn").addEventListener("click",()=>{
+data.hints=!data.hints;
+$("hintsStatus").textContent=data.hints?"ON":"OFF";
+persist();
+draw();
+});
+
+/* Guide popup tabs */
+const guideModal=$("guideModal");
+const guideTitle=$("guideTitle");
+
+function openGuide(tab){
+guideModal.classList.add("open");
+guideModal.setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+showGuideTab(tab||"how");
+}
+
+function closeGuide(){
+guideModal.classList.remove("open");
+guideModal.setAttribute("aria-hidden","true");
+document.body.style.overflow="";
+}
+
+function showGuideTab(tab){
+const pages={
+how:$("guide-how"),
+about:$("guide-about"),
+faq:$("guide-faq")
+};
+Object.keys(pages).forEach(key=>{
+pages[key].hidden=key!==tab;
+});
+document.querySelectorAll(".guide-tab").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.guide===tab);
+});
+guideTitle.textContent=
+tab==="faq"?"Frequently Asked Questions":
+tab==="about"?"About Hexa Stack VS":
+"How to Play Hexa Stack VS";
+$("guide-how").parentElement.scrollTop=0;
+}
+
+$("openGuideBtn").addEventListener("click",()=>openGuide("how"));
+$("helpQuickBtn").addEventListener("click",()=>openGuide("how"));
+$("optHelpBtn").addEventListener("click",()=>{
+closeModal("optionsModal");
+openGuide("how");
+});
+$("optAboutBtn").addEventListener("click",()=>{
+closeModal("optionsModal");
+openGuide("about");
+});
+$("closeGuideBtn").addEventListener("click",closeGuide);
+$("guideDoneBtn").addEventListener("click",closeGuide);
+
+document.querySelectorAll(".guide-tab").forEach(btn=>{
+btn.addEventListener("click",()=>showGuideTab(btn.dataset.guide));
+});
+
+guideModal.addEventListener("click",e=>{
+if(e.target===guideModal)closeGuide();
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+if(guideModal.classList.contains("open"))closeGuide();
+document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));
+}
+});
+
+$("optPrivacyBtn").addEventListener("click",()=>{
+showDetail("Privacy Rights & Preferences","Stars, streak and settings are saved locally in your browser. See the PlayNova Privacy Policy for full details.");
+});
+$("optAdsBtn").addEventListener("click",()=>{
+showDetail("Ad Preferences","Play directly in your browser. Check the PlayNova Privacy Policy for ad consent and cookie information.");
+});
+
+$("newMatchBtn").addEventListener("click",newGame);
+
+function syncViewport(){
+const vv=window.visualViewport;
+const h=vv?Math.round(vv.height):window.innerHeight;
+gameStage.style.setProperty("--stage-height",h+"px");
+}
+
+fsBtn.addEventListener("click",async()=>{
+syncViewport();
+try{
+if(!document.fullscreenElement){
+await gameStage.requestFullscreen();
+fsBtn.textContent="✕ Exit";
+}else{
+await document.exitFullscreen();
+fsBtn.textContent="⛶ Fullscreen";
+}
+}catch(err){
+const expanded=gameStage.classList.toggle("mobile-expanded");
+fsBtn.textContent=expanded?"✕ Exit":"⛶ Fullscreen";
+}
+syncViewport();
+});
+
+document.addEventListener("fullscreenchange",()=>{
+if(!document.fullscreenElement){
+gameStage.classList.remove("mobile-expanded");
+fsBtn.textContent="⛶ Fullscreen";
+}
+syncViewport();
+});
+
+if(window.visualViewport){
+window.visualViewport.addEventListener("resize",syncViewport);
+window.visualViewport.addEventListener("scroll",syncViewport);
+}
+window.addEventListener("resize",syncViewport);
+
+syncViewport();
+newGame();
+})();
+</script>
 </body>
 </html>
