@@ -6,13 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b0914">
 
-<title>Nova Match 3 – Play Free Online | PlayNova</title>
-<meta name="description" content="Play Nova Match 3 free online on PlayNova. Match colorful gems, create combos, score points and beat your best score in this fun puzzle game.">
+<title>Nova Match 3 – Free Online Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Nova Match 3 free online. Swap colorful gems, create exciting combos, earn points and beat your best score in this fun match-three puzzle game.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nishat628.github.io/Playnova/match-3.html">
 
 <meta property="og:title" content="Nova Match 3 | PlayNova">
-<meta property="og:description" content="Match colorful gems and beat your best score in Nova Match 3.">
+<meta property="og:description" content="Match colorful gems, create combos and beat your high score.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nishat628.github.io/Playnova/match-3.html">
 
 <script type="application/ld+json">
 {
@@ -36,33 +38,31 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
 }
 
 :root {
-  --bg-main: #0b0914;
-  --bg-card: #161229;
-  --bg-board: #120e22;
+  --bg: #0b0914;
+  --card: #161229;
+  --board: #120e22;
   --accent: #8b5cf6;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  --text: #f8fafc;
+  --muted: #94a3b8;
   --border: rgba(255,255,255,.09);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #1e143d 0%, var(--bg-main) 65%);
-  color: var(--text-main);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  display: flex;
-  justify-content: center;
+  background: radial-gradient(circle at top,#1e143d 0%,var(--bg) 65%);
+  color: var(--text);
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   padding: 14px;
 }
 
 .app {
   width: 100%;
   max-width: 460px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 13px;
@@ -72,13 +72,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .brand-badge {
@@ -101,7 +101,7 @@ body {
 
 .brand-sub {
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--muted);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   margin-top: 3px;
@@ -109,19 +109,20 @@ body {
 
 .nav-actions {
   display: flex;
-  gap: 7px;
+  gap: 6px;
 }
 
 .nav-btn {
   text-decoration: none;
   color: white;
-  background: var(--bg-card);
+  background: var(--card);
   border: 1px solid var(--border);
-  padding: 9px 11px;
+  padding: 9px 10px;
   border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .nav-btn:active {
@@ -135,7 +136,7 @@ body {
 }
 
 .stat-box {
-  background: var(--bg-card);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 10px 6px;
@@ -143,7 +144,7 @@ body {
 }
 
 .stat-label {
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: .8px;
@@ -169,7 +170,7 @@ body {
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  transition: transform .14s ease, opacity .14s ease;
+  transition: transform .14s ease;
 }
 
 .btn:active {
@@ -183,14 +184,14 @@ body {
 }
 
 .btn-secondary {
-  background: var(--bg-card);
+  background: var(--card);
   color: white;
   border: 1px solid var(--border);
 }
 
 .board-wrap {
   position: relative;
-  background: var(--bg-board);
+  background: var(--board);
   border: 1px solid var(--border);
   border-radius: 17px;
   padding: 9px;
@@ -213,8 +214,9 @@ body {
   font-size: clamp(18px,5.2vw,27px);
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
+  transition: transform .15s ease,box-shadow .15s ease,opacity .2s ease;
   position: relative;
+  user-select: none;
 }
 
 .tile.selected {
@@ -263,22 +265,177 @@ body {
 
 .overlay p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 14px;
 }
 
 .help {
   text-align: center;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--muted);
   line-height: 1.5;
   padding: 0 8px;
+}
+
+/* Guide page inside the same HTML file */
+
+.guide-page {
+  display: none;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.guide-page.active {
+  display: block;
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.guide-brand {
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.guide-hero {
+  background: linear-gradient(135deg,#25164a,#17102b);
+  border: 1px solid rgba(168,85,247,.25);
+  border-radius: 20px;
+  padding: 25px 18px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.guide-tag {
+  display: inline-block;
+  background: rgba(139,92,246,.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(168,85,247,.3);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.guide-hero h1 {
+  font-size: clamp(26px,6vw,36px);
+  margin: 13px 0 8px;
+}
+
+.guide-hero p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.guide-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 19px;
+  margin-bottom: 13px;
+  line-height: 1.7;
+}
+
+.guide-card h2 {
+  font-size: 19px;
+  margin: 0 0 10px;
+  color: #d8b4fe;
+}
+
+.guide-card h3 {
+  font-size: 15px;
+  margin: 15px 0 6px;
+  color: #c4b5fd;
+}
+
+.guide-card p,
+.guide-card li {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.guide-card p {
+  margin: 0 0 10px;
+}
+
+.guide-card ul,
+.guide-card ol {
+  padding-left: 21px;
+  margin: 8px 0 0;
+}
+
+.guide-card li {
+  margin-bottom: 7px;
+}
+
+.guide-card a {
+  color: #c4b5fd;
+}
+
+.guide-faq {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.guide-faq:first-of-type {
+  border-top: 0;
+}
+
+.guide-faq h3 {
+  margin: 0 0 5px;
+  color: #f8fafc;
+}
+
+.guide-faq p {
+  margin: 0;
+}
+
+.guide-cta {
+  text-align: center;
+  padding: 23px 16px;
+  background: linear-gradient(135deg,#241345,#17102b);
+  border: 1px solid rgba(168,85,247,.25);
+  border-radius: 17px;
+  margin-bottom: 20px;
+}
+
+.guide-cta h2 {
+  margin: 0 0 8px;
+}
+
+.guide-cta p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.guide-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 10px 0 20px;
+}
+
+.guide-footer a {
+  color: #c4b5fd;
+  text-decoration: none;
+  margin: 0 7px;
 }
 
 @media(max-width:360px) {
   body { padding: 10px; }
   .app { gap: 10px; }
-  .nav-btn { padding: 8px; font-size: 11px; }
+  .nav-btn { padding: 8px; font-size: 10px; }
   .grid { gap: 4px; }
   .tile { border-radius: 8px; }
 }
@@ -291,7 +448,9 @@ body {
 </head>
 
 <body>
-<div class="app">
+
+<!-- GAME SCREEN -->
+<div class="app" id="gamePage">
 
   <header class="top-bar">
     <div class="brand">
@@ -303,7 +462,7 @@ body {
     </div>
 
     <div class="nav-actions">
-      <a class="nav-btn" href="match-3-guide.html">Description</a>
+      <button class="nav-btn" id="openGuideBtn">Full Guide</button>
       <a class="nav-btn" href="index.html">← Games</a>
     </div>
   </header>
@@ -345,9 +504,191 @@ body {
 
 </div>
 
+<!-- FULL GUIDE: SAME PAGE -->
+<section class="guide-page" id="guidePage">
+
+  <header class="guide-header">
+    <div class="guide-brand">PLAYNOVA</div>
+    <button class="nav-btn" id="backToGameBtn">← Back to Game</button>
+  </header>
+
+  <div class="guide-hero">
+    <span class="guide-tag">PlayNova Puzzle Game</span>
+    <h1>Nova Match 3 – Full Game Guide</h1>
+    <p>Learn how to play, understand the rules, discover useful strategies and improve your high score in Nova Match 3.</p>
+  </div>
+
+  <article class="guide-card" id="about">
+    <h2>About Nova Match 3</h2>
+    <p>Nova Match 3 is a colorful tile-matching puzzle game available on PlayNova. Swap neighboring gems on a 7 × 7 board to match three or more identical gems in a row or column.</p>
+    <p>Each round gives you 25 moves. Every successful match earns points. Larger matches and chain reactions can help you build a higher score.</p>
+    <p>The game is designed for quick puzzle sessions and can be played on mobile phones, tablets and desktop browsers.</p>
+  </article>
+
+  <article class="guide-card" id="how-to-play">
+    <h2>How to Play</h2>
+    <ol>
+      <li>Start a new game to create a fresh gem board.</li>
+      <li>Select a gem and then select an adjacent gem to swap them.</li>
+      <li>You can also swipe a gem up, down, left or right.</li>
+      <li>Make a line of at least three identical gems horizontally or vertically.</li>
+      <li>Matched gems disappear and new gems fall into the empty spaces.</li>
+      <li>Try to create chain reactions to earn extra points.</li>
+      <li>Use your 25 moves carefully and aim for your highest score.</li>
+    </ol>
+  </article>
+
+  <article class="guide-card" id="controls-guide">
+    <h2>Game Controls</h2>
+    <h3>Mobile and Tablet</h3>
+    <ul>
+      <li>Tap one gem to select it.</li>
+      <li>Tap an adjacent gem to swap positions.</li>
+      <li>Alternatively, swipe a gem in the direction you want to move it.</li>
+    </ul>
+    <h3>Desktop</h3>
+    <ul>
+      <li>Click a gem to select it.</li>
+      <li>Click a neighboring gem to swap.</li>
+    </ul>
+    <h3>Game Buttons</h3>
+    <ul>
+      <li><strong>New Game:</strong> Starts a fresh round and resets the current score and moves.</li>
+      <li><strong>Shuffle:</strong> Rearranges the board when you want a different layout.</li>
+      <li><strong>Play Again:</strong> Starts another round after the game ends.</li>
+      <li><strong>Full Guide:</strong> Opens these instructions without leaving the game file.</li>
+    </ul>
+  </article>
+
+  <article class="guide-card" id="rules">
+    <h2>Game Rules and Scoring</h2>
+    <ul>
+      <li>The board contains 7 rows and 7 columns.</li>
+      <li>You begin each round with 25 moves.</li>
+      <li>Only adjacent gems can be swapped.</li>
+      <li>A valid swap must create a match of three or more identical gems.</li>
+      <li>An invalid swap is automatically reversed and does not use a move.</li>
+      <li>Each matched gem earns 15 base points.</li>
+      <li>Chain reactions increase the points earned by subsequent matches.</li>
+      <li>Your best score is saved in your browser on your device.</li>
+    </ul>
+  </article>
+
+  <article class="guide-card" id="tips">
+    <h2>Tips and Strategies</h2>
+    <h3>1. Look for matches near the bottom</h3>
+    <p>Matching gems near the bottom can cause more gems to fall and create additional matches.</p>
+
+    <h3>2. Watch for chain reactions</h3>
+    <p>One match can create another match automatically. These combos can increase your score.</p>
+
+    <h3>3. Check the whole board</h3>
+    <p>Before swapping, look for opportunities in both horizontal and vertical directions.</p>
+
+    <h3>4. Use Shuffle wisely</h3>
+    <p>If you cannot find a useful move, use Shuffle to rearrange the gems.</p>
+
+    <h3>5. Plan your moves</h3>
+    <p>You have only 25 moves, so focus on swaps that create useful matches and possible combos.</p>
+  </article>
+
+  <article class="guide-card" id="faqs">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="guide-faq">
+      <h3>1. What is Nova Match 3?</h3>
+      <p>It is a free online puzzle game where you swap colorful gems to match three or more identical gems.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>2. Is Nova Match 3 free?</h3>
+      <p>Yes. You can play Nova Match 3 free on the PlayNova website.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>3. How many moves do I get?</h3>
+      <p>Each new round starts with 25 moves.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>4. How do I make a match?</h3>
+      <p>Swap two neighboring gems to create a horizontal or vertical line of at least three matching gems.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>5. Can I play on my phone?</h3>
+      <p>Yes. The game supports touch controls and responsive mobile screens.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>6. Can I play on a computer?</h3>
+      <p>Yes. Use your mouse to select and swap neighboring gems.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>7. What happens when I make a match?</h3>
+      <p>Matched gems disappear, new gems fall into the board and you earn points.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>8. How is my best score saved?</h3>
+      <p>Your best score is saved locally in your browser on the device you use to play.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>9. What does the Shuffle button do?</h3>
+      <p>It rearranges the gems to give you a different board layout.</p>
+    </div>
+
+    <div class="guide-faq">
+      <h3>10. How can I improve my score?</h3>
+      <p>Look for larger matches, plan swaps carefully and aim for chain reactions.</p>
+    </div>
+  </article>
+
+  <div class="guide-cta">
+    <h2>Ready to Play?</h2>
+    <p>Return to the puzzle board and start matching colorful gems!</p>
+    <button class="btn btn-primary" id="guidePlayBtn">Play Nova Match 3</button>
+  </div>
+
+  <footer class="guide-footer">
+    <p>© 2026 PlayNova. All rights reserved.</p>
+    <a href="index.html">Home</a>
+    <a href="index.html">More Games</a>
+    <a href="About.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy</a>
+  </footer>
+
+</section>
+
 <script>
 "use strict";
 
+/* PAGE NAVIGATION */
+const gamePage = document.getElementById("gamePage");
+const guidePage = document.getElementById("guidePage");
+
+function showGuide() {
+  gamePage.style.display = "none";
+  guidePage.classList.add("active");
+  window.scrollTo(0,0);
+  history.replaceState(null,"","#full-guide");
+}
+
+function showGame() {
+  guidePage.classList.remove("active");
+  gamePage.style.display = "flex";
+  window.scrollTo(0,0);
+  history.replaceState(null,"",window.location.pathname);
+}
+
+document.getElementById("openGuideBtn").addEventListener("click",showGuide);
+document.getElementById("backToGameBtn").addEventListener("click",showGame);
+document.getElementById("guidePlayBtn").addEventListener("click",showGame);
+
+/* GAME ENGINE */
 const SIZE = 7;
 const START_MOVES = 25;
 const GEMS = ["🍎","💎","🍀","🌟","🔮","🍓"];
@@ -372,12 +713,12 @@ let touchStart = null;
 bestEl.textContent = best;
 
 function randomGem() {
-  return Math.floor(Math.random() * GEMS.length);
+  return Math.floor(Math.random()*GEMS.length);
 }
 
 function createsMatchAt(r,c,val) {
-  if(c >= 2 && board[r][c-1] === val && board[r][c-2] === val) return true;
-  if(r >= 2 && board[r-1][c] === val && board[r-2][c] === val) return true;
+  if(c>=2 && board[r][c-1]===val && board[r][c-2]===val) return true;
+  if(r>=2 && board[r-1][c]===val && board[r-2][c]===val) return true;
   return false;
 }
 
@@ -387,14 +728,14 @@ function initBoard() {
   for(let r=0;r<SIZE;r++) {
     for(let c=0;c<SIZE;c++) {
       let gem;
-      let safety = 0;
+      let safety=0;
 
       do {
-        gem = randomGem();
+        gem=randomGem();
         safety++;
-      } while(createsMatchAt(r,c,gem) && safety < 50);
+      } while(createsMatchAt(r,c,gem) && safety<50);
 
-      board[r][c] = gem;
+      board[r][c]=gem;
     }
   }
 
@@ -402,31 +743,31 @@ function initBoard() {
 }
 
 function updateHud() {
-  scoreEl.textContent = score;
+  scoreEl.textContent=score;
 
-  if(score > best) {
-    best = score;
+  if(score>best) {
+    best=score;
     localStorage.setItem(BEST_KEY,String(best));
   }
 
-  bestEl.textContent = best;
-  movesEl.textContent = moves;
+  bestEl.textContent=best;
+  movesEl.textContent=moves;
 }
 
-function renderBoard(matchedSet = new Set()) {
-  gridEl.innerHTML = "";
+function renderBoard(matchedSet=new Set()) {
+  gridEl.innerHTML="";
 
   for(let r=0;r<SIZE;r++) {
     for(let c=0;c<SIZE;c++) {
-      const val = board[r][c];
-      const tile = document.createElement("div");
+      const val=board[r][c];
+      const tile=document.createElement("div");
 
-      tile.className = `tile gem-${val}`;
-      tile.dataset.r = r;
-      tile.dataset.c = c;
-      tile.textContent = GEMS[val];
+      tile.className=`tile gem-${val}`;
+      tile.dataset.r=r;
+      tile.dataset.c=c;
+      tile.textContent=GEMS[val];
 
-      if(selected && selected.r === r && selected.c === c) {
+      if(selected && selected.r===r && selected.c===c) {
         tile.classList.add("selected");
       }
 
@@ -438,30 +779,30 @@ function renderBoard(matchedSet = new Set()) {
 
       tile.addEventListener("pointerdown",e=>{
         if(locked) return;
-        touchStart = {r,c,x:e.clientX,y:e.clientY};
+        touchStart={r,c,x:e.clientX,y:e.clientY};
       });
 
       tile.addEventListener("pointerup",e=>{
         if(!touchStart || locked) return;
 
-        const dx = e.clientX-touchStart.x;
-        const dy = e.clientY-touchStart.y;
-        const absX = Math.abs(dx);
-        const absY = Math.abs(dy);
-        const startR = touchStart.r;
-        const startC = touchStart.c;
+        const dx=e.clientX-touchStart.x;
+        const dy=e.clientY-touchStart.y;
+        const absX=Math.abs(dx);
+        const absY=Math.abs(dy);
+        const startR=touchStart.r;
+        const startC=touchStart.c;
 
-        touchStart = null;
+        touchStart=null;
 
         if(Math.max(absX,absY)>22) {
-          let targetR = startR;
-          let targetC = startC;
+          let targetR=startR;
+          let targetC=startC;
 
-          if(absX>absY) targetC += dx>0 ? 1 : -1;
-          else targetR += dy>0 ? 1 : -1;
+          if(absX>absY) targetC+=dx>0?1:-1;
+          else targetR+=dy>0?1:-1;
 
           if(targetR>=0 && targetR<SIZE && targetC>=0 && targetC<SIZE) {
-            selected = null;
+            selected=null;
             trySwap({r:startR,c:startC},{r:targetR,c:targetC});
           }
         }
@@ -477,13 +818,13 @@ function isAdjacent(a,b) {
 }
 
 function swapValues(a,b) {
-  const temp = board[a.r][a.c];
-  board[a.r][a.c] = board[b.r][b.c];
-  board[b.r][b.c] = temp;
+  const temp=board[a.r][a.c];
+  board[a.r][a.c]=board[b.r][b.c];
+  board[b.r][b.c]=temp;
 }
 
 function findMatches() {
-  const matched = new Set();
+  const matched=new Set();
 
   for(let r=0;r<SIZE;r++) {
     let count=1;
@@ -589,7 +930,7 @@ async function resolveMatches(combo=1) {
   let matches=findMatches();
 
   while(matches.size>0) {
-    score += matches.size*15*combo;
+    score+=matches.size*15*combo;
     updateHud();
 
     renderBoard(matches);
@@ -683,5 +1024,6 @@ document.getElementById("shuffleBtn").addEventListener("click",()=>shuffleBoard(
 
 startNewGame();
 </script>
+
 </body>
 </html>
