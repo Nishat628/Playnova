@@ -3,40 +3,32 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0b0914">
 
 <title>Typing Challenge - Free Online Typing Speed Test | PlayNova</title>
-<meta name="description" content="Play Typing Challenge free online on PlayNova. Test your typing speed, WPM and accuracy in 30 or 60 second challenges.">
-<meta name="keywords" content="Typing Challenge, typing speed test, WPM test, typing game online, PlayNova">
+<meta name="description" content="Play Typing Challenge free on PlayNova. Test your typing speed, WPM and accuracy with exciting 30 and 60 second challenges.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nishat628.github.io/Playnova/typing-challenge.html">
 
 <meta property="og:title" content="Typing Challenge | PlayNova">
-<meta property="og:description" content="Test your typing speed and accuracy. Play free on PlayNova.">
+<meta property="og:description" content="Test your typing speed and accuracy in this free online typing game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nishat628.github.io/Playnova/typing-challenge.html">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "Typing Challenge",
-  "description": "A free browser-based typing speed game with WPM, accuracy and timed challenges.",
-  "genre": ["Educational", "Casual", "Typing"],
-  "gamePlatform": "Web Browser",
-  "applicationCategory": "Game",
-  "operatingSystem": "Any",
-  "url": "https://nishat628.github.io/Playnova/typing-challenge.html",
-  "publisher": {
-    "@type": "Organization",
-    "name": "PlayNova"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Typing Challenge",
+  "description":"A free online typing speed game with WPM, accuracy and timed challenges.",
+  "genre":["Educational","Casual","Typing"],
+  "gamePlatform":"Web Browser",
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://nishat628.github.io/Playnova/typing-challenge.html",
+  "publisher":{"@type":"Organization","name":"PlayNova"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }
 </script>
 
@@ -44,16 +36,16 @@
 :root {
   --bg:#0b0914;
   --panel:#151126;
-  --panel2:#1d1734;
+  --panel2:#211833;
   --border:#382c55;
   --text:#f5f3ff;
   --muted:#a79ec7;
   --purple:#8b5cf6;
   --pink:#ec4899;
-  --cyan:#67e8f9;
   --green:#34d399;
-  --red:#f87171;
+  --cyan:#67e8f9;
   --gold:#fbbf24;
+  --red:#fb7185;
 }
 
 * {
@@ -63,30 +55,24 @@
   -webkit-tap-highlight-color:transparent;
 }
 
-html {
+html,body {
   min-height:100%;
   background:var(--bg);
 }
 
 body {
-  min-height:100vh;
   padding:12px;
   overflow-x:hidden;
   color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
   background:
     radial-gradient(ellipse at 20% 0%,#35205c 0%,transparent 42%),
     radial-gradient(ellipse at 95% 15%,#371337 0%,transparent 38%),
     var(--bg);
-  font-family:Arial,Helvetica,sans-serif;
 }
 
-button,a,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
+button,a,input {font:inherit}
+button {cursor:pointer}
 
 .app {
   width:100%;
@@ -94,7 +80,7 @@ button {
   margin:auto;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:13px;
 }
 
 /* HEADER */
@@ -103,6 +89,7 @@ button {
   display:flex;
   justify-content:space-between;
   align-items:center;
+  flex-wrap:wrap;
   gap:10px;
   padding:12px 14px;
   background:linear-gradient(145deg,#1c1432,#120e21);
@@ -114,7 +101,6 @@ button {
   display:flex;
   align-items:center;
   gap:10px;
-  min-width:0;
 }
 
 .brand-icon {
@@ -130,21 +116,16 @@ button {
   box-shadow:0 0 18px #8b5cf644;
 }
 
-.brand h1 {
-  font-size:17px;
-  line-height:1.3;
-}
-
+.brand h1 {font-size:17px}
 .brand p {
   color:var(--muted);
   font-size:10px;
   letter-spacing:2px;
-  margin-top:3px;
+  margin-top:4px;
 }
 
 .header-nav {
   display:flex;
-  justify-content:flex-end;
   align-items:center;
   flex-wrap:wrap;
   gap:6px;
@@ -152,33 +133,28 @@ button {
 
 .header-nav a {
   text-decoration:none;
-  color:#d8b4fe;
+  color:#e9d5ff;
   background:#241a3d;
   border:1px solid #483466;
   border-radius:8px;
-  padding:8px 9px;
+  padding:8px 10px;
   font-size:11px;
   font-weight:700;
-  white-space:nowrap;
-  transition:.2s;
 }
 
 .header-nav a:hover {
   background:#48266f;
-  border-color:var(--purple);
   color:white;
 }
 
-/* GAME STAGE */
+/* GAME */
 
 #typing-stage {
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:13px;
   min-width:0;
 }
-
-/* STATS */
 
 .stats-grid {
   display:grid;
@@ -210,19 +186,9 @@ button {
   font-variant-numeric:tabular-nums;
 }
 
-.stat-value.good {
-  color:var(--green);
-}
-
-.stat-value.warn {
-  color:var(--gold);
-}
-
-.stat-value.cyan {
-  color:var(--cyan);
-}
-
-/* CONTROL BAR */
+.good {color:var(--green)!important}
+.cyan {color:var(--cyan)!important}
+.warn {color:var(--gold)!important}
 
 .controls-row {
   display:flex;
@@ -242,12 +208,12 @@ button {
 }
 
 .mode-btn {
-  padding:9px 15px;
+  padding:9px 14px;
   border:1px solid transparent;
   border-radius:8px;
   background:transparent;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
   font-weight:800;
 }
 
@@ -255,19 +221,17 @@ button {
   color:white;
   background:linear-gradient(135deg,#7c3aed,#9333ea);
   border-color:#c084fc;
-  box-shadow:0 0 12px #8b5cf644;
 }
 
 .action-buttons {
   display:flex;
   gap:7px;
-  flex-wrap:wrap;
 }
 
 .btn {
   padding:10px 13px;
   border-radius:10px;
-  border:1px solid #8b5cf6;
+  border:1px solid var(--purple);
   background:linear-gradient(135deg,#7c3aed,#a855f7);
   color:white;
   font-size:12px;
@@ -280,18 +244,11 @@ button {
   color:#e9d5ff;
 }
 
-.btn:hover {
-  filter:brightness(1.15);
+.btn:active,.mode-btn:active {
+  transform:scale(.97);
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline:2px solid var(--cyan);
-  outline-offset:3px;
-}
-
-/* MAIN TYPING CARD */
+/* TYPING AREA */
 
 .prompt-card {
   padding:17px;
@@ -333,23 +290,14 @@ input:focus-visible {
   font-size:17px;
   line-height:2;
   overflow-wrap:anywhere;
-  word-break:normal;
 }
 
-.prompt-text span {
-  display:inline;
-}
-
-.ch-ok {
-  color:#34d399;
-}
-
+.ch-ok {color:var(--green)}
 .ch-bad {
-  color:#fb7185;
+  color:var(--red);
   background:#fb718522;
   border-radius:3px;
 }
-
 .ch-cur {
   color:white;
   background:#8b5cf655;
@@ -374,23 +322,18 @@ input:focus-visible {
   border-radius:11px;
   outline:none;
   font-size:16px;
-  transition:.2s;
 }
 
-.typing-input::placeholder {
-  color:#766b91;
-}
+.typing-input::placeholder {color:#766b91}
 
 .typing-input:focus {
   border-color:var(--purple);
   box-shadow:0 0 0 3px #8b5cf633;
 }
 
-.typing-input:disabled {
-  opacity:.65;
-}
+.typing-input:disabled {opacity:.65}
 
-/* GAME RESULT */
+/* RESULTS */
 
 .result-box {
   display:none;
@@ -416,7 +359,7 @@ input:focus-visible {
 .result-sub {
   color:#d1d5db;
   font-size:13px;
-  line-height:1.7;
+  line-height:1.8;
 }
 
 .result-actions {
@@ -425,19 +368,14 @@ input:focus-visible {
   margin-top:5px;
 }
 
-/* BOTTOM STATUS */
-
 .game-status {
   text-align:center;
   padding:8px;
   color:var(--muted);
   font-size:11px;
-  letter-spacing:.5px;
 }
 
-.game-status strong {
-  color:var(--cyan);
-}
+.game-status strong {color:var(--cyan)}
 
 /* FULLSCREEN */
 
@@ -451,7 +389,7 @@ input:focus-visible {
   max-width:none;
   max-height:var(--stage-height,100dvh);
   overflow-y:auto;
-  padding:12px;
+  padding:14px;
   background:#0b0914;
   justify-content:center;
   align-items:center;
@@ -464,139 +402,47 @@ input:focus-visible {
   flex-shrink:0;
 }
 
-#typing-stage:fullscreen .prompt-text,
-#typing-stage.mobile-expanded .prompt-text {
-  min-height:110px;
-}
-
-#typing-stage:fullscreen .stats-grid,
-#typing-stage.mobile-expanded .stats-grid {
-  grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-#typing-stage:fullscreen .stat,
-#typing-stage.mobile-expanded .stat {
-  padding:9px 3px;
-}
-
-#typing-stage:fullscreen .prompt-card,
-#typing-stage.mobile-expanded .prompt-card {
-  padding:12px;
-}
-
-#typing-stage:fullscreen .typing-input,
-#typing-stage.mobile-expanded .typing-input {
-  font-size:16px;
-}
-
-/* MOBILE */
+/* RESPONSIVE */
 
 @media(max-width:480px) {
-  body {
-    padding:9px 7px 20px;
-  }
+  body {padding:9px 7px 20px}
 
-  .top-bar {
-    padding:10px;
-    align-items:flex-start;
-  }
+  .top-bar {padding:10px}
+  .brand {gap:7px}
+  .brand-icon {width:36px;height:36px}
+  .brand h1 {font-size:14px}
+  .brand p {font-size:9px;letter-spacing:1px}
 
-  .brand {
-    gap:7px;
-  }
+  .header-nav {gap:4px}
+  .header-nav a {font-size:10px;padding:7px 6px}
 
-  .brand-icon {
-    width:36px;
-    height:36px;
-  }
+  .stats-grid {gap:6px}
+  .stat {padding:10px 3px}
+  .stat-label {font-size:9px;letter-spacing:.5px}
+  .stat-value {font-size:20px}
 
-  .brand h1 {
-    font-size:14px;
-  }
+  .mode-btn {padding:9px 11px}
+  .btn {padding:9px 10px;font-size:11px}
 
-  .brand p {
-    font-size:9px;
-    letter-spacing:1px;
-  }
-
-  .header-nav {
-    gap:4px;
-  }
-
-  .header-nav a {
-    font-size:10px;
-    padding:7px 6px;
-  }
-
-  .stats-grid {
-    gap:6px;
-  }
-
-  .stat {
-    padding:10px 3px;
-  }
-
-  .stat-label {
-    font-size:9px;
-    letter-spacing:.5px;
-  }
-
-  .stat-value {
-    font-size:20px;
-  }
-
-  .controls-row {
-    justify-content:space-between;
-  }
-
-  .mode-btn {
-    padding:9px 12px;
-  }
-
-  .btn {
-    padding:9px 10px;
-    font-size:11px;
-  }
-
-  .prompt-card {
-    padding:12px;
-  }
-
+  .prompt-card {padding:12px}
   .prompt-text {
     min-height:120px;
     padding:12px;
     font-size:15px;
     line-height:1.9;
   }
-
-  .typing-input {
-    font-size:15px;
-  }
 }
 
 @media(max-width:350px) {
-  .header-nav a {
-    font-size:9px;
-    padding:6px 5px;
-  }
-
-  .brand h1 {
-    font-size:12px;
-  }
-
-  .action-buttons {
-    width:100%;
-  }
-
-  .action-buttons button {
-    flex:1;
-  }
+  .header-nav a {font-size:9px;padding:6px 5px}
+  .brand h1 {font-size:12px}
+  .controls-row {align-items:stretch}
+  .action-buttons {width:100%}
+  .action-buttons button {flex:1}
 }
 
 @media(prefers-reduced-motion:reduce) {
-  * {
-    transition:none!important;
-  }
+  * {transition:none!important}
 }
 </style>
 </head>
@@ -605,10 +451,7 @@ input:focus-visible {
 
 <main class="app">
 
-<!-- HEADER -->
-
 <header class="top-bar">
-
   <div class="brand">
     <div class="brand-icon">TC</div>
     <div>
@@ -621,87 +464,54 @@ input:focus-visible {
     <a href="index.html">Home</a>
     <a href="typing-challenge-guide.html#how-to-play">How to Play</a>
     <a href="typing-challenge-guide.html#faqs">FAQs</a>
-    <a href="index.html#games">More Games</a>
   </nav>
-
 </header>
-
-<!-- GAMEPLAY -->
 
 <div id="typing-stage">
 
-  <!-- STATS -->
-
   <section class="stats-grid">
-
     <div class="stat">
       <div class="stat-label">WPM</div>
       <div id="wpmEl" class="stat-value good">0</div>
     </div>
 
     <div class="stat">
-      <div class="stat-label">Accuracy</div>
+      <div class="stat-label">ACCURACY</div>
       <div id="accEl" class="stat-value cyan">100%</div>
     </div>
 
     <div class="stat">
-      <div class="stat-label">Time Left</div>
+      <div class="stat-label">TIME LEFT</div>
       <div id="timeEl" class="stat-value warn">30s</div>
     </div>
 
     <div class="stat">
-      <div class="stat-label">Best WPM</div>
+      <div class="stat-label">BEST WPM</div>
       <div id="bestEl" class="stat-value">0</div>
     </div>
-
   </section>
 
-  <!-- GAME CONTROLS -->
-
   <div class="controls-row">
-
     <div class="mode-group">
-      <button id="mode30" class="mode-btn active" type="button">
-        30 SEC
-      </button>
-
-      <button id="mode60" class="mode-btn" type="button">
-        60 SEC
-      </button>
+      <button id="mode30" class="mode-btn active" type="button">30 SEC</button>
+      <button id="mode60" class="mode-btn" type="button">60 SEC</button>
     </div>
 
     <div class="action-buttons">
-
-      <button id="restartBtn" class="btn" type="button">
-        ↻ Restart
-      </button>
-
-      <button id="fullscreen-btn" class="btn secondary" type="button">
-        ⛶ Fullscreen
-      </button>
-
+      <button id="restartBtn" class="btn" type="button">↻ Restart</button>
+      <button id="fullscreen-btn" class="btn secondary" type="button">⛶ Fullscreen</button>
     </div>
-
   </div>
 
-  <!-- TYPING AREA -->
-
   <section class="prompt-card">
-
     <div class="prompt-heading">
       <h2>TYPE THE TEXT BELOW</h2>
       <span>Speed Test</span>
     </div>
 
-    <div
-      id="promptText"
-      class="prompt-text"
-      aria-label="Text to type"
-    ></div>
+    <div id="promptText" class="prompt-text" aria-label="Text to type"></div>
 
-    <label class="input-label" for="typingInput">
-      YOUR TYPING AREA
-    </label>
+    <label class="input-label" for="typingInput">YOUR TYPING AREA</label>
 
     <input
       id="typingInput"
@@ -714,25 +524,14 @@ input:focus-visible {
       aria-label="Enter the displayed text"
       placeholder="Start typing here..."
     >
-
   </section>
 
-  <!-- RESULT -->
-
   <section id="resultBox" class="result-box" aria-live="polite">
-
-    <div id="resultTitle" class="result-title">
-      Round Complete!
-    </div>
-
+    <div id="resultTitle" class="result-title">ROUND COMPLETE!</div>
     <div id="resultSub" class="result-sub"></div>
-
     <div class="result-actions">
-      <button id="playAgainBtn" class="btn" type="button">
-        ↻ Play Again
-      </button>
+      <button id="playAgainBtn" class="btn" type="button">↻ Play Again</button>
     </div>
-
   </section>
 
 </div>
@@ -748,129 +547,86 @@ input:focus-visible {
 
 (function(){
 
-/* ELEMENTS */
-
 const $ = id => document.getElementById(id);
 
 const wpmEl = $("wpmEl");
 const accEl = $("accEl");
 const timeEl = $("timeEl");
 const bestEl = $("bestEl");
-
 const promptTextEl = $("promptText");
 const typingInput = $("typingInput");
-
 const resultBox = $("resultBox");
 const resultTitle = $("resultTitle");
 const resultSub = $("resultSub");
-
 const mode30Btn = $("mode30");
 const mode60Btn = $("mode60");
-
 const restartBtn = $("restartBtn");
 const playAgainBtn = $("playAgainBtn");
 const fsBtn = $("fullscreen-btn");
-
 const typingStage = $("typing-stage");
 const gameStatus = $("gameStatus");
-
-/* GAME DATA */
 
 const BEST_KEY = "playnova_typing_best_wpm_v1";
 
 const SENTENCES = [
- "Fast fingers and calm focus make every typing round smooth and accurate.",
- "PlayNova brings arcade puzzles, city building, and speed challenges together.",
- "Practice a little every day to type faster without losing accuracy.",
- "Clean design and quick controls make browser games fun on any screen.",
- "Great typing speed comes from practice, patience, and consistent accuracy.",
- "Every challenge is a new opportunity to improve your skills and confidence.",
- "Technology makes learning and playing more exciting every single day.",
- "Stay focused, keep practicing, and reach your personal typing goals."
+"Fast fingers and calm focus make every typing round smooth and accurate.",
+"PlayNova brings arcade puzzles, city building, and speed challenges together.",
+"Practice a little every day to type faster without losing accuracy.",
+"Clean design and quick controls make browser games fun on any screen.",
+"Great typing speed comes from practice, patience, and consistent accuracy.",
+"Every challenge is a new opportunity to improve your skills and confidence.",
+"Technology makes learning and playing more exciting every single day.",
+"Stay focused, keep practicing, and reach your personal typing goals.",
+"Success comes from small improvements and consistent daily practice.",
+"Enjoy the challenge and discover how fast your fingers can move."
 ];
-
-/* STATE */
 
 let duration = 30;
 let timeLeft = 30;
-
 let timerId = null;
 let started = false;
 let finished = false;
-
 let targetText = "";
 let bestWpm = 0;
-
-/* LOAD BEST SCORE */
+let startTime = 0;
+let elapsedSeconds = 0;
 
 function loadBest(){
-
-  try{
-    bestWpm = Math.max(
-      0,
-      parseInt(localStorage.getItem(BEST_KEY) || "0",10)
-    ) || 0;
-
-  }catch(e){
+  try {
+    bestWpm = Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);
+  } catch(e) {
     bestWpm = 0;
   }
-
   bestEl.textContent = bestWpm;
 }
 
-/* SAVE BEST SCORE */
-
 function saveBest(wpm){
-
   if(wpm > bestWpm){
-
     bestWpm = wpm;
     bestEl.textContent = bestWpm;
-
-    try{
+    try {
       localStorage.setItem(BEST_KEY,String(bestWpm));
-    }catch(e){}
-
+    } catch(e) {}
     return true;
   }
-
   return false;
 }
 
-/* RANDOM TEXT */
-
 function getText(){
-
-  let first = Math.floor(Math.random()*SENTENCES.length);
-  let second = Math.floor(Math.random()*SENTENCES.length);
-
-  while(second === first){
-    second = Math.floor(Math.random()*SENTENCES.length);
-  }
-
-  return SENTENCES[first] + " " + SENTENCES[second];
+  const shuffled = [...SENTENCES].sort(()=>Math.random()-.5);
+  return shuffled[0] + " " + shuffled[1];
 }
 
-/* SAFE TEXT RENDERING */
-
 function renderText(typed){
-
   promptTextEl.replaceChildren();
 
   for(let i=0;i<targetText.length;i++){
-
     const span = document.createElement("span");
-    const ch = targetText[i];
-
-    span.textContent = ch;
+    span.textContent = targetText[i];
 
     if(i < typed.length){
-
-      span.className =
-        typed[i] === ch ? "ch-ok" : "ch-bad";
-
-    }else if(i === typed.length && !finished){
-
+      span.className = typed[i] === targetText[i] ? "ch-ok" : "ch-bad";
+    } else if(i === typed.length && !finished){
       span.className = "ch-cur";
     }
 
@@ -878,60 +634,33 @@ function renderText(typed){
   }
 }
 
-/* CALCULATE STATS */
-
 function calcStats(typed){
-
-  const elapsed = Math.max(
-    1,
-    duration-timeLeft
-  );
-
+  const elapsed = Math.max(1,elapsedSeconds);
   let correct = 0;
 
   for(let i=0;i<typed.length && i<targetText.length;i++){
-
-    if(typed[i] === targetText[i]){
-      correct++;
-    }
+    if(typed[i] === targetText[i]) correct++;
   }
 
-  const wpm = Math.max(
-    0,
-    Math.round((correct/5)/(elapsed/60))
-  );
-
-  const accuracy = typed.length > 0
+  const wpm = Math.round((correct/5)/(elapsed/60));
+  const accuracy = typed.length
     ? Math.round((correct/typed.length)*100)
     : 100;
 
   return {
-    wpm:wpm,
-    accuracy:Math.max(0,Math.min(100,accuracy)),
-    correct:correct
+    wpm:Math.max(0,wpm),
+    accuracy:Math.max(0,Math.min(100,accuracy))
   };
 }
 
-/* UPDATE STATS */
-
 function refreshStats(){
-
   const stats = calcStats(typingInput.value);
-
   wpmEl.textContent = stats.wpm;
   accEl.textContent = stats.accuracy+"%";
   timeEl.textContent = timeLeft+"s";
-
-  accEl.classList.toggle(
-    "good",
-    stats.accuracy >= 95
-  );
 }
 
-/* END ROUND */
-
 function endRound(){
-
   if(finished) return;
 
   finished = true;
@@ -944,14 +673,13 @@ function endRound(){
   typingInput.disabled = true;
 
   const stats = calcStats(typingInput.value);
-
   wpmEl.textContent = stats.wpm;
   accEl.textContent = stats.accuracy+"%";
 
   const newRecord = saveBest(stats.wpm);
 
   resultTitle.textContent = newRecord
-    ? "🏆 NEW PERSONAL BEST!"
+    ? "NEW PERSONAL BEST!"
     : "ROUND COMPLETE!";
 
   resultSub.textContent =
@@ -968,39 +696,29 @@ function endRound(){
   renderText(typingInput.value);
 }
 
-/* TIMER */
-
 function beginTimer(){
-
   if(started || finished) return;
 
   started = true;
+  startTime = Date.now();
 
-  gameStatus.innerHTML =
-    "<strong>Challenge in progress...</strong>";
+  gameStatus.innerHTML = "<strong>Challenge in progress...</strong>";
 
   timerId = setInterval(function(){
-
-    if(finished) return;
-
-    timeLeft--;
-
+    elapsedSeconds = Math.min(duration,(Date.now()-startTime)/1000);
+    timeLeft = Math.max(0,Math.ceil(duration-elapsedSeconds));
     refreshStats();
 
-    if(timeLeft <= 0){
-
+    if(elapsedSeconds >= duration){
+      elapsedSeconds = duration;
       timeLeft = 0;
       refreshStats();
       endRound();
     }
-
-  },1000);
+  },100);
 }
 
-/* RESET GAME */
-
 function resetGame(newDuration){
-
   if(timerId !== null){
     clearInterval(timerId);
     timerId = null;
@@ -1008,7 +726,8 @@ function resetGame(newDuration){
 
   duration = newDuration;
   timeLeft = duration;
-
+  elapsedSeconds = 0;
+  startTime = 0;
   started = false;
   finished = false;
 
@@ -1019,39 +738,23 @@ function resetGame(newDuration){
 
   resultBox.classList.remove("show");
 
-  mode30Btn.classList.toggle(
-    "active",
-    duration === 30
-  );
-
-  mode60Btn.classList.toggle(
-    "active",
-    duration === 60
-  );
+  mode30Btn.classList.toggle("active",duration===30);
+  mode60Btn.classList.toggle("active",duration===60);
 
   refreshStats();
   renderText("");
 
-  gameStatus.textContent =
-    "Ready? Start typing to begin your challenge!";
-
-  typingInput.focus({
-    preventScroll:true
-  });
+  gameStatus.textContent = "Ready? Start typing to begin your challenge!";
 }
 
-/* INPUT HANDLING */
-
 typingInput.addEventListener("input",function(){
-
   if(finished) return;
 
-  if(!started && typingInput.value.length > 0){
+  if(!started && typingInput.value.length>0){
     beginTimer();
   }
 
-  if(typingInput.value.length >= targetText.length){
-
+  if(typingInput.value.length>=targetText.length){
     endRound();
     return;
   }
@@ -1060,79 +763,44 @@ typingInput.addEventListener("input",function(){
   refreshStats();
 });
 
-/* MODE BUTTONS */
-
-mode30Btn.addEventListener("click",function(){
-  resetGame(30);
-});
-
-mode60Btn.addEventListener("click",function(){
-  resetGame(60);
-});
-
-/* RESTART */
-
-restartBtn.addEventListener("click",function(){
-  resetGame(duration);
-});
-
-playAgainBtn.addEventListener("click",function(){
-  resetGame(duration);
-});
-
-/* FULLSCREEN */
+mode30Btn.addEventListener("click",()=>resetGame(30));
+mode60Btn.addEventListener("click",()=>resetGame(60));
+restartBtn.addEventListener("click",()=>resetGame(duration));
+playAgainBtn.addEventListener("click",()=>resetGame(duration));
 
 function syncViewport(){
-
   const vv = window.visualViewport;
-
-  const height = vv
-    ? Math.round(vv.height)
-    : window.innerHeight;
-
-  typingStage.style.setProperty(
-    "--stage-height",
-    height+"px"
-  );
+  const height = vv ? Math.round(vv.height) : window.innerHeight;
+  typingStage.style.setProperty("--stage-height",height+"px");
 }
 
 function isExpanded(){
-
-  return document.fullscreenElement === typingStage ||
+  return document.fullscreenElement===typingStage ||
     typingStage.classList.contains("mobile-expanded");
 }
 
-async function toggleFullscreen(){
+function updateFullscreenButton(){
+  fsBtn.textContent = isExpanded() ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+}
 
+async function toggleFullscreen(){
   syncViewport();
 
-  try{
-
+  try {
     if(!isExpanded()){
-
       if(typingStage.requestFullscreen){
-
         await typingStage.requestFullscreen();
-
-      }else{
-
+      } else {
         typingStage.classList.add("mobile-expanded");
       }
-
-    }else{
-
-      if(document.fullscreenElement === typingStage){
-
+    } else {
+      if(document.fullscreenElement===typingStage){
         await document.exitFullscreen();
-
-      }else{
-
+      } else {
         typingStage.classList.remove("mobile-expanded");
       }
     }
-
-  }catch(e){
-
+  } catch(e) {
     typingStage.classList.toggle("mobile-expanded");
   }
 
@@ -1140,17 +808,9 @@ async function toggleFullscreen(){
   syncViewport();
 }
 
-function updateFullscreenButton(){
-
-  fsBtn.textContent = isExpanded()
-    ? "✕ Exit Fullscreen"
-    : "⛶ Fullscreen";
-}
-
 fsBtn.addEventListener("click",toggleFullscreen);
 
-document.addEventListener("fullscreenchange",function(){
-
+document.addEventListener("fullscreenchange",()=>{
   updateFullscreenButton();
   syncViewport();
 });
@@ -1158,14 +818,8 @@ document.addEventListener("fullscreenchange",function(){
 window.addEventListener("resize",syncViewport);
 
 if(window.visualViewport){
-
-  window.visualViewport.addEventListener(
-    "resize",
-    syncViewport
-  );
+  window.visualViewport.addEventListener("resize",syncViewport);
 }
-
-/* INITIALIZE */
 
 loadBest();
 resetGame(30);
