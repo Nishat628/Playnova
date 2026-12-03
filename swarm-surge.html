@@ -3,6 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090712" />
+  <meta name="description" content="Play Swarm Surge free online on PlayNova. Dodge incoming red hazards, collect glowing energy cores, survive waves, and beat your high score." />
+  <meta name="keywords" content="Swarm Surge, survival arcade game, dodge hazards game, PlayNova Arcade, free online games" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://playnovagames.online/swarm-surge.html" />
+  <meta property="og:title" content="Swarm Surge — PlayNova Arcade" />
+  <meta property="og:description" content="Dodge incoming red hazards, collect glowing energy cores, survive waves, and beat your high score." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playnovagames.online/swarm-surge.html" />
+  <meta property="og:site_name" content="PlayNova" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Swarm Surge — PlayNova Arcade" />
+  <meta name="twitter:description" content="Dodge incoming red hazards, collect glowing energy cores, survive waves, and beat your high score." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Swarm Surge",
+    "description": "Dodge incoming red hazards, collect glowing energy cores, survive waves, and beat your high score on PlayNova.",
+    "genre": ["Arcade", "Survival"],
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "url": "https://playnovagames.online/swarm-surge.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "PlayNova",
+      "url": "https://playnovagames.online/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-T97V3MGW7D');
+  </script>
   <title>Swarm Surge — PlayNova Arcade</title>
   <style>
     :root {
@@ -742,44 +785,4 @@
         pointerActive = false;
         for (const key in keys) keys[key] = false;
         guideModal.hidden = false;
-        guideModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        selectGuideTab("how");
-        closeGuide.focus();
-      }
-      function closeGuideModal() {
-        guideModal.hidden = true;
-        guideModal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        guideBtn.focus();
-      }
-      function selectGuideTab(tabName) {
-        guideTabs.forEach(function (tab) {
-          const isActive = tab.dataset.tab === tabName;
-          tab.classList.toggle("active", isActive);
-          tab.setAttribute("aria-selected", isActive ? "true" : "false");
-        });
-        guideSections.forEach(function (section) {
-          section.hidden = section.id !== "tab-" + tabName;
-        });
-      }
-
-      guideBtn.addEventListener("click", openGuideModal);
-      closeGuide.addEventListener("click", closeGuideModal);
-      guideTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () { selectGuideTab(tab.dataset.tab); });
-      });
-      guideModal.addEventListener("click", function (e) {
-        if (e.target === guideModal) closeGuideModal();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (!guideModal.hidden && e.key === "Escape") closeGuideModal();
-      });
-
-      loadBest();
-      resetGame();
-      draw();
-    })();
-  </script>
-</body>
-</html>
+        guideModal.setAttribute("aria-hidden",
