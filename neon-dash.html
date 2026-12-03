@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#080817">
 
-<title>Neon Dash | PlayNova</title>
-
-<meta name="description" content="Play Neon Dash, a fast neon arcade runner by PlayNova. Jump over obstacles, beat your high score and enjoy this free mobile-friendly game.">
+<title>Neon Dash – Free Online Arcade Runner Game | PlayNova</title>
+<meta name="description" content="Play Neon Dash free online at PlayNova! Dodge neon obstacles, use double jump, collect coins and shields, and unlock progressive levels in this fast-paced mobile & desktop arcade runner.">
+<meta name="keywords" content="Neon Dash, PlayNova, neon runner game, free online arcade game, endless runner, double jump game, mobile browser game">
 <link rel="canonical" href="https://playnovagames.online/neon-dash.html">
 
 <!-- Thumbnail / Link Preview Meta Tags -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Neon Dash | PlayNova">
-<meta property="og:description" content="Play Neon Dash, a fast neon arcade runner by PlayNova. Jump over obstacles, beat your high score and enjoy this free mobile-friendly game.">
+<meta property="og:title" content="Neon Dash – Free Online Arcade Runner | PlayNova">
+<meta property="og:description" content="Play Neon Dash free online at PlayNova. Master double jumps, collect shields & coins, level up, and beat your high score!">
 <meta property="og:image" content="neon-dash-thumbnail.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Neon Dash | PlayNova">
-<meta name="twitter:description" content="Play Neon Dash, a fast neon arcade runner by PlayNova. Jump over obstacles, beat your high score and enjoy this free mobile-friendly game.">
+<meta name="twitter:title" content="Neon Dash – Free Online Arcade Runner | PlayNova">
+<meta name="twitter:description" content="Play Neon Dash free online at PlayNova. Master double jumps, collect shields & coins, level up, and beat your high score!">
 <meta name="twitter:image" content="neon-dash-thumbnail.jpg">
 
 <!-- Google Analytics -->
@@ -26,7 +26,6 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-T97V3MGW7D');
 </script>
 
@@ -37,99 +36,158 @@
   padding: 0;
 }
 
-body {
-  font-family: Arial, sans-serif;
+html, body {
+  font-family: Arial, Helvetica, sans-serif;
   background: #080817;
   color: #fff;
-  min-height: 100vh;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.page {
-  width: min(1100px, 96%);
+.game-shell {
+  width: min(1000px, 100%);
+  height: 100dvh;
   margin: auto;
-  padding: 25px 0 40px;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.logo {
-  font-size: 34px;
-  font-weight: 900;
-  color: #00f5ff;
-  text-shadow: 0 0 18px #00f5ff;
-}
-
-.header p {
-  color: #aaaac8;
-  margin-top: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 #gameCard {
+  flex: 1;
+  min-height: 0;
   background: #111126;
   border: 1px solid #29294c;
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 0 30px #00eaff15;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 0 30px #00eaff18;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 15px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .stat {
   background: #080817;
   border: 1px solid #252546;
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 10px;
+  padding: 7px 4px;
   text-align: center;
 }
 
 .stat small {
   display: block;
-  color: #aaaac8;
-  font-size: 12px;
-  margin-bottom: 5px;
+  color: #9e9ec4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
 }
 
 .stat strong {
-  font-size: 24px;
+  font-size: clamp(16px, 3.6vw, 22px);
   color: #00f5ff;
+}
+
+.stat.lvl strong {
+  color: #ffd43b;
 }
 
 .canvas-wrap {
   position: relative;
+  flex: 1;
+  min-height: 0;
   width: 100%;
   overflow: hidden;
   border-radius: 12px;
   background: #080817;
   border: 1px solid #29294c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 canvas {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  object-fit: contain;
   background: #080817;
   touch-action: manipulation;
+}
+
+.hud-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shield-pill {
+  background: #0b2d3ed9;
+  border: 1.5px solid #00f5ff;
+  color: #00f5ff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: none;
+}
+
+.shield-pill.active {
+  display: inline-block;
+  box-shadow: 0 0 12px #00f5ff88;
+}
+
+.level-toast {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: linear-gradient(90deg, #ff35d3, #00f5ff);
+  color: #080817;
+  font-size: clamp(16px, 4vw, 24px);
+  font-weight: 900;
+  padding: 8px 20px;
+  border-radius: 999px;
+  box-shadow: 0 0 24px #00f5ffaa;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 8;
+}
+
+.level-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
 }
 
 .overlay {
   position: absolute;
   inset: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   text-align: center;
   padding: 20px;
-  background: #080817d4;
+  background: #080817d9;
   backdrop-filter: blur(5px);
 }
 
@@ -139,46 +197,48 @@ canvas {
 
 .overlay h2 {
   color: #00f5ff;
-  font-size: clamp(25px, 5vw, 48px);
+  font-size: clamp(24px, 5vw, 44px);
   text-shadow: 0 0 20px #00f5ff;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .overlay p {
   color: #ddd;
-  margin-bottom: 18px;
-  line-height: 1.6;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  font-size: clamp(13px, 2.8vw, 16px);
 }
 
 .best-badge {
-  color: #ff35d3;
-  font-weight: bold;
-  margin-top: -8px;
+  color: #ffd43b;
+  font-weight: 900;
+  margin-top: -6px;
   margin-bottom: 14px;
   font-size: 14px;
+  text-shadow: 0 0 10px #ffd43b66;
 }
 
 button {
   border: none;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 800;
   border-radius: 10px;
-  padding: 12px 22px;
+  padding: 10px 16px;
   color: #080817;
   background: #00f5ff;
-  box-shadow: 0 0 16px #00f5ff55;
-  transition: 0.2s;
+  box-shadow: 0 0 14px #00f5ff55;
+  transition: 0.15s;
+  touch-action: manipulation;
+  font-size: 13px;
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 0 24px #00f5ff99;
+button:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
-  transform: none;
   box-shadow: none;
 }
 
@@ -186,205 +246,152 @@ button:disabled {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.controls.game-over-hidden {
-  display: none;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .controls button {
-  min-width: 120px;
+  flex: 1;
+  min-width: 78px;
+  padding: 11px 8px;
 }
 
 #jumpBtn {
+  flex: 1.6;
   background: #ff35d3;
-  color: white;
-  box-shadow: 0 0 16px #ff35d355;
+  color: #fff;
+  box-shadow: 0 0 16px #ff35d366;
+  font-size: 15px;
 }
 
-.info {
-  margin-top: 25px;
+.sec-btn {
+  background: #1c1c3d;
+  color: #e2e8f0;
+  border: 1px solid #38386e;
+  box-shadow: none;
+}
+
+/* Bottom Info Bar (Description, How to Play, FAQs) */
+.info-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.info-bar button {
   background: #111126;
+  color: #00f5ff;
   border: 1px solid #29294c;
-  border-radius: 15px;
-  padding: 20px;
-  line-height: 1.8;
+  box-shadow: none;
+  padding: 10px 6px;
+  font-size: 12px;
+  border-radius: 10px;
 }
 
-.info h2 {
+.info-bar button:hover {
+  border-color: #00f5ff;
+  background: #171734;
+}
+
+/* Modal */
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #04040fe0;
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-wrap.open {
+  display: flex;
+}
+
+.modal {
+  width: min(100%, 500px);
+  max-height: 84dvh;
+  overflow-y: auto;
+  background: #111126;
+  border: 1.5px solid #00f5ff88;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 0 35px #00f5ff2a;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #29294c;
+}
+
+.modal-head h2 {
   color: #00f5ff;
+  font-size: 19px;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ff35d3;
+  color: #fff;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+
+.modal-body p, .modal-body li {
+  color: #cbd5e1;
+  font-size: 13.5px;
+  line-height: 1.65;
   margin-bottom: 10px;
 }
 
-.info p {
-  color: #c7c7dc;
+.modal-body h3 {
+  color: #ffd43b;
+  font-size: 14.5px;
+  margin: 12px 0 6px;
 }
 
-.more-games {
-  margin-top: 25px;
+.modal-body ul {
+  padding-left: 18px;
+  margin-bottom: 10px;
 }
-
-.more-games h2 {
-  text-align: center;
-  color: #00f5ff;
-  margin-bottom: 15px;
-}
-
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-.game-link {
-  display: block;
-  text-decoration: none;
-  color: white;
-  background: #111126;
-  border: 1px solid #29294c;
-  border-radius: 12px;
-  padding: 16px 10px;
-  text-align: center;
-  transition: 0.2s;
-}
-
-.game-link:hover {
-  border-color: #00f5ff;
-  transform: translateY(-3px);
-}
-
-footer {
-  text-align: center;
-  color: #777791;
-  padding: 25px 0 0;
-  font-size: 13px;
-}
-
-/* FULLSCREEN RESPONSIVE FIX */
 
 #gameCard:fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  max-width: none;
-  margin: 0;
   border-radius: 0;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #080817;
-  overflow: hidden;
-}
-
-#gameCard:fullscreen .stats {
-  flex-shrink: 0;
-  margin-bottom: 0;
-}
-
-#gameCard:fullscreen .canvas-wrap {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  border-radius: 10px;
-}
-
-#gameCard:fullscreen canvas {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-#gameCard:fullscreen .controls {
-  flex-shrink: 0;
-  margin-top: 0;
-}
-
-#gameCard:fullscreen .overlay {
-  border-radius: 10px;
-}
-
-@media (max-width: 600px) {
-  .page {
-    width: 100%;
-    padding: 12px 8px 25px;
-  }
-
-  #gameCard {
-    padding: 10px;
-  }
-
-  .stat {
-    padding: 8px 4px;
-  }
-
-  .stat small {
-    font-size: 10px;
-  }
-
-  .stat strong {
-    font-size: 20px;
-  }
-
-  .controls button {
-    min-width: 100px;
-    padding: 10px 15px;
-  }
-
-  #gameCard:fullscreen {
-    padding: 5px;
-    gap: 5px;
-  }
-
-  #gameCard:fullscreen .stat {
-    padding: 5px;
-  }
-
-  #gameCard:fullscreen .stat small {
-    font-size: 10px;
-  }
-
-  #gameCard:fullscreen .stat strong {
-    font-size: 18px;
-  }
-
-  #gameCard:fullscreen .controls button {
-    padding: 9px 15px;
-  }
+  padding: 8px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
-
-  <header class="header">
-    <div class="logo">PLAYNOVA</div>
-    <p>Neon Dash — Run, Jump and Survive!</p>
-  </header>
-
+<div class="game-shell">
   <main id="gameCard">
 
     <div class="stats">
+      <div class="stat lvl">
+        <small>LEVEL</small>
+        <strong id="level">1</strong>
+      </div>
       <div class="stat">
         <small>SCORE</small>
         <strong id="score">0</strong>
       </div>
-
       <div class="stat">
         <small>BEST</small>
         <strong id="best">0</strong>
       </div>
-
       <div class="stat">
         <small>SPEED</small>
         <strong id="speed">1.0x</strong>
@@ -394,135 +401,164 @@ footer {
     <div class="canvas-wrap">
       <canvas id="gameCanvas" width="960" height="540"></canvas>
 
+      <div class="hud-badges">
+        <span class="shield-pill" id="shieldPill">🛡️ SHIELD ACTIVE</span>
+      </div>
+
+      <div class="level-toast" id="levelToast">LEVEL 2!</div>
+
       <div class="overlay" id="startOverlay">
         <h2>NEON DASH</h2>
-        <p>Jump over obstacles and survive as long as possible!</p>
+        <p>Double-jump over neon spikes, collect coins &amp; shields, and survive every level!</p>
         <button id="startBtn">START GAME</button>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <h2>PAUSED</h2>
+        <p>Take a breather or resume your neon run.</p>
+        <button id="resumeBtn">RESUME</button>
       </div>
 
       <div class="overlay hidden" id="gameOverOverlay">
         <h2>GAME OVER</h2>
-        <p>Your Score: <strong id="finalScore">0</strong></p>
-        <div class="best-badge hidden" id="newBestBadge">NEW BEST SCORE!</div>
+        <p>Score: <strong id="finalScore">0</strong> · Level: <strong id="finalLevel">1</strong></p>
+        <div class="best-badge hidden" id="newBestBadge">🏆 NEW BEST SCORE!</div>
         <button id="restartBtn">PLAY AGAIN</button>
       </div>
     </div>
 
     <div class="controls" id="controlsBar">
-      <button id="jumpBtn" disabled>JUMP</button>
-      <button id="restartControl" disabled>RESTART</button>
-      <button id="fullscreenBtn">FULLSCREEN</button>
+      <button id="jumpBtn" disabled>JUMP (2x)</button>
+      <button id="pauseBtn" class="sec-btn" disabled>PAUSE</button>
+      <button id="soundBtn" class="sec-btn">SOUND: ON</button>
+      <button id="fullscreenBtn" class="sec-btn">FULLSCREEN</button>
     </div>
 
   </main>
 
-  <section class="info">
-    <h2>How to Play Neon Dash</h2>
-    <p>
-      Jump over the neon obstacles and keep running.
-      Your score increases as you survive.
-      Avoid hitting obstacles and try to beat your best score.
-    </p>
-    <p>
-      Controls: Press SPACE, Arrow Up, tap the screen,
-      or use the JUMP button.
-    </p>
-  </section>
+  <nav class="info-bar" aria-label="Game Information">
+    <button id="btnDesc">📄 Description</button>
+    <button id="btnHow">🎮 How to Play</button>
+    <button id="btnFaq">❓ FAQs</button>
+  </nav>
+</div>
 
-  <section class="more-games">
-    <h2>More PlayNova Games</h2>
-
-    <div class="games-grid">
-      <a class="game-link" href="nova-2048.html">2048 Puzzle</a>
-      <a class="game-link" href="match-3.html">Match 3</a>
-      <a class="game-link" href="city-tycoon.html">City Tycoon</a>
-      <a class="game-link" href="typing-challenge.html">Typing Challenge</a>
-      <a class="game-link" href="solitaire.html">Solitaire</a>
-      <a class="game-link" href="brick-breaker.html">Brick Breaker</a>
-      <a class="game-link" href="color-reflex.html">Color Reflex</a>
-      <a class="game-link" href="hexa-stack-vs.html">Hexa Stack</a>
-      <a class="game-link" href="block-blast.html">Block Blast</a>
-      <a class="game-link" href="snake-dash.html">Snake Dash</a>
-      <a class="game-link" href="lane-hopper.html">Lane Hopper</a>
-      <a class="game-link" href="stack-tower.html">Stack Tower</a>
-      <a class="game-link" href="swarm-surge.html">Swarm Surge</a>
+<div class="modal-wrap" id="modalWrap">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="modalTitle">Neon Dash</h2>
+      <button class="close-btn" id="modalClose" aria-label="Close">×</button>
     </div>
-  </section>
-
-  <footer>
-    © 2026 PlayNova — Free Online Games
-  </footer>
-
+    <div class="modal-body" id="modalBody"></div>
+  </div>
 </div>
 
 <script>
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
+const levelEl = document.getElementById("level");
 const scoreEl = document.getElementById("score");
 const bestEl = document.getElementById("best");
 const speedEl = document.getElementById("speed");
+const shieldPill = document.getElementById("shieldPill");
+const levelToast = document.getElementById("levelToast");
 
 const startOverlay = document.getElementById("startOverlay");
+const pauseOverlay = document.getElementById("pauseOverlay");
 const gameOverOverlay = document.getElementById("gameOverOverlay");
 const finalScoreEl = document.getElementById("finalScore");
+const finalLevelEl = document.getElementById("finalLevel");
 const newBestBadge = document.getElementById("newBestBadge");
 
 const startBtn = document.getElementById("startBtn");
+const resumeBtn = document.getElementById("resumeBtn");
 const restartBtn = document.getElementById("restartBtn");
-const restartControl = document.getElementById("restartControl");
+const pauseBtn = document.getElementById("pauseBtn");
 const jumpBtn = document.getElementById("jumpBtn");
+const soundBtn = document.getElementById("soundBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
-const controlsBar = document.getElementById("controlsBar");
 const gameCard = document.getElementById("gameCard");
+
+const modalWrap = document.getElementById("modalWrap");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
 
 const W = canvas.width;
 const H = canvas.height;
-const ground = 430;
+const ground = 435;
 
-// Normalized to 60fps reference
-const BASE_SPEED = 320;      // px per second
-const GRAVITY = 2880;        // px per second^2
-const JUMP_VELOCITY = -1020; // px per second
+const BASE_SPEED = 330;
+const GRAVITY = 2850;
+const JUMP_VELOCITY = -980;
+
+const LEVEL_THEMES = [
+  { main: "#00f5ff", obs: "#ff35d3", bg2: "#151535" },
+  { main: "#51cf66", obs: "#ff922b", bg2: "#102a25" },
+  { main: "#ffd43b", obs: "#ff4d6d", bg2: "#261b12" },
+  { main: "#a855f7", obs: "#22d3ee", bg2: "#1f1235" },
+  { main: "#ff5c5c", obs: "#38bdf8", bg2: "#2b1019" }
+];
 
 let player;
 let obstacles = [];
+let collectibles = [];
 let particles = [];
 let trail = [];
 
 let scoreFloat = 0;
 let score = 0;
+let level = 1;
 let best = Number(localStorage.getItem("neonDashBest")) || 0;
 let speedMultiplier = 1.0;
 let elapsedTime = 0;
 let spawnTimer = 0;
+let coinTimer = 1.2;
 let running = false;
+let paused = false;
 let gameOver = false;
+let soundOn = true;
 let animationId;
 let lastTimestamp = 0;
+let audioCtx = null;
 
 bestEl.textContent = best;
 
+function playTone(freq, dur = 0.08, type = "sine", vol = 0.04) {
+  if (!soundOn) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
+}
+
 function setControlsState(activePlay) {
-  if (activePlay) {
-    controlsBar.classList.remove("game-over-hidden");
-    jumpBtn.disabled = false;
-    restartControl.disabled = false;
-  } else {
-    controlsBar.classList.add("game-over-hidden");
-    jumpBtn.disabled = true;
-    restartControl.disabled = true;
-  }
+  jumpBtn.disabled = !activePlay;
+  pauseBtn.disabled = !activePlay;
 }
 
 function createInitialPlayer() {
   return {
     x: 100,
-    y: ground - 58,
-    w: 42,
-    h: 58,
+    y: ground - 56,
+    w: 40,
+    h: 56,
     vy: 0,
-    jumping: false,
+    jumpsLeft: 2,
+    hasShield: false,
+    invulnTimer: 0,
     scaleX: 1,
     scaleY: 1,
     legPhase: 0
@@ -532,23 +568,30 @@ function createInitialPlayer() {
 function resetGame() {
   player = createInitialPlayer();
   obstacles = [];
+  collectibles = [];
   particles = [];
   trail = [];
 
   scoreFloat = 0;
   score = 0;
+  level = 1;
   speedMultiplier = 1.0;
   elapsedTime = 0;
-  spawnTimer = 0.65;
+  spawnTimer = 0.7;
+  coinTimer = 1.0;
   running = true;
+  paused = false;
   gameOver = false;
   lastTimestamp = performance.now();
 
+  levelEl.textContent = "1";
   scoreEl.textContent = "0";
   speedEl.textContent = "1.0x";
+  shieldPill.classList.remove("active");
   newBestBadge.classList.add("hidden");
 
   startOverlay.classList.add("hidden");
+  pauseOverlay.classList.add("hidden");
   gameOverOverlay.classList.add("hidden");
   setControlsState(true);
 
@@ -556,110 +599,134 @@ function resetGame() {
   animationId = requestAnimationFrame(loop);
 }
 
-function jump() {
+function togglePause() {
   if (!running || gameOver) return;
-
-  if (!player.jumping) {
-    player.vy = JUMP_VELOCITY;
-    player.jumping = true;
-    player.scaleX = 0.82;
-    player.scaleY = 1.2;
-    createParticles(player.x + player.w / 2, ground, 6, "#00f5ff");
+  paused = !paused;
+  pauseOverlay.classList.toggle("hidden", !paused);
+  pauseBtn.textContent = paused ? "RESUME" : "PAUSE";
+  if (!paused) {
+    lastTimestamp = performance.now();
+    animationId = requestAnimationFrame(loop);
   }
 }
 
-function createObstacle() {
-  const isFloating = score > 120 && Math.random() < 0.25;
+function jump() {
+  if (!running || paused || gameOver) return;
+  if (player.jumpsLeft > 0) {
+    const isDouble = player.jumpsLeft === 1;
+    player.vy = JUMP_VELOCITY * (isDouble ? 0.92 : 1);
+    player.jumpsLeft--;
+    player.scaleX = 0.82;
+    player.scaleY = 1.2;
+    playTone(isDouble ? 660 : 480, 0.09, "triangle");
+    createParticles(player.x + player.w / 2, player.y + player.h, 7, isDouble ? "#ffd43b" : getTheme().main);
+  }
+}
 
-  if (isFloating) {
-    const w = 36;
-    const h = 36;
-    obstacles.push({
-      type: "hover",
-      x: W + 30,
-      y: ground - h - 8,
-      w,
-      h
-    });
+function getTheme() {
+  return LEVEL_THEMES[(level - 1) % LEVEL_THEMES.length];
+}
+
+function createObstacle() {
+  const r = Math.random();
+  if (level >= 2 && r < 0.28) {
+    // Hovering drone
+    const h = 34;
+    obstacles.push({ type: "hover", x: W + 30, y: ground - h - 55, w: 38, h });
+  } else if (level >= 3 && r < 0.48) {
+    // Double pillar
+    const h = 42 + Math.random() * 34;
+    obstacles.push({ type: "pillar", x: W + 30, y: ground - h, w: 24, h });
+    obstacles.push({ type: "pillar", x: W + 62, y: ground - h * 0.8, w: 24, h: h * 0.8 });
   } else {
     const h = 38 + Math.random() * 52;
     const w = 26 + Math.random() * 20;
-    obstacles.push({
-      type: "pillar",
-      x: W + 30,
-      y: ground - h,
-      w,
-      h
-    });
+    obstacles.push({ type: "pillar", x: W + 30, y: ground - h, w, h });
   }
+}
+
+function createCollectible() {
+  const isShield = !player.hasShield && Math.random() < 0.16;
+  const yOffset = 50 + Math.random() * 110;
+  collectibles.push({
+    type: isShield ? "shield" : "coin",
+    x: W + 30,
+    y: ground - yOffset,
+    r: isShield ? 16 : 13
+  });
 }
 
 function createParticles(x, y, count = 14, color = "#00f5ff") {
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 60 + Math.random() * 260;
+    const speed = 60 + Math.random() * 250;
     particles.push({
-      x,
-      y,
+      x, y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 60,
-      life: 0.45 + Math.random() * 0.25,
-      maxLife: 0.7,
+      vy: Math.sin(angle) * speed - 50,
+      life: 0.4 + Math.random() * 0.25,
+      maxLife: 0.65,
       size: 4 + Math.random() * 4,
       color
     });
   }
 }
 
+function showLevelUp(lvl) {
+  levelToast.textContent = "LEVEL " + lvl + "!";
+  levelToast.classList.add("show");
+  playTone(523, 0.08);
+  setTimeout(() => playTone(659, 0.08), 80);
+  setTimeout(() => playTone(784, 0.14), 160);
+  setTimeout(() => levelToast.classList.remove("show"), 1400);
+}
+
 function drawBackground() {
+  const theme = getTheme();
   const gradient = ctx.createLinearGradient(0, 0, 0, H);
   gradient.addColorStop(0, "#080817");
-  gradient.addColorStop(1, "#151535");
+  gradient.addColorStop(1, theme.bg2);
 
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, W, H);
 
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 65; i++) {
     const x = ((i * 137 - elapsedTime * (18 + (i % 4) * 8)) % W + W) % W;
     const y = (i * 79) % 350;
-
     ctx.fillStyle = "#ffffff";
     ctx.globalAlpha = 0.25 + (i % 5) * 0.12;
     ctx.fillRect(x, y, 2, 2);
   }
-
   ctx.globalAlpha = 1;
 
-  ctx.strokeStyle = "#00f5ff";
+  ctx.strokeStyle = theme.main;
   ctx.lineWidth = 4;
-  ctx.shadowColor = "#00f5ff";
-  ctx.shadowBlur = 15;
-
+  ctx.shadowColor = theme.main;
+  ctx.shadowBlur = 14;
   ctx.beginPath();
   ctx.moveTo(0, ground);
   ctx.lineTo(W, ground);
   ctx.stroke();
-
   ctx.shadowBlur = 0;
 
-  ctx.strokeStyle = "#252550";
+  ctx.strokeStyle = "#ffffff18";
   ctx.lineWidth = 2;
-
   const currentSpeed = BASE_SPEED * speedMultiplier;
   const spacing = 70;
   const offset = (elapsedTime * currentSpeed) % spacing;
 
   for (let x = -offset; x < W + spacing; x += spacing) {
     ctx.beginPath();
-    ctx.moveTo(x, ground + 20);
+    ctx.moveTo(x, ground + 18);
     ctx.lineTo(x - 40, H);
     ctx.stroke();
   }
 }
 
 function drawTrail() {
+  const theme = getTheme();
   for (const t of trail) {
-    ctx.fillStyle = "#00f5ff";
+    ctx.fillStyle = theme.main;
     ctx.globalAlpha = Math.max(0, t.alpha * 0.25);
     ctx.fillRect(t.x, t.y, t.w, t.h);
   }
@@ -667,50 +734,91 @@ function drawTrail() {
 }
 
 function drawPlayer() {
+  const theme = getTheme();
   ctx.save();
-
   const pivotX = player.x + player.w / 2;
   const pivotY = player.y + player.h;
 
   ctx.translate(pivotX, pivotY);
   ctx.scale(player.scaleX, player.scaleY);
 
-  ctx.shadowColor = "#00f5ff";
-  ctx.shadowBlur = 20;
+  if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 16) % 2 === 0) {
+    ctx.globalAlpha = 0.45;
+  }
 
-  ctx.fillStyle = "#00f5ff";
+  ctx.shadowColor = theme.main;
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = theme.main;
   ctx.fillRect(-player.w / 2, -player.h, player.w, player.h);
-
   ctx.shadowBlur = 0;
 
+  // Eye
   ctx.fillStyle = "#080817";
   ctx.fillRect(4, -player.h + 12, 8, 8);
 
-  ctx.fillStyle = "#ff35d3";
-  const legSwing = running && !player.jumping
-    ? Math.sin(player.legPhase) * 9
-    : 0;
+  // Legs
+  ctx.fillStyle = theme.obs;
+  const legSwing = running && player.jumpsLeft === 2 ? Math.sin(player.legPhase) * 9 : 0;
+  ctx.fillRect(-player.w / 2 + 5, -5, 11, Math.max(6, 14 + legSwing));
+  ctx.fillRect(player.w / 2 - 16, -5, 11, Math.max(6, 14 - legSwing));
 
-  ctx.fillRect(-player.w / 2 + 5, -5, 12, Math.max(6, 15 + legSwing));
-  ctx.fillRect(player.w / 2 - 17, -5, 12, Math.max(6, 15 - legSwing));
+  // Shield aura
+  if (player.hasShield) {
+    ctx.strokeStyle = "#00f5ff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, -player.h / 2, 36, 0, Math.PI * 2);
+    ctx.stroke();
+  }
 
   ctx.restore();
 }
 
 function drawObstacles() {
-  for (const obstacle of obstacles) {
+  const theme = getTheme();
+  for (const ob of obstacles) {
     ctx.save();
-
-    ctx.fillStyle = "#ff35d3";
-    ctx.shadowColor = "#ff35d3";
-    ctx.shadowBlur = 20;
-
-    ctx.fillRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h);
-
+    ctx.fillStyle = theme.obs;
+    ctx.shadowColor = theme.obs;
+    ctx.shadowBlur = 18;
+    ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#ff8ce8";
-    ctx.fillRect(obstacle.x + 4, obstacle.y + 4, Math.max(4, obstacle.w - 8), Math.max(4, obstacle.h - 8));
+    ctx.fillStyle = "#ffffff55";
+    ctx.fillRect(ob.x + 4, ob.y + 4, Math.max(4, ob.w - 8), Math.max(4, ob.h - 8));
+    ctx.restore();
+  }
+}
 
+function drawCollectibles() {
+  for (const c of collectibles) {
+    ctx.save();
+    if (c.type === "coin") {
+      ctx.fillStyle = "#ffd43b";
+      ctx.shadowColor = "#ffd43b";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#7c5800";
+      ctx.font = "bold 14px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("$", c.x, c.y + 1);
+    } else {
+      ctx.fillStyle = "#00f5ff";
+      ctx.shadowColor = "#00f5ff";
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#080817";
+      ctx.font = "bold 14px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("S", c.x, c.y + 1);
+    }
     ctx.restore();
   }
 }
@@ -725,7 +833,8 @@ function drawParticles() {
 }
 
 function updatePlayer(dt) {
-  const wasJumping = player.jumping;
+  const wasInAir = player.jumpsLeft < 2;
+  if (player.invulnTimer > 0) player.invulnTimer -= dt;
 
   player.vy += GRAVITY * dt;
   player.y += player.vy * dt;
@@ -733,32 +842,24 @@ function updatePlayer(dt) {
   if (player.y + player.h >= ground) {
     player.y = ground - player.h;
     player.vy = 0;
-    player.jumping = false;
-
-    if (wasJumping) {
-      player.scaleX = 1.18;
-      player.scaleY = 0.84;
-      createParticles(player.x + player.w / 2, ground, 5, "#00f5ff");
+    player.jumpsLeft = 2;
+    if (wasInAir) {
+      player.scaleX = 1.16;
+      player.scaleY = 0.85;
+      createParticles(player.x + player.w / 2, ground, 5, getTheme().main);
     }
   }
 
   player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 14);
   player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 14);
 
-  if (running && !player.jumping) {
+  if (running && player.jumpsLeft === 2) {
     player.legPhase += dt * 18 * speedMultiplier;
   }
 
-  if (running && speedMultiplier >= 1.2) {
-    trail.push({
-      x: player.x,
-      y: player.y,
-      w: player.w,
-      h: player.h,
-      alpha: 0.7
-    });
+  if (running && speedMultiplier >= 1.15) {
+    trail.push({ x: player.x, y: player.y, w: player.w, h: player.h, alpha: 0.7 });
   }
-
   for (const t of trail) {
     t.x -= BASE_SPEED * speedMultiplier * dt;
     t.alpha -= dt * 3.5;
@@ -768,21 +869,27 @@ function updatePlayer(dt) {
 
 function updateObstacles(dt) {
   spawnTimer -= dt;
-
   if (spawnTimer <= 0) {
     createObstacle();
-    const minInterval = Math.max(0.62, 1.15 - (speedMultiplier - 1) * 0.25);
-    const maxInterval = Math.max(1.05, 1.75 - (speedMultiplier - 1) * 0.35);
+    const minInterval = Math.max(0.58, 1.15 - (speedMultiplier - 1) * 0.25);
+    const maxInterval = Math.max(1.0, 1.75 - (speedMultiplier - 1) * 0.35);
     spawnTimer = minInterval + Math.random() * (maxInterval - minInterval);
   }
 
   const moveDelta = BASE_SPEED * speedMultiplier * dt;
+  for (const ob of obstacles) ob.x -= moveDelta;
+  obstacles = obstacles.filter(ob => ob.x + ob.w > -30);
+}
 
-  for (const obstacle of obstacles) {
-    obstacle.x -= moveDelta;
+function updateCollectibles(dt) {
+  coinTimer -= dt;
+  if (coinTimer <= 0) {
+    createCollectible();
+    coinTimer = 1.4 + Math.random() * 1.6;
   }
-
-  obstacles = obstacles.filter(obstacle => obstacle.x + obstacle.w > -20);
+  const moveDelta = BASE_SPEED * speedMultiplier * dt;
+  for (const c of collectibles) c.x -= moveDelta;
+  collectibles = collectibles.filter(c => c.x + c.r > -20);
 }
 
 function updateParticles(dt) {
@@ -792,24 +899,51 @@ function updateParticles(dt) {
     p.vy += 450 * dt;
     p.life -= dt;
   }
-
   particles = particles.filter(p => p.life > 0);
 }
 
-function collision(a, b) {
-  const padding = 8;
+function checkCollisions() {
+  // Collectibles
+  for (let i = collectibles.length - 1; i >= 0; i--) {
+    const c = collectibles[i];
+    const px = player.x + player.w / 2;
+    const py = player.y + player.h / 2;
+    if (Math.hypot(px - c.x, py - c.y) < c.r + 24) {
+      if (c.type === "coin") {
+        scoreFloat += 15;
+        playTone(880, 0.08);
+        createParticles(c.x, c.y, 10, "#ffd43b");
+      } else {
+        player.hasShield = true;
+        shieldPill.classList.add("active");
+        playTone(720, 0.14, "triangle");
+        createParticles(c.x, c.y, 14, "#00f5ff");
+      }
+      collectibles.splice(i, 1);
+    }
+  }
 
-  return (
-    a.x + padding < b.x + b.w &&
-    a.x + a.w - padding > b.x &&
-    a.y + padding < b.y + b.h &&
-    a.y + a.h - padding > b.y
-  );
-}
+  if (player.invulnTimer > 0) return;
 
-function checkCollision() {
-  for (const obstacle of obstacles) {
-    if (collision(player, obstacle)) {
+  // Obstacles
+  const pad = 8;
+  for (let i = 0; i < obstacles.length; i++) {
+    const b = obstacles[i];
+    if (
+      player.x + pad < b.x + b.w &&
+      player.x + player.w - pad > b.x &&
+      player.y + pad < b.y + b.h &&
+      player.y + player.h - pad > b.y
+    ) {
+      if (player.hasShield) {
+        player.hasShield = false;
+        player.invulnTimer = 1.0;
+        shieldPill.classList.remove("active");
+        obstacles.splice(i, 1);
+        playTone(300, 0.15, "sawtooth");
+        createParticles(player.x + player.w / 2, player.y + player.h / 2, 16, "#00f5ff");
+        return;
+      }
       endGame();
       return;
     }
@@ -817,11 +951,18 @@ function checkCollision() {
 }
 
 function updateScore(dt) {
-  scoreFloat += dt * 65 * speedMultiplier;
+  scoreFloat += dt * 55 * speedMultiplier;
   score = Math.floor(scoreFloat);
   scoreEl.textContent = score;
 
-  speedMultiplier = Math.min(2.2, 1 + Math.floor(score / 100) * 0.1);
+  const newLevel = Math.floor(score / 150) + 1;
+  if (newLevel > level) {
+    level = newLevel;
+    levelEl.textContent = level;
+    showLevelUp(level);
+  }
+
+  speedMultiplier = Math.min(2.4, 1 + (level - 1) * 0.12);
   speedEl.textContent = speedMultiplier.toFixed(1) + "x";
 }
 
@@ -829,13 +970,9 @@ function endGame() {
   running = false;
   gameOver = true;
   cancelAnimationFrame(animationId);
+  playTone(180, 0.25, "sawtooth", 0.06);
 
-  createParticles(
-    player.x + player.w / 2,
-    player.y + player.h / 2,
-    20,
-    "#ff35d3"
-  );
+  createParticles(player.x + player.w / 2, player.y + player.h / 2, 22, getTheme().obs);
 
   let isNewBest = false;
   if (score > best) {
@@ -846,93 +983,54 @@ function endGame() {
   }
 
   finalScoreEl.textContent = score;
+  finalLevelEl.textContent = level;
   newBestBadge.classList.toggle("hidden", !isNewBest);
   setControlsState(false);
   gameOverOverlay.classList.remove("hidden");
-
   draw();
 }
 
 function draw() {
   drawBackground();
   drawTrail();
+  drawCollectibles();
   drawPlayer();
   drawObstacles();
   drawParticles();
 }
 
 function loop(timestamp) {
-  if (!running) return;
+  if (!running || paused) return;
 
   const rawDt = (timestamp - lastTimestamp) / 1000;
   lastTimestamp = timestamp;
   const dt = Math.min(rawDt, 0.05);
 
   elapsedTime += dt;
-
   updatePlayer(dt);
   updateObstacles(dt);
+  updateCollectibles(dt);
   updateParticles(dt);
   updateScore(dt);
-  checkCollision();
+  checkCollisions();
 
   draw();
 
-  if (running) {
+  if (running && !paused) {
     animationId = requestAnimationFrame(loop);
   }
 }
 
-startBtn.addEventListener("click", resetGame);
-restartBtn.addEventListener("click", resetGame);
-restartControl.addEventListener("click", resetGame);
+/* Modals for Description, How to Play, FAQs */
+function openModal(title, html) {
+  if (running && !paused && !gameOver) togglePause();
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modalWrap.classList.add("open");
+}
 
-jumpBtn.addEventListener("pointerdown", e => {
-  e.preventDefault();
-  jump();
-});
+function closeModal() {
+  modalWrap.classList.remove("open");
+}
 
-canvas.addEventListener("pointerdown", jump);
-
-document.addEventListener("keydown", event => {
-  if (event.code === "Space" || event.code === "ArrowUp") {
-    event.preventDefault();
-
-    if (!running && !gameOver) {
-      resetGame();
-    } else if (running && !gameOver) {
-      jump();
-    }
-  }
-
-  if (event.code === "Enter" && gameOver) {
-    event.preventDefault();
-    resetGame();
-  }
-});
-
-fullscreenBtn.addEventListener("click", async () => {
-  try {
-    if (!document.fullscreenElement) {
-      await gameCard.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (error) {
-    alert("Fullscreen is not supported in this browser.");
-  }
-});
-
-document.addEventListener("fullscreenchange", () => {
-  fullscreenBtn.textContent =
-    document.fullscreenElement
-      ? "EXIT FULLSCREEN"
-      : "FULLSCREEN";
-});
-
-player = createInitialPlayer();
-draw();
-</script>
-
-</body>
-</html>
+document.getElement
