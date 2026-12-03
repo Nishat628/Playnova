@@ -639,4 +639,386 @@
           autocapitalize="off"
           spellcheck="false"
           placeholder="Type the text shown above..."
-        
+        />
+      </section>
+
+      <section id="resultBox" class="result-box">
+        <div id="resultTitle" class="result-title">Round Complete!</div>
+        <div id="resultSub" class="result-sub"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="menuModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeMenuModal()">
+    <div class="menu-sheet">
+      <div class="sheet-header">
+        <span id="sheetTitle" class="sheet-title">Information</span>
+        <button type="button" id="closeMenuBtn" class="close-btn" onclick="closeMenuModal()">✕</button>
+      </div>
+
+      <div id="menuMainView" class="menu-list">
+        <button type="button" class="menu-item" onclick="openSubView('howToPlayView', 'How to Play')">
+          <span>How to Play</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" onclick="openSubView('rulesView', 'Rules & Tips')">
+          <span>Rules &amp; Tips</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" onclick="openSubView('faqView', 'FAQ')">
+          <span>FAQ</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" onclick="openSubView('fullGuideView', 'Full Guide & FAQs')">
+          <span>Full Guide &amp; FAQs</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" onclick="openSubView('moreGamesView', 'More Games')">
+          <span>More Games</span>
+          <span class="chev">›</span>
+        </button>
+        <a href="privacy-policy.html" class="menu-item">
+          <span>Privacy Policy</span>
+          <span class="chev">›</span>
+        </a>
+        <button type="button" class="menu-item" onclick="openSubView('aboutUsView', 'About Us')">
+          <span>About Us</span>
+          <span class="chev">›</span>
+        </button>
+        <a href="contact.html" class="menu-item">
+          <span>Contact Us</span>
+          <span class="chev">›</span>
+        </a>
+      </div>
+
+      <div id="howToPlayView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="info-card">
+          <h3>How to Play Typing Challenge</h3>
+          <p>
+            Choose the <strong>30s</strong> or <strong>60s</strong> timer mode, tap or click the typing box, and begin typing the shown text.
+            The countdown starts automatically on your first keystroke. Use <strong>Restart</strong> anytime for a fresh sentence round.
+          </p>
+        </div>
+      </div>
+
+      <div id="rulesView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="info-card">
+          <h3>Typing Speed &amp; Accuracy Tips</h3>
+          <ul>
+            <li>Focus on steady rhythm and accuracy first—fixing typos slows down your WPM more than typing slightly calmer.</li>
+            <li>Keep your eyes on the upcoming words and highlighted character so your fingers stay ahead.</li>
+            <li>Try 60s rounds for endurance and 30s rounds for quick speed bursts to push your best WPM higher.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="faqView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="faq-item">
+          <div class="faq-q">How is WPM calculated?</div>
+          <div class="faq-a">Every 5 correct characters count as 1 word, divided by the elapsed time in minutes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is my Best WPM saved?</div>
+          <div class="faq-a">Yes, your personal best WPM is saved locally in your browser so you can beat it anytime.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I play on mobile?</div>
+          <div class="faq-a">Yes! Tap the input box to open your keyboard, or use Fullscreen mode for a distraction-free view.</div>
+        </div>
+      </div>
+
+      <div id="fullGuideView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="info-card">
+          <h3>Complete Guide</h3>
+          <ol>
+            <li>Select <strong>30s</strong> for a quick sprint or <strong>60s</strong> for endurance.</li>
+            <li>Tap the input box and type the displayed sentence.</li>
+            <li>Green characters are correct; red characters show mistakes.</li>
+            <li>Watch your live <strong>WPM</strong> and <strong>Accuracy</strong> update as you type.</li>
+          </ol>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is Typing Challenge free?</div>
+          <div class="faq-a">Yes, it is 100% free to play in your browser without any download or account.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I improve my speed?</div>
+          <div class="faq-a">Practise daily, look at the screen instead of the keyboard, and prioritize accuracy before speed.</div>
+        </div>
+      </div>
+
+      <div id="aboutUsView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="info-card">
+          <h3>About PlayNova Arcade</h3>
+          <p>
+            PlayNova is a free browser-based gaming portal bringing arcade puzzles, brain teasers, and speed challenges together on mobile and desktop.
+            No downloads or sign-ups required—just open and play!
+          </p>
+        </div>
+      </div>
+
+      <div id="moreGamesView" class="sub-view">
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
+        <div class="menu-list">
+          <a href="index.html" class="menu-item"><span>Home</span><span class="chev">›</span></a>
+          <a href="nova-2048.html" class="menu-item"><span>Nova 2048</span><span class="chev">›</span></a>
+          <a href="match-3.html" class="menu-item"><span>Match 3</span><span class="chev">›</span></a>
+          <a href="city-tycoon.html" class="menu-item"><span>City Tycoon</span><span class="chev">›</span></a>
+          <a href="solitaire.html" class="menu-item"><span>Solitaire</span><span class="chev">›</span></a>
+        </div>
+      </div>
+
+      <div class="sheet-footer">PlayNova Arcade • Typing Challenge</div>
+    </div>
+  </div>
+
+  <script>
+    function showMainMenu() {
+      document.getElementById("menuMainView").style.display = "flex";
+      document.querySelectorAll(".sub-view").forEach(function (v) {
+        v.classList.remove("active");
+      });
+      document.getElementById("sheetTitle").textContent = "Information";
+    }
+
+    function openMenuModal() {
+      showMainMenu();
+      document.getElementById("menuModal").classList.add("open");
+    }
+
+    function closeMenuModal() {
+      document.getElementById("menuModal").classList.remove("open");
+    }
+
+    function openSubView(viewId, title) {
+      document.getElementById("menuMainView").style.display = "none";
+      document.querySelectorAll(".sub-view").forEach(function (v) {
+        v.classList.remove("active");
+      });
+      var el = document.getElementById(viewId);
+      if (el) el.classList.add("active");
+      document.getElementById("sheetTitle").textContent = title;
+    }
+
+    (function () {
+      const BEST_KEY = "playnova_typing_best_wpm_v1";
+      const SENTENCES = [
+        "Fast fingers and calm focus make every typing round smooth and accurate.",
+        "PlayNova brings arcade puzzles, city building, and speed challenges together.",
+        "Practice a little every day to type faster without losing accuracy.",
+        "Clean design and quick controls make browser games fun on any screen.",
+        "Stay relaxed, keep your eyes on the next word, and let your rhythm flow."
+      ];
+
+      let duration = 30;
+      let timeLeft = 30;
+      let timerId = null;
+      let started = false;
+      let finished = false;
+      let targetText = "";
+      let bestWpm = 0;
+
+      const wpmEl = document.getElementById("wpmEl");
+      const accEl = document.getElementById("accEl");
+      const timeEl = document.getElementById("timeEl");
+      const bestEl = document.getElementById("bestEl");
+      const promptTextEl = document.getElementById("promptText");
+      const typingInput = document.getElementById("typingInput");
+      const resultBox = document.getElementById("resultBox");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultSub = document.getElementById("resultSub");
+      const mode30Btn = document.getElementById("mode30");
+      const mode60Btn = document.getElementById("mode60");
+      const restartBtn = document.getElementById("restartBtn");
+      const fsBtn = document.getElementById("fullscreen-btn");
+      const typingStage = document.getElementById("typing-stage");
+
+      function syncStageViewport() {
+        if (!typingStage) return;
+        const vv = window.visualViewport;
+        const h = vv ? Math.round(vv.height) : window.innerHeight;
+        typingStage.style.setProperty("--stage-height", h + "px");
+      }
+
+      function loadBest() {
+        try {
+          const val = parseInt(localStorage.getItem(BEST_KEY) || "0", 10);
+          bestWpm = val > 0 ? val : 0;
+        } catch (e) {
+          bestWpm = 0;
+        }
+        bestEl.textContent = String(bestWpm);
+      }
+
+      function saveBest(wpm) {
+        if (wpm > bestWpm) {
+          bestWpm = wpm;
+          bestEl.textContent = String(bestWpm);
+          try {
+            localStorage.setItem(BEST_KEY, String(bestWpm));
+          } catch (e) {}
+        }
+      }
+
+      function getText() {
+        const list = SENTENCES.slice().sort(function () {
+          return Math.random() - 0.5;
+        });
+        return list[0] + " " + list[1];
+      }
+
+      function renderText(typed) {
+        let html = "";
+        for (let i = 0; i < targetText.length; i++) {
+          const ch = targetText[i];
+          let cls = "";
+          if (i < typed.length) {
+            cls = typed[i] === ch ? "ch-ok" : "ch-bad";
+          } else if (i === typed.length && !finished) {
+            cls = "ch-cur";
+          }
+          html += '<span class="' + cls + '">' + ch + "</span>";
+        }
+        promptTextEl.innerHTML = html;
+      }
+
+      function calcStats(typed) {
+        const elapsed = Math.max(1, duration - timeLeft);
+        let correct = 0;
+        for (let i = 0; i < typed.length && i < targetText.length; i++) {
+          if (typed[i] === targetText[i]) correct++;
+        }
+        const wpm = Math.max(0, Math.round((correct / 5) / (elapsed / 60)));
+        const acc = typed.length > 0 ? Math.max(0, Math.min(100, Math.round((correct / typed.length) * 100))) : 100;
+        return { wpm: wpm, acc: acc };
+      }
+
+      function refreshStats() {
+        const stats = calcStats(typingInput.value);
+        wpmEl.textContent = String(stats.wpm);
+        accEl.textContent = stats.acc + "%";
+        timeEl.textContent = timeLeft + "s";
+      }
+
+      function endRound() {
+        if (finished) return;
+        finished = true;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        typingInput.disabled = true;
+        const stats = calcStats(typingInput.value);
+        wpmEl.textContent = String(stats.wpm);
+        accEl.textContent = stats.acc + "%";
+        saveBest(stats.wpm);
+        resultTitle.textContent = stats.wpm >= bestWpm && stats.wpm > 0 ? "New Best Speed!" : "Round Complete!";
+        resultSub.textContent = "Speed: " + stats.wpm + " WPM • Accuracy: " + stats.acc + "% • Best: " + bestWpm + " WPM";
+        resultBox.classList.add("show");
+        renderText(typingInput.value);
+      }
+
+      function beginTimer() {
+        if (started || finished) return;
+        started = true;
+        timerId = setInterval(function () {
+          timeLeft -= 1;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            refreshStats();
+            endRound();
+          } else {
+            refreshStats();
+          }
+        }, 1000);
+      }
+
+      function resetGame(newDur) {
+        duration = newDur;
+        timeLeft = duration;
+        started = false;
+        finished = false;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        targetText = getText();
+        typingInput.disabled = false;
+        typingInput.value = "";
+        resultBox.classList.remove("show");
+        mode30Btn.classList.toggle("active", duration === 30);
+        mode60Btn.classList.toggle("active", duration === 60);
+        renderText("");
+        refreshStats();
+      }
+
+      typingInput.addEventListener("input", function () {
+        if (finished) return;
+        if (!started && typingInput.value.length > 0) {
+          beginTimer();
+        }
+        if (typingInput.value.length >= targetText.length) {
+          endRound();
+          return;
+        }
+        renderText(typingInput.value);
+        refreshStats();
+      });
+
+      typingInput.addEventListener("focus", function () {
+        syncStageViewport();
+        setTimeout(function () {
+          syncStageViewport();
+          typingInput.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }, 180);
+      });
+
+      mode30Btn.addEventListener("click", function () { resetGame(30); });
+      mode60Btn.addEventListener("click", function () { resetGame(60); });
+      restartBtn.addEventListener("click", function () { resetGame(duration); });
+
+      if (fsBtn && typingStage) {
+        fsBtn.addEventListener("click", async function () {
+          syncStageViewport();
+          try {
+            if (!document.fullscreenElement) {
+              await typingStage.requestFullscreen();
+              fsBtn.textContent = "✕ Exit Fullscreen";
+            } else {
+              await document.exitFullscreen();
+              fsBtn.textContent = "⛶ Fullscreen";
+            }
+          } catch (err) {
+            const expanded = typingStage.classList.toggle("mobile-expanded");
+            fsBtn.textContent = expanded ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+          }
+          syncStageViewport();
+        });
+
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement) {
+            typingStage.classList.remove("mobile-expanded");
+            fsBtn.textContent = "⛶ Fullscreen";
+          }
+          syncStageViewport();
+        });
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncStageViewport);
+        window.visualViewport.addEventListener("scroll", syncStageViewport);
+      }
+      window.addEventListener("resize", syncStageViewport);
+
+      syncStageViewport();
+      loadBest();
+      resetGame(30);
+    })();
+  </script>
+</body>
+</html>
