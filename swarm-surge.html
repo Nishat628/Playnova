@@ -162,7 +162,6 @@
     .stat-val.warn { color: var(--warn); }
     .stat-val.cyan { color: var(--cyan); }
 
-    /* Game and controls fullscreen wrapper */
     .play-area {
       position: relative;
       width: 100%;
@@ -185,7 +184,8 @@
     canvas {
       display: block;
       width: 100%;
-      height: 360px;
+      height: auto;
+      aspect-ratio: 520 / 360;
       touch-action: none;
       cursor: crosshair;
     }
@@ -271,7 +271,6 @@
       background: var(--panel-2);
     }
 
-    /* Fullscreen */
     .play-area:fullscreen {
       width: 100%;
       height: 100%;
@@ -298,6 +297,7 @@
       height: 100%;
       max-width: 100%;
       max-height: 100%;
+      aspect-ratio: auto;
       object-fit: contain;
     }
 
@@ -309,7 +309,6 @@
       padding: 10px;
     }
 
-    /* Guide popup */
     .guide-modal {
       position: absolute;
       inset: 0;
@@ -347,6 +346,7 @@
       padding: 15px 16px;
       border-bottom: 1px solid var(--border);
       background: #1b1530;
+      flex-shrink: 0;
     }
 
     .guide-header h2 {
@@ -363,6 +363,7 @@
       color: white;
       font-size: 1.2rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .guide-tabs {
@@ -371,6 +372,7 @@
       gap: 6px;
       padding: 10px 12px;
       background: #110d20;
+      flex-shrink: 0;
     }
 
     .guide-tab {
@@ -395,6 +397,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       line-height: 1.65;
+      min-height: 0;
     }
 
     .guide-section[hidden] {
@@ -469,6 +472,8 @@
       color: #a79ec7;
       font-size: .72rem;
       text-align: center;
+      flex-shrink: 0;
+      line-height: 2;
     }
 
     .guide-footer a {
@@ -540,7 +545,6 @@
       </div>
     </section>
 
-    <!-- Game and controls fullscreen wrapper -->
     <section class="play-area" id="playArea">
 
       <div class="game-box">
@@ -580,7 +584,6 @@
         <button id="fullscreenBtn" class="utility-btn" type="button">⛶ Fullscreen</button>
       </div>
 
-      <!-- Guide popup -->
       <div id="guideModal" class="guide-modal" hidden aria-hidden="true">
         <div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
 
@@ -994,7 +997,6 @@
           gemTimer = 2.2;
         }
 
-        /* Collect energy cores */
         for (let i = gems.length - 1; i >= 0; i--) {
           const g = gems[i];
 
@@ -1008,7 +1010,6 @@
           }
         }
 
-        /* Move hazards and detect collisions */
         for (let i = hazards.length - 1; i >= 0; i--) {
           const hObj = hazards[i];
 
@@ -1048,7 +1049,6 @@
         ctx.fillStyle = "#080614";
         ctx.fillRect(0, 0, w, h);
 
-        /* Arena grid */
         ctx.strokeStyle = "rgba(139,92,246,.12)";
         ctx.lineWidth = 1;
 
@@ -1066,7 +1066,6 @@
           ctx.stroke();
         }
 
-        /* Energy cores */
         for (const g of gems) {
           ctx.save();
 
@@ -1085,7 +1084,6 @@
           ctx.restore();
         }
 
-        /* Hazards */
         for (const hObj of hazards) {
           ctx.save();
 
@@ -1102,13 +1100,11 @@
           ctx.restore();
         }
 
-        /* Player glow */
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r + 7, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(34,211,238,.2)";
         ctx.fill();
 
-        /* Player core */
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
         ctx.fillStyle = "#22d3ee";
@@ -1154,7 +1150,6 @@
         rafId = requestAnimationFrame(loop);
       }
 
-      /* Convert screen pointer position into game canvas coordinates */
       function updatePointerPos(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
 
@@ -1166,9 +1161,8 @@
         };
       }
 
-      /* Mobile and mouse controls */
       canvas.addEventListener("pointerdown", function (e) {
-        if (!running) return;
+        if (!running || !guideModal.hidden) return;
 
         e.preventDefault();
 
@@ -1194,7 +1188,6 @@
       canvas.addEventListener("pointercancel", stopPointer);
       canvas.addEventListener("lostpointercapture", stopPointer);
 
-      /* Keyboard controls */
       window.addEventListener("keydown", function (e) {
         if (!guideModal.hidden) return;
 
@@ -1215,7 +1208,6 @@
 
       startBtn.addEventListener("click", startGame);
 
-      /* Sound control */
       soundBtn.addEventListener("click", function () {
         soundOn = !soundOn;
 
@@ -1230,7 +1222,6 @@
         }
       });
 
-      /* Fullscreen control */
       async function toggleFullscreen() {
         try {
           if (!document.fullscreenElement) {
@@ -1238,6 +1229,8 @@
               await playArea.requestFullscreen();
             } else if (playArea.webkitRequestFullscreen) {
               playArea.webkitRequestFullscreen();
+            } else {
+              fullscreenBtn.textContent = "Fullscreen unavailable";
             }
           } else if (document.exitFullscreen) {
             await document.exitFullscreen();
@@ -1257,7 +1250,19 @@
 
       document.addEventListener("fullscreenchange", updateFullscreenButton);
 
-      /* Guide popup */
+      function selectGuideTab(tabName) {
+        guideTabs.forEach(function (tab) {
+          const isActive = tab.dataset.tab === tabName;
+
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        guideSections.forEach(function (section) {
+          section.hidden = section.id !== "tab-" + tabName;
+        });
+      }
+
       function openGuideModal() {
         pointerActive = false;
 
@@ -1283,22 +1288,6 @@
         guideBtn.focus();
       }
 
-      function selectGuideTab(tabName) {
-        guideTabs.forEach(function (tab) {
-          const isActive = tab.dataset.tab === tabName;
-
-          tab.classList.toggle("active", isActive);
-          tab.setAttribute(
-            "aria-selected",
-            isActive ? "true" : "false"
-          );
-        });
-
-        guideSections.forEach(function (section) {
-          section.hidden = section.id !== "tab-" + tabName;
-        });
-      }
-
       guideBtn.addEventListener("click", openGuideModal);
       closeGuide.addEventListener("click", closeGuideModal);
 
@@ -1320,7 +1309,6 @@
         }
       });
 
-      /* Initial setup */
       loadBest();
       resetGame();
       draw();
