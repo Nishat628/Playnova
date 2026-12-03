@@ -156,9 +156,7 @@ header{
  gap:7px;
 }
 
-.next-bubble span{
- font-size:25px;
-}
+.next-bubble span{font-size:25px}
 
 canvas{
  display:block;
@@ -183,12 +181,19 @@ canvas{
  background:#251637;
  color:#f3d9ff;
  border-radius:10px;
- padding:11px 14px;
+ padding:11px 13px;
  font-size:12px;
 }
 
 .btn.primary{
  background:linear-gradient(100deg,#0891b2,#7c3aed);
+ border:0;
+ color:white;
+ font-weight:900;
+}
+
+.btn.guide{
+ background:linear-gradient(100deg,#0e7490,#6d28d9);
  border:0;
  color:white;
  font-weight:900;
@@ -231,40 +236,149 @@ canvas{
  margin-bottom:18px;
 }
 
-.content{
+/* HOW TO PLAY GUIDE */
+
+.guide-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(5,2,13,.88);
+ backdrop-filter:blur(7px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:14px;
+ z-index:100;
+}
+
+.guide-overlay.hidden{display:none}
+
+.guide-modal{
+ width:100%;
+ max-width:570px;
+ max-height:calc(100dvh - 28px);
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
  background:#1b1029;
- border:1px solid #422957;
- border-radius:14px;
- padding:21px;
- margin-top:25px;
+ border:1px solid #75449b;
+ border-radius:18px;
+ box-shadow:0 0 45px #22d3ee22;
 }
 
-.content h2{
- font-size:20px;
+.guide-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:17px 18px;
+ border-bottom:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-header h2{
+ font-size:19px;
  color:#67e8f9;
- margin-bottom:12px;
 }
 
-.content h3{
- font-size:15px;
- color:#e9b5ff;
- margin:16px 0 7px;
+.guide-close{
+ width:34px;
+ height:34px;
+ border:1px solid #674183;
+ border-radius:9px;
+ background:#29183b;
+ color:#fff;
+ font-size:21px;
 }
 
-.content p,.content li{
- font-size:14px;
+.guide-tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ padding:12px 14px;
+ border-bottom:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-tab{
+ border:1px solid #513466;
+ border-radius:9px;
+ background:#251637;
  color:#cbbbd5;
+ padding:10px 5px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.guide-tab.active{
+ background:linear-gradient(100deg,#087e9e,#6d28d9);
+ border-color:#67e8f9;
+ color:white;
+}
+
+.guide-body{
+ padding:18px;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+
+.guide-panel{display:none}
+.guide-panel.active{display:block}
+
+.guide-panel h3{
+ color:#67e8f9;
+ font-size:17px;
+ margin:0 0 10px;
+}
+
+.guide-panel h4{
+ color:#e9b5ff;
+ font-size:14px;
+ margin:17px 0 7px;
+}
+
+.guide-panel p,
+.guide-panel li{
+ color:#d0c1dc;
+ font-size:13px;
  line-height:1.8;
 }
 
-.content ul{padding-left:20px}
+.guide-panel ul,
+.guide-panel ol{
+ padding-left:20px;
+ margin:8px 0;
+}
 
-.faq{
+.guide-panel li{margin-bottom:5px}
+
+.guide-tip{
+ background:#29183b;
+ border:1px solid #57366d;
+ border-radius:11px;
+ padding:12px;
+ margin-top:14px;
+}
+
+.guide-tip strong{
+ color:#67e8f9;
+ font-size:13px;
+}
+
+.guide-faq{
  padding:12px 0;
  border-bottom:1px solid #422957;
 }
 
-.faq:last-child{border:0}
+.guide-faq:last-child{border-bottom:0}
+
+.guide-faq h4{margin:0 0 5px}
+
+.guide-footer{
+ padding:12px 18px;
+ border-top:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-footer button{width:100%}
 
 .site-links{
  display:flex;
@@ -287,6 +401,8 @@ footer{
  padding:20px;
 }
 
+/* FULLSCREEN */
+
 .game-box:fullscreen{
  max-width:none;
  width:100%;
@@ -307,6 +423,21 @@ footer{
  max-height:calc(100vh - 145px);
  object-fit:contain;
  margin:auto;
+}
+
+.game-box:fullscreen .game-top,
+.game-box:fullscreen .game-buttons{
+ flex-shrink:0;
+}
+
+@media(max-width:420px){
+ .page{padding:12px}
+ .game-box{padding:8px}
+ .stats{gap:6px}
+ .stat{padding:10px 5px}
+ .stat strong{font-size:19px}
+ .btn{padding:10px 11px}
+ .guide-body{padding:15px}
 }
 
 @media(min-width:600px){
@@ -359,59 +490,9 @@ NEXT <span id="nextBubble">🔵</span>
 <button class="btn" id="soundBtn">♫ Sound: On</button>
 <button class="btn" id="restartBtn">↻ Restart</button>
 <button class="btn primary" id="fullscreenBtn">⛶ Full Screen</button>
+<button class="btn guide" id="howToBtn">ⓘ How to Play</button>
 </div>
 
-</div>
-
-<div class="content">
-<h2>About Bubble Shooter</h2>
-<p>Welcome to Bubble Shooter, a fun and colorful free online arcade game on PlayNova. Aim your bubble launcher, shoot colorful bubbles and match three or more bubbles of the same color to pop them.</p>
-<p>Plan your shots carefully, use the walls to reach difficult places and clear the board before the bubbles reach the bottom. Challenge yourself to earn a high score!</p>
-
-<h3>Game Features</h3>
-<ul>
-<li>Colorful glossy bubble graphics.</li>
-<li>Match three or more bubbles to pop them.</li>
-<li>Mouse and mobile touch controls.</li>
-<li>Score and best-score tracking.</li>
-<li>Next bubble preview.</li>
-<li>Sound effects and restart option.</li>
-<li>Full screen gameplay.</li>
-<li>Free browser game with no download required.</li>
-</ul>
-</div>
-
-<div class="content">
-<h2>How to Play</h2>
-<p>1. Move your mouse or finger to aim the launcher.</p>
-<p>2. Tap or click to shoot a bubble.</p>
-<p>3. Match three or more bubbles of the same color.</p>
-<p>4. Use wall rebounds to reach tricky areas.</p>
-<p>5. Clear the board and try to beat your best score!</p>
-</div>
-
-<div class="content">
-<h2>Frequently Asked Questions</h2>
-
-<div class="faq">
-<h3>Is Bubble Shooter free?</h3>
-<p>Yes. Bubble Shooter is free to play on PlayNova.</p>
-</div>
-
-<div class="faq">
-<h3>Can I play on my mobile phone?</h3>
-<p>Yes. The game supports touch controls on compatible mobile devices.</p>
-</div>
-
-<div class="faq">
-<h3>How do I pop bubbles?</h3>
-<p>Connect three or more bubbles of the same color to pop them.</p>
-</div>
-
-<div class="faq">
-<h3>Can I play without downloading?</h3>
-<p>Yes. Open the game in your browser and start playing.</p>
-</div>
 </div>
 
 <div class="site-links">
@@ -427,11 +508,125 @@ NEXT <span id="nextBubble">🔵</span>
 
 <footer>© 2026 PlayNova. All rights reserved.</footer>
 
+<!-- GAME START / GAME OVER -->
+
 <div class="overlay" id="overlay">
 <div class="panel">
 <h2 id="overlayTitle">BUBBLE SHOOTER</h2>
 <p id="overlayText">Aim, shoot and match three or more bubbles of the same color. Clear the board and get the highest score!</p>
 <button class="btn primary" id="startBtn">START GAME</button>
+</div>
+</div>
+
+<!-- HOW TO PLAY MODAL -->
+
+<div class="guide-overlay hidden" id="guideModal">
+<div class="guide-modal">
+
+<div class="guide-header">
+<h2>🫧 Bubble Shooter Guide</h2>
+<button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+</div>
+
+<div class="guide-tabs">
+<button class="guide-tab active" data-tab="how">How to Play</button>
+<button class="guide-tab" data-tab="about">About Game</button>
+<button class="guide-tab" data-tab="faq">FAQs</button>
+</div>
+
+<div class="guide-body">
+
+<section class="guide-panel active" id="tab-how">
+<h3>How to Play</h3>
+<p>Welcome to Bubble Shooter! Aim your bubble launcher, shoot colorful bubbles and match three or more bubbles of the same color to clear them.</p>
+
+<ol>
+<li>Move your mouse or finger to aim the launcher.</li>
+<li>Tap or click to shoot the current bubble.</li>
+<li>Match three or more bubbles of the same color to pop them.</li>
+<li>Use wall rebounds to reach difficult places.</li>
+<li>Clear bubbles and earn points.</li>
+<li>Keep the bubbles from reaching the bottom danger line.</li>
+<li>Try to achieve your highest score!</li>
+</ol>
+
+<h4>Controls</h4>
+<ul>
+<li><strong>Mouse:</strong> Move the mouse to aim and click to shoot.</li>
+<li><strong>Mobile:</strong> Touch or drag to aim, then tap to shoot.</li>
+<li><strong>Sound:</strong> Use the Sound button to switch sound effects on or off.</li>
+<li><strong>Restart:</strong> Press Restart to start a fresh game.</li>
+<li><strong>Fullscreen:</strong> Press Full Screen for an expanded game view.</li>
+</ul>
+
+<div class="guide-tip">
+<strong>💡 Pro Tips</strong>
+<p>Look at the next bubble preview before shooting. Plan your shots and use the side walls to reach bubbles that are difficult to hit directly.</p>
+</div>
+</section>
+
+<section class="guide-panel" id="tab-about">
+<h3>About Bubble Shooter</h3>
+<p>Bubble Shooter is a fun and colorful free online arcade game on PlayNova. Aim your bubble launcher, shoot colorful bubbles and match three or more bubbles of the same color to pop them.</p>
+
+<p>Plan your shots carefully, use the walls to reach difficult places and clear the board before the bubbles reach the bottom. Challenge yourself to earn a high score!</p>
+
+<h4>Game Features</h4>
+<ul>
+<li>Colorful glossy bubble graphics.</li>
+<li>Match three or more bubbles to pop them.</li>
+<li>Mouse and mobile touch controls.</li>
+<li>Score and best-score tracking.</li>
+<li>Next bubble preview.</li>
+<li>Sound effects and restart option.</li>
+<li>Full screen gameplay.</li>
+<li>Free browser game with no download required.</li>
+</ul>
+
+<h4>Game Objective</h4>
+<p>Clear the bubble board by matching groups of the same color. Earn points, progress through levels and try to beat your best score.</p>
+</section>
+
+<section class="guide-panel" id="tab-faq">
+<h3>Frequently Asked Questions</h3>
+
+<div class="guide-faq">
+<h4>Is Bubble Shooter free?</h4>
+<p>Yes. Bubble Shooter is free to play on PlayNova.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Can I play on my mobile phone?</h4>
+<p>Yes. The game supports touch controls on compatible mobile devices.</p>
+</div>
+
+<div class="guide-faq">
+<h4>How do I pop bubbles?</h4>
+<p>Connect three or more bubbles of the same color to pop them.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Can I play without downloading?</h4>
+<p>Yes. Open the game in your browser and start playing.</p>
+</div>
+
+<div class="guide-faq">
+<h4>How can I get a higher score?</h4>
+<p>Make larger matches, plan your shots carefully and clear groups of bubbles efficiently.</p>
+</div>
+
+<div class="guide-faq">
+<h4>What happens when bubbles reach the bottom?</h4>
+<p>The game ends when the bubbles reach the danger line near the bottom of the board.</p>
+</div>
+</section>
+
+</div>
+
+<div class="guide-footer">
+<button class="btn primary" id="guideDone">GOT IT — LET'S PLAY</button>
+</div>
+
 </div>
 </div>
 
@@ -546,6 +741,7 @@ function reset(){
  nextColor = randomColor();
 
  updateUI();
+ draw();
 }
 
 function updateUI(){
@@ -703,7 +899,6 @@ function placeBubble(x,y,color){
  const [r,c] = cell;
  grid[r][c] = color;
 
- const p = center(r,c);
  const group = findGroup(r,c,color);
 
  if(group.length >= 3){
@@ -758,7 +953,6 @@ function addNewRow(){
  for(let c=0;c<10;c++){
   grid[0][c] = randomColor();
  }
-
 }
 
 function shoot(){
@@ -774,8 +968,8 @@ function shoot(){
 
  currentColor = nextColor;
  nextColor = randomColor();
- updateUI();
 
+ updateUI();
  sound(450);
 }
 
@@ -1063,6 +1257,8 @@ document.getElementById("soundBtn").addEventListener("click",e=>{
  if(soundOn) sound();
 });
 
+/* FULLSCREEN */
+
 const gameBox = document.getElementById("gameBox");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 
@@ -1082,6 +1278,59 @@ document.addEventListener("fullscreenchange",()=>{
  fullscreenBtn.textContent = document.fullscreenElement
   ? "✕ Exit Full Screen"
   : "⛶ Full Screen";
+});
+
+/* HOW TO PLAY MODAL */
+
+const guideModal = document.getElementById("guideModal");
+
+function openGuide(){
+ guideModal.classList.remove("hidden");
+ document.body.style.overflow="hidden";
+}
+
+function closeGuide(){
+ guideModal.classList.add("hidden");
+ document.body.style.overflow="";
+}
+
+document.getElementById("howToBtn").addEventListener("click",openGuide);
+
+document.getElementById("guideClose").addEventListener("click",closeGuide);
+
+document.getElementById("guideDone").addEventListener("click",closeGuide);
+
+guideModal.addEventListener("click",e=>{
+ if(e.target===guideModal){
+  closeGuide();
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!guideModal.classList.contains("hidden")){
+  closeGuide();
+ }
+});
+
+/* GUIDE TABS */
+
+document.querySelectorAll(".guide-tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+
+  document.querySelectorAll(".guide-tab").forEach(t=>{
+   t.classList.remove("active");
+  });
+
+  document.querySelectorAll(".guide-panel").forEach(panel=>{
+   panel.classList.remove("active");
+  });
+
+  tab.classList.add("active");
+
+  const target=document.getElementById("tab-"+tab.dataset.tab);
+
+  if(target)target.classList.add("active");
+ });
 });
 
 reset();
