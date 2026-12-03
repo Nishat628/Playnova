@@ -1,4 +1,7 @@
-
+Screenshots aur code dekh kar do cheezein set karne ki zaroorat hai:
+ * Pori screen par expand karna: Fullscreen aur normal mobile view mein canvas object-fit: contain aur 16:9 ratio ki wajah se upar-neeche kaafi khaali jagah chhor raha hai. Fullscreen mein canvas ko width: 100%; height: 100%; object-fit: fill; (aur normal mobile par bhi achhi height) kar diya gaya hai taaki road aur game poori screen par phail kar chale, aur How to Play button bhi neeche cut na ho.
+ * Cars ka premium design: Pehle cars simple rounded/box shape mein thi. Ab drawCar ko upgrade karke sleek sports/hypercar body, glossy windshield, glowing LED headlights, neon underglow, rear spoiler/taillights, aur drift karte waqt car ka halka tilt angle bhi add kar diya gaya hai.
+Yeh raha aapka poora updated code:
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -186,9 +189,9 @@ canvas{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
-  padding:12px;
+  padding:10px 12px;
   background:#0d0e20;
   border-top:1px solid var(--border);
   flex-shrink:0;
@@ -197,7 +200,7 @@ canvas{
 .action-group{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:7px;
   flex-wrap:wrap;
 }
 
@@ -206,9 +209,10 @@ canvas{
   color:white;
   border:1px solid #414365;
   border-radius:10px;
-  padding:10px 13px;
+  padding:9px 12px;
   cursor:pointer;
   font-weight:700;
+  font-size:12.5px;
 }
 
 .small-button:active,
@@ -227,7 +231,7 @@ canvas{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:12px;
+  padding:10px 12px;
   background:#090a17;
   border-top:1px solid var(--border);
   flex-shrink:0;
@@ -241,7 +245,7 @@ canvas{
 
 .mobile-controls button{
   min-width:58px;
-  min-height:52px;
+  min-height:50px;
   border-radius:12px;
   border:1px solid #45466d;
   background:#171930;
@@ -317,15 +321,16 @@ canvas{
 
 .guide-tabs{
   display:flex;
-  gap:7px;
-  padding:11px 13px;
-  overflow-x:auto;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:10px 12px;
   border-bottom:1px solid var(--border);
 }
 
 .guide-tab{
-  flex:0 0 auto;
-  padding:9px 12px;
+  flex:1 1 auto;
+  text-align:center;
+  padding:8px 10px;
   border:1px solid #414365;
   border-radius:9px;
   background:#191a30;
@@ -420,10 +425,11 @@ footer{
   padding:20px 0;
 }
 
-/* FULLSCREEN GAME */
+/* FULLSCREEN GAME — FULL SCREEN EXPAND */
 
 .game-box:fullscreen,
-.game-box.pseudo-fullscreen{
+.game-box.pseudo-fullscreen,
+.game-box:-webkit-full-screen{
   position:fixed!important;
   inset:0!important;
   z-index:99999!important;
@@ -443,77 +449,80 @@ footer{
 }
 
 .game-box:fullscreen .hud,
-.game-box.pseudo-fullscreen .hud{
+.game-box.pseudo-fullscreen .hud,
+.game-box:-webkit-full-screen .hud{
   flex:0 0 auto;
-  padding:7px 10px;
+  padding:6px 10px;
   gap:5px;
 }
 
 .game-box:fullscreen .stat,
-.game-box.pseudo-fullscreen .stat{
+.game-box.pseudo-fullscreen .stat,
+.game-box:-webkit-full-screen .stat{
   font-size:10px;
 }
 
 .game-box:fullscreen .stat strong,
-.game-box.pseudo-fullscreen .stat strong{
-  font-size:16px;
+.game-box.pseudo-fullscreen .stat strong,
+.game-box:-webkit-full-screen .stat strong{
+  font-size:15px;
   margin-top:2px;
 }
 
 .game-box:fullscreen .canvas-wrap,
-.game-box.pseudo-fullscreen .canvas-wrap{
+.game-box.pseudo-fullscreen .canvas-wrap,
+.game-box:-webkit-full-screen .canvas-wrap{
   flex:1 1 0;
   min-height:0;
   width:100%;
+  height:100%;
   display:flex;
-  align-items:center;
-  justify-content:center;
+  align-items:stretch;
+  justify-content:stretch;
   overflow:hidden;
 }
 
 .game-box:fullscreen canvas,
-.game-box.pseudo-fullscreen canvas{
+.game-box.pseudo-fullscreen canvas,
+.game-box:-webkit-full-screen canvas{
   display:block;
   width:100%;
   height:100%;
-  max-width:100%;
-  max-height:100%;
+  max-width:none;
+  max-height:none;
   aspect-ratio:auto;
-  object-fit:contain;
+  object-fit:fill;
 }
 
 .game-box:fullscreen .controls-bar,
-.game-box.pseudo-fullscreen .controls-bar{
+.game-box.pseudo-fullscreen .controls-bar,
+.game-box:-webkit-full-screen .controls-bar{
   flex:0 0 auto;
-  padding:7px 10px;
-  gap:6px;
+  padding:6px 8px;
+  gap:5px;
 }
 
 .game-box:fullscreen .small-button,
-.game-box.pseudo-fullscreen .small-button{
-  padding:8px 10px;
+.game-box.pseudo-fullscreen .small-button,
+.game-box:-webkit-full-screen .small-button{
+  padding:7px 9px;
   font-size:11px;
 }
 
 .game-box:fullscreen .mobile-controls,
-.game-box.pseudo-fullscreen .mobile-controls{
+.game-box.pseudo-fullscreen .mobile-controls,
+.game-box:-webkit-full-screen .mobile-controls{
   flex:0 0 auto;
-  padding:6px 10px;
+  padding:6px 8px;
   gap:8px;
 }
 
 .game-box:fullscreen .mobile-controls button,
-.game-box.pseudo-fullscreen .mobile-controls button{
-  min-width:48px;
+.game-box.pseudo-fullscreen .mobile-controls button,
+.game-box:-webkit-full-screen .mobile-controls button{
+  min-width:50px;
   min-height:42px;
   font-size:17px;
-}
-
-.game-box:fullscreen .mobile-controls .drift-button,
-.game-box:fullscreen .mobile-controls .boost-button,
-.game-box.pseudo-fullscreen .mobile-controls .drift-button,
-.game-box.pseudo-fullscreen .mobile-controls .boost-button{
-  font-size:11px;
 }
 
 /* Mobile normal mode */
@@ -522,72 +531,50 @@ footer{
   .container{padding:10px}
   .mobile-controls{display:flex}
   .keyboard-hint{display:none}
-  .hud{padding:9px}
+  .hud{padding:8px}
   .stat strong{font-size:16px}
-}
-
-/* Mobile fullscreen portrait */
-
-@media(max-width:650px) and (orientation:portrait){
-  .game-box:fullscreen .hud,
-  .game-box.pseudo-fullscreen .hud{
-    padding:6px 3px;
-  }
-
-  .game-box:fullscreen .stat,
-  .game-box.pseudo-fullscreen .stat{
-    font-size:9px;
-  }
-
-  .game-box:fullscreen .stat strong,
-  .game-box.pseudo-fullscreen .stat strong{
-    font-size:14px;
-  }
-
-  .game-box:fullscreen .mobile-controls,
-  .game-box.pseudo-fullscreen .mobile-controls{
-    padding:5px;
-  }
-
-  .game-box:fullscreen .mobile-controls button,
-  .game-box.pseudo-fullscreen .mobile-controls button{
-    min-width:47px;
-    min-height:40px;
-  }
+  canvas{aspect-ratio:4/3}
+  .small-button{padding:8px 10px;font-size:11.5px}
 }
 
 /* Mobile landscape fullscreen */
 
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){
   .game-box:fullscreen .hud,
-  .game-box.pseudo-fullscreen .hud{
+  .game-box.pseudo-fullscreen .hud,
+  .game-box:-webkit-full-screen .hud{
     padding:3px 8px;
   }
 
   .game-box:fullscreen .stat strong,
-  .game-box.pseudo-fullscreen .stat strong{
+  .game-box.pseudo-fullscreen .stat strong,
+  .game-box:-webkit-full-screen .stat strong{
     font-size:13px;
   }
 
   .game-box:fullscreen .mobile-controls,
-  .game-box.pseudo-fullscreen .mobile-controls{
+  .game-box.pseudo-fullscreen .mobile-controls,
+  .game-box:-webkit-full-screen .mobile-controls{
     padding:3px 8px;
   }
 
   .game-box:fullscreen .mobile-controls button,
-  .game-box.pseudo-fullscreen .mobile-controls button{
+  .game-box.pseudo-fullscreen .mobile-controls button,
+  .game-box:-webkit-full-screen .mobile-controls button{
     min-height:34px;
-    min-width:43px;
+    min-width:44px;
     font-size:15px;
   }
 
   .game-box:fullscreen .controls-bar,
-  .game-box.pseudo-fullscreen .controls-bar{
+  .game-box.pseudo-fullscreen .controls-bar,
+  .game-box:-webkit-full-screen .controls-bar{
     padding:3px 8px;
   }
 
   .game-box:fullscreen .small-button,
-  .game-box.pseudo-fullscreen .small-button{
+  .game-box.pseudo-fullscreen .small-button,
+  .game-box:-webkit-full-screen .small-button{
     padding:5px 8px;
   }
 }
@@ -598,33 +585,6 @@ footer{
   .guide-header{padding:12px}
   .guide-content{padding:13px}
   .guide-header h2{font-size:15px}
-}
-
-/* Browser fullscreen compatibility */
-
-.game-box:-webkit-full-screen{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  border:0;
-  border-radius:0;
-}
-
-.game-box:-webkit-full-screen .canvas-wrap{
-  flex:1;
-  min-height:0;
-  display:flex;
-}
-
-.game-box:-webkit-full-screen canvas{
-  width:100%;
-  height:100%;
-  aspect-ratio:auto;
-  object-fit:contain;
 }
 </style>
 </head>
@@ -707,9 +667,8 @@ Master the curves, dodge traffic and become the legend of the neon highway.
       <button class="small-button" id="soundButton">🔊 Sound ON</button>
       <button class="small-button" id="restartButton">↻ Restart</button>
       <button class="small-button" id="fullscreenButton">⛶ Fullscreen</button>
+      <button class="small-button" id="openGuide">ⓘ How to Play</button>
     </div>
-
-    <button class="small-button" id="openGuide">ⓘ How to Play</button>
 
   </div>
 
@@ -1601,78 +1560,163 @@ function drawRoad(){
   ctx.globalAlpha = 1;
 }
 
-/* DRAW CAR */
+/* PREMIUM SPORTS CAR DESIGN */
 
-function drawCar(x,y,scale,color,isPlayer=false){
+function shadeHex(hex, amount){
+  const clean = hex.replace("#","");
+  const num = parseInt(clean,16);
+  const r = Math.min(255,Math.max(0,((num>>16)&255)+amount));
+  const g = Math.min(255,Math.max(0,((num>>8)&255)+amount));
+  const b = Math.min(255,Math.max(0,(num&255)+amount));
+  return "rgb("+r+","+g+","+b+")";
+}
+
+function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
 
   ctx.save();
 
   ctx.translate(x,y);
+  ctx.rotate(tilt);
   ctx.scale(scale,scale);
 
-  ctx.fillStyle = "#0009";
-
+  /* Ground shadow + neon underglow */
+  ctx.save();
+  ctx.shadowColor = isPlayer ? "#35e9ff" : color;
+  ctx.shadowBlur = isPlayer ? 22 : 12;
+  ctx.fillStyle = "rgba(0,0,0,0.65)";
   ctx.beginPath();
-
-  ctx.ellipse(
-    0,12,28,44,0,0,Math.PI*2
-  );
-
+  ctx.ellipse(0,8,27,44,0,0,Math.PI*2);
   ctx.fill();
+  ctx.restore();
 
-  ctx.fillStyle = color;
+  /* Four dark tires with metallic rims */
+  const wheels = [
+    [-25,-22,7,14],
+    [18,-22,7,14],
+    [-26,14,8,16],
+    [18,14,8,16]
+  ];
+  for(const [wx,wy,ww,wh] of wheels){
+    ctx.fillStyle = "#0b0d17";
+    ctx.beginPath();
+    ctx.roundRect(wx,wy,ww,wh,3);
+    ctx.fill();
+    ctx.fillStyle = "#333852";
+    ctx.fillRect(wx+1.5,wy+3,ww-3,wh-6);
+  }
 
+  /* Sculpted hypercar body gradient */
+  const bodyGrad = ctx.createLinearGradient(-26,-42,26,40);
+  bodyGrad.addColorStop(0,shadeHex(color,45));
+  bodyGrad.addColorStop(0.5,color);
+  bodyGrad.addColorStop(1,shadeHex(color,-55));
+
+  ctx.fillStyle = bodyGrad;
   ctx.beginPath();
-
-  ctx.moveTo(-23,36);
-  ctx.lineTo(-27,4);
-  ctx.lineTo(-18,-31);
-
-  ctx.quadraticCurveTo(0,-42,18,-31);
-
-  ctx.lineTo(27,4);
-  ctx.lineTo(23,36);
-
+  ctx.moveTo(-12,-42);
+  ctx.quadraticCurveTo(0,-47,12,-42);
+  ctx.lineTo(22,-22);
+  ctx.lineTo(25,8);
+  ctx.lineTo(22,37);
+  ctx.lineTo(-22,37);
+  ctx.lineTo(-25,8);
+  ctx.lineTo(-22,-22);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle =
-    isPlayer ? "#a6f8ff" : "#202b4a";
+  /* Metallic edge highlight */
+  ctx.strokeStyle = isPlayer ? "#d8fcff" : "rgba(255,255,255,0.35)";
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
 
+  /* Racing hood & roof stripe */
+  ctx.fillStyle = isPlayer ? "rgba(255,255,255,0.22)" : "rgba(8,10,20,0.35)";
+  ctx.fillRect(-5,-38,10,70);
+
+  /* Front splitter / intake */
+  ctx.fillStyle = "#0a0c16";
   ctx.beginPath();
-
-  ctx.moveTo(-16,-17);
-  ctx.lineTo(-12,-29);
-  ctx.lineTo(12,-29);
-  ctx.lineTo(16,-17);
-  ctx.lineTo(13,0);
-  ctx.lineTo(-13,0);
-
+  ctx.moveTo(-13,-40);
+  ctx.lineTo(13,-40);
+  ctx.lineTo(10,-33);
+  ctx.lineTo(-10,-33);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle =
-    isPlayer ? "#ff42c8" : "#35e9ff";
+  /* Sleek tinted cabin / windshield */
+  const glassGrad = ctx.createLinearGradient(0,-24,0,14);
+  glassGrad.addColorStop(0,isPlayer ? "#162c42" : "#15192e");
+  glassGrad.addColorStop(0.5,isPlayer ? "#2b6b8f" : "#272e4f");
+  glassGrad.addColorStop(1,"#0c0f1d");
 
-  ctx.fillRect(-22,23,10,5);
-  ctx.fillRect(12,23,10,5);
+  ctx.fillStyle = glassGrad;
+  ctx.beginPath();
+  ctx.moveTo(-15,-18);
+  ctx.quadraticCurveTo(0,-23,15,-18);
+  ctx.lineTo(13,12);
+  ctx.quadraticCurveTo(0,16,-13,12);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = "#080914";
+  /* Glass shine reflection */
+  ctx.strokeStyle = isPlayer ? "rgba(185,250,255,0.65)" : "rgba(255,255,255,0.25)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-10,-15);
+  ctx.lineTo(-5,-4);
+  ctx.stroke();
 
-  ctx.fillRect(-29,-10,7,16);
-  ctx.fillRect(22,-10,7,16);
+  /* Sharp LED headlights with light beams */
+  ctx.save();
+  ctx.shadowColor = isPlayer ? "#e0fcff" : "#fff3b0";
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = isPlayer ? "#e8feff" : "#fff4b8";
+  ctx.beginPath();
+  ctx.moveTo(-20,-33);
+  ctx.lineTo(-9,-36);
+  ctx.lineTo(-11,-30);
+  ctx.closePath();
+  ctx.fill();
 
-  if(isPlayer){
+  ctx.beginPath();
+  ctx.moveTo(20,-33);
+  ctx.lineTo(9,-36);
+  ctx.lineTo(11,-30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 
-    ctx.shadowColor = "#35e9ff";
-    ctx.shadowBlur = 18;
+  /* Rear wing / spoiler */
+  ctx.fillStyle = "#0b0d18";
+  ctx.fillRect(-23,28,46,6);
+  ctx.fillStyle = isPlayer ? "#ff42c8" : color;
+  ctx.fillRect(-22,27,44,2.5);
 
-    ctx.strokeStyle = "#b9faff";
-    ctx.lineWidth = 2;
+  /* Glowing LED taillights */
+  ctx.save();
+  ctx.shadowColor = "#ff2a6d";
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = "#ff2a6d";
+  ctx.fillRect(-20,34,11,3.5);
+  ctx.fillRect(9,34,11,3.5);
+  ctx.restore();
 
-    ctx.strokeRect(-24,-34,48,70);
-
-    ctx.shadowBlur = 0;
+  /* Boost flame exhaust for player */
+  if(isPlayer && boosting){
+    const flameLen = 14 + Math.random()*12;
+    for(const ex of [-9,9]){
+      const flameGrad = ctx.createLinearGradient(ex,37,ex,37+flameLen);
+      flameGrad.addColorStop(0,"#ffffff");
+      flameGrad.addColorStop(0.45,"#35e9ff");
+      flameGrad.addColorStop(1,"rgba(255,66,200,0)");
+      ctx.fillStyle = flameGrad;
+      ctx.beginPath();
+      ctx.moveTo(ex-4,37);
+      ctx.lineTo(ex+4,37);
+      ctx.lineTo(ex,37+flameLen);
+      ctx.closePath();
+      ctx.fill();
+    }
   }
 
   ctx.restore();
@@ -1722,19 +1766,27 @@ function drawGame(){
       car.y,
       0.35+perspective*0.75,
       car.color,
-      false
+      false,
+      0
     );
   });
 
   const playerScreenX =
     roadPosition(500)+playerX*260;
 
+  const steeringNow =
+    (keys.left?-1:0) + (keys.right?1:0);
+
+  const carTilt =
+    steeringNow * (drifting ? 0.24 : 0.11);
+
   drawCar(
     playerScreenX,
     482,
     1.18,
     "#35e9ff",
-    true
+    true,
+    carTilt
   );
 
   particles.forEach(particle=>{
@@ -2244,3 +2296,4 @@ syncFullscreenButton();
 
 </body>
 </html>
+
