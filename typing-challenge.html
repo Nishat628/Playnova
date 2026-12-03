@@ -10,6 +10,7 @@
       --bg: #0b0914;
       --panel: #151126;
       --panel-2: #1d1734;
+      --panel-3: #251d42;
       --border: rgba(255, 255, 255, 0.12);
       --text: #f5f3ff;
       --muted: #a79ec7;
@@ -41,6 +42,7 @@
       padding: 14px;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
     }
 
     .app {
@@ -81,6 +83,7 @@
       font-weight: 800;
       font-size: 0.9rem;
       flex: 0 0 auto;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
     }
 
     .brand h1 {
@@ -98,7 +101,14 @@
       text-transform: uppercase;
     }
 
-    .back-btn {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .back-btn, .menu-btn {
       text-decoration: none;
       color: var(--text);
       background: var(--panel-2);
@@ -108,7 +118,13 @@
       font-size: 0.84rem;
       font-weight: 600;
       white-space: nowrap;
-      flex: 0 0 auto;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover, .menu-btn:hover {
+      background: var(--panel-3);
+      border-color: rgba(168, 85, 247, 0.45);
     }
 
     #typing-stage {
@@ -141,8 +157,8 @@
     }
 
     .stat-value {
-      font-size: 1.08rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       margin-top: 4px;
       color: #ffffff;
     }
@@ -178,6 +194,7 @@
       padding: 8px 13px;
       border-radius: 9px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .mode-btn.active {
@@ -197,6 +214,12 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       white-space: nowrap;
       flex: 0 0 auto;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .fs-btn {
@@ -236,14 +259,14 @@
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
-      font-size: 1rem;
+      font-size: 1.02rem;
       line-height: 1.75;
       color: var(--muted);
       background: #100c1e;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      min-height: 96px;
+      padding: 14px;
+      min-height: 104px;
     }
 
     .prompt-text span {
@@ -271,20 +294,21 @@
       background: #100c1e;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       color: var(--text);
       font-size: 1rem;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .typing-input:focus {
       border-color: #a855f7;
-      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
     }
 
     .result-box {
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 16px;
       padding: 14px;
       text-align: center;
@@ -309,6 +333,7 @@
       color: var(--muted);
     }
 
+    /* Fullscreen / Mobile Expanded */
     #typing-stage:fullscreen,
     #typing-stage.mobile-expanded {
       position: fixed;
@@ -397,6 +422,177 @@
       padding: 8px 10px;
       font-size: 0.9rem;
     }
+
+    /* Info / Menu Modal (Matching Screenshot Format) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(6, 4, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .menu-sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #141024;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--panel-3);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .menu-item .chev {
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .sub-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-view.active {
+      display: flex;
+    }
+
+    .sub-back {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .info-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #ddd6fe;
+    }
+
+    .info-card h3 {
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .faq-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .faq-q {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -409,7 +605,10 @@
           <p>PlayNova Arcade</p>
         </div>
       </div>
-      <a href="index.html" class="back-btn">← Games</a>
+      <div class="top-actions">
+        <a href="index.html" class="back-btn">← Games</a>
+        <button type="button" id="openMenuBtn" class="menu-btn" aria-label="Open Information Menu">☰ Menu</button>
+      </div>
     </header>
 
     <div id="typing-stage">
@@ -424,301 +623,4 @@
         </div>
         <div class="stat">
           <div class="stat-label">Time Left</div>
-          <div id="timeEl" class="stat-value warn">30s</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Best WPM</div>
-          <div id="bestEl" class="stat-value">0</div>
-        </div>
-      </section>
-
-      <div class="controls-row">
-        <div class="mode-group">
-          <button id="mode30" class="mode-btn active" type="button">30s</button>
-          <button id="mode60" class="mode-btn" type="button">60s</button>
-        </div>
-        <button id="restartBtn" class="btn" type="button">↻ Restart</button>
-        <button type="button" id="fullscreen-btn" class="fs-btn">⛶ Fullscreen</button>
-      </div>
-
-      <section class="prompt-card">
-        <div id="promptText" class="prompt-text"></div>
-        <input
-          id="typingInput"
-          class="typing-input"
-          type="text"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="Type the text shown above..."
-        />
-      </section>
-
-      <section id="resultBox" class="result-box">
-        <div id="resultTitle" class="result-title">Round Complete!</div>
-        <div id="resultSub" class="result-sub"></div>
-      </section>
-    </div>
-
-    <section aria-label="Play Typing Challenge Online on PlayNova" style="width:100%;flex-basis:100%;grid-column:1 / -1;box-sizing:border-box;background:#151126;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;margin-top:4px;line-height:1.65;color:#f5f3ff">
-      <h2 style="font-size:18px;margin:0 0 8px">Play Typing Challenge Online — Free WPM &amp; Accuracy Test</h2>
-      <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">
-        Play Typing Challenge online for free on PlayNova and test your words per minute (WPM) and typing accuracy in 30s or 60s rounds. Type the highlighted prompt text smoothly, track live speed and accuracy stats, and beat your personal best WPM score in your browser.
-      </p>
-
-      <h3 style="font-size:14px;margin:14px 0 6px;color:#c4b5fd">How to Play &amp; Controls</h3>
-      <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">
-        Choose the 30s or 60s timer mode, tap or click the typing box, and begin typing the shown text—the countdown starts automatically on your first keystroke. Use Restart anytime for a fresh sentence round.
-      </p>
-
-      <h3 style="font-size:14px;margin:14px 0 6px;color:#c4b5fd">Typing Speed &amp; Accuracy Tips</h3>
-      <ul style="font-size:13px;color:#cbd5e1;margin:6px 0 14px;padding-left:18px">
-        <li style="margin-bottom:6px">Focus on steady rhythm and accuracy first—fixing typos slows down your WPM more than typing slightly calmer.</li>
-        <li style="margin-bottom:6px">Keep your eyes on the upcoming words and highlighted character so your fingers stay ahead.</li>
-        <li>Try 60s rounds for endurance and 30s rounds for quick speed bursts to push your best WPM higher.</li>
-      </ul>
-
-      <h3 style="font-size:14px;margin:14px 0 8px;color:#c4b5fd">More Games on PlayNova</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <a href="index.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Home</a>
-        <a href="nova-2048.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Nova 2048</a>
-        <a href="match-3.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Match 3</a>
-        <a href="city-tycoon.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">City Tycoon</a>
-        <a href="solitaire.html" style="color:#f5f3ff;text-decoration:none;background:#1d1734;border:1px solid rgba(255,255,255,0.14);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700">Solitaire</a>
-      </div>
-
-      <div style="margin-top:14px;font-size:12px;color:#cbd5e1">
-        <a href="About.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">About</a>
-        <a href="contact.html" style="color:#c4b5fd;text-decoration:none;margin-right:10px">Contact</a>
-        <a href="privacy-policy.html" style="color:#c4b5fd;text-decoration:none">Privacy Policy</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      const BEST_KEY = "playnova_typing_best_wpm_v1";
-      const SENTENCES = [
-        "Fast fingers and calm focus make every typing round smooth and accurate.",
-        "PlayNova brings arcade puzzles, city building, and speed challenges together.",
-        "Practice a little every day to type faster without losing accuracy.",
-        "Clean design and quick controls make browser games fun on any screen."
-      ];
-
-      let duration = 30;
-      let timeLeft = 30;
-      let timerId = null;
-      let started = false;
-      let finished = false;
-      let targetText = "";
-      let bestWpm = 0;
-
-      const wpmEl = document.getElementById("wpmEl");
-      const accEl = document.getElementById("accEl");
-      const timeEl = document.getElementById("timeEl");
-      const bestEl = document.getElementById("bestEl");
-      const promptTextEl = document.getElementById("promptText");
-      const typingInput = document.getElementById("typingInput");
-      const resultBox = document.getElementById("resultBox");
-      const resultTitle = document.getElementById("resultTitle");
-      const resultSub = document.getElementById("resultSub");
-      const mode30Btn = document.getElementById("mode30");
-      const mode60Btn = document.getElementById("mode60");
-      const restartBtn = document.getElementById("restartBtn");
-      const fsBtn = document.getElementById("fullscreen-btn");
-      const typingStage = document.getElementById("typing-stage");
-
-      function syncStageViewport() {
-        if (!typingStage) return;
-        const vv = window.visualViewport;
-        const h = vv ? Math.round(vv.height) : window.innerHeight;
-        typingStage.style.setProperty("--stage-height", h + "px");
-      }
-
-      function loadBest() {
-        try {
-          const val = parseInt(localStorage.getItem(BEST_KEY) || "0", 10);
-          bestWpm = val > 0 ? val : 0;
-        } catch (e) {
-          bestWpm = 0;
-        }
-        bestEl.textContent = String(bestWpm);
-      }
-
-      function saveBest(wpm) {
-        if (wpm > bestWpm) {
-          bestWpm = wpm;
-          bestEl.textContent = String(bestWpm);
-          try {
-            localStorage.setItem(BEST_KEY, String(bestWpm));
-          } catch (e) {}
-        }
-      }
-
-      function getText() {
-        const list = SENTENCES.slice().sort(function () {
-          return Math.random() - 0.5;
-        });
-        return list[0] + " " + list[1];
-      }
-
-      function renderText(typed) {
-        let html = "";
-        for (let i = 0; i < targetText.length; i++) {
-          const ch = targetText[i];
-          const displayCh = ch === " " ? " " : ch;
-          let cls = "";
-          if (i < typed.length) {
-            cls = typed[i] === ch ? "ch-ok" : "ch-bad";
-          } else if (i === typed.length && !finished) {
-            cls = "ch-cur";
-          }
-          html += '<span class="' + cls + '">' + displayCh + "</span>";
-        }
-        promptTextEl.innerHTML = html;
-      }
-
-      function calcStats(typed) {
-        const elapsed = Math.max(1, duration - timeLeft);
-        let correct = 0;
-        for (let i = 0; i < typed.length && i < targetText.length; i++) {
-          if (typed[i] === targetText[i]) correct++;
-        }
-        const wpm = Math.max(0, Math.round((correct / 5) / (elapsed / 60)));
-        const acc = typed.length > 0 ? Math.max(0, Math.min(100, Math.round((correct / typed.length) * 100))) : 100;
-        return { wpm: wpm, acc: acc };
-      }
-
-      function refreshStats() {
-        const stats = calcStats(typingInput.value);
-        wpmEl.textContent = String(stats.wpm);
-        accEl.textContent = stats.acc + "%";
-        timeEl.textContent = timeLeft + "s";
-      }
-
-      function endRound() {
-        if (finished) return;
-        finished = true;
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-        typingInput.disabled = true;
-        const stats = calcStats(typingInput.value);
-        wpmEl.textContent = String(stats.wpm);
-        accEl.textContent = stats.acc + "%";
-        saveBest(stats.wpm);
-        resultTitle.textContent = stats.wpm >= bestWpm && stats.wpm > 0 ? "New Best Speed!" : "Round Complete!";
-        resultSub.textContent = "Speed: " + stats.wpm + " WPM • Accuracy: " + stats.acc + "% • Best: " + bestWpm + " WPM";
-        resultBox.classList.add("show");
-        renderText(typingInput.value);
-      }
-
-      function beginTimer() {
-        if (started || finished) return;
-        started = true;
-        timerId = setInterval(function () {
-          timeLeft -= 1;
-          if (timeLeft <= 0) {
-            timeLeft = 0;
-            refreshStats();
-            endRound();
-          } else {
-            refreshStats();
-          }
-        }, 1000);
-      }
-
-      function resetGame(newDur) {
-        duration = newDur;
-        timeLeft = duration;
-        started = false;
-        finished = false;
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-        targetText = getText();
-        typingInput.disabled = false;
-        typingInput.value = "";
-        resultBox.classList.remove("show");
-        mode30Btn.classList.toggle("active", duration === 30);
-        mode60Btn.classList.toggle("active", duration === 60);
-        renderText("");
-        refreshStats();
-      }
-
-      typingInput.addEventListener("input", function () {
-        if (finished) return;
-        if (!started && typingInput.value.length > 0) {
-          beginTimer();
-        }
-        if (typingInput.value.length >= targetText.length) {
-          endRound();
-          return;
-        }
-        renderText(typingInput.value);
-        refreshStats();
-      });
-
-      typingInput.addEventListener("focus", function () {
-        syncStageViewport();
-        setTimeout(function () {
-          syncStageViewport();
-          typingInput.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        }, 180);
-      });
-
-      mode30Btn.addEventListener("click", function () {
-        resetGame(30);
-      });
-
-      mode60Btn.addEventListener("click", function () {
-        resetGame(60);
-      });
-
-      restartBtn.addEventListener("click", function () {
-        resetGame(duration);
-      });
-
-      if (fsBtn && typingStage) {
-        fsBtn.addEventListener("click", async function () {
-          syncStageViewport();
-          try {
-            if (!document.fullscreenElement) {
-              await typingStage.requestFullscreen();
-              fsBtn.textContent = "✕ Exit Fullscreen";
-            } else {
-              await document.exitFullscreen();
-              fsBtn.textContent = "⛶ Fullscreen";
-            }
-          } catch (err) {
-            const expanded = typingStage.classList.toggle("mobile-expanded");
-            fsBtn.textContent = expanded ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
-          }
-          syncStageViewport();
-        });
-
-        document.addEventListener("fullscreenchange", function () {
-          if (!document.fullscreenElement) {
-            typingStage.classList.remove("mobile-expanded");
-            fsBtn.textContent = "⛶ Fullscreen";
-          }
-          syncStageViewport();
-        });
-      }
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", syncStageViewport);
-        window.visualViewport.addEventListener("scroll", syncStageViewport);
-      }
-      window.addEventListener("resize", syncStageViewport);
-
-      syncStageViewport();
-      loadBest();
-      resetGame(30);
-    })();
-  </script>
-</body>
-</html>
+          <div id="timeEl" class="
