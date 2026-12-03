@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,12 +195,17 @@ button{cursor:pointer}
   overflow:hidden;
   border-radius:13px;
   background:#080e1b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:1/1;
 }
 
 canvas{
   display:block;
   width:100%;
-  height:auto;
+  height:100%;
   aspect-ratio:1/1;
   touch-action:none;
 }
@@ -215,54 +219,56 @@ canvas{
   justify-content:center;
   flex-direction:column;
   text-align:center;
-  padding:22px;
-  background:rgba(5,9,22,.88);
+  padding:18px;
+  background:rgba(5,9,22,.92);
   backdrop-filter:blur(9px);
+  overflow-y:auto;
 }
 
 .overlay.show{display:flex}
 
 .overlay-icon{
-  width:76px;
-  height:76px;
-  border-radius:23px;
+  width:64px;
+  height:64px;
+  flex-shrink:0;
+  border-radius:20px;
   display:grid;
   place-items:center;
-  font-size:38px;
-  margin-bottom:15px;
+  font-size:32px;
+  margin-bottom:10px;
   background:linear-gradient(145deg,rgba(54,229,255,.18),rgba(167,139,250,.2));
   border:1px solid rgba(54,229,255,.3);
   box-shadow:0 0 35px rgba(54,229,255,.13);
 }
 
 .overlay h2{
-  font-size:clamp(22px,6vw,30px);
+  font-size:clamp(20px,5vw,28px);
   font-weight:950;
-  margin-bottom:8px;
+  margin-bottom:6px;
 }
 
 .overlay p{
   font-size:13px;
-  line-height:1.65;
+  line-height:1.55;
   color:#b7c5dc;
-  max-width:310px;
+  max-width:320px;
 }
 
 .overlay-score{
-  font-size:15px;
+  font-size:14px;
   font-weight:800;
   color:var(--green);
-  margin:12px 0;
+  margin:8px 0 2px;
 }
 
 .primary-btn{
   border:0;
   border-radius:12px;
-  padding:13px 24px;
-  margin-top:16px;
+  padding:11px 22px;
+  margin-top:10px;
   color:#06121a;
   background:linear-gradient(110deg,var(--green),var(--cyan));
-  font-size:14px;
+  font-size:13px;
   font-weight:950;
   box-shadow:0 7px 25px rgba(54,229,255,.17);
 }
@@ -278,7 +284,7 @@ canvas{
 }
 
 .overlay-guide{
-  margin-top:12px;
+  margin-top:10px;
   background:transparent;
   border:0;
   color:#a5eaff;
@@ -486,27 +492,37 @@ canvas{
 /* ===== FULLSCREEN LAYOUT FIX ===== */
 
 #gamePage:fullscreen{
-  width:100%;
+  width:100vw;
   max-width:none;
   height:100vh;
   height:100dvh;
   padding:8px;
   margin:0;
-  gap:7px;
-  overflow-y:auto;
-  overflow-x:hidden;
+  gap:6px;
+  overflow:hidden;
   background:#080b18;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#gamePage:fullscreen .topbar,
+#gamePage:fullscreen .stats,
+#gamePage:fullscreen .game-actions,
+#gamePage:fullscreen .controls-panel{
+  width:100%;
+  max-width:560px;
 }
 
 #gamePage:fullscreen .topbar{
   flex-shrink:0;
-  padding:7px 10px;
+  padding:6px 10px;
 }
 
 #gamePage:fullscreen .brand-mark{
-  width:34px;
-  height:34px;
-  font-size:19px;
+  width:32px;
+  height:32px;
+  font-size:18px;
 }
 
 #gamePage:fullscreen .stats{
@@ -515,35 +531,64 @@ canvas{
 }
 
 #gamePage:fullscreen .stat{
-  padding:6px 3px;
+  padding:5px 3px;
 }
 
 #gamePage:fullscreen .stat-value{
-  font-size:16px;
+  font-size:15px;
+  margin-top:2px;
 }
 
 #gamePage:fullscreen .game-shell{
-  flex:1;
+  flex:1 1 auto;
   min-height:0;
+  width:auto;
+  max-width:100%;
+  aspect-ratio:1/1;
   padding:5px;
   display:flex;
-  overflow:hidden;
+  align-items:center;
+  justify-content:center;
 }
 
 #gamePage:fullscreen .game-inner{
   width:100%;
   height:100%;
-  display:grid;
-  place-items:center;
-}
-
-#gamePage:fullscreen canvas{
-  width:auto;
-  height:100%;
   max-width:100%;
   max-height:100%;
   aspect-ratio:1/1;
-  object-fit:contain;
+}
+
+#gamePage:fullscreen .overlay{
+  padding:12px;
+}
+
+#gamePage:fullscreen .overlay-icon{
+  width:46px;
+  height:46px;
+  font-size:24px;
+  border-radius:14px;
+  margin-bottom:6px;
+}
+
+#gamePage:fullscreen .overlay h2{
+  font-size:20px;
+  margin-bottom:4px;
+}
+
+#gamePage:fullscreen .overlay p{
+  font-size:12px;
+  line-height:1.4;
+}
+
+#gamePage:fullscreen .primary-btn{
+  padding:9px 18px;
+  margin-top:8px;
+  font-size:12px;
+}
+
+#gamePage:fullscreen .overlay-guide{
+  margin-top:6px;
 }
 
 #gamePage:fullscreen .game-actions{
@@ -556,7 +601,7 @@ canvas{
 }
 
 #gamePage:fullscreen .action-btn span{
-  font-size:15px;
+  font-size:14px;
   margin-bottom:2px;
 }
 
@@ -570,7 +615,7 @@ canvas{
 }
 
 #gamePage:fullscreen .dpad{
-  width:160px;
+  width:165px;
   gap:4px;
 }
 
@@ -588,38 +633,76 @@ canvas{
   display:none;
 }
 
-/* Landscape: game left, arrows right */
+/* Landscape Fullscreen: Square Board Left, Controls + Actions Right */
 @media (orientation:landscape){
-
   #gamePage:fullscreen{
     display:grid;
-    grid-template-columns:minmax(0,1fr) 175px;
-    grid-template-rows:auto auto 1fr auto;
-    align-items:center;
+    grid-template-columns:auto minmax(180px,220px);
+    grid-template-rows:auto auto minmax(0,1fr);
+    justify-content:center;
+    align-items:stretch;
+    gap:6px;
   }
 
   #gamePage:fullscreen .topbar,
-  #gamePage:fullscreen .stats,
-  #gamePage:fullscreen .game-actions{
+  #gamePage:fullscreen .stats{
     grid-column:1 / -1;
+    max-width:none;
   }
 
   #gamePage:fullscreen .game-shell{
     grid-column:1;
-    grid-row:3 / 5;
+    grid-row:3;
+    width:auto;
+    height:100%;
+    max-height:100%;
+    aspect-ratio:1/1;
+    justify-self:center;
+  }
+
+  #gamePage:fullscreen .game-inner{
     width:100%;
     height:100%;
+    aspect-ratio:1/1;
+  }
+
+  #gamePage:fullscreen .controls-panel,
+  #gamePage:fullscreen .game-actions{
+    max-width:none;
+  }
+
+  /* Right sidebar stacked cleanly */
+  #gamePage:fullscreen{
+    grid-template-areas:
+      "top top"
+      "stats stats"
+      "board side";
+  }
+
+  #gamePage:fullscreen .topbar{
+    grid-area:top;
+  }
+
+  #gamePage:fullscreen .stats{
+    grid-area:stats;
+  }
+
+  #gamePage:fullscreen .game-shell{
+    grid-area:board;
   }
 
   #gamePage:fullscreen .controls-panel{
     grid-column:2;
-    grid-row:3 / 5;
-    width:100%;
+    grid-row:3;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:8px;
   }
 
-  #gamePage:fullscreen .dpad{
-    width:100%;
-    max-width:155px;
+  #gamePage:fullscreen .game-actions{
+    display:none;
   }
 }
 
@@ -634,7 +717,7 @@ canvas{
 }
 
 /* Small landscape screens */
-@media (orientation:landscape) and (max-height:500px){
+@media (orientation:landscape) and (max-height:520px){
   #gamePage:fullscreen{
     padding:5px;
     gap:4px;
@@ -645,8 +728,9 @@ canvas{
   }
 
   #gamePage:fullscreen .brand-mark{
-    width:28px;
-    height:28px;
+    width:26px;
+    height:26px;
+    font-size:15px;
   }
 
   #gamePage:fullscreen .stats{
@@ -666,34 +750,28 @@ canvas{
     margin-top:1px;
   }
 
-  #gamePage:fullscreen .game-actions{
-    gap:4px;
-  }
-
-  #gamePage:fullscreen .action-btn{
-    padding:3px;
-    font-size:9px;
-  }
-
   #gamePage:fullscreen .controls-panel{
-    padding:5px;
+    padding:6px;
   }
 
   #gamePage:fullscreen .controls-heading{
     font-size:10px;
+    margin-bottom:2px;
   }
 
   #gamePage:fullscreen .dpad{
-    max-width:130px;
+    max-width:136px;
   }
 
   #gamePage:fullscreen .dpad button{
-    height:31px;
+    height:32px;
+    font-size:15px;
   }
 
   #gamePage:fullscreen .control-hint{
     font-size:8px;
-    line-height:1.3;
+    line-height:1.25;
+    margin-top:3px;
   }
 }
 </style>
