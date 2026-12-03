@@ -41,51 +41,379 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- background:#10091f;color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;overflow-x:hidden
+ background:#10091f;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
 }
+
 button{font:inherit;cursor:pointer}
-.page{max-width:760px;margin:auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
+
+.page{
+ max-width:760px;
+ margin:auto;
+ padding:16px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:white;
+ text-decoration:none;
+}
+
 .logo span{color:#c084fc}
-.back{color:#e9d5ff;text-decoration:none;border:1px solid #56356d;padding:9px 12px;border-radius:9px;font-size:12px}
-.heading{text-align:center;margin:15px 0 20px}
-.heading h1{font-size:clamp(27px,6vw,42px);font-weight:900}
+
+.back{
+ color:#e9d5ff;
+ text-decoration:none;
+ border:1px solid #56356d;
+ padding:9px 12px;
+ border-radius:9px;
+ font-size:12px;
+}
+
+.heading{
+ text-align:center;
+ margin:15px 0 20px;
+}
+
+.heading h1{
+ font-size:clamp(27px,6vw,42px);
+ font-weight:900;
+}
+
 .heading h1 span{color:#f9a8d4}
-.heading p{color:#bcaecb;font-size:13px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
-.stat{background:#211432;border:1px solid #54316e;border-radius:12px;padding:12px;text-align:center}
-.stat small{display:block;color:#bcaecb;font-size:10px;margin-bottom:6px}
-.stat strong{font-size:21px;color:#f9a8d4}
-.game-box{max-width:440px;margin:auto;background:#211432;border:2px solid #75449b;border-radius:18px;padding:12px;box-shadow:0 0 30px #c026d333}
-.next-box{text-align:center;color:#d8b4fe;font-size:12px;margin-bottom:9px}
-.next-box span{font-size:28px;display:block;margin-top:5px}
-canvas{display:block;width:100%;height:auto;border-radius:12px;background:#180e29;touch-action:none;cursor:crosshair}
-.game-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
-.btn{border:1px solid #674183;background:#251637;color:#f3d9ff;border-radius:10px;padding:11px 17px;font-size:12px}
-.btn.primary{background:linear-gradient(100deg,#a21caf,#db2777);border:0;color:white;font-weight:900}
-.overlay{position:fixed;inset:0;background:#080414eF;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+
+.heading p{
+ color:#bcaecb;
+ font-size:13px;
+ margin-top:8px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-bottom:15px;
+}
+
+.stat{
+ background:#211432;
+ border:1px solid #54316e;
+ border-radius:12px;
+ padding:12px;
+ text-align:center;
+}
+
+.stat small{
+ display:block;
+ color:#bcaecb;
+ font-size:10px;
+ margin-bottom:6px;
+}
+
+.stat strong{
+ font-size:21px;
+ color:#f9a8d4;
+}
+
+.game-box{
+ max-width:440px;
+ margin:auto;
+ background:#211432;
+ border:2px solid #75449b;
+ border-radius:18px;
+ padding:12px;
+ box-shadow:0 0 30px #c026d333;
+}
+
+.next-box{
+ text-align:center;
+ color:#d8b4fe;
+ font-size:12px;
+ margin-bottom:9px;
+}
+
+.next-box span{
+ font-size:28px;
+ display:block;
+ margin-top:5px;
+}
+
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:12px;
+ background:#180e29;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.game-buttons{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin:15px 0 3px;
+}
+
+.btn{
+ border:1px solid #674183;
+ background:#251637;
+ color:#f3d9ff;
+ border-radius:10px;
+ padding:11px 15px;
+ font-size:12px;
+}
+
+.btn.primary{
+ background:linear-gradient(100deg,#a21caf,#db2777);
+ border:0;
+ color:white;
+ font-weight:900;
+}
+
+.btn.guide{
+ background:linear-gradient(100deg,#6b21a8,#a21caf);
+ color:#fff;
+ border:0;
+ font-weight:800;
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#080414ef;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ z-index:10;
+}
+
 .overlay.hidden{display:none}
-.panel{max-width:330px;width:100%;background:#211432;border:1px solid #8751a6;border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 0 40px #a855f755}
-.panel h2{font-size:27px;color:#f9a8d4;margin-bottom:12px}
-.panel p{font-size:13px;color:#cbbbd5;line-height:1.7;margin-bottom:18px}
-.content{background:#1b1029;border:1px solid #422957;border-radius:14px;padding:21px;margin-top:25px}
-.content h2{font-size:20px;color:#f9a8d4;margin-bottom:12px}
-.content h3{font-size:15px;color:#e9b5ff;margin:16px 0 7px}
-.content p,.content li{font-size:14px;color:#cbbbd5;line-height:1.8}
-.content ul{padding-left:20px}
-.faq{padding:12px 0;border-bottom:1px solid #422957}
-.faq:last-child{border:0}
-.site-links{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:22px 0}
-.site-links a{color:#d8b4fe;font-size:12px;text-decoration:none}
-footer{text-align:center;color:#8b7898;font-size:11px;padding:20px}
-@media(min-width:600px){.page{padding:24px}}
+
+.panel{
+ max-width:330px;
+ width:100%;
+ background:#211432;
+ border:1px solid #8751a6;
+ border-radius:18px;
+ padding:28px 20px;
+ text-align:center;
+ box-shadow:0 0 40px #a855f755;
+}
+
+.panel h2{
+ font-size:27px;
+ color:#f9a8d4;
+ margin-bottom:12px;
+}
+
+.panel p{
+ font-size:13px;
+ color:#cbbbd5;
+ line-height:1.7;
+ margin-bottom:18px;
+}
+
+/* HOW TO PLAY MODAL */
+
+.guide-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(5,2,13,.88);
+ backdrop-filter:blur(7px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:14px;
+ z-index:100;
+}
+
+.guide-overlay.hidden{display:none}
+
+.guide-modal{
+ width:100%;
+ max-width:570px;
+ max-height:calc(100dvh - 28px);
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ background:#1b1029;
+ border:1px solid #75449b;
+ border-radius:18px;
+ box-shadow:0 0 45px #a855f733;
+}
+
+.guide-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:17px 18px;
+ border-bottom:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-header h2{
+ font-size:19px;
+ color:#f9a8d4;
+}
+
+.guide-close{
+ width:34px;
+ height:34px;
+ border:1px solid #674183;
+ border-radius:9px;
+ background:#29183b;
+ color:#fff;
+ font-size:21px;
+}
+
+.guide-tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ padding:12px 14px;
+ border-bottom:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-tab{
+ border:1px solid #513466;
+ border-radius:9px;
+ background:#251637;
+ color:#cbbbd5;
+ padding:10px 5px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.guide-tab.active{
+ background:linear-gradient(100deg,#8619a9,#be267b);
+ border-color:#d16be5;
+ color:white;
+}
+
+.guide-body{
+ padding:18px;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+
+.guide-panel{display:none}
+.guide-panel.active{display:block}
+
+.guide-panel h3{
+ color:#f9a8d4;
+ font-size:17px;
+ margin:0 0 10px;
+}
+
+.guide-panel h4{
+ color:#e9b5ff;
+ font-size:14px;
+ margin:17px 0 7px;
+}
+
+.guide-panel p,
+.guide-panel li{
+ color:#d0c1dc;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.guide-panel ul,
+.guide-panel ol{
+ padding-left:20px;
+ margin:8px 0;
+}
+
+.guide-panel li{margin-bottom:5px}
+
+.guide-tip{
+ background:#29183b;
+ border:1px solid #57366d;
+ border-radius:11px;
+ padding:12px;
+ margin-top:14px;
+}
+
+.guide-tip strong{
+ color:#f9a8d4;
+ font-size:13px;
+}
+
+.guide-faq{
+ padding:12px 0;
+ border-bottom:1px solid #422957;
+}
+
+.guide-faq:last-child{border-bottom:0}
+
+.guide-faq h4{margin:0 0 5px}
+
+.guide-footer{
+ padding:12px 18px;
+ border-top:1px solid #422957;
+ flex-shrink:0;
+}
+
+.guide-footer button{
+ width:100%;
+}
+
+.site-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin:22px 0;
+}
+
+.site-links a{
+ color:#d8b4fe;
+ font-size:12px;
+ text-decoration:none;
+}
+
+footer{
+ text-align:center;
+ color:#8b7898;
+ font-size:11px;
+ padding:20px;
+}
+
+@media(max-width:420px){
+ .page{padding:12px}
+ .game-box{padding:8px}
+ .stats{gap:6px}
+ .stat{padding:10px 5px}
+ .stat strong{font-size:19px}
+ .btn{padding:10px 12px}
+ .guide-body{padding:15px}
+}
+
+@media(min-width:600px){
+ .page{padding:24px}
+}
 </style>
 </head>
 
 <body>
+
 <div class="page">
 
 <header>
@@ -99,64 +427,35 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:20px}
 </div>
 
 <div class="stats">
-<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-<div class="stat"><small>BEST SCORE</small><strong id="best">0</strong></div>
-<div class="stat"><small>MERGES</small><strong id="merges">0</strong></div>
+<div class="stat">
+<small>SCORE</small>
+<strong id="score">0</strong>
+</div>
+<div class="stat">
+<small>BEST SCORE</small>
+<strong id="best">0</strong>
+</div>
+<div class="stat">
+<small>MERGES</small>
+<strong id="merges">0</strong>
+</div>
 </div>
 
 <div class="game-box">
-<div class="next-box">NEXT FRUIT <span id="nextFruit">🍇</span></div>
+
+<div class="next-box">
+NEXT FRUIT
+<span id="nextFruit">🍇</span>
+</div>
+
 <canvas id="game" width="400" height="540"></canvas>
+
 <div class="game-buttons">
 <button class="btn" id="soundBtn">♫ Sound: On</button>
 <button class="btn" id="restartBtn">↻ Restart</button>
-</div>
-</div>
-
-<div class="content">
-<h2>About Fruit Merge Mania</h2>
-<p>Welcome to Fruit Merge Mania, a colorful and exciting free online puzzle game on PlayNova. Drop fruits into the game board and combine matching fruits to create bigger ones. Every successful merge earns points and helps you build an impressive fruit collection.</p>
-<p>Plan your moves carefully, avoid filling the board and try to reach the biggest fruit possible. Can you beat your highest score?</p>
-
-<h3>Game Features</h3>
-<ul>
-<li>10 fruit evolution levels.</li>
-<li>Colorful fruit graphics and smooth animations.</li>
-<li>Score and best-score tracking.</li>
-<li>Merge combos and bonus points.</li>
-<li>Simple mouse and mobile touch controls.</li>
-<li>Sound effects and restart option.</li>
-<li>Free browser gameplay without downloads.</li>
-</ul>
+<button class="btn guide" id="howToBtn">ⓘ How to Play</button>
 </div>
 
-<div class="content">
-<h2>How to Play</h2>
-<p>1. Tap or click anywhere inside the game board to drop a fruit.</p>
-<p>2. Match two fruits of the same type to merge them.</p>
-<p>3. Create bigger fruits to earn more points.</p>
-<p>4. Keep the board from filling up completely.</p>
-<p>5. Try to achieve your highest score!</p>
-</div>
-
-<div class="content">
-<h2>Frequently Asked Questions</h2>
-<div class="faq">
-<h3>Is Fruit Merge Mania free?</h3>
-<p>Yes, you can play Fruit Merge Mania free on PlayNova.</p>
-</div>
-<div class="faq">
-<h3>Can I play on my phone?</h3>
-<p>Yes, the game supports touch controls on compatible mobile devices.</p>
-</div>
-<div class="faq">
-<h3>How do I merge fruits?</h3>
-<p>Drop two matching fruits close together to combine them into a bigger fruit.</p>
-</div>
-<div class="faq">
-<h3>Does the game need downloading?</h3>
-<p>No. Play directly in your browser without installing an app.</p>
-</div>
 </div>
 
 <div class="site-links">
@@ -172,6 +471,8 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:20px}
 
 <footer>© 2026 PlayNova. All rights reserved.</footer>
 
+<!-- GAME START / GAME OVER OVERLAY -->
+
 <div class="overlay" id="overlay">
 <div class="panel">
 <h2 id="overlayTitle">FRUIT MERGE MANIA</h2>
@@ -180,52 +481,194 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:20px}
 </div>
 </div>
 
+<!-- HOW TO PLAY MODAL -->
+
+<div class="guide-overlay hidden" id="guideModal">
+<div class="guide-modal">
+
+<div class="guide-header">
+<h2>🍉 Fruit Merge Mania Guide</h2>
+<button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+</div>
+
+<div class="guide-tabs">
+<button class="guide-tab active" data-tab="how">How to Play</button>
+<button class="guide-tab" data-tab="about">About Game</button>
+<button class="guide-tab" data-tab="faq">FAQs</button>
+</div>
+
+<div class="guide-body">
+
+<!-- HOW TO PLAY TAB -->
+
+<section class="guide-panel active" id="tab-how">
+<h3>How to Play</h3>
+<p>Welcome to Fruit Merge Mania! Drop fruits into the board, combine matching fruits and create bigger fruits to earn points.</p>
+
+<ol>
+<li>Tap or click anywhere inside the game board to drop your current fruit.</li>
+<li>Two fruits of the same type touching each other will merge automatically.</li>
+<li>Every successful merge creates a bigger fruit and gives you points.</li>
+<li>Continue merging fruits to unlock all 10 fruit levels.</li>
+<li>Keep the fruits below the top of the board.</li>
+<li>Try to beat your personal best score!</li>
+</ol>
+
+<h4>Controls</h4>
+<ul>
+<li><strong>Mouse:</strong> Move your mouse to choose a drop position, then click to drop.</li>
+<li><strong>Mobile:</strong> Tap the game board to drop a fruit at your chosen position.</li>
+<li><strong>Sound:</strong> Use the Sound button to turn game audio on or off.</li>
+<li><strong>Restart:</strong> Press Restart to begin a fresh challenge.</li>
+</ul>
+
+<div class="guide-tip">
+<strong>💡 Pro Tips</strong>
+<p>Try to keep similar fruits close together. Plan your drops carefully and avoid building a tall fruit pile in the middle of the board.</p>
+</div>
+</section>
+
+<!-- ABOUT GAME TAB -->
+
+<section class="guide-panel" id="tab-about">
+<h3>About Fruit Merge Mania</h3>
+<p>Fruit Merge Mania is a colorful and relaxing puzzle game on PlayNova. Drop fruits into the game board and combine matching fruits to create bigger ones. Every successful merge earns points and helps you build an impressive fruit collection.</p>
+
+<p>Plan your moves carefully, avoid filling the board and try to reach the biggest fruit possible. Can you beat your highest score?</p>
+
+<h4>Game Features</h4>
+<ul>
+<li>10 fruit evolution levels.</li>
+<li>Colorful fruit graphics and smooth animations.</li>
+<li>Score and best-score tracking.</li>
+<li>Merge combos and bonus points.</li>
+<li>Simple mouse and mobile touch controls.</li>
+<li>Sound effects and restart option.</li>
+<li>Free browser gameplay without downloads.</li>
+</ul>
+
+<h4>Game Objective</h4>
+<p>Combine matching fruits to create higher-level fruits, earn points and keep the board from overflowing. Your goal is to achieve the highest score you can.</p>
+</section>
+
+<!-- FAQ TAB -->
+
+<section class="guide-panel" id="tab-faq">
+<h3>Frequently Asked Questions</h3>
+
+<div class="guide-faq">
+<h4>Is Fruit Merge Mania free?</h4>
+<p>Yes. You can play Fruit Merge Mania free on PlayNova.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Can I play on my phone?</h4>
+<p>Yes. The game supports touch controls on compatible mobile devices.</p>
+</div>
+
+<div class="guide-faq">
+<h4>How do I merge fruits?</h4>
+<p>Drop two fruits of the same type close together. They will combine automatically into a bigger fruit.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Does the game need downloading?</h4>
+<p>No. Play directly in your browser without installing an app.</p>
+</div>
+
+<div class="guide-faq">
+<h4>How can I improve my score?</h4>
+<p>Plan your drops, combine matching fruits efficiently and create higher-level fruits to earn more points.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Can I restart the game?</h4>
+<p>Yes. Press the Restart button whenever you want to begin a new challenge.</p>
+</div>
+
+</section>
+
+</div>
+
+<div class="guide-footer">
+<button class="btn primary" id="guideDone">GOT IT — LET'S PLAY</button>
+</div>
+
+</div>
+</div>
+
 <script>
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const W=400,H=540;
+
 const scoreEl=document.getElementById("score");
 const bestEl=document.getElementById("best");
 const mergesEl=document.getElementById("merges");
 const nextEl=document.getElementById("nextFruit");
 const overlay=document.getElementById("overlay");
+
 const fruits=["🍇","🍒","🍓","🍊","🍋","🍏","🍐","🍑","🍍","🍉"];
 const radii=[17,20,23,26,29,32,35,38,42,47];
 const points=[2,4,8,16,32,64,128,256,512,1024];
 const floorY=495;
+
 let items=[],score=0,merges=0,best=0;
 let current=0,dropX=200,gameActive=false,gameEnded=false;
 let soundOn=true,audio=null,lastTime=0;
 let particles=[];
 
-try{best=Number(localStorage.getItem("fruitMergeBest"))||0}catch(e){}
+try{
+ best=Number(localStorage.getItem("fruitMergeBest"))||0;
+}catch(e){}
+
 bestEl.textContent=best;
 
 function sound(freq=500){
  if(!soundOn)return;
+
  try{
   audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+
   if(audio.state==="suspended")audio.resume();
+
   let osc=audio.createOscillator();
   let gain=audio.createGain();
-  osc.connect(gain);gain.connect(audio.destination);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
   osc.frequency.value=freq;
   gain.gain.setValueAtTime(.06,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
-  osc.start();osc.stop(audio.currentTime+.12);
+
+  osc.start();
+  osc.stop(audio.currentTime+.12);
  }catch(e){}
 }
 
-function randomFruit(){return Math.floor(Math.random()*4)}
-function nextFruit(){current=randomFruit();nextEl.textContent=fruits[current]}
+function randomFruit(){
+ return Math.floor(Math.random()*4);
+}
+
+function nextFruit(){
+ current=randomFruit();
+ nextEl.textContent=fruits[current];
+}
 
 function reset(){
- items=[];particles=[];
- score=0;merges=0;
- dropX=200;gameEnded=false;
+ items=[];
+ particles=[];
+ score=0;
+ merges=0;
+ dropX=200;
+ gameEnded=false;
+
  scoreEl.textContent=0;
  mergesEl.textContent=0;
+
  nextFruit();
+ draw();
 }
 
 function start(){
@@ -238,14 +681,25 @@ function start(){
 
 function addFruit(x){
  if(!gameActive||gameEnded)return;
+
  let r=radii[current];
+
  x=Math.max(30+r,Math.min(W-30-r,x));
- if(items.some(a=>Math.abs(a.x-x)<r+a.r*.7&&a.y<75))return;
+
+ if(items.some(a=>Math.abs(a.x-x)<r+a.r*.7&&a.y<75)){
+  return;
+ }
 
  items.push({
-  x:x,y:55,r:r,level:current,
-  vy:0,vx:0,settled:false
+  x:x,
+  y:55,
+  r:r,
+  level:current,
+  vy:0,
+  vx:0,
+  settled:false
  });
+
  sound(350);
  nextFruit();
 }
@@ -253,10 +707,12 @@ function addFruit(x){
 function createParticles(x,y,color){
  for(let i=0;i<9;i++){
   particles.push({
-   x:x,y:y,
+   x:x,
+   y:y,
    vx:(Math.random()-.5)*5,
    vy:(Math.random()-.5)*5,
-   life:1,color:color
+   life:1,
+   color:color
   });
  }
 }
@@ -264,35 +720,58 @@ function createParticles(x,y,color){
 function mergeCheck(){
  for(let i=0;i<items.length;i++){
   for(let j=i+1;j<items.length;j++){
+
    let a=items[i],b=items[j];
+
    if(a.level!==b.level||a.level>=fruits.length-1)continue;
-   let dx=b.x-a.x,dy=b.y-a.y;
+
+   let dx=b.x-a.x;
+   let dy=b.y-a.y;
    let distance=Math.sqrt(dx*dx+dy*dy);
+
    if(distance<a.r+b.r-3){
+
     let x=(a.x+b.x)/2;
     let y=(a.y+b.y)/2;
     let level=a.level+1;
+
     createParticles(x,y,"#f9a8d4");
+
     items.splice(j,1);
     items.splice(i,1);
+
     items.push({
-     x:x,y:y,r:radii[level],
-     level:level,vy:-2,vx:0,settled:false
+     x:x,
+     y:y,
+     r:radii[level],
+     level:level,
+     vy:-2,
+     vx:0,
+     settled:false
     });
+
     score+=points[level];
     merges++;
+
     scoreEl.textContent=score;
     mergesEl.textContent=merges;
+
     sound(500+level*70);
+
     if(score>best){
      best=score;
      bestEl.textContent=best;
-     try{localStorage.setItem("fruitMergeBest",best)}catch(e){}
+
+     try{
+      localStorage.setItem("fruitMergeBest",best);
+     }catch(e){}
     }
+
     return true;
    }
   }
  }
+
  return false;
 }
 
@@ -305,11 +784,20 @@ function update(dt){
   a.y+=a.vy*f;
   a.vx*=.98;
 
-  if(a.x-a.r<0){a.x=a.r;a.vx=Math.abs(a.vx)*.35}
-  if(a.x+a.r>W){a.x=W-a.r;a.vx=-Math.abs(a.vx)*.35}
+  if(a.x-a.r<0){
+   a.x=a.r;
+   a.vx=Math.abs(a.vx)*.35;
+  }
+
+  if(a.x+a.r>W){
+   a.x=W-a.r;
+   a.vx=-Math.abs(a.vx)*.35;
+  }
+
   if(a.y+a.r>floorY){
    a.y=floorY-a.r;
-   a.vy=0;a.vx*=.85;
+   a.vy=0;
+   a.vx*=.85;
    a.settled=true;
   }
  });
@@ -317,17 +805,24 @@ function update(dt){
  for(let k=0;k<3;k++){
   for(let i=0;i<items.length;i++){
    for(let j=i+1;j<items.length;j++){
+
     let a=items[i],b=items[j];
-    let dx=b.x-a.x,dy=b.y-a.y;
+
+    let dx=b.x-a.x;
+    let dy=b.y-a.y;
     let d=Math.sqrt(dx*dx+dy*dy);
     let min=a.r+b.r;
+
     if(d<min&&d>0){
      let overlap=(min-d)/2;
-     let nx=dx/d,ny=dy/d;
+     let nx=dx/d;
+     let ny=dy/d;
+
      a.x-=nx*overlap*.5;
      a.y-=ny*overlap*.5;
      b.x+=nx*overlap*.5;
      b.y+=ny*overlap*.5;
+
      if(a.y+a.r>floorY)a.y=floorY-a.r;
      if(b.y+b.r>floorY)b.y=floorY-b.r;
     }
@@ -337,14 +832,17 @@ function update(dt){
 
  for(let i=0;i<particles.length;i++){
   let p=particles[i];
-  p.x+=p.vx*f;p.y+=p.vy*f;
+  p.x+=p.vx*f;
+  p.y+=p.vy*f;
   p.life-=.035*f;
  }
+
  particles=particles.filter(p=>p.life>0);
 
  for(let a of items){
   if(a.y-a.r<0&&a.settled){
-   endGame();return;
+   endGame();
+   return;
   }
  }
 
@@ -353,6 +851,7 @@ function update(dt){
 
 function draw(){
  ctx.clearRect(0,0,W,H);
+
  ctx.fillStyle="#180e29";
  ctx.fillRect(0,0,W,H);
 
@@ -363,7 +862,8 @@ function draw(){
  ctx.strokeStyle="#4c3560";
  ctx.setLineDash([6,7]);
  ctx.beginPath();
- ctx.moveTo(0,floorY+2);ctx.lineTo(W,floorY+2);
+ ctx.moveTo(0,floorY+2);
+ ctx.lineTo(W,floorY+2);
  ctx.stroke();
  ctx.setLineDash([]);
 
@@ -373,46 +873,61 @@ function draw(){
 
  items.forEach(a=>{
   ctx.save();
+
   ctx.shadowBlur=15;
   ctx.shadowColor="#c084fc";
   ctx.fillStyle="#30203e";
+
   ctx.beginPath();
   ctx.arc(a.x,a.y,a.r+2,0,Math.PI*2);
   ctx.fill();
+
   ctx.shadowBlur=0;
   ctx.font=(a.r*1.45)+"px Arial";
   ctx.textAlign="center";
   ctx.textBaseline="middle";
   ctx.fillText(fruits[a.level],a.x,a.y+2);
+
   ctx.restore();
  });
 
  particles.forEach(p=>{
   ctx.globalAlpha=p.life;
   ctx.fillStyle=p.color;
+
   ctx.beginPath();
   ctx.arc(p.x,p.y,3,0,Math.PI*2);
   ctx.fill();
+
   ctx.globalAlpha=1;
  });
 }
 
 function loop(time){
  if(!gameActive||gameEnded)return;
+
  let dt=Math.min(time-lastTime,35);
  lastTime=time;
+
  update(dt);
  draw();
- if(!gameEnded)requestAnimationFrame(loop);
+
+ if(!gameEnded){
+  requestAnimationFrame(loop);
+ }
 }
 
 function endGame(){
  gameActive=false;
  gameEnded=true;
+
  document.getElementById("overlayTitle").textContent="GAME OVER!";
+
  document.getElementById("overlayText").textContent=
  "Your score: "+score+" | Merges: "+merges+". Try again and beat your best score!";
+
  document.getElementById("startBtn").textContent="PLAY AGAIN";
+
  overlay.classList.remove("hidden");
  sound(180);
 }
@@ -429,34 +944,98 @@ canvas.addEventListener("pointermove",e=>{
 
 canvas.addEventListener("pointerdown",e=>{
  if(!gameActive)return;
+
  e.preventDefault();
  addFruit(pointerX(e));
 });
 
 document.getElementById("startBtn").addEventListener("click",()=>{
  document.getElementById("overlayTitle").textContent="FRUIT MERGE MANIA";
+
  document.getElementById("overlayText").textContent=
  "Drop matching fruits, merge them into bigger fruits and aim for the highest score!";
+
  document.getElementById("startBtn").textContent="START GAME";
+
  start();
 });
 
 document.getElementById("restartBtn").addEventListener("click",()=>{
  document.getElementById("overlayTitle").textContent="FRUIT MERGE MANIA";
- document.getElementById("overlayText").textContent="Start a fresh fruit merging challenge!";
+
+ document.getElementById("overlayText").textContent=
+ "Start a fresh fruit merging challenge!";
+
  document.getElementById("startBtn").textContent="START GAME";
+
  gameActive=false;
  overlay.classList.remove("hidden");
 });
 
 document.getElementById("soundBtn").addEventListener("click",e=>{
  soundOn=!soundOn;
+
  e.target.textContent=soundOn?"♫ Sound: On":"♫ Sound: Off";
+
  if(soundOn)sound();
+});
+
+/* HOW TO PLAY MODAL CONTROLS */
+
+const guideModal=document.getElementById("guideModal");
+
+function openGuide(){
+ guideModal.classList.remove("hidden");
+ document.body.style.overflow="hidden";
+}
+
+function closeGuide(){
+ guideModal.classList.add("hidden");
+ document.body.style.overflow="";
+}
+
+document.getElementById("howToBtn").addEventListener("click",openGuide);
+
+document.getElementById("guideClose").addEventListener("click",closeGuide);
+
+document.getElementById("guideDone").addEventListener("click",closeGuide);
+
+guideModal.addEventListener("click",e=>{
+ if(e.target===guideModal){
+  closeGuide();
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!guideModal.classList.contains("hidden")){
+  closeGuide();
+ }
+});
+
+/* GUIDE TABS */
+
+document.querySelectorAll(".guide-tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+
+  document.querySelectorAll(".guide-tab").forEach(t=>{
+   t.classList.remove("active");
+  });
+
+  document.querySelectorAll(".guide-panel").forEach(panel=>{
+   panel.classList.remove("active");
+  });
+
+  tab.classList.add("active");
+
+  const target=document.getElementById("tab-"+tab.dataset.tab);
+
+  if(target)target.classList.add("active");
+ });
 });
 
 reset();
 draw();
 </script>
+
 </body>
 </html>
