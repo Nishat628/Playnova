@@ -1359,4 +1359,443 @@ function drawSnake(){
       });
     }
 
-    ctx.restore
+    ctx.restore();
+  }
+}
+
+function drawParticles(){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vx*=.97;
+    p.vy*=.97;
+    p.life--;
+
+    if(p.life<=0){
+      particles.splice(i,1);
+      continue;
+    }
+
+    ctx.globalAlpha=Math.max(0,p.life/p.maxLife);
+    ctx.fillStyle=p.color;
+    ctx.shadowColor=p.color;
+    ctx.shadowBlur=10;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha=1;
+  ctx.shadowBlur=0;
+}
+
+function draw(time=0){
+  ctx.clearRect(0,0,SIZE,SIZE);
+
+  drawBackground();
+  drawFood(time);
+  drawGem(time);
+  drawParticles();
+  drawSnake();
+
+  if(gem){
+    ctx.save();
+
+    ctx.fillStyle="rgba(255,209,102,.85)";
+    ctx.font="bold 13px system-ui";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+      "BONUS",
+      gem.x*CELL+CELL/2,
+      gem.y*CELL-5
+    );
+
+    ctx.restore();
+  }
+}
+
+function gameLoop(now){
+  if(!running || paused) return;
+
+  if(!lastTime) lastTime=now;
+
+  const delta=Math.min(now-lastTime,100);
+
+  lastTime=now;
+  accumulator+=delta;
+
+  if(gemTimer>0){
+    gemTimer-=delta/1000;
+
+    if(gemTimer<=0 && !gem){
+      spawnGem();
+    }
+  }
+
+  while(accumulator>=getSpeed() && running && !paused){
+    accumulator-=getSpeed();
+    step();
+  }
+
+  draw(now);
+
+  if(running && !paused){
+    animationId=requestAnimationFrame(gameLoop);
+  }
+}
+
+function startGame(){
+  if(animationId){
+    cancelAnimationFrame(animationId);
+  }
+
+  resetGame();
+
+  overlay.classList.remove("show");
+
+  running=true;
+  paused=false;
+  gameEnded=false;
+
+  lastTime=performance.now();
+  accumulator=0;
+
+  pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
+
+  beep(520,.08,"sine");
+
+  animationId=requestAnimationFrame(gameLoop);
+}
+
+function endGame(){
+  running=false;
+  paused=false;
+  gameEnded=true;
+
+  if(animationId){
+    cancelAnimationFrame(animationId);
+  }
+
+  animationId=null;
+
+  saveBest();
+  updateHUD();
+
+  beep(180,.25,"sawtooth");
+
+  overlayIcon.textContent="💥";
+  overlayTitle.textContent="Game Over!";
+
+  overlayText.textContent=
+    "Your snake adventure has ended. Ready for another run?";
+
+  overlayScore.textContent="Score: "+score+"  •  Best: "+best;
+
+  mainOverlayBtn.textContent="↻ Play Again";
+
+  overlay.classList.add("show");
+
+  pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
+
+  draw(performance.now());
+}
+
+function togglePause(){
+  if(!running && !paused) return;
+
+  if(paused){
+    paused=false;
+    running=true;
+
+    lastTime=performance.now();
+
+    pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
+
+    overlay.classList.remove("show");
+
+    animationId=requestAnimationFrame(gameLoop);
+
+  }else{
+    paused=true;
+    running=false;
+
+    if(animationId){
+      cancelAnimationFrame(animationId);
+    }
+
+    animationId=null;
+
+    overlayIcon.textContent="⏸";
+    overlayTitle.textContent="Game Paused";
+
+    overlayText.textContent=
+      "Take your time. Your snake is safe. Resume when you are ready.";
+
+    overlayScore.textContent="Current Score: "+score;
+
+    mainOverlayBtn.textContent="▶ Resume Game";
+
+    overlay.classList.add("show");
+
+    pauseBtn.innerHTML="<span>▶</span>Resume";
+  }
+}
+
+function showGuide(){
+  running=false;
+  paused=false;
+
+  if(animationId){
+    cancelAnimationFrame(animationId);
+  }
+
+  animationId=null;
+
+  document.getElementById("gamePage").style.display="none";
+  document.getElementById("guidePage").style.display="flex";
+
+  window.scrollTo(0,0);
+
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname+"#guide"
+  );
+}
+
+function showGame(){
+  document.getElementById("guidePage").style.display="none";
+  document.getElementById("gamePage").style.display="flex";
+
+  window.scrollTo(0,0);
+
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname
+  );
+
+  if(!gameEnded && score===0 && !running){
+    overlayIcon.textContent="🐍";
+    overlayTitle.textContent="Nova Snake Dash";
+
+    overlayText.textContent=
+      "Collect glowing energy orbs, grow your snake and avoid hitting the walls or your own tail.";
+
+    overlayScore.textContent="";
+    mainOverlayBtn.textContent="▶ Start Game";
+
+    overlay.classList.add("show");
+  }
+}
+
+/* ===== FULLSCREEN PORTRAIT ===== */
+
+async function toggleFullscreen(){
+  const target=document.getElementById("gamePage");
+
+  try{
+    if(!document.fullscreenElement){
+
+      if(target.requestFullscreen){
+        await target.requestFullscreen();
+      }else{
+        alert("Fullscreen is not supported in this browser.");
+        return;
+      }
+
+      if(screen.orientation && screen.orientation.lock){
+        try{
+          await screen.orientation.lock("portrait");
+        }catch(e){}
+      }
+
+      fullscreenBtn.innerHTML=
+        "<span>⛶</span>Exit Fullscreen";
+
+    }else{
+
+      await document.exitFullscreen();
+
+      if(screen.orientation && screen.orientation.unlock){
+        try{
+          screen.orientation.unlock();
+        }catch(e){}
+      }
+
+      fullscreenBtn.innerHTML=
+        "<span>⛶</span>Fullscreen";
+    }
+
+  }catch(e){
+    console.log("Fullscreen error:",e);
+  }
+}
+
+document.addEventListener("fullscreenchange",function(){
+
+  if(document.fullscreenElement){
+    fullscreenBtn.innerHTML=
+      "<span>⛶</span>Exit Fullscreen";
+  }else{
+    fullscreenBtn.innerHTML=
+      "<span>⛶</span>Fullscreen";
+  }
+
+});
+
+/* ===== BUTTON EVENTS ===== */
+
+mainOverlayBtn.addEventListener("click",function(){
+  if(paused){
+    togglePause();
+  }else{
+    startGame();
+  }
+});
+
+document.getElementById("restartBtn").addEventListener("click",function(){
+  startGame();
+});
+
+pauseBtn.addEventListener("click",togglePause);
+
+fullscreenBtn.addEventListener("click",toggleFullscreen);
+
+document.getElementById("guideBtn").addEventListener("click",showGuide);
+
+document.getElementById("overlayGuideBtn").addEventListener("click",showGuide);
+
+document.getElementById("backToGameTop").addEventListener("click",showGame);
+
+document.getElementById("backToGameBottom").addEventListener("click",showGame);
+
+/* SOUND */
+
+soundBtn.addEventListener("click",function(){
+  soundOn=!soundOn;
+
+  soundBtn.textContent=soundOn?"🔊":"🔇";
+
+  if(soundOn){
+    beep(540,.07,"sine");
+  }
+});
+
+/* ARROW BUTTON CONTROLS */
+
+document.querySelectorAll("[data-dir]").forEach(button=>{
+
+  button.addEventListener("click",function(){
+
+    const map={
+      up:{x:0,y:-1},
+      down:{x:0,y:1},
+      left:{x:-1,y:0},
+      right:{x:1,y:0}
+    };
+
+    const d=map[button.dataset.dir];
+
+    setDirection(d.x,d.y);
+
+  });
+
+});
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown",function(e){
+
+  const key=e.key.toLowerCase();
+
+  const directions={
+    arrowup:{x:0,y:-1},
+    w:{x:0,y:-1},
+
+    arrowdown:{x:0,y:1},
+    s:{x:0,y:1},
+
+    arrowleft:{x:-1,y:0},
+    a:{x:-1,y:0},
+
+    arrowright:{x:1,y:0},
+    d:{x:1,y:0}
+  };
+
+  if(directions[key]){
+    e.preventDefault();
+
+    const d=directions[key];
+
+    setDirection(d.x,d.y);
+  }
+
+  if(key===" " || key==="escape"){
+
+    if(
+      document.getElementById("gamePage").style.display!=="none" &&
+      !document.fullscreenElement
+    ){
+      e.preventDefault();
+      togglePause();
+    }
+  }
+
+});
+
+/* MOBILE SWIPE CONTROLS */
+
+let touchStartX=0;
+let touchStartY=0;
+
+canvas.addEventListener("touchstart",function(e){
+
+  if(!e.touches || !e.touches.length) return;
+
+  touchStartX=e.touches[0].clientX;
+  touchStartY=e.touches[0].clientY;
+
+},{passive:true});
+
+canvas.addEventListener("touchend",function(e){
+
+  if(!e.changedTouches || !e.changedTouches.length) return;
+
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=e.changedTouches[0].clientY-touchStartY;
+
+  if(Math.max(Math.abs(dx),Math.abs(dy))<18) return;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+    setDirection(dx>0?1:-1,0);
+  }else{
+    setDirection(0,dy>0?1:-1);
+  }
+
+},{passive:true});
+
+/* AUTO PAUSE WHEN PLAYER LEAVES PAGE */
+
+document.addEventListener("visibilitychange",function(){
+
+  if(document.hidden && running){
+    togglePause();
+  }
+
+});
+
+/* INITIALIZE */
+
+loadBest();
+resetGame();
+
+})();
+</script>
+
+</body>
+</html>
