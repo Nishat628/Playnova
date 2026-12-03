@@ -54,7 +54,6 @@ html, body {
   padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 #gameCard {
@@ -252,12 +251,12 @@ button:disabled {
 
 .controls button {
   flex: 1;
-  min-width: 78px;
-  padding: 11px 8px;
+  min-width: 72px;
+  padding: 12px 8px;
 }
 
 #jumpBtn {
-  flex: 1.6;
+  flex: 1.7;
   background: #ff35d3;
   color: #fff;
   box-shadow: 0 0 16px #ff35d366;
@@ -271,30 +270,7 @@ button:disabled {
   box-shadow: none;
 }
 
-/* Bottom Info Bar (Description, How to Play, FAQs) */
-.info-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.info-bar button {
-  background: #111126;
-  color: #00f5ff;
-  border: 1px solid #29294c;
-  box-shadow: none;
-  padding: 10px 6px;
-  font-size: 12px;
-  border-radius: 10px;
-}
-
-.info-bar button:hover {
-  border-color: #00f5ff;
-  background: #171734;
-}
-
-/* Modal */
+/* Modal & Settings Menu (Solitaire-style clean layout) */
 .modal-wrap {
   position: fixed;
   inset: 0;
@@ -312,12 +288,12 @@ button:disabled {
 }
 
 .modal {
-  width: min(100%, 500px);
-  max-height: 84dvh;
+  width: min(100%, 440px);
+  max-height: 86dvh;
   overflow-y: auto;
-  background: #111126;
-  border: 1.5px solid #00f5ff88;
-  border-radius: 16px;
+  background: linear-gradient(180deg, #161636, #0d0d24);
+  border: 1.5px solid #00f5ff77;
+  border-radius: 18px;
   padding: 18px;
   box-shadow: 0 0 35px #00f5ff2a;
 }
@@ -327,7 +303,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   border-bottom: 1px solid #29294c;
 }
 
@@ -349,6 +325,65 @@ button:disabled {
   box-shadow: none;
 }
 
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8f94c4;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 12px 0 6px;
+}
+
+.settings-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.set-row, .link-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1d1d42;
+  border: 1px solid #303063;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: none;
+}
+
+.set-row:hover, .link-row:hover {
+  border-color: #00f5ff;
+  background: #23234f;
+}
+
+.toggle-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.toggle-pill.on {
+  background: #00f5ff;
+  color: #080817;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 12px;
+  background: #1c1c3d;
+  color: #00f5ff;
+  border: 1px solid #00f5ff55;
+  box-shadow: none;
+}
+
 .modal-body p, .modal-body li {
   color: #cbd5e1;
   font-size: 13.5px;
@@ -365,6 +400,39 @@ button:disabled {
 .modal-body ul {
   padding-left: 18px;
   margin-bottom: 10px;
+}
+
+.games-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.game-chip {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  background: #1d1d42;
+  border: 1px solid #303063;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.game-chip:hover {
+  border-color: #00f5ff;
+  color: #00f5ff;
+}
+
+.ver-foot {
+  text-align: center;
+  font-size: 11px;
+  color: #7c82b0;
+  margin-top: 12px;
+  font-weight: 700;
 }
 
 #gameCard:fullscreen {
@@ -430,23 +498,17 @@ button:disabled {
     <div class="controls" id="controlsBar">
       <button id="jumpBtn" disabled>JUMP (2x)</button>
       <button id="pauseBtn" class="sec-btn" disabled>PAUSE</button>
-      <button id="soundBtn" class="sec-btn">SOUND: ON</button>
+      <button id="settingsBtn" class="sec-btn">⚙ SETTINGS</button>
       <button id="fullscreenBtn" class="sec-btn">FULLSCREEN</button>
     </div>
 
   </main>
-
-  <nav class="info-bar" aria-label="Game Information">
-    <button id="btnDesc">📄 Description</button>
-    <button id="btnHow">🎮 How to Play</button>
-    <button id="btnFaq">❓ FAQs</button>
-  </nav>
 </div>
 
 <div class="modal-wrap" id="modalWrap">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
-      <h2 id="modalTitle">Neon Dash</h2>
+      <h2 id="modalTitle">Settings</h2>
       <button class="close-btn" id="modalClose" aria-label="Close">×</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -476,13 +538,14 @@ const resumeBtn = document.getElementById("resumeBtn");
 const restartBtn = document.getElementById("restartBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const jumpBtn = document.getElementById("jumpBtn");
-const soundBtn = document.getElementById("soundBtn");
+const settingsBtn = document.getElementById("settingsBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 const gameCard = document.getElementById("gameCard");
 
 const modalWrap = document.getElementById("modalWrap");
 const modalTitle = document.getElementById("modalTitle");
 const modalBody = document.getElementById("modalBody");
+const modalClose = document.getElementById("modalClose");
 
 const W = canvas.width;
 const H = canvas.height;
@@ -587,6 +650,7 @@ function resetGame() {
   levelEl.textContent = "1";
   scoreEl.textContent = "0";
   speedEl.textContent = "1.0x";
+  pauseBtn.textContent = "PAUSE";
   shieldPill.classList.remove("active");
   newBestBadge.classList.add("hidden");
 
@@ -630,11 +694,9 @@ function getTheme() {
 function createObstacle() {
   const r = Math.random();
   if (level >= 2 && r < 0.28) {
-    // Hovering drone
     const h = 34;
     obstacles.push({ type: "hover", x: W + 30, y: ground - h - 55, w: 38, h });
   } else if (level >= 3 && r < 0.48) {
-    // Double pillar
     const h = 42 + Math.random() * 34;
     obstacles.push({ type: "pillar", x: W + 30, y: ground - h, w: 24, h });
     obstacles.push({ type: "pillar", x: W + 62, y: ground - h * 0.8, w: 24, h: h * 0.8 });
@@ -752,17 +814,14 @@ function drawPlayer() {
   ctx.fillRect(-player.w / 2, -player.h, player.w, player.h);
   ctx.shadowBlur = 0;
 
-  // Eye
   ctx.fillStyle = "#080817";
   ctx.fillRect(4, -player.h + 12, 8, 8);
 
-  // Legs
   ctx.fillStyle = theme.obs;
   const legSwing = running && player.jumpsLeft === 2 ? Math.sin(player.legPhase) * 9 : 0;
   ctx.fillRect(-player.w / 2 + 5, -5, 11, Math.max(6, 14 + legSwing));
   ctx.fillRect(player.w / 2 - 16, -5, 11, Math.max(6, 14 - legSwing));
 
-  // Shield aura
   if (player.hasShield) {
     ctx.strokeStyle = "#00f5ff";
     ctx.lineWidth = 3;
@@ -889,148 +948,4 @@ function updateCollectibles(dt) {
   }
   const moveDelta = BASE_SPEED * speedMultiplier * dt;
   for (const c of collectibles) c.x -= moveDelta;
-  collectibles = collectibles.filter(c => c.x + c.r > -20);
-}
-
-function updateParticles(dt) {
-  for (const p of particles) {
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.vy += 450 * dt;
-    p.life -= dt;
-  }
-  particles = particles.filter(p => p.life > 0);
-}
-
-function checkCollisions() {
-  // Collectibles
-  for (let i = collectibles.length - 1; i >= 0; i--) {
-    const c = collectibles[i];
-    const px = player.x + player.w / 2;
-    const py = player.y + player.h / 2;
-    if (Math.hypot(px - c.x, py - c.y) < c.r + 24) {
-      if (c.type === "coin") {
-        scoreFloat += 15;
-        playTone(880, 0.08);
-        createParticles(c.x, c.y, 10, "#ffd43b");
-      } else {
-        player.hasShield = true;
-        shieldPill.classList.add("active");
-        playTone(720, 0.14, "triangle");
-        createParticles(c.x, c.y, 14, "#00f5ff");
-      }
-      collectibles.splice(i, 1);
-    }
-  }
-
-  if (player.invulnTimer > 0) return;
-
-  // Obstacles
-  const pad = 8;
-  for (let i = 0; i < obstacles.length; i++) {
-    const b = obstacles[i];
-    if (
-      player.x + pad < b.x + b.w &&
-      player.x + player.w - pad > b.x &&
-      player.y + pad < b.y + b.h &&
-      player.y + player.h - pad > b.y
-    ) {
-      if (player.hasShield) {
-        player.hasShield = false;
-        player.invulnTimer = 1.0;
-        shieldPill.classList.remove("active");
-        obstacles.splice(i, 1);
-        playTone(300, 0.15, "sawtooth");
-        createParticles(player.x + player.w / 2, player.y + player.h / 2, 16, "#00f5ff");
-        return;
-      }
-      endGame();
-      return;
-    }
-  }
-}
-
-function updateScore(dt) {
-  scoreFloat += dt * 55 * speedMultiplier;
-  score = Math.floor(scoreFloat);
-  scoreEl.textContent = score;
-
-  const newLevel = Math.floor(score / 150) + 1;
-  if (newLevel > level) {
-    level = newLevel;
-    levelEl.textContent = level;
-    showLevelUp(level);
-  }
-
-  speedMultiplier = Math.min(2.4, 1 + (level - 1) * 0.12);
-  speedEl.textContent = speedMultiplier.toFixed(1) + "x";
-}
-
-function endGame() {
-  running = false;
-  gameOver = true;
-  cancelAnimationFrame(animationId);
-  playTone(180, 0.25, "sawtooth", 0.06);
-
-  createParticles(player.x + player.w / 2, player.y + player.h / 2, 22, getTheme().obs);
-
-  let isNewBest = false;
-  if (score > best) {
-    best = score;
-    isNewBest = true;
-    localStorage.setItem("neonDashBest", best);
-    bestEl.textContent = best;
-  }
-
-  finalScoreEl.textContent = score;
-  finalLevelEl.textContent = level;
-  newBestBadge.classList.toggle("hidden", !isNewBest);
-  setControlsState(false);
-  gameOverOverlay.classList.remove("hidden");
-  draw();
-}
-
-function draw() {
-  drawBackground();
-  drawTrail();
-  drawCollectibles();
-  drawPlayer();
-  drawObstacles();
-  drawParticles();
-}
-
-function loop(timestamp) {
-  if (!running || paused) return;
-
-  const rawDt = (timestamp - lastTimestamp) / 1000;
-  lastTimestamp = timestamp;
-  const dt = Math.min(rawDt, 0.05);
-
-  elapsedTime += dt;
-  updatePlayer(dt);
-  updateObstacles(dt);
-  updateCollectibles(dt);
-  updateParticles(dt);
-  updateScore(dt);
-  checkCollisions();
-
-  draw();
-
-  if (running && !paused) {
-    animationId = requestAnimationFrame(loop);
-  }
-}
-
-/* Modals for Description, How to Play, FAQs */
-function openModal(title, html) {
-  if (running && !paused && !gameOver) togglePause();
-  modalTitle.textContent = title;
-  modalBody.innerHTML = html;
-  modalWrap.classList.add("open");
-}
-
-function closeModal() {
-  modalWrap.classList.remove("open");
-}
-
-document.getElement
+  collectibles = collectibles
