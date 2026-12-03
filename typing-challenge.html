@@ -58,36 +58,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       flex: 0 0 auto;
       box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
     }
 
     .brand h1 {
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -95,8 +96,8 @@
     }
 
     .brand p {
-      font-size: 0.7rem;
-      letter-spacing: 0.9px;
+      font-size: 0.65rem;
+      letter-spacing: 0.8px;
       color: var(--muted);
       text-transform: uppercase;
     }
@@ -104,7 +105,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex: 0 0 auto;
     }
 
@@ -113,16 +114,15 @@
       color: var(--text);
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .back-btn:hover, .menu-btn:hover {
+    .back-btn:active, .menu-btn:active {
       background: var(--panel-3);
       border-color: rgba(168, 85, 247, 0.45);
     }
@@ -194,7 +194,6 @@
       padding: 8px 13px;
       border-radius: 9px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .mode-btn.active {
@@ -214,12 +213,6 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       white-space: nowrap;
       flex: 0 0 auto;
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
     }
 
     .fs-btn {
@@ -233,11 +226,6 @@
       cursor: pointer;
       white-space: nowrap;
       flex: 0 0 auto;
-    }
-
-    .fs-btn:active {
-      background: #2b214d;
-      border-color: rgba(168, 85, 247, 0.55);
     }
 
     .prompt-card {
@@ -298,7 +286,6 @@
       color: var(--text);
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .typing-input:focus {
@@ -333,7 +320,6 @@
       color: var(--muted);
     }
 
-    /* Fullscreen / Mobile Expanded */
     #typing-stage:fullscreen,
     #typing-stage.mobile-expanded {
       position: fixed;
@@ -423,7 +409,6 @@
       font-size: 0.9rem;
     }
 
-    /* Info / Menu Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -506,10 +491,9 @@
       font-weight: 700;
       cursor: pointer;
       text-align: left;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .menu-item:hover {
+    .menu-item:active {
       background: var(--panel-3);
       border-color: rgba(168, 85, 247, 0.45);
     }
@@ -607,7 +591,7 @@
       </div>
       <div class="top-actions">
         <a href="index.html" class="back-btn">← Games</a>
-        <button type="button" id="openMenuBtn" class="menu-btn" aria-label="Open Information Menu">☰ Menu</button>
+        <button type="button" id="openMenuBtn" class="menu-btn" onclick="openMenuModal()">☰ Menu</button>
       </div>
     </header>
 
@@ -661,25 +645,23 @@
     </div>
   </main>
 
-  <!-- Information & Links Modal -->
-  <div id="menuModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div id="menuModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeMenuModal()">
     <div class="menu-sheet">
       <div class="sheet-header">
         <span id="sheetTitle" class="sheet-title">Information</span>
-        <button type="button" id="closeMenuBtn" class="close-btn" aria-label="Close Menu">✕</button>
+        <button type="button" id="closeMenuBtn" class="close-btn" onclick="closeMenuModal()">✕</button>
       </div>
 
-      <!-- Main Menu List -->
       <div id="menuMainView" class="menu-list">
-        <button type="button" class="menu-item" data-view="howToPlayView">
+        <button type="button" class="menu-item" onclick="openSubView('howToPlayView', 'How to Play')">
           <span>How to Play</span>
           <span class="chev">›</span>
         </button>
-        <button type="button" class="menu-item" data-view="rulesView">
+        <button type="button" class="menu-item" onclick="openSubView('rulesView', 'Rules & Tips')">
           <span>Rules &amp; Tips</span>
           <span class="chev">›</span>
         </button>
-        <button type="button" class="menu-item" data-view="faqView">
+        <button type="button" class="menu-item" onclick="openSubView('faqView', 'FAQ')">
           <span>FAQ</span>
           <span class="chev">›</span>
         </button>
@@ -687,7 +669,7 @@
           <span>Full Guide &amp; FAQs</span>
           <span class="chev">›</span>
         </a>
-        <button type="button" class="menu-item" data-view="moreGamesView">
+        <button type="button" class="menu-item" onclick="openSubView('moreGamesView', 'More Games')">
           <span>More Games</span>
           <span class="chev">›</span>
         </button>
@@ -705,9 +687,8 @@
         </a>
       </div>
 
-      <!-- Sub View: How to Play -->
       <div id="howToPlayView" class="sub-view">
-        <button type="button" class="sub-back">← Back</button>
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
         <div class="info-card">
           <h3>How to Play Typing Challenge</h3>
           <p>
@@ -717,9 +698,8 @@
         </div>
       </div>
 
-      <!-- Sub View: Rules & Tips -->
       <div id="rulesView" class="sub-view">
-        <button type="button" class="sub-back">← Back</button>
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
         <div class="info-card">
           <h3>Typing Speed &amp; Accuracy Tips</h3>
           <ul>
@@ -730,9 +710,8 @@
         </div>
       </div>
 
-      <!-- Sub View: FAQ -->
       <div id="faqView" class="sub-view">
-        <button type="button" class="sub-back">← Back</button>
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
         <div class="faq-item">
           <div class="faq-q">How is WPM calculated?</div>
           <div class="faq-a">Every 5 correct characters count as 1 word, divided by the elapsed time in minutes.</div>
@@ -747,9 +726,8 @@
         </div>
       </div>
 
-      <!-- Sub View: More Games -->
       <div id="moreGamesView" class="sub-view">
-        <button type="button" class="sub-back">← Back</button>
+        <button type="button" class="sub-back" onclick="showMainMenu()">← Back</button>
         <div class="menu-list">
           <a href="index.html" class="menu-item"><span>Home</span><span class="chev">›</span></a>
           <a href="nova-2048.html" class="menu-item"><span>Nova 2048</span><span class="chev">›</span></a>
@@ -764,6 +742,33 @@
   </div>
 
   <script>
+    function showMainMenu() {
+      document.getElementById("menuMainView").style.display = "flex";
+      document.querySelectorAll(".sub-view").forEach(function (v) {
+        v.classList.remove("active");
+      });
+      document.getElementById("sheetTitle").textContent = "Information";
+    }
+
+    function openMenuModal() {
+      showMainMenu();
+      document.getElementById("menuModal").classList.add("open");
+    }
+
+    function closeMenuModal() {
+      document.getElementById("menuModal").classList.remove("open");
+    }
+
+    function openSubView(viewId, title) {
+      document.getElementById("menuMainView").style.display = "none";
+      document.querySelectorAll(".sub-view").forEach(function (v) {
+        v.classList.remove("active");
+      });
+      var el = document.getElementById(viewId);
+      if (el) el.classList.add("active");
+      document.getElementById("sheetTitle").textContent = title;
+    }
+
     (function () {
       const BEST_KEY = "playnova_typing_best_wpm_v1";
       const SENTENCES = [
@@ -796,50 +801,6 @@
       const restartBtn = document.getElementById("restartBtn");
       const fsBtn = document.getElementById("fullscreen-btn");
       const typingStage = document.getElementById("typing-stage");
-
-      // Modal elements
-      const menuModal = document.getElementById("menuModal");
-      const openMenuBtn = document.getElementById("openMenuBtn");
-      const closeMenuBtn = document.getElementById("closeMenuBtn");
-      const menuMainView = document.getElementById("menuMainView");
-      const subViews = document.querySelectorAll(".sub-view");
-      const sheetTitle = document.getElementById("sheetTitle");
-
-      function showMainMenu() {
-        menuMainView.style.display = "flex";
-        subViews.forEach(function (v) { v.classList.remove("active"); });
-        sheetTitle.textContent = "Information";
-      }
-
-      openMenuBtn.addEventListener("click", function () {
-        showMainMenu();
-        menuModal.classList.add("open");
-      });
-
-      closeMenuBtn.addEventListener("click", function () {
-        menuModal.classList.remove("open");
-      });
-
-      menuModal.addEventListener("click", function (e) {
-        if (e.target === menuModal) {
-          menuModal.classList.remove("open");
-        }
-      });
-
-      document.querySelectorAll(".menu-item[data-view]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const targetId = btn.getAttribute("data-view");
-          menuMainView.style.display = "none";
-          subViews.forEach(function (v) { v.classList.remove("active"); });
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) targetEl.classList.add("active");
-          sheetTitle.textContent = btn.querySelector("span").textContent;
-        });
-      });
-
-      document.querySelectorAll(".sub-back").forEach(function (btn) {
-        btn.addEventListener("click", showMainMenu);
-      });
 
       function syncStageViewport() {
         if (!typingStage) return;
@@ -880,4 +841,148 @@
         for (let i = 0; i < targetText.length; i++) {
           const ch = targetText[i];
           let cls = "";
-          if
+          if (i < typed.length) {
+            cls = typed[i] === ch ? "ch-ok" : "ch-bad";
+          } else if (i === typed.length && !finished) {
+            cls = "ch-cur";
+          }
+          html += '<span class="' + cls + '">' + ch + "</span>";
+        }
+        promptTextEl.innerHTML = html;
+      }
+
+      function calcStats(typed) {
+        const elapsed = Math.max(1, duration - timeLeft);
+        let correct = 0;
+        for (let i = 0; i < typed.length && i < targetText.length; i++) {
+          if (typed[i] === targetText[i]) correct++;
+        }
+        const wpm = Math.max(0, Math.round((correct / 5) / (elapsed / 60)));
+        const acc = typed.length > 0 ? Math.max(0, Math.min(100, Math.round((correct / typed.length) * 100))) : 100;
+        return { wpm: wpm, acc: acc };
+      }
+
+      function refreshStats() {
+        const stats = calcStats(typingInput.value);
+        wpmEl.textContent = String(stats.wpm);
+        accEl.textContent = stats.acc + "%";
+        timeEl.textContent = timeLeft + "s";
+      }
+
+      function endRound() {
+        if (finished) return;
+        finished = true;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        typingInput.disabled = true;
+        const stats = calcStats(typingInput.value);
+        wpmEl.textContent = String(stats.wpm);
+        accEl.textContent = stats.acc + "%";
+        saveBest(stats.wpm);
+        resultTitle.textContent = stats.wpm >= bestWpm && stats.wpm > 0 ? "New Best Speed!" : "Round Complete!";
+        resultSub.textContent = "Speed: " + stats.wpm + " WPM • Accuracy: " + stats.acc + "% • Best: " + bestWpm + " WPM";
+        resultBox.classList.add("show");
+        renderText(typingInput.value);
+      }
+
+      function beginTimer() {
+        if (started || finished) return;
+        started = true;
+        timerId = setInterval(function () {
+          timeLeft -= 1;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            refreshStats();
+            endRound();
+          } else {
+            refreshStats();
+          }
+        }, 1000);
+      }
+
+      function resetGame(newDur) {
+        duration = newDur;
+        timeLeft = duration;
+        started = false;
+        finished = false;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        targetText = getText();
+        typingInput.disabled = false;
+        typingInput.value = "";
+        resultBox.classList.remove("show");
+        mode30Btn.classList.toggle("active", duration === 30);
+        mode60Btn.classList.toggle("active", duration === 60);
+        renderText("");
+        refreshStats();
+      }
+
+      typingInput.addEventListener("input", function () {
+        if (finished) return;
+        if (!started && typingInput.value.length > 0) {
+          beginTimer();
+        }
+        if (typingInput.value.length >= targetText.length) {
+          endRound();
+          return;
+        }
+        renderText(typingInput.value);
+        refreshStats();
+      });
+
+      typingInput.addEventListener("focus", function () {
+        syncStageViewport();
+        setTimeout(function () {
+          syncStageViewport();
+          typingInput.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }, 180);
+      });
+
+      mode30Btn.addEventListener("click", function () { resetGame(30); });
+      mode60Btn.addEventListener("click", function () { resetGame(60); });
+      restartBtn.addEventListener("click", function () { resetGame(duration); });
+
+      if (fsBtn && typingStage) {
+        fsBtn.addEventListener("click", async function () {
+          syncStageViewport();
+          try {
+            if (!document.fullscreenElement) {
+              await typingStage.requestFullscreen();
+              fsBtn.textContent = "✕ Exit Fullscreen";
+            } else {
+              await document.exitFullscreen();
+              fsBtn.textContent = "⛶ Fullscreen";
+            }
+          } catch (err) {
+            const expanded = typingStage.classList.toggle("mobile-expanded");
+            fsBtn.textContent = expanded ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+          }
+          syncStageViewport();
+        });
+
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement) {
+            typingStage.classList.remove("mobile-expanded");
+            fsBtn.textContent = "⛶ Fullscreen";
+          }
+          syncStageViewport();
+        });
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncStageViewport);
+        window.visualViewport.addEventListener("scroll", syncStageViewport);
+      }
+      window.addEventListener("resize", syncStageViewport);
+
+      syncStageViewport();
+      loadBest();
+      resetGame(30);
+    })();
+  </script>
+</body>
+</html>
