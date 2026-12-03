@@ -196,8 +196,8 @@ canvas {
  display:block;
  width:100%;
  height:auto;
- min-height:255px;
- aspect-ratio:16/10;
+ min-height:270px;
+ aspect-ratio:4/3;
  touch-action:none;
 }
 
@@ -467,7 +467,7 @@ button:active {
  color:#99c5d1;
 }
 
-/* PORTRAIT FULLSCREEN LAYOUT */
+/* FULLSCREEN LAYOUT: FULL EXPANDED ROAD */
 .game-shell:fullscreen,
 .game-shell:-webkit-full-screen {
  position:fixed;
@@ -477,7 +477,7 @@ button:active {
  height:100dvh;
  max-width:none;
  margin:0;
- padding:10px;
+ padding:8px;
  border:0;
  border-radius:0;
  box-shadow:none;
@@ -486,7 +486,7 @@ button:active {
  display:flex;
  flex-direction:column;
  justify-content:space-between;
- align-items:center;
+ align-items:stretch;
  gap:8px;
  overflow:hidden;
 }
@@ -498,7 +498,8 @@ button:active {
 .game-shell:-webkit-full-screen .controls,
 .game-shell:-webkit-full-screen .action-row {
  width:100%;
- max-width:640px;
+ max-width:none;
+ flex-shrink:0;
 }
 
 .game-shell:fullscreen .canvas-wrap,
@@ -506,10 +507,9 @@ button:active {
  flex:1 1 auto;
  min-height:0;
  width:100%;
- max-width:640px;
- display:flex;
- justify-content:center;
- align-items:center;
+ max-width:none;
+ height:100%;
+ border-radius:12px;
  overflow:hidden;
 }
 
@@ -520,7 +520,6 @@ button:active {
  max-width:100%;
  max-height:100%;
  min-height:0;
- object-fit:contain;
  aspect-ratio:auto;
 }
 
@@ -549,7 +548,7 @@ button:active {
  }
 
  canvas {
-  min-height:245px;
+  min-height:265px;
   aspect-ratio:4/3;
  }
 
@@ -589,9 +588,9 @@ button:active {
   </div>
  </div>
 
- <div class="canvas-wrap">
+ <div class="canvas-wrap" id="canvasWrap">
   <div class="shield-badge" id="shieldBadge">🛡️ SHIELD READY</div>
-  <canvas id="gameCanvas" width="960" height="600"
+  <canvas id="gameCanvas" width="960" height="720"
    aria-label="Neon Moto Rush motorcycle racing game"></canvas>
 
   <div class="overlay hidden" id="overlay">
@@ -655,9 +654,10 @@ button:active {
 
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
+const canvasWrap = document.getElementById("canvasWrap");
 
-const W = 960;
-const H = 600;
+let W = 960;
+let H = 720;
 
 const gameShell = document.getElementById("gameShell");
 const scoreEl = document.getElementById("score");
@@ -702,15 +702,55 @@ const keys = {
 };
 
 const player = {
- x:W/2,
- y:475,
+ x:480,
+ y:570,
  width:46,
  height:84,
  lean:0
 };
 
-/* WIDE 3-LANE HIGHWAY */
-const lanes = [310, 480, 650];
+/* DYNAMIC WIDE 3-LANE HIGHWAY */
+let lanes = [W * 0.25, W * 0.5, W * 0.75];
+
+function updateRoadGeometry() {
+ const rect = canvasWrap.getBoundingClientRect();
+ const cw = Math.max(320, Math.round(rect.width || 960));
+ const ch = Math.max(240, Math.round(rect.height || 720));
+
+ const prevW = W || cw;
+ const prevH = H || ch;
+
+ W = cw;
+ H = ch;
+ canvas.width = W;
+ canvas.height = H;
+
+ lanes = [W * 0.24, W * 0.5, W * 0.76];
+
+ const relX = player.x / prevW;
+ player.x = clamp(relX * W, W * 0.1, W * 0.9);
+ player.y = Math.round(H * 0.79);
+
+ const scaleX = W / prevW;
+ const scaleY = H / prevH;
+
+ traffic.forEach(car => {
+  car.x *= scaleX;
+  car.y *= scaleY;
+ });
+ pickups.forEach(item => {
+  item.x *= scaleX;
+  item.y *= scaleY;
+ });
+ particles.forEach(p => {
+  p.x *= scaleX;
+  p.y *= scaleY;
+ });
+ popups.forEach(pop => {
+  pop.x *= scaleX;
+  pop.y *= scaleY;
+ });
+}
 
 bestEl.textContent = best;
 
@@ -721,7 +761,7 @@ const sportCarModels = [
  { body:"#ff7b00", accent:"#ffe600", stripe:"#fff7ed", name:"Solar Viper" },
  { body:"#22c55e", accent:"#bef264", stripe:"#dcfce7", name:"Venom RS" },
  { body:"#a855f7", accent:"#f472b6", stripe:"#f3e8ff", name:"Violet Drift" },
- { body:"#3b82f6", accent:"#38bdf8", stripe:"#eff6ff", name:" Cobalt R" }
+ { body:"#3b82f6", accent:"#38bdf8", stripe:"#eff6ff", name:"Cobalt R" }
 ];
 
 /* SOUND SYSTEM */
@@ -957,79 +997,78 @@ function updateShieldUI() {
  shieldBadge.classList.toggle("active", hasShield);
 }
 
-/* DRAW WIDE HIGHWAY */
+/* DRAW FULL-EXPANDED HIGHWAY */
 function drawBackground() {
  const sky = ctx.createLinearGradient(0, 0, 0, H);
  sky.addColorStop(0, "#07091a");
- sky.addColorStop(0.55, "#110e29");
+ sky.addColorStop(0.5, "#100d27");
  sky.addColorStop(1, "#181033");
  ctx.fillStyle = sky;
  ctx.fillRect(0, 0, W, H);
 
- /* SUBTLE NEON HORIZON GLOW */
- const horizonGlow = ctx.createRadialGradient(W/2, 80, 20, W/2, 80, 420);
- horizonGlow.addColorStop(0, "rgba(168,85,247,.16)");
- horizonGlow.addColorStop(1, "rgba(168,85,247,0)");
- ctx.fillStyle = horizonGlow;
- ctx.fillRect(0, 0, W, H);
+ /* FULL-EXPANDED ROAD FROM TOP TO BOTTOM & WIDE EDGES */
+ const topHalf = W * 0.24;
+ const botHalf = W * 0.495;
+ const leftTop = W * 0.5 - topHalf;
+ const rightTop = W * 0.5 + topHalf;
+ const leftBot = W * 0.5 - botHalf;
+ const rightBot = W * 0.5 + botHalf;
 
- /* WIDE ROAD POLYGON */
  ctx.fillStyle = "#151824";
  ctx.beginPath();
- ctx.moveTo(235, 0);
- ctx.lineTo(725, 0);
- ctx.lineTo(956, H);
- ctx.lineTo(4, H);
+ ctx.moveTo(leftTop, 0);
+ ctx.lineTo(rightTop, 0);
+ ctx.lineTo(rightBot, H);
+ ctx.lineTo(leftBot, H);
  ctx.closePath();
  ctx.fill();
 
  /* NEON SIDE RAILS */
  ctx.strokeStyle = "#22d3ee";
- ctx.lineWidth = 7;
+ ctx.lineWidth = Math.max(5, W * 0.007);
  ctx.shadowColor = "#22d3ee";
  ctx.shadowBlur = 18;
 
  ctx.beginPath();
- ctx.moveTo(235, 0);
- ctx.lineTo(4, H);
- ctx.moveTo(725, 0);
- ctx.lineTo(956, H);
+ ctx.moveTo(leftTop, 0);
+ ctx.lineTo(leftBot, H);
+ ctx.moveTo(rightTop, 0);
+ ctx.lineTo(rightBot, H);
  ctx.stroke();
  ctx.shadowBlur = 0;
 
  /* ROAD GUARD POSTS */
  const shift = roadOffset % 80;
- for (let i = -1; i < 10; i++) {
-  const y = i * 64 + shift;
+ const stepY = Math.max(54, H / 10);
+ for (let i = -1; i < Math.ceil(H / stepY) + 2; i++) {
+  const y = i * stepY + shift;
   if (y < 0 || y > H) continue;
   const p = y / H;
-  const leftX = 235 + p * (4 - 235);
-  const rightX = 725 + p * (956 - 725);
-  const postW = 5 + p * 8;
+  const lx = leftTop + p * (leftBot - leftTop);
+  const rx = rightTop + p * (rightBot - rightTop);
+  const postW = 4 + p * 8;
   const postH = 8 + p * 12;
 
   ctx.fillStyle = i % 2 === 0 ? "#a855f7" : "#22d3ee";
-  ctx.fillRect(leftX - postW - 4, y, postW, postH);
-  ctx.fillRect(rightX + 4, y, postW, postH);
+  ctx.fillRect(lx - postW - 4, y, postW, postH);
+  ctx.fillRect(rx + 4, y, postW, postH);
  }
 
  /* 3-LANE DASHED MARKINGS */
- for (let i = -1; i < 11; i++) {
-  const y = i * 60 + shift;
+ for (let i = -1; i < Math.ceil(H / stepY) + 2; i++) {
+  const y = i * stepY + shift;
   if (y > H) continue;
   const progress = Math.max(0, y / H);
-  const topHalf = 163;
-  const botHalf = 476;
   const halfWidth = topHalf + progress * (botHalf - topHalf);
 
   for (let j = 1; j <= 2; j++) {
-   const x = W / 2 - halfWidth + (halfWidth * 2 * j / 3);
+   const x = W * 0.5 - halfWidth + (halfWidth * 2 * j / 3);
    ctx.strokeStyle = "#c084fc";
-   ctx.globalAlpha = 0.32 + progress * 0.48;
+   ctx.globalAlpha = 0.34 + progress * 0.46;
    ctx.lineWidth = 2 + progress * 3;
    ctx.beginPath();
    ctx.moveTo(x, y);
-   ctx.lineTo(x, y + 24 + progress * 30);
+   ctx.lineTo(x, y + 22 + progress * 28);
    ctx.stroke();
   }
  }
@@ -1359,18 +1398,19 @@ function update(dt) {
   invulnTimer = Math.max(0, invulnTimer - dt);
  }
 
+ const steerSpeed = Math.max(6.2, W * 0.0085);
  if (keys.left) {
-  player.x -= 6.8 * step;
+  player.x -= steerSpeed * step;
   player.lean = -0.2;
  } else if (keys.right) {
-  player.x += 6.8 * step;
+  player.x += steerSpeed * step;
   player.lean = 0.2;
  } else {
   player.lean *= 0.8;
  }
 
  /* WIDE ROAD STEERING BOUNDARY */
- player.x = clamp(player.x, 155, 805);
+ player.x = clamp(player.x, W * 0.08, W * 0.92);
 
  roadOffset += speed * step;
  spawnTimer += dt;
@@ -1427,7 +1467,7 @@ function update(dt) {
    if (distX < 180) {
     soundPassBy();
    }
-   if (!car.nearMissed && distX >= 42 && distX <= 86) {
+   if (!car.nearMissed && distX >= 42 && distX <= 88) {
     car.nearMissed = true;
     combo = Math.min(5, combo + 1);
     comboTimer = 3200;
@@ -1516,6 +1556,7 @@ function startGame() {
  initAudio();
  cancelAnimationFrame(animationId);
  stopEngineSound();
+ updateRoadGeometry();
 
  score = 0;
  speed = 0;
@@ -1536,6 +1577,7 @@ function startGame() {
  popups = [];
 
  player.x = W / 2;
+ player.y = Math.round(H * 0.79);
  player.lean = 0;
 
  keys.left = false;
@@ -1671,7 +1713,7 @@ document.getElementById("boostBtn").addEventListener("pointerdown", () => {
  }
 });
 
-/* PORTRAIT FULLSCREEN */
+/* FULLSCREEN */
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 
 async function toggleFullscreen() {
@@ -1685,23 +1727,11 @@ async function toggleFullscreen() {
     alert("Fullscreen is not supported by this browser.");
     return;
    }
-
-   if (screen.orientation && screen.orientation.lock) {
-    try {
-     await screen.orientation.lock("portrait");
-    } catch(e) {}
-   }
   } else {
    if (document.exitFullscreen) {
     await document.exitFullscreen();
    } else if (document.webkitExitFullscreen) {
     await document.webkitExitFullscreen();
-   }
-
-   if (screen.orientation && screen.orientation.unlock) {
-    try {
-     screen.orientation.unlock();
-    } catch(e) {}
    }
   }
  } catch(error) {
@@ -1712,13 +1742,18 @@ async function toggleFullscreen() {
 
 fullscreenBtn.addEventListener("click", toggleFullscreen);
 
-function updateFullscreenButton() {
+function handleResizeOrFullscreen() {
  const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
  fullscreenBtn.textContent = active ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+ requestAnimationFrame(() => {
+  updateRoadGeometry();
+  draw();
+ });
 }
 
-document.addEventListener("fullscreenchange", updateFullscreenButton);
-document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+document.addEventListener("fullscreenchange", handleResizeOrFullscreen);
+document.addEventListener("webkitfullscreenchange", handleResizeOrFullscreen);
+window.addEventListener("resize", handleResizeOrFullscreen);
 
 /* INFORMATION DRAWER LOGIC */
 const infoBackdrop = document.getElementById("infoBackdrop");
@@ -1833,6 +1868,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* INITIAL SCREEN */
+updateRoadGeometry();
 draw();
 </script>
 </body>
