@@ -1,365 +1,883 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0914">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Typing Challenge online free on PlayNova. Test your typing speed in WPM and accuracy in 30s or 60s modes and beat your best score in your browser." />
+  <title>Typing Challenge — PlayNova Arcade</title>
+  <style>
+    :root {
+      --bg: #0b0914;
+      --panel: #151126;
+      --panel-2: #1d1734;
+      --panel-3: #251d42;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f3ff;
+      --muted: #a79ec7;
+      --accent: #8b5cf6;
+      --accent-2: #ec4899;
+      --good: #34d399;
+      --bad: #f87171;
+      --warn: #fbbf24;
+    }
 
-<title>Typing Challenge Guide: How to Play & FAQs | PlayNova</title>
-<meta name="description" content="Learn how to play PlayNova Typing Challenge. Discover typing rules, WPM scoring, accuracy tips, controls and frequently asked questions.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://nishat628.github.io/Playnova/typing-challenge-guide.html">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-<style>
-:root {
-  --bg:#0b0914;
-  --panel:#171229;
-  --border:#382c55;
-  --text:#f5f3ff;
-  --muted:#b2a8ca;
-  --purple:#8b5cf6;
-  --pink:#ec4899;
-  --green:#34d399;
-}
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-body {
-  min-height:100vh;
-  padding:16px;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 15% 0%,#35205c 0%,transparent 42%),
-    radial-gradient(ellipse at 95% 15%,#371337 0%,transparent 38%),
-    var(--bg);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
-}
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
 
-.container {
-  width:100%;
-  max-width:850px;
-  margin:auto;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:15px;
-  margin-bottom:22px;
-  background:linear-gradient(145deg,#1c1432,#120e21);
-  border:1px solid var(--border);
-  border-radius:15px;
-}
+    .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex: 0 0 auto;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
 
-.brand {
-  font-size:19px;
-  font-weight:900;
-}
+    .brand h1 {
+      font-size: 1.05rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-.brand span {
-  color:#c084fc;
-}
+    .brand p {
+      font-size: 0.7rem;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
 
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
 
-nav a {
-  padding:8px 11px;
-  color:#e9d5ff;
-  background:#241a3d;
-  border:1px solid #483466;
-  border-radius:8px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:bold;
-}
+    .back-btn, .menu-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
 
-.hero {
-  padding:30px 20px;
-  margin-bottom:18px;
-  text-align:center;
-  background:linear-gradient(145deg,#291747,#171126);
-  border:1px solid #62418a;
-  border-radius:18px;
-}
+    .back-btn:hover, .menu-btn:hover {
+      background: var(--panel-3);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
 
-.hero h1 {
-  font-size:clamp(25px,6vw,38px);
-  line-height:1.25;
-  margin-bottom:12px;
-}
+    #typing-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
 
-.hero p {
-  max-width:650px;
-  margin:auto;
-  color:var(--muted);
-}
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
 
-.play-button {
-  display:inline-block;
-  margin-top:20px;
-  padding:12px 23px;
-  color:white;
-  background:linear-gradient(135deg,#7c3aed,#db2777);
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:800;
-}
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      min-width: 0;
+    }
 
-.section {
-  padding:22px;
-  margin-bottom:16px;
-  background:linear-gradient(145deg,#1b1430,#120e21);
-  border:1px solid var(--border);
-  border-radius:15px;
-  scroll-margin-top:15px;
-}
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
 
-.section h2 {
-  margin-bottom:13px;
-  color:#d8b4fe;
-  font-size:21px;
-}
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #ffffff;
+    }
 
-.section p {
-  margin-bottom:12px;
-  color:#d5cde7;
-}
+    .stat-value.good { color: var(--good); }
+    .stat-value.warn { color: var(--warn); }
 
-.section ul,
-.section ol {
-  padding-left:22px;
-  color:#d5cde7;
-}
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
 
-.section li {
-  margin:8px 0;
-}
+    .mode-group {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      flex: 0 0 auto;
+    }
 
-.tip {
-  padding:13px;
-  margin-top:13px;
-  color:#d1fae5;
-  background:#12352c;
-  border:1px solid #277a62;
-  border-radius:10px;
-}
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-.faq {
-  padding:15px 0;
-  border-bottom:1px solid #382c55;
-}
+    .mode-btn.active {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+    }
 
-.faq:last-child {
-  border-bottom:0;
-}
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      white-space: nowrap;
+      flex: 0 0 auto;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
 
-.faq h3 {
-  margin-bottom:7px;
-  color:#e9d5ff;
-  font-size:15px;
-}
+    .btn:active {
+      transform: scale(0.97);
+    }
 
-.faq p {
-  margin:0;
-  color:var(--muted);
-}
+    .fs-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
 
-footer {
-  padding:22px 10px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-}
+    .fs-btn:active {
+      background: #2b214d;
+      border-color: rgba(168, 85, 247, 0.55);
+    }
 
-footer a {
-  color:#c084fc;
-  text-decoration:none;
-}
+    .prompt-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      overflow: hidden;
+    }
 
-@media(max-width:480px) {
-  body {padding:10px}
-  header {padding:12px}
-  .brand {font-size:17px}
-  .section {padding:17px}
-  .hero {padding:25px 15px}
-}
-</style>
+    .prompt-text {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--muted);
+      background: #100c1e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 104px;
+    }
+
+    .prompt-text span {
+      display: inline;
+      white-space: normal;
+    }
+
+    .ch-ok { color: var(--good); }
+    .ch-bad {
+      color: var(--bad);
+      background: rgba(248, 113, 113, 0.2);
+      border-radius: 3px;
+    }
+    .ch-cur {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.35);
+      border-bottom: 2px solid #c084fc;
+      border-radius: 3px;
+    }
+
+    .typing-input {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      background: #100c1e;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .typing-input:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    }
+
+    .result-box {
+      background: var(--panel);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-box.show {
+      display: flex;
+    }
+
+    .result-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--good);
+    }
+
+    .result-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Fullscreen / Mobile Expanded */
+    #typing-stage:fullscreen,
+    #typing-stage.mobile-expanded {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      width: 100vw;
+      height: var(--stage-height, 100dvh);
+      min-height: 0;
+      max-height: var(--stage-height, 100dvh);
+      max-width: none;
+      background: #0b0914;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 8px 10px 14px;
+      gap: 6px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    #typing-stage:fullscreen > *,
+    #typing-stage.mobile-expanded > * {
+      width: 100%;
+      max-width: 680px;
+      flex-shrink: 0;
+    }
+
+    #typing-stage:fullscreen .stats-grid,
+    #typing-stage.mobile-expanded .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    #typing-stage:fullscreen .stat,
+    #typing-stage.mobile-expanded .stat {
+      padding: 5px 4px;
+      border-radius: 9px;
+    }
+
+    #typing-stage:fullscreen .stat-label,
+    #typing-stage.mobile-expanded .stat-label {
+      font-size: 0.6rem;
+    }
+
+    #typing-stage:fullscreen .stat-value,
+    #typing-stage.mobile-expanded .stat-value {
+      font-size: 0.88rem;
+      margin-top: 1px;
+    }
+
+    #typing-stage:fullscreen .controls-row,
+    #typing-stage.mobile-expanded .controls-row {
+      gap: 6px;
+    }
+
+    #typing-stage:fullscreen .mode-btn,
+    #typing-stage.mobile-expanded .mode-btn,
+    #typing-stage:fullscreen .btn,
+    #typing-stage.mobile-expanded .btn,
+    #typing-stage:fullscreen .fs-btn,
+    #typing-stage.mobile-expanded .fs-btn {
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+
+    #typing-stage:fullscreen .prompt-card,
+    #typing-stage.mobile-expanded .prompt-card {
+      padding: 8px;
+      gap: 6px;
+    }
+
+    #typing-stage:fullscreen .prompt-text,
+    #typing-stage.mobile-expanded .prompt-text {
+      min-height: 54px;
+      max-height: 104px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      padding: 8px;
+    }
+
+    #typing-stage:fullscreen .typing-input,
+    #typing-stage.mobile-expanded .typing-input {
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Info / Menu Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(6, 4, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .menu-sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #141024;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--panel-3);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .menu-item .chev {
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .sub-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-view.active {
+      display: flex;
+    }
+
+    .sub-back {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .info-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #ddd6fe;
+    }
+
+    .info-card h3 {
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .faq-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .faq-q {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
 </head>
-
 <body>
+  <main class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="badge">TC</div>
+        <div>
+          <h1>Typing Challenge</h1>
+          <p>PlayNova Arcade</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="back-btn">← Games</a>
+        <button type="button" id="openMenuBtn" class="menu-btn" aria-label="Open Information Menu">☰ Menu</button>
+      </div>
+    </header>
 
-<main class="container">
+    <div id="typing-stage">
+      <section class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">WPM</div>
+          <div id="wpmEl" class="stat-value good">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Accuracy</div>
+          <div id="accEl" class="stat-value">100%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Time Left</div>
+          <div id="timeEl" class="stat-value warn">30s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Best WPM</div>
+          <div id="bestEl" class="stat-value">0</div>
+        </div>
+      </section>
 
-<header>
-  <div class="brand">PLAY<span>NOVA</span></div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="typing-challenge.html">Play Game</a>
-  </nav>
-</header>
+      <div class="controls-row">
+        <div class="mode-group">
+          <button id="mode30" class="mode-btn active" type="button">30s</button>
+          <button id="mode60" class="mode-btn" type="button">60s</button>
+        </div>
+        <button id="restartBtn" class="btn" type="button">↻ Restart</button>
+        <button type="button" id="fullscreen-btn" class="fs-btn">⛶ Fullscreen</button>
+      </div>
 
-<section class="hero">
-  <h1>Typing Challenge Guide</h1>
-  <p>
-    Improve your typing speed, accuracy and focus with PlayNova's
-    free online typing speed challenge. Learn the rules, understand
-    your score and discover useful typing tips.
-  </p>
-  <a class="play-button" href="typing-challenge.html">Play Typing Challenge</a>
-</section>
+      <section class="prompt-card">
+        <div id="promptText" class="prompt-text"></div>
+        <input
+          id="typingInput"
+          class="typing-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type the text shown above..."
+        />
+      </section>
 
-<section class="section" id="about">
-  <h2>About Typing Challenge</h2>
-  <p>
-    Typing Challenge is a free browser-based typing game designed
-    to help players practise their typing speed and accuracy.
-    Type the displayed sentences before the countdown ends and
-    try to achieve your highest Words Per Minute (WPM) score.
-  </p>
-  <p>
-    You can choose between two game modes: a 30-second quick
-    challenge or a 60-second typing test. Your best WPM score
-    is saved in your browser.
-  </p>
-</section>
+      <section id="resultBox" class="result-box">
+        <div id="resultTitle" class="result-title">Round Complete!</div>
+        <div id="resultSub" class="result-sub"></div>
+      </section>
+    </div>
+  </main>
 
-<section class="section" id="how-to-play">
-  <h2>How to Play Typing Challenge</h2>
-  <ol>
-    <li>Open the Typing Challenge game using the Play button.</li>
-    <li>Select either the 30-second or 60-second mode.</li>
-    <li>Read the sentence displayed in the typing area.</li>
-    <li>Tap the input box and start typing the displayed text.</li>
-    <li>Try to type every character correctly before time runs out.</li>
-    <li>Watch your WPM and accuracy update during the challenge.</li>
-    <li>When the round finishes, check your final score.</li>
-    <li>Press Play Again or Restart to try another round.</li>
-  </ol>
-  <div class="tip">
-    Tip: Accuracy is important. Focus on typing correctly before
-    trying to increase your speed.
+  <!-- Information & Links Modal -->
+  <div id="menuModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="menu-sheet">
+      <div class="sheet-header">
+        <span id="sheetTitle" class="sheet-title">Information</span>
+        <button type="button" id="closeMenuBtn" class="close-btn" aria-label="Close Menu">✕</button>
+      </div>
+
+      <!-- Main Menu List -->
+      <div id="menuMainView" class="menu-list">
+        <button type="button" class="menu-item" data-view="howToPlayView">
+          <span>How to Play</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" data-view="rulesView">
+          <span>Rules &amp; Tips</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="menu-item" data-view="faqView">
+          <span>FAQ</span>
+          <span class="chev">›</span>
+        </button>
+        <a href="typing-challenge-guide.html" class="menu-item">
+          <span>Full Guide &amp; FAQs</span>
+          <span class="chev">›</span>
+        </a>
+        <button type="button" class="menu-item" data-view="moreGamesView">
+          <span>More Games</span>
+          <span class="chev">›</span>
+        </button>
+        <a href="privacy-policy.html" class="menu-item">
+          <span>Privacy Policy</span>
+          <span class="chev">›</span>
+        </a>
+        <a href="About.html" class="menu-item">
+          <span>About Us</span>
+          <span class="chev">›</span>
+        </a>
+        <a href="contact.html" class="menu-item">
+          <span>Contact Us</span>
+          <span class="chev">›</span>
+        </a>
+      </div>
+
+      <!-- Sub View: How to Play -->
+      <div id="howToPlayView" class="sub-view">
+        <button type="button" class="sub-back">← Back</button>
+        <div class="info-card">
+          <h3>How to Play Typing Challenge</h3>
+          <p>
+            Choose the <strong>30s</strong> or <strong>60s</strong> timer mode, tap or click the typing box, and begin typing the shown text.
+            The countdown starts automatically on your first keystroke. Use <strong>Restart</strong> anytime for a fresh sentence round.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sub View: Rules & Tips -->
+      <div id="rulesView" class="sub-view">
+        <button type="button" class="sub-back">← Back</button>
+        <div class="info-card">
+          <h3>Typing Speed &amp; Accuracy Tips</h3>
+          <ul>
+            <li>Focus on steady rhythm and accuracy first—fixing typos slows down your WPM more than typing slightly calmer.</li>
+            <li>Keep your eyes on the upcoming words and highlighted character so your fingers stay ahead.</li>
+            <li>Try 60s rounds for endurance and 30s rounds for quick speed bursts to push your best WPM higher.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub View: FAQ -->
+      <div id="faqView" class="sub-view">
+        <button type="button" class="sub-back">← Back</button>
+        <div class="faq-item">
+          <div class="faq-q">How is WPM calculated?</div>
+          <div class="faq-a">Every 5 correct characters count as 1 word, divided by the elapsed time in minutes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is my Best WPM saved?</div>
+          <div class="faq-a">Yes, your personal best WPM is saved locally in your browser so you can beat it anytime.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I play on mobile?</div>
+          <div class="faq-a">Yes! Tap the input box to open your keyboard, or use Fullscreen mode for a distraction-free view.</div>
+        </div>
+      </div>
+
+      <!-- Sub View: More Games -->
+      <div id="moreGamesView" class="sub-view">
+        <button type="button" class="sub-back">← Back</button>
+        <div class="menu-list">
+          <a href="index.html" class="menu-item"><span>Home</span><span class="chev">›</span></a>
+          <a href="nova-2048.html" class="menu-item"><span>Nova 2048</span><span class="chev">›</span></a>
+          <a href="match-3.html" class="menu-item"><span>Match 3</span><span class="chev">›</span></a>
+          <a href="city-tycoon.html" class="menu-item"><span>City Tycoon</span><span class="chev">›</span></a>
+          <a href="solitaire.html" class="menu-item"><span>Solitaire</span><span class="chev">›</span></a>
+        </div>
+      </div>
+
+      <div class="sheet-footer">PlayNova Arcade • Typing Challenge</div>
+    </div>
   </div>
-</section>
 
-<section class="section" id="controls">
-  <h2>Game Controls</h2>
-  <ul>
-    <li><strong>Typing Area:</strong> Enter the displayed sentence.</li>
-    <li><strong>30 SEC:</strong> Start a short typing challenge.</li>
-    <li><strong>60 SEC:</strong> Play a longer typing challenge.</li>
-    <li><strong>Restart:</strong> Reset the current round.</li>
-    <li><strong>Fullscreen:</strong> Expand the game area.</li>
-    <li><strong>Play Again:</strong> Start another round after finishing.</li>
-  </ul>
-</section>
+  <script>
+    (function () {
+      const BEST_KEY = "playnova_typing_best_wpm_v1";
+      const SENTENCES = [
+        "Fast fingers and calm focus make every typing round smooth and accurate.",
+        "PlayNova brings arcade puzzles, city building, and speed challenges together.",
+        "Practice a little every day to type faster without losing accuracy.",
+        "Clean design and quick controls make browser games fun on any screen.",
+        "Stay relaxed, keep your eyes on the next word, and let your rhythm flow."
+      ];
 
-<section class="section" id="scoring">
-  <h2>How WPM and Accuracy Work</h2>
-  <p>
-    <strong>WPM (Words Per Minute):</strong> Measures your typing
-    speed. The game estimates the number of correctly typed
-    characters and converts them into words per minute.
-  </p>
-  <p>
-    <strong>Accuracy:</strong> Shows the percentage of characters
-    you typed correctly compared with the characters you entered.
-  </p>
-  <p>
-    <strong>Best WPM:</strong> Your highest recorded WPM score is
-    saved locally in your browser.
-  </p>
-</section>
+      let duration = 30;
+      let timeLeft = 30;
+      let timerId = null;
+      let started = false;
+      let finished = false;
+      let targetText = "";
+      let bestWpm = 0;
 
-<section class="section" id="tips">
-  <h2>Tips to Improve Your Typing Speed</h2>
-  <ul>
-    <li>Practise regularly, even for a few minutes each day.</li>
-    <li>Look at the displayed text instead of your keyboard.</li>
-    <li>Focus on accuracy before increasing your speed.</li>
-    <li>Use a comfortable typing position.</li>
-    <li>Try both 30-second and 60-second modes.</li>
-    <li>Compare your scores and aim for gradual improvement.</li>
-  </ul>
-</section>
+      const wpmEl = document.getElementById("wpmEl");
+      const accEl = document.getElementById("accEl");
+      const timeEl = document.getElementById("timeEl");
+      const bestEl = document.getElementById("bestEl");
+      const promptTextEl = document.getElementById("promptText");
+      const typingInput = document.getElementById("typingInput");
+      const resultBox = document.getElementById("resultBox");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultSub = document.getElementById("resultSub");
+      const mode30Btn = document.getElementById("mode30");
+      const mode60Btn = document.getElementById("mode60");
+      const restartBtn = document.getElementById("restartBtn");
+      const fsBtn = document.getElementById("fullscreen-btn");
+      const typingStage = document.getElementById("typing-stage");
 
-<section class="section" id="faqs">
-  <h2>Frequently Asked Questions</h2>
+      // Modal elements
+      const menuModal = document.getElementById("menuModal");
+      const openMenuBtn = document.getElementById("openMenuBtn");
+      const closeMenuBtn = document.getElementById("closeMenuBtn");
+      const menuMainView = document.getElementById("menuMainView");
+      const subViews = document.querySelectorAll(".sub-view");
+      const sheetTitle = document.getElementById("sheetTitle");
 
-  <div class="faq">
-    <h3>1. Is Typing Challenge free to play?</h3>
-    <p>Yes. PlayNova Typing Challenge is free to play in your web browser.</p>
-  </div>
+      function showMainMenu() {
+        menuMainView.style.display = "flex";
+        subViews.forEach(function (v) { v.classList.remove("active"); });
+        sheetTitle.textContent = "Information";
+      }
 
-  <div class="faq">
-    <h3>2. Do I need to download the game?</h3>
-    <p>No. You can play directly on the PlayNova website without downloading an application.</p>
-  </div>
+      openMenuBtn.addEventListener("click", function () {
+        showMainMenu();
+        menuModal.classList.add("open");
+      });
 
-  <div class="faq">
-    <h3>3. What does WPM mean?</h3>
-    <p>WPM means Words Per Minute. It is a standard measurement used to estimate typing speed.</p>
-  </div>
+      closeMenuBtn.addEventListener("click", function () {
+        menuModal.classList.remove("open");
+      });
 
-  <div class="faq">
-    <h3>4. What is the difference between 30-second and 60-second modes?</h3>
-    <p>The 30-second mode is a quick test, while the 60-second mode gives you more time to practise.</p>
-  </div>
+      menuModal.addEventListener("click", function (e) {
+        if (e.target === menuModal) {
+          menuModal.classList.remove("open");
+        }
+      });
 
-  <div class="faq">
-    <h3>5. How is typing accuracy calculated?</h3>
-    <p>Accuracy is calculated by comparing correctly typed characters with the total characters you entered.</p>
-  </div>
+      document.querySelectorAll(".menu-item[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetId = btn.getAttribute("data-view");
+          menuMainView.style.display = "none";
+          subViews.forEach(function (v) { v.classList.remove("active"); });
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.classList.add("active");
+          sheetTitle.textContent = btn.querySelector("span").textContent;
+        });
+      });
 
-  <div class="faq">
-    <h3>6. Can I play on a mobile phone?</h3>
-    <p>Yes. The game is designed for mobile screens and desktop browsers. You can use a physical or on-screen keyboard.</p>
-  </div>
+      document.querySelectorAll(".sub-back").forEach(function (btn) {
+        btn.addEventListener("click", showMainMenu);
+      });
 
-  <div class="faq">
-    <h3>7. Does the game save my best score?</h3>
-    <p>Yes. Your best WPM score is saved in your browser using local storage. It may not transfer to another device or browser.</p>
-  </div>
+      function syncStageViewport() {
+        if (!typingStage) return;
+        const vv = window.visualViewport;
+        const h = vv ? Math.round(vv.height) : window.innerHeight;
+        typingStage.style.setProperty("--stage-height", h + "px");
+      }
 
-  <div class="faq">
-    <h3>8. Can I restart a typing round?</h3>
-    <p>Yes. Use the Restart button during a round or Play Again after completing it.</p>
-  </div>
+      function loadBest() {
+        try {
+          const val = parseInt(localStorage.getItem(BEST_KEY) || "0", 10);
+          bestWpm = val > 0 ? val : 0;
+        } catch (e) {
+          bestWpm = 0;
+        }
+        bestEl.textContent = String(bestWpm);
+      }
 
-  <div class="faq">
-    <h3>9. How can I improve my typing speed?</h3>
-    <p>Practise consistently, maintain accuracy and gradually increase your typing speed.</p>
-  </div>
+      function saveBest(wpm) {
+        if (wpm > bestWpm) {
+          bestWpm = wpm;
+          bestEl.textContent = String(bestWpm);
+          try {
+            localStorage.setItem(BEST_KEY, String(bestWpm));
+          } catch (e) {}
+        }
+      }
 
-  <div class="faq">
-    <h3>10. Does Typing Challenge require an account?</h3>
-    <p>No account is required. Open the game and start typing.</p>
-  </div>
-</section>
+      function getText() {
+        const list = SENTENCES.slice().sort(function () {
+          return Math.random() - 0.5;
+        });
+        return list[0] + " " + list[1];
+      }
 
-<section class="section" style="text-align:center">
-  <h2>Ready for Your Typing Challenge?</h2>
-  <p>Test your speed and try to beat your personal best.</p>
-  <a class="play-button" href="typing-challenge.html">Play Now</a>
-</section>
-
-<footer>
-  <p>© 2026 PlayNova. All rights reserved.</p>
-  <p><a href="index.html">Home</a> · <a href="typing-challenge.html">Play Game</a></p>
-</footer>
-
-</main>
-</body>
-</html>
+      function renderText(typed) {
+        let html = "";
+        for (let i = 0; i < targetText.length; i++) {
+          const ch = targetText[i];
+          let cls = "";
+          if
