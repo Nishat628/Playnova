@@ -3,830 +3,363 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0914">
 
-<title>Typing Challenge - Free Online Typing Speed Test | PlayNova</title>
-<meta name="description" content="Play Typing Challenge free on PlayNova. Test your typing speed, WPM and accuracy with exciting 30 and 60 second challenges.">
+<title>Typing Challenge Guide: How to Play & FAQs | PlayNova</title>
+<meta name="description" content="Learn how to play PlayNova Typing Challenge. Discover typing rules, WPM scoring, accuracy tips, controls and frequently asked questions.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://nishat628.github.io/Playnova/typing-challenge.html">
-
-<meta property="og:title" content="Typing Challenge | PlayNova">
-<meta property="og:description" content="Test your typing speed and accuracy in this free online typing game.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://nishat628.github.io/Playnova/typing-challenge.html">
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"VideoGame",
-  "name":"Typing Challenge",
-  "description":"A free online typing speed game with WPM, accuracy and timed challenges.",
-  "genre":["Educational","Casual","Typing"],
-  "gamePlatform":"Web Browser",
-  "applicationCategory":"Game",
-  "operatingSystem":"Any",
-  "url":"https://nishat628.github.io/Playnova/typing-challenge.html",
-  "publisher":{"@type":"Organization","name":"PlayNova"},
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<link rel="canonical" href="https://nishat628.github.io/Playnova/typing-challenge-guide.html">
 
 <style>
 :root {
   --bg:#0b0914;
-  --panel:#151126;
-  --panel2:#211833;
+  --panel:#171229;
   --border:#382c55;
   --text:#f5f3ff;
-  --muted:#a79ec7;
+  --muted:#b2a8ca;
   --purple:#8b5cf6;
   --pink:#ec4899;
   --green:#34d399;
-  --cyan:#67e8f9;
-  --gold:#fbbf24;
-  --red:#fb7185;
 }
 
 * {
   box-sizing:border-box;
   margin:0;
   padding:0;
-  -webkit-tap-highlight-color:transparent;
-}
-
-html,body {
-  min-height:100%;
-  background:var(--bg);
 }
 
 body {
-  padding:12px;
-  overflow-x:hidden;
+  min-height:100vh;
+  padding:16px;
   color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
   background:
-    radial-gradient(ellipse at 20% 0%,#35205c 0%,transparent 42%),
+    radial-gradient(ellipse at 15% 0%,#35205c 0%,transparent 42%),
     radial-gradient(ellipse at 95% 15%,#371337 0%,transparent 38%),
     var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
 }
 
-button,a,input {font:inherit}
-button {cursor:pointer}
-
-.app {
+.container {
   width:100%;
-  max-width:650px;
+  max-width:850px;
   margin:auto;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
 }
 
-/* HEADER */
-
-.top-bar {
+header {
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  gap:10px;
-  padding:12px 14px;
+  gap:12px;
+  padding:15px;
+  margin-bottom:22px;
   background:linear-gradient(145deg,#1c1432,#120e21);
   border:1px solid var(--border);
   border-radius:15px;
 }
 
 .brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.brand-icon {
-  width:42px;
-  height:42px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
   font-size:19px;
   font-weight:900;
-  box-shadow:0 0 18px #8b5cf644;
 }
 
-.brand h1 {font-size:17px}
-.brand p {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:4px;
+.brand span {
+  color:#c084fc;
 }
 
-.header-nav {
+nav {
   display:flex;
-  align-items:center;
   flex-wrap:wrap;
-  gap:6px;
+  gap:8px;
 }
 
-.header-nav a {
-  text-decoration:none;
+nav a {
+  padding:8px 11px;
   color:#e9d5ff;
   background:#241a3d;
   border:1px solid #483466;
   border-radius:8px;
-  padding:8px 10px;
-  font-size:11px;
-  font-weight:700;
-}
-
-.header-nav a:hover {
-  background:#48266f;
-  color:white;
-}
-
-/* GAME */
-
-#typing-stage {
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  min-width:0;
-}
-
-.stats-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;
-}
-
-.stat {
-  min-width:0;
-  text-align:center;
-  background:linear-gradient(145deg,#1c1533,#120e21);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:12px 5px;
-}
-
-.stat-label {
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1px;
-}
-
-.stat-value {
-  margin-top:6px;
-  font-size:clamp(19px,5vw,25px);
-  font-weight:900;
-  color:white;
-  font-variant-numeric:tabular-nums;
-}
-
-.good {color:var(--green)!important}
-.cyan {color:var(--cyan)!important}
-.warn {color:var(--gold)!important}
-
-.controls-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-}
-
-.mode-group {
-  display:flex;
-  gap:4px;
-  padding:4px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:11px;
-}
-
-.mode-btn {
-  padding:9px 14px;
-  border:1px solid transparent;
-  border-radius:8px;
-  background:transparent;
-  color:var(--muted);
+  text-decoration:none;
   font-size:12px;
-  font-weight:800;
+  font-weight:bold;
 }
 
-.mode-btn.active {
+.hero {
+  padding:30px 20px;
+  margin-bottom:18px;
+  text-align:center;
+  background:linear-gradient(145deg,#291747,#171126);
+  border:1px solid #62418a;
+  border-radius:18px;
+}
+
+.hero h1 {
+  font-size:clamp(25px,6vw,38px);
+  line-height:1.25;
+  margin-bottom:12px;
+}
+
+.hero p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+}
+
+.play-button {
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 23px;
   color:white;
-  background:linear-gradient(135deg,#7c3aed,#9333ea);
-  border-color:#c084fc;
-}
-
-.action-buttons {
-  display:flex;
-  gap:7px;
-}
-
-.btn {
-  padding:10px 13px;
+  background:linear-gradient(135deg,#7c3aed,#db2777);
   border-radius:10px;
-  border:1px solid var(--purple);
-  background:linear-gradient(135deg,#7c3aed,#a855f7);
-  color:white;
-  font-size:12px;
+  text-decoration:none;
   font-weight:800;
 }
 
-.btn.secondary {
-  background:#211833;
-  border-color:#493361;
-  color:#e9d5ff;
-}
-
-.btn:active,.mode-btn:active {
-  transform:scale(.97);
-}
-
-/* TYPING AREA */
-
-.prompt-card {
-  padding:17px;
+.section {
+  padding:22px;
+  margin-bottom:16px;
   background:linear-gradient(145deg,#1b1430,#120e21);
-  border:1px solid #493568;
-  border-radius:17px;
-  box-shadow:0 8px 25px #0003;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  scroll-margin-top:15px;
 }
 
-.prompt-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-
-.prompt-heading h2 {
-  font-size:14px;
+.section h2 {
+  margin-bottom:13px;
   color:#d8b4fe;
-  letter-spacing:.5px;
+  font-size:21px;
 }
 
-.prompt-heading span {
-  color:var(--muted);
-  font-size:10px;
+.section p {
+  margin-bottom:12px;
+  color:#d5cde7;
 }
 
-.prompt-text {
-  width:100%;
-  min-height:135px;
-  padding:15px;
-  background:#0d0a19;
-  border:1px solid #35274f;
-  border-radius:12px;
-  color:#aaa1c6;
-  font-size:17px;
-  line-height:2;
-  overflow-wrap:anywhere;
+.section ul,
+.section ol {
+  padding-left:22px;
+  color:#d5cde7;
 }
 
-.ch-ok {color:var(--green)}
-.ch-bad {
-  color:var(--red);
-  background:#fb718522;
-  border-radius:3px;
-}
-.ch-cur {
-  color:white;
-  background:#8b5cf655;
-  border-bottom:2px solid #c084fc;
-  border-radius:3px;
+.section li {
+  margin:8px 0;
 }
 
-.input-label {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.6px;
-}
-
-.typing-input {
-  width:100%;
-  min-height:52px;
-  padding:13px 14px;
-  color:white;
-  background:#0d0a19;
-  border:1px solid #493568;
-  border-radius:11px;
-  outline:none;
-  font-size:16px;
-}
-
-.typing-input::placeholder {color:#766b91}
-
-.typing-input:focus {
-  border-color:var(--purple);
-  box-shadow:0 0 0 3px #8b5cf633;
-}
-
-.typing-input:disabled {opacity:.65}
-
-/* RESULTS */
-
-.result-box {
-  display:none;
-  padding:17px;
-  text-align:center;
-  background:linear-gradient(145deg,#172d2b,#141c27);
+.tip {
+  padding:13px;
+  margin-top:13px;
+  color:#d1fae5;
+  background:#12352c;
   border:1px solid #277a62;
-  border-radius:14px;
-  gap:8px;
+  border-radius:10px;
 }
 
-.result-box.show {
-  display:flex;
-  flex-direction:column;
+.faq {
+  padding:15px 0;
+  border-bottom:1px solid #382c55;
 }
 
-.result-title {
-  color:var(--green);
-  font-size:19px;
-  font-weight:900;
+.faq:last-child {
+  border-bottom:0;
 }
 
-.result-sub {
-  color:#d1d5db;
-  font-size:13px;
-  line-height:1.8;
+.faq h3 {
+  margin-bottom:7px;
+  color:#e9d5ff;
+  font-size:15px;
 }
 
-.result-actions {
-  display:flex;
-  justify-content:center;
-  margin-top:5px;
-}
-
-.game-status {
-  text-align:center;
-  padding:8px;
+.faq p {
+  margin:0;
   color:var(--muted);
-  font-size:11px;
 }
 
-.game-status strong {color:var(--cyan)}
-
-/* FULLSCREEN */
-
-#typing-stage:fullscreen,
-#typing-stage.mobile-expanded {
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  width:100%;
-  height:var(--stage-height,100dvh);
-  max-width:none;
-  max-height:var(--stage-height,100dvh);
-  overflow-y:auto;
-  padding:14px;
-  background:#0b0914;
-  justify-content:center;
-  align-items:center;
+footer {
+  padding:22px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
 }
 
-#typing-stage:fullscreen > *,
-#typing-stage.mobile-expanded > * {
-  width:100%;
-  max-width:680px;
-  flex-shrink:0;
+footer a {
+  color:#c084fc;
+  text-decoration:none;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:480px) {
-  body {padding:9px 7px 20px}
-
-  .top-bar {padding:10px}
-  .brand {gap:7px}
-  .brand-icon {width:36px;height:36px}
-  .brand h1 {font-size:14px}
-  .brand p {font-size:9px;letter-spacing:1px}
-
-  .header-nav {gap:4px}
-  .header-nav a {font-size:10px;padding:7px 6px}
-
-  .stats-grid {gap:6px}
-  .stat {padding:10px 3px}
-  .stat-label {font-size:9px;letter-spacing:.5px}
-  .stat-value {font-size:20px}
-
-  .mode-btn {padding:9px 11px}
-  .btn {padding:9px 10px;font-size:11px}
-
-  .prompt-card {padding:12px}
-  .prompt-text {
-    min-height:120px;
-    padding:12px;
-    font-size:15px;
-    line-height:1.9;
-  }
-}
-
-@media(max-width:350px) {
-  .header-nav a {font-size:9px;padding:6px 5px}
-  .brand h1 {font-size:12px}
-  .controls-row {align-items:stretch}
-  .action-buttons {width:100%}
-  .action-buttons button {flex:1}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  * {transition:none!important}
+  body {padding:10px}
+  header {padding:12px}
+  .brand {font-size:17px}
+  .section {padding:17px}
+  .hero {padding:25px 15px}
 }
 </style>
 </head>
 
 <body>
 
-<main class="app">
+<main class="container">
 
-<header class="top-bar">
-  <div class="brand">
-    <div class="brand-icon">TC</div>
-    <div>
-      <h1>Typing Challenge</h1>
-      <p>PLAYNOVA ARCADE</p>
-    </div>
-  </div>
-
-  <nav class="header-nav" aria-label="Game navigation">
+<header>
+  <div class="brand">PLAY<span>NOVA</span></div>
+  <nav>
     <a href="index.html">Home</a>
-    <a href="typing-challenge-guide.html#how-to-play">How to Play</a>
-    <a href="typing-challenge-guide.html#faqs">FAQs</a>
+    <a href="typing-challenge.html">Play Game</a>
   </nav>
 </header>
 
-<div id="typing-stage">
+<section class="hero">
+  <h1>Typing Challenge Guide</h1>
+  <p>
+    Improve your typing speed, accuracy and focus with PlayNova's
+    free online typing speed challenge. Learn the rules, understand
+    your score and discover useful typing tips.
+  </p>
+  <a class="play-button" href="typing-challenge.html">Play Typing Challenge</a>
+</section>
 
-  <section class="stats-grid">
-    <div class="stat">
-      <div class="stat-label">WPM</div>
-      <div id="wpmEl" class="stat-value good">0</div>
-    </div>
+<section class="section" id="about">
+  <h2>About Typing Challenge</h2>
+  <p>
+    Typing Challenge is a free browser-based typing game designed
+    to help players practise their typing speed and accuracy.
+    Type the displayed sentences before the countdown ends and
+    try to achieve your highest Words Per Minute (WPM) score.
+  </p>
+  <p>
+    You can choose between two game modes: a 30-second quick
+    challenge or a 60-second typing test. Your best WPM score
+    is saved in your browser.
+  </p>
+</section>
 
-    <div class="stat">
-      <div class="stat-label">ACCURACY</div>
-      <div id="accEl" class="stat-value cyan">100%</div>
-    </div>
+<section class="section" id="how-to-play">
+  <h2>How to Play Typing Challenge</h2>
+  <ol>
+    <li>Open the Typing Challenge game using the Play button.</li>
+    <li>Select either the 30-second or 60-second mode.</li>
+    <li>Read the sentence displayed in the typing area.</li>
+    <li>Tap the input box and start typing the displayed text.</li>
+    <li>Try to type every character correctly before time runs out.</li>
+    <li>Watch your WPM and accuracy update during the challenge.</li>
+    <li>When the round finishes, check your final score.</li>
+    <li>Press Play Again or Restart to try another round.</li>
+  </ol>
+  <div class="tip">
+    Tip: Accuracy is important. Focus on typing correctly before
+    trying to increase your speed.
+  </div>
+</section>
 
-    <div class="stat">
-      <div class="stat-label">TIME LEFT</div>
-      <div id="timeEl" class="stat-value warn">30s</div>
-    </div>
+<section class="section" id="controls">
+  <h2>Game Controls</h2>
+  <ul>
+    <li><strong>Typing Area:</strong> Enter the displayed sentence.</li>
+    <li><strong>30 SEC:</strong> Start a short typing challenge.</li>
+    <li><strong>60 SEC:</strong> Play a longer typing challenge.</li>
+    <li><strong>Restart:</strong> Reset the current round.</li>
+    <li><strong>Fullscreen:</strong> Expand the game area.</li>
+    <li><strong>Play Again:</strong> Start another round after finishing.</li>
+  </ul>
+</section>
 
-    <div class="stat">
-      <div class="stat-label">BEST WPM</div>
-      <div id="bestEl" class="stat-value">0</div>
-    </div>
-  </section>
+<section class="section" id="scoring">
+  <h2>How WPM and Accuracy Work</h2>
+  <p>
+    <strong>WPM (Words Per Minute):</strong> Measures your typing
+    speed. The game estimates the number of correctly typed
+    characters and converts them into words per minute.
+  </p>
+  <p>
+    <strong>Accuracy:</strong> Shows the percentage of characters
+    you typed correctly compared with the characters you entered.
+  </p>
+  <p>
+    <strong>Best WPM:</strong> Your highest recorded WPM score is
+    saved locally in your browser.
+  </p>
+</section>
 
-  <div class="controls-row">
-    <div class="mode-group">
-      <button id="mode30" class="mode-btn active" type="button">30 SEC</button>
-      <button id="mode60" class="mode-btn" type="button">60 SEC</button>
-    </div>
+<section class="section" id="tips">
+  <h2>Tips to Improve Your Typing Speed</h2>
+  <ul>
+    <li>Practise regularly, even for a few minutes each day.</li>
+    <li>Look at the displayed text instead of your keyboard.</li>
+    <li>Focus on accuracy before increasing your speed.</li>
+    <li>Use a comfortable typing position.</li>
+    <li>Try both 30-second and 60-second modes.</li>
+    <li>Compare your scores and aim for gradual improvement.</li>
+  </ul>
+</section>
 
-    <div class="action-buttons">
-      <button id="restartBtn" class="btn" type="button">↻ Restart</button>
-      <button id="fullscreen-btn" class="btn secondary" type="button">⛶ Fullscreen</button>
-    </div>
+<section class="section" id="faqs">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq">
+    <h3>1. Is Typing Challenge free to play?</h3>
+    <p>Yes. PlayNova Typing Challenge is free to play in your web browser.</p>
   </div>
 
-  <section class="prompt-card">
-    <div class="prompt-heading">
-      <h2>TYPE THE TEXT BELOW</h2>
-      <span>Speed Test</span>
-    </div>
+  <div class="faq">
+    <h3>2. Do I need to download the game?</h3>
+    <p>No. You can play directly on the PlayNova website without downloading an application.</p>
+  </div>
 
-    <div id="promptText" class="prompt-text" aria-label="Text to type"></div>
+  <div class="faq">
+    <h3>3. What does WPM mean?</h3>
+    <p>WPM means Words Per Minute. It is a standard measurement used to estimate typing speed.</p>
+  </div>
 
-    <label class="input-label" for="typingInput">YOUR TYPING AREA</label>
+  <div class="faq">
+    <h3>4. What is the difference between 30-second and 60-second modes?</h3>
+    <p>The 30-second mode is a quick test, while the 60-second mode gives you more time to practise.</p>
+  </div>
 
-    <input
-      id="typingInput"
-      class="typing-input"
-      type="text"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      spellcheck="false"
-      aria-label="Enter the displayed text"
-      placeholder="Start typing here..."
-    >
-  </section>
+  <div class="faq">
+    <h3>5. How is typing accuracy calculated?</h3>
+    <p>Accuracy is calculated by comparing correctly typed characters with the total characters you entered.</p>
+  </div>
 
-  <section id="resultBox" class="result-box" aria-live="polite">
-    <div id="resultTitle" class="result-title">ROUND COMPLETE!</div>
-    <div id="resultSub" class="result-sub"></div>
-    <div class="result-actions">
-      <button id="playAgainBtn" class="btn" type="button">↻ Play Again</button>
-    </div>
-  </section>
+  <div class="faq">
+    <h3>6. Can I play on a mobile phone?</h3>
+    <p>Yes. The game is designed for mobile screens and desktop browsers. You can use a physical or on-screen keyboard.</p>
+  </div>
 
-</div>
+  <div class="faq">
+    <h3>7. Does the game save my best score?</h3>
+    <p>Yes. Your best WPM score is saved in your browser using local storage. It may not transfer to another device or browser.</p>
+  </div>
 
-<div class="game-status" id="gameStatus">
-  Ready? Start typing to begin your challenge!
-</div>
+  <div class="faq">
+    <h3>8. Can I restart a typing round?</h3>
+    <p>Yes. Use the Restart button during a round or Play Again after completing it.</p>
+  </div>
+
+  <div class="faq">
+    <h3>9. How can I improve my typing speed?</h3>
+    <p>Practise consistently, maintain accuracy and gradually increase your typing speed.</p>
+  </div>
+
+  <div class="faq">
+    <h3>10. Does Typing Challenge require an account?</h3>
+    <p>No account is required. Open the game and start typing.</p>
+  </div>
+</section>
+
+<section class="section" style="text-align:center">
+  <h2>Ready for Your Typing Challenge?</h2>
+  <p>Test your speed and try to beat your personal best.</p>
+  <a class="play-button" href="typing-challenge.html">Play Now</a>
+</section>
+
+<footer>
+  <p>© 2026 PlayNova. All rights reserved.</p>
+  <p><a href="index.html">Home</a> · <a href="typing-challenge.html">Play Game</a></p>
+</footer>
 
 </main>
-
-<script>
-"use strict";
-
-(function(){
-
-const $ = id => document.getElementById(id);
-
-const wpmEl = $("wpmEl");
-const accEl = $("accEl");
-const timeEl = $("timeEl");
-const bestEl = $("bestEl");
-const promptTextEl = $("promptText");
-const typingInput = $("typingInput");
-const resultBox = $("resultBox");
-const resultTitle = $("resultTitle");
-const resultSub = $("resultSub");
-const mode30Btn = $("mode30");
-const mode60Btn = $("mode60");
-const restartBtn = $("restartBtn");
-const playAgainBtn = $("playAgainBtn");
-const fsBtn = $("fullscreen-btn");
-const typingStage = $("typing-stage");
-const gameStatus = $("gameStatus");
-
-const BEST_KEY = "playnova_typing_best_wpm_v1";
-
-const SENTENCES = [
-"Fast fingers and calm focus make every typing round smooth and accurate.",
-"PlayNova brings arcade puzzles, city building, and speed challenges together.",
-"Practice a little every day to type faster without losing accuracy.",
-"Clean design and quick controls make browser games fun on any screen.",
-"Great typing speed comes from practice, patience, and consistent accuracy.",
-"Every challenge is a new opportunity to improve your skills and confidence.",
-"Technology makes learning and playing more exciting every single day.",
-"Stay focused, keep practicing, and reach your personal typing goals.",
-"Success comes from small improvements and consistent daily practice.",
-"Enjoy the challenge and discover how fast your fingers can move."
-];
-
-let duration = 30;
-let timeLeft = 30;
-let timerId = null;
-let started = false;
-let finished = false;
-let targetText = "";
-let bestWpm = 0;
-let startTime = 0;
-let elapsedSeconds = 0;
-
-function loadBest(){
-  try {
-    bestWpm = Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);
-  } catch(e) {
-    bestWpm = 0;
-  }
-  bestEl.textContent = bestWpm;
-}
-
-function saveBest(wpm){
-  if(wpm > bestWpm){
-    bestWpm = wpm;
-    bestEl.textContent = bestWpm;
-    try {
-      localStorage.setItem(BEST_KEY,String(bestWpm));
-    } catch(e) {}
-    return true;
-  }
-  return false;
-}
-
-function getText(){
-  const shuffled = [...SENTENCES].sort(()=>Math.random()-.5);
-  return shuffled[0] + " " + shuffled[1];
-}
-
-function renderText(typed){
-  promptTextEl.replaceChildren();
-
-  for(let i=0;i<targetText.length;i++){
-    const span = document.createElement("span");
-    span.textContent = targetText[i];
-
-    if(i < typed.length){
-      span.className = typed[i] === targetText[i] ? "ch-ok" : "ch-bad";
-    } else if(i === typed.length && !finished){
-      span.className = "ch-cur";
-    }
-
-    promptTextEl.appendChild(span);
-  }
-}
-
-function calcStats(typed){
-  const elapsed = Math.max(1,elapsedSeconds);
-  let correct = 0;
-
-  for(let i=0;i<typed.length && i<targetText.length;i++){
-    if(typed[i] === targetText[i]) correct++;
-  }
-
-  const wpm = Math.round((correct/5)/(elapsed/60));
-  const accuracy = typed.length
-    ? Math.round((correct/typed.length)*100)
-    : 100;
-
-  return {
-    wpm:Math.max(0,wpm),
-    accuracy:Math.max(0,Math.min(100,accuracy))
-  };
-}
-
-function refreshStats(){
-  const stats = calcStats(typingInput.value);
-  wpmEl.textContent = stats.wpm;
-  accEl.textContent = stats.accuracy+"%";
-  timeEl.textContent = timeLeft+"s";
-}
-
-function endRound(){
-  if(finished) return;
-
-  finished = true;
-
-  if(timerId !== null){
-    clearInterval(timerId);
-    timerId = null;
-  }
-
-  typingInput.disabled = true;
-
-  const stats = calcStats(typingInput.value);
-  wpmEl.textContent = stats.wpm;
-  accEl.textContent = stats.accuracy+"%";
-
-  const newRecord = saveBest(stats.wpm);
-
-  resultTitle.textContent = newRecord
-    ? "NEW PERSONAL BEST!"
-    : "ROUND COMPLETE!";
-
-  resultSub.textContent =
-    "Typing Speed: "+stats.wpm+" WPM | "+
-    "Accuracy: "+stats.accuracy+"% | "+
-    "Best: "+bestWpm+" WPM";
-
-  resultBox.classList.add("show");
-
-  gameStatus.innerHTML = newRecord
-    ? "<strong>Congratulations! New high score!</strong>"
-    : "Great effort! Ready for another round?";
-
-  renderText(typingInput.value);
-}
-
-function beginTimer(){
-  if(started || finished) return;
-
-  started = true;
-  startTime = Date.now();
-
-  gameStatus.innerHTML = "<strong>Challenge in progress...</strong>";
-
-  timerId = setInterval(function(){
-    elapsedSeconds = Math.min(duration,(Date.now()-startTime)/1000);
-    timeLeft = Math.max(0,Math.ceil(duration-elapsedSeconds));
-    refreshStats();
-
-    if(elapsedSeconds >= duration){
-      elapsedSeconds = duration;
-      timeLeft = 0;
-      refreshStats();
-      endRound();
-    }
-  },100);
-}
-
-function resetGame(newDuration){
-  if(timerId !== null){
-    clearInterval(timerId);
-    timerId = null;
-  }
-
-  duration = newDuration;
-  timeLeft = duration;
-  elapsedSeconds = 0;
-  startTime = 0;
-  started = false;
-  finished = false;
-
-  targetText = getText();
-
-  typingInput.disabled = false;
-  typingInput.value = "";
-
-  resultBox.classList.remove("show");
-
-  mode30Btn.classList.toggle("active",duration===30);
-  mode60Btn.classList.toggle("active",duration===60);
-
-  refreshStats();
-  renderText("");
-
-  gameStatus.textContent = "Ready? Start typing to begin your challenge!";
-}
-
-typingInput.addEventListener("input",function(){
-  if(finished) return;
-
-  if(!started && typingInput.value.length>0){
-    beginTimer();
-  }
-
-  if(typingInput.value.length>=targetText.length){
-    endRound();
-    return;
-  }
-
-  renderText(typingInput.value);
-  refreshStats();
-});
-
-mode30Btn.addEventListener("click",()=>resetGame(30));
-mode60Btn.addEventListener("click",()=>resetGame(60));
-restartBtn.addEventListener("click",()=>resetGame(duration));
-playAgainBtn.addEventListener("click",()=>resetGame(duration));
-
-function syncViewport(){
-  const vv = window.visualViewport;
-  const height = vv ? Math.round(vv.height) : window.innerHeight;
-  typingStage.style.setProperty("--stage-height",height+"px");
-}
-
-function isExpanded(){
-  return document.fullscreenElement===typingStage ||
-    typingStage.classList.contains("mobile-expanded");
-}
-
-function updateFullscreenButton(){
-  fsBtn.textContent = isExpanded() ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
-}
-
-async function toggleFullscreen(){
-  syncViewport();
-
-  try {
-    if(!isExpanded()){
-      if(typingStage.requestFullscreen){
-        await typingStage.requestFullscreen();
-      } else {
-        typingStage.classList.add("mobile-expanded");
-      }
-    } else {
-      if(document.fullscreenElement===typingStage){
-        await document.exitFullscreen();
-      } else {
-        typingStage.classList.remove("mobile-expanded");
-      }
-    }
-  } catch(e) {
-    typingStage.classList.toggle("mobile-expanded");
-  }
-
-  updateFullscreenButton();
-  syncViewport();
-}
-
-fsBtn.addEventListener("click",toggleFullscreen);
-
-document.addEventListener("fullscreenchange",()=>{
-  updateFullscreenButton();
-  syncViewport();
-});
-
-window.addEventListener("resize",syncViewport);
-
-if(window.visualViewport){
-  window.visualViewport.addEventListener("resize",syncViewport);
-}
-
-loadBest();
-resetGame(30);
-syncViewport();
-
-})();
-</script>
-
 </body>
 </html>
