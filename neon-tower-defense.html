@@ -5,6 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#090711">
 <meta name="description" content="Play Neon Tower Defense, a free futuristic strategy game by PlayNova. Build defense towers, stop enemy waves and protect your neon core.">
+<meta name="keywords" content="Neon Tower Defense, tower defense game, free strategy game, neon defense, online game, PlayNova">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://playnovagames.online/neon-tower-defense.html">
+
+<meta property="og:title" content="Neon Tower Defense | PlayNova">
+<meta property="og:description" content="Build defense towers, stop enemy waves and protect your neon core in this free strategy game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/neon-tower-defense.html">
+<meta property="og:site_name" content="PlayNova">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Neon Tower Defense | PlayNova">
+<meta name="twitter:description" content="Build defense towers, stop enemy waves and protect your neon core.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Neon Tower Defense",
+  "description": "A free futuristic tower defense strategy game by PlayNova. Build defense towers, stop enemy waves and protect your neon core.",
+  "genre": ["Strategy", "Tower Defense"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "url": "https://playnovagames.online/neon-tower-defense.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-T97V3MGW7D');
+</script>
+
 <title>Neon Tower Defense | PlayNova</title>
 
 <style>
@@ -1885,7 +1927,7 @@ async function exitFullscreen(){
   if(document.exitFullscreen&&isNativeFullscreen()){
     await document.exitFullscreen();
   }else if(document.webkitExitFullscreen&&isNativeFullscreen()){
-    document.webkitExitFullscreen();
+    await document.webkitExitFullscreen();
   }
 
   stage.classList.remove('pseudo-fullscreen');
