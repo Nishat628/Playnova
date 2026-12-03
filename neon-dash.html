@@ -186,8 +186,8 @@ canvas {
   flex-direction: column;
   text-align: center;
   padding: 20px;
-  background: #080817d9;
-  backdrop-filter: blur(5px);
+  background: #080817b8;
+  backdrop-filter: blur(3px);
 }
 
 .overlay.hidden {
@@ -270,7 +270,7 @@ button:disabled {
   box-shadow: none;
 }
 
-/* Modal & Settings Menu (Solitaire-style clean layout) */
+/* Modal & Settings Menu */
 .modal-wrap {
   position: fixed;
   inset: 0;
@@ -948,4 +948,294 @@ function updateCollectibles(dt) {
   }
   const moveDelta = BASE_SPEED * speedMultiplier * dt;
   for (const c of collectibles) c.x -= moveDelta;
-  collectibles = collectibles
+  collectibles = collectibles.filter(c => c.x + c.r > -20);
+}
+
+function updateParticles(dt) {
+  for (const p of particles) {
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 450 * dt;
+    p.life -= dt;
+  }
+  particles = particles.filter(p => p.life > 0);
+}
+
+function checkCollisions() {
+  for (let i = collectibles.length - 1; i >= 0; i--) {
+    const c = collectibles[i];
+    const px = player.x + player.w / 2;
+    const py = player.y + player.h / 2;
+    if (Math.hypot(px - c.x, py - c.y) < c.r + 24) {
+      if (c.type === "coin") {
+        scoreFloat += 15;
+        playTone(880, 0.08);
+        createParticles(c.x, c.y, 10, "#ffd43b");
+      } else {
+        player.hasShield = true;
+        shieldPill.classList.add("active");
+        playTone(720, 0.14, "triangle");
+        createParticles(c.x, c.y, 14, "#00f5ff");
+      }
+      collectibles.splice(i, 1);
+    }
+  }
+
+  if (player.invulnTimer > 0) return;
+
+  const pad = 8;
+  for (let i = 0; i < obstacles.length; i++) {
+    const b = obstacles[i];
+    if (
+      player.x + pad < b.x + b.w &&
+      player.x + player.w - pad > b.x &&
+      player.y + pad < b.y + b.h &&
+      player.y + player.h - pad > b.y
+    ) {
+      if (player.hasShield) {
+        player.hasShield = false;
+        player.invulnTimer = 1.0;
+        shieldPill.classList.remove("active");
+        obstacles.splice(i, 1);
+        playTone(300, 0.15, "sawtooth");
+        createParticles(player.x + player.w / 2, player.y + player.h / 2, 16, "#00f5ff");
+        return;
+      }
+      endGame();
+      return;
+    }
+  }
+}
+
+function updateScore(dt) {
+  scoreFloat += dt * 55 * speedMultiplier;
+  score = Math.floor(scoreFloat);
+  scoreEl.textContent = score;
+
+  const newLevel = Math.floor(score / 150) + 1;
+  if (newLevel > level) {
+    level = newLevel;
+    levelEl.textContent = level;
+    showLevelUp(level);
+  }
+
+  speedMultiplier = Math.min(2.4, 1 + (level - 1) * 0.12);
+  speedEl.textContent = speedMultiplier.toFixed(1) + "x";
+}
+
+function endGame() {
+  running = false;
+  gameOver = true;
+  cancelAnimationFrame(animationId);
+  playTone(180, 0.25, "sawtooth", 0.06);
+
+  createParticles(player.x + player.w / 2, player.y + player.h / 2, 22, getTheme().obs);
+
+  let isNewBest = false;
+  if (score > best) {
+    best = score;
+    isNewBest = true;
+    localStorage.setItem("neonDashBest", best);
+    bestEl.textContent = best;
+  }
+
+  finalScoreEl.textContent = score;
+  finalLevelEl.textContent = level;
+  newBestBadge.classList.toggle("hidden", !isNewBest);
+  setControlsState(false);
+  gameOverOverlay.classList.remove("hidden");
+  draw();
+}
+
+function draw() {
+  drawBackground();
+  drawTrail();
+  drawCollectibles();
+  drawPlayer();
+  drawObstacles();
+  drawParticles();
+}
+
+function loop(timestamp) {
+  if (!running || paused) return;
+
+  const rawDt = (timestamp - lastTimestamp) / 1000;
+  lastTimestamp = timestamp;
+  const dt = Math.min(rawDt, 0.05);
+
+  elapsedTime += dt;
+  updatePlayer(dt);
+  updateObstacles(dt);
+  updateCollectibles(dt);
+  updateParticles(dt);
+  updateScore(dt);
+  checkCollisions();
+
+  draw();
+
+  if (running && !paused) {
+    animationId = requestAnimationFrame(loop);
+  }
+}
+
+/* Settings Modal & Sub-pages */
+function openModal(title, html) {
+  if (running && !paused && !gameOver) togglePause();
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modalWrap.classList.add("open");
+}
+
+function closeModal() {
+  modalWrap.classList.remove("open");
+}
+
+function openSettingsMenu() {
+  openModal("Settings", `
+    <div class="settings-section-title">Game Controls</div>
+    <div class="settings-group">
+      <button class="set-row" id="toggleSoundRow">
+        <span>🔊 Sound Effects</span>
+        <span class="toggle-pill ${soundOn ? "on" : ""}">${soundOn ? "ON" : "OFF"}</span>
+      </button>
+    </div>
+
+    <div class="settings-section-title">Information</div>
+    <div class="settings-group">
+      <button class="link-row" data-page="desc"><span>📄 Description</span><span>›</span></button>
+      <button class="link-row" data-page="how"><span>🎮 How to Play</span><span>›</span></button>
+      <button class="link-row" data-page="faq"><span>❓ FAQs</span><span>›</span></button>
+      <button class="link-row" data-page="more"><span>🕹️ More PlayNova Games</span><span>›</span></button>
+      <button class="link-row" data-page="contact"><span>📧 Contact Us</span><span>›</span></button>
+    </div>
+
+    <div class="ver-foot">Neon Dash · PlayNova Arcade</div>
+  `);
+}
+
+modalBody.addEventListener("click", e => {
+  const soundRow = e.target.closest("#toggleSoundRow");
+  if (soundRow) {
+    soundOn = !soundOn;
+    openSettingsMenu();
+    return;
+  }
+
+  const pageBtn = e.target.closest("[data-page]");
+  if (pageBtn) {
+    const p = pageBtn.dataset.page;
+    if (p === "desc") {
+      openModal("About Neon Dash", `
+        <p><strong>Neon Dash</strong> is a fast-paced, free-to-play <strong>neon arcade endless runner</strong> built by <strong>PlayNova</strong> for mobile and desktop browsers. Dash across a glowing cyber grid, master precision double jumps, collect coins and energy shields, and push your reflexes to the limit.</p>
+        <h3>Key Features</h3>
+        <ul>
+          <li><strong>Progressive Levels:</strong> Unlock higher levels every 150 points with dynamic neon color themes and faster speeds.</li>
+          <li><strong>Double Jump Mechanics:</strong> Jump once in mid-air to clear tall pillars, hovering drones, and double spikes.</li>
+          <li><strong>Coins &amp; Shields:</strong> Grab golden coins for bonus points and cyan shields to survive an obstacle impact.</li>
+        </ul>
+        <button class="back-btn" id="backToSettings">‹ Back to Settings</button>
+      `);
+    } else if (p === "how") {
+      openModal("How to Play", `
+        <ul>
+          <li><strong>Jump &amp; Double Jump:</strong> Tap anywhere on the game screen, press <strong>JUMP (2x)</strong>, or use <strong>Space / Arrow Up</strong>. Tap again in mid-air to Double Jump.</li>
+          <li><strong>Collect Coins ($):</strong> Grab glowing gold coins for +15 bonus points.</li>
+          <li><strong>Grab Shields (S):</strong> Pick up cyan shield orbs to protect yourself from one obstacle collision.</li>
+          <li><strong>Level Up:</strong> Every 150 points advances you to the next level with a new neon theme.</li>
+        </ul>
+        <button class="back-btn" id="backToSettings">‹ Back to Settings</button>
+      `);
+    } else if (p === "faq") {
+      openModal("FAQs", `
+        <h3>How do I double jump in Neon Dash?</h3>
+        <p>Tap the screen or press Space/Jump once to leap, then tap again while in mid-air to trigger your second jump.</p>
+        <h3>What does the Shield power-up do?</h3>
+        <p>When you collect a cyan <strong>S</strong> orb, a glowing shield surrounds your runner and absorbs one obstacle hit.</p>
+        <h3>How do Levels work?</h3>
+        <p>Every 150 points you reach a new Level. Higher levels introduce hovering drones, double pillars, and faster run speeds.</p>
+        <h3>Is my high score saved?</h3>
+        <p>Yes! Your best score is automatically saved in your browser's local storage.</p>
+        <button class="back-btn" id="backToSettings">‹ Back to Settings</button>
+      `);
+    } else if (p === "more") {
+      openModal("More PlayNova Games", `
+        <div class="games-list">
+          <a class="game-chip" href="nova-2048.html">2048 Puzzle</a>
+          <a class="game-chip" href="match-3.html">Match 3</a>
+          <a class="game-chip" href="city-tycoon.html">City Tycoon</a>
+          <a class="game-chip" href="solitaire.html">Solitaire</a>
+          <a class="game-chip" href="brick-breaker.html">Brick Breaker</a>
+          <a class="game-chip" href="snake-dash.html">Snake Dash</a>
+          <a class="game-chip" href="block-blast.html">Block Blast</a>
+          <a class="game-chip" href="stack-tower.html">Stack Tower</a>
+        </div>
+        <button class="back-btn" id="backToSettings">‹ Back to Settings</button>
+      `);
+    } else if (p === "contact") {
+      openModal("Contact Us", `
+        <p>PlayNova Arcade · <a href="https://playnovagames.online/" target="_blank" rel="noopener" style="color:#00f5ff">playnovagames.online</a></p>
+        <p>Email: <a href="mailto:Nishatwaqas122@gmail.com" style="color:#00f5ff">Nishatwaqas122@gmail.com</a></p>
+        <button class="back-btn" id="backToSettings">‹ Back to Settings</button>
+      `);
+    }
+    return;
+  }
+
+  if (e.target.closest("#backToSettings")) {
+    openSettingsMenu();
+  }
+});
+
+modalClose.addEventListener("click", closeModal);
+modalWrap.addEventListener("click", e => { if (e.target === modalWrap) closeModal(); });
+
+settingsBtn.addEventListener("click", openSettingsMenu);
+startBtn.addEventListener("click", resetGame);
+resumeBtn.addEventListener("click", togglePause);
+restartBtn.addEventListener("click", resetGame);
+pauseBtn.addEventListener("click", togglePause);
+
+jumpBtn.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  jump();
+});
+
+canvas.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  jump();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.code === "ArrowUp") {
+    event.preventDefault();
+    if (!running && !gameOver) resetGame();
+    else if (running && !paused && !gameOver) jump();
+  }
+  if (event.code === "KeyP" && running && !gameOver) {
+    togglePause();
+  }
+  if (event.code === "Enter" && gameOver) {
+    event.preventDefault();
+    resetGame();
+  }
+});
+
+fullscreenBtn.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement) await gameCard.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch (_) {
+    alert("Fullscreen is not supported in this browser.");
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  fullscreenBtn.textContent = document.fullscreenElement ? "EXIT" : "FULLSCREEN";
+});
+
+player = createInitialPlayer();
+draw();
+</script>
+
+</body>
+</html>
