@@ -42,7 +42,7 @@
   --yellow:#fbbf24;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:15px}
+html{scroll-behavior:smooth}
 html,body{width:100%;min-height:100%;overflow-x:hidden}
 body{
   background:
@@ -156,31 +156,66 @@ canvas{
 .control-hint{text-align:center;font-size:10px;color:var(--muted);line-height:1.5}
 .game-status{text-align:center;color:#c4b5fd;font-size:11px;min-height:16px;font-weight:700}
 .guide-shortcut{text-align:center;padding:3px}
-.guide-shortcut a{color:#c4b5fd;text-decoration:none;font-size:12px;font-weight:800}
-.guide-shortcut a:hover{color:#fff;text-decoration:underline}
+.guide-shortcut button{
+  border:1px solid rgba(196,181,253,.3);
+  background:rgba(139,92,246,.13);
+  color:#d8b4fe;text-decoration:none;font-size:12px;
+  font-weight:850;padding:9px 18px;border-radius:10px;
+  cursor:pointer;
+}
+.guide-shortcut button:hover{background:rgba(139,92,246,.25);color:#fff}
 
-/* GUIDE AND FAQ */
-.content-section{
-  background:linear-gradient(145deg,rgba(25,19,44,.96),rgba(16,12,30,.96));
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:19px;
-  scroll-margin-top:15px;
+/* GUIDE AND FAQ MODAL */
+.info-modal{
+  position:fixed;inset:0;z-index:100000;
+  display:none;align-items:center;justify-content:center;
+  padding:14px;background:rgba(3,2,10,.88);
+  backdrop-filter:blur(9px);
 }
-.content-section h2{
-  font-size:21px;font-weight:950;margin-bottom:10px;
-  color:#e9ddff;
+.info-modal.show{display:flex}
+.info-dialog{
+  width:100%;max-width:700px;max-height:90vh;max-height:90dvh;
+  overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(145deg,#1b1530,#100c1e);
+  border:1px solid rgba(168,85,247,.4);
+  border-radius:18px;padding:18px;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);
 }
-.content-section h3{
+.info-header{
+  position:sticky;top:-18px;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 0 13px;
+  background:#19132b;border-bottom:1px solid var(--border);
+  margin-bottom:15px;
+}
+.info-header h2{font-size:19px;font-weight:950;color:#f1eaff}
+.close-info{
+  flex-shrink:0;border:1px solid var(--border);
+  background:#30234d;color:white;width:36px;height:36px;
+  border-radius:10px;font-size:21px;cursor:pointer;
+}
+.info-tabs{display:flex;gap:8px;margin-bottom:15px}
+.info-tab{
+  flex:1;border:1px solid var(--border);border-radius:10px;
+  padding:10px;background:#211938;color:#d8cafa;
+  font-size:12px;font-weight:850;cursor:pointer;
+}
+.info-tab.active{
+  background:linear-gradient(135deg,#7144d9,#a33eae);
+  color:#fff;border-color:transparent;
+}
+.info-content{display:none}
+.info-content.active{display:block}
+.info-content h3{
   font-size:15px;font-weight:850;margin:18px 0 7px;color:#d8b4fe;
 }
-.content-section p{
+.info-content p{
   color:#c5bddb;font-size:13px;line-height:1.8;margin:7px 0;
 }
-.content-section ul,.content-section ol{
+.info-content ul,.info-content ol{
   padding-left:21px;margin:8px 0;color:#c5bddb;
 }
-.content-section li{
+.info-content li{
   font-size:13px;line-height:1.8;padding-left:3px;margin:4px 0;
 }
 .tip-box{
@@ -272,8 +307,10 @@ canvas{
   .stat-value{font-size:17px}
   .game-box{border-radius:14px}
   .control-panel{padding:8px}
-  .content-section{padding:15px}
   .guide-grid{grid-template-columns:1fr}
+  .info-modal{padding:8px}
+  .info-dialog{padding:13px;max-height:94vh;max-height:94dvh}
+  .info-header{top:-13px}
 }
 @media(max-width:360px){
   .header-links a{font-size:9px;padding:6px 5px}
@@ -310,8 +347,8 @@ canvas{
     </div>
     <nav class="header-links">
       <a href="index.html">Home</a>
-      <a href="#how-to-play">How to Play</a>
-      <a href="#faqs">FAQs</a>
+      <a href="#how-to-play" data-open-info="how-to-play">How to Play</a>
+      <a href="#faqs" data-open-info="faqs">FAQs</a>
     </nav>
   </header>
 
@@ -366,140 +403,158 @@ canvas{
 
       <p class="control-hint">Use the buttons, drag on the game screen, or use your keyboard arrow keys.</p>
       <div id="gameStatus" class="game-status">Ready to play</div>
+
       <div class="guide-shortcut">
-        <a href="#how-to-play">Read How to Play Instructions ↓</a>
+        <button type="button" data-open-info="how-to-play">ⓘ How to Play</button>
       </div>
     </section>
   </div>
 
-  <!-- HOW TO PLAY: SAME HTML FILE -->
-  <section class="content-section" id="how-to-play">
-    <h2>How to Play Neon Brick Breaker</h2>
-    <p>Neon Brick Breaker is an exciting arcade game where your goal is to destroy all the colourful neon bricks using a bouncing ball and a moving paddle. Keep the ball in play, collect helpful power-ups and complete as many levels as possible.</p>
+  <!-- GUIDE AND DESCRIPTION ARE HIDDEN INSIDE THIS MODAL -->
+  <div class="info-modal" id="infoModal" aria-hidden="true">
+    <div class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
 
-    <h3>Game Objective</h3>
-    <p>Control the paddle at the bottom of the screen to bounce the ball toward the bricks. Break every brick to complete a level. Avoid letting the ball fall below your paddle because you have only three lives at the start.</p>
+      <div class="info-header">
+        <h2 id="infoTitle">How to Play</h2>
+        <button type="button" class="close-info" id="closeInfo" aria-label="Close">×</button>
+      </div>
 
-    <h3>Controls</h3>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <strong>Touchscreen</strong>
-        <span>Drag your finger across the game screen to move the paddle left or right.</span>
+      <div class="info-tabs">
+        <button type="button" class="info-tab active" data-tab="how-to-play">How to Play</button>
+        <button type="button" class="info-tab" data-tab="faqs">FAQs</button>
       </div>
-      <div class="guide-card">
-        <strong>Left and Right Buttons</strong>
-        <span>Hold the on-screen LEFT or RIGHT buttons to move your paddle.</span>
-      </div>
-      <div class="guide-card">
-        <strong>Keyboard</strong>
-        <span>Use the Left Arrow or A key to move left. Use the Right Arrow or D key to move right.</span>
-      </div>
-      <div class="guide-card">
-        <strong>Pause</strong>
-        <span>Press the Space key or Pause button to pause and resume your game.</span>
-      </div>
+
+      <!-- DESCRIPTION AND HOW TO PLAY -->
+      <section class="info-content active" id="how-to-play">
+
+        <h3>About Neon Brick Breaker</h3>
+        <p>Neon Brick Breaker is an exciting arcade game where your goal is to destroy colourful neon bricks using a bouncing ball and a moving paddle. Keep the ball in play, collect helpful power-ups and complete as many levels as possible.</p>
+
+        <h3>Game Objective</h3>
+        <p>Control the paddle at the bottom of the screen to bounce the ball toward the bricks. Break every brick to complete a level. Avoid letting the ball fall below your paddle because you have only three lives at the start.</p>
+
+        <h3>Controls</h3>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>Touchscreen</strong>
+            <span>Drag your finger across the game screen to move the paddle left or right.</span>
+          </div>
+          <div class="guide-card">
+            <strong>Left and Right Buttons</strong>
+            <span>Hold the on-screen LEFT or RIGHT buttons to move your paddle.</span>
+          </div>
+          <div class="guide-card">
+            <strong>Keyboard</strong>
+            <span>Use the Left Arrow or A key to move left. Use the Right Arrow or D key to move right.</span>
+          </div>
+          <div class="guide-card">
+            <strong>Pause</strong>
+            <span>Press the Space key or Pause button to pause and resume your game.</span>
+          </div>
+        </div>
+
+        <h3>Step-by-Step Instructions</h3>
+        <ol>
+          <li>Press the <strong>Play Now</strong> button to begin.</li>
+          <li>Move your paddle underneath the bouncing ball.</li>
+          <li>Hit the ball with your paddle to send it toward the bricks.</li>
+          <li>Break the neon bricks to earn points.</li>
+          <li>Collect falling power-ups by catching them with your paddle.</li>
+          <li>Clear all bricks to unlock the next level.</li>
+          <li>Keep your remaining lives safe and try to beat your best score.</li>
+        </ol>
+
+        <h3>Scoring System</h3>
+        <ul>
+          <li>Breaking a normal brick earns 10 points.</li>
+          <li>Damaging a stronger brick earns 5 points.</li>
+          <li>Combo hits can increase your score multiplier.</li>
+          <li>Completing a level gives you 50 bonus points.</li>
+          <li>Collecting a power-up gives you 25 bonus points.</li>
+        </ul>
+
+        <h3>Power-Ups</h3>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>W – Wide Paddle</strong>
+            <span>Increases your paddle size temporarily, making it easier to catch the ball.</span>
+          </div>
+          <div class="guide-card">
+            <strong>+1 – Extra Life</strong>
+            <span>Collect this green power-up to gain one additional life.</span>
+          </div>
+        </div>
+
+        <h3>Tips to Get a Higher Score</h3>
+        <ul>
+          <li>Watch the ball carefully and move your paddle before it reaches the bottom.</li>
+          <li>Try to hit the ball near the edges of your paddle to change its direction.</li>
+          <li>Collect power-ups whenever it is safe to do so.</li>
+          <li>Use the pause button when you need a break.</li>
+          <li>Focus on keeping the ball in play instead of chasing every power-up.</li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>Pro Tip:</strong> The angle at which the ball hits your paddle affects its direction. Use this to aim for bricks that are difficult to reach!
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="info-content" id="faqs">
+
+        <details class="faq-item">
+          <summary>Is Neon Brick Breaker free to play?</summary>
+          <div class="faq-answer">Yes. Neon Brick Breaker is free to play online on PlayNova. You can enjoy the game in your web browser without downloading an app.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I play this game on my mobile phone?</summary>
+          <div class="faq-answer">Yes. The game supports mobile devices. You can move the paddle by dragging your finger on the game screen or using the on-screen movement buttons.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I control the paddle on a computer?</summary>
+          <div class="faq-answer">Use the Left and Right Arrow keys or the A and D keys on your keyboard to move the paddle.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How many lives do I get?</summary>
+          <div class="faq-answer">You start with three lives. If the ball falls below your paddle, you lose one life. You can collect the green +1 power-up to gain an extra life.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I pause the game?</summary>
+          <div class="faq-answer">Click the Pause button or press the Space key on your keyboard. Use Resume to continue playing.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What does the W power-up do?</summary>
+          <div class="faq-answer">The W power-up temporarily makes your paddle wider, helping you catch the ball more easily.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does the game have multiple levels?</summary>
+          <div class="faq-answer">Yes. Clear all the bricks in a level to move to the next level. Later levels can contain more bricks and stronger bricks.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I play in fullscreen mode?</summary>
+          <div class="faq-answer">Yes. Press the Fullscreen button in the game controls. Press Exit Fullscreen or use your device's back/escape control to leave fullscreen mode.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is my best score saved?</summary>
+          <div class="faq-answer">Your best score is saved in your browser on the same device using local storage. Clearing browser data may remove this saved score.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need to install anything?</summary>
+          <div class="faq-answer">No installation is required. Open the game page in a supported web browser and press Play Now.</div>
+        </details>
+
+      </section>
     </div>
-
-    <h3>Step-by-Step Instructions</h3>
-    <ol>
-      <li>Press the <strong>Play Now</strong> button to begin.</li>
-      <li>Move your paddle underneath the bouncing ball.</li>
-      <li>Hit the ball with your paddle to send it toward the bricks.</li>
-      <li>Break the neon bricks to earn points.</li>
-      <li>Collect falling power-ups by catching them with your paddle.</li>
-      <li>Clear all bricks to unlock the next level.</li>
-      <li>Keep your remaining lives safe and try to beat your best score.</li>
-    </ol>
-
-    <h3>Scoring System</h3>
-    <ul>
-      <li>Breaking a normal brick earns 10 points.</li>
-      <li>Damaging a stronger brick earns 5 points.</li>
-      <li>Combo hits can increase your score multiplier.</li>
-      <li>Completing a level gives you 50 bonus points.</li>
-      <li>Collecting a power-up gives you 25 bonus points.</li>
-    </ul>
-
-    <h3>Power-Ups</h3>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <strong>W – Wide Paddle</strong>
-        <span>Increases your paddle size temporarily, making it easier to catch the ball.</span>
-      </div>
-      <div class="guide-card">
-        <strong>+1 – Extra Life</strong>
-        <span>Collect this green power-up to gain one additional life.</span>
-      </div>
-    </div>
-
-    <h3>Tips to Get a Higher Score</h3>
-    <ul>
-      <li>Watch the ball carefully and move your paddle before it reaches the bottom.</li>
-      <li>Try to hit the ball near the edges of your paddle to change its direction.</li>
-      <li>Collect power-ups whenever it is safe to do so.</li>
-      <li>Use the pause button when you need a break.</li>
-      <li>Focus on keeping the ball in play instead of chasing every power-up.</li>
-    </ul>
-
-    <div class="tip-box">
-      <strong>Pro Tip:</strong> The angle at which the ball hits your paddle affects its direction. Use this to aim for bricks that are difficult to reach!
-    </div>
-  </section>
-
-  <!-- FAQ: SAME HTML FILE -->
-  <section class="content-section" id="faqs">
-    <h2>Frequently Asked Questions</h2>
-
-    <details class="faq-item">
-      <summary>Is Neon Brick Breaker free to play?</summary>
-      <div class="faq-answer">Yes. Neon Brick Breaker is free to play online on PlayNova. You can enjoy the game in your web browser without downloading an app.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Can I play this game on my mobile phone?</summary>
-      <div class="faq-answer">Yes. The game supports mobile devices. You can move the paddle by dragging your finger on the game screen or using the on-screen movement buttons.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How do I control the paddle on a computer?</summary>
-      <div class="faq-answer">Use the Left and Right Arrow keys or the A and D keys on your keyboard to move the paddle.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How many lives do I get?</summary>
-      <div class="faq-answer">You start with three lives. If the ball falls below your paddle, you lose one life. You can collect the green +1 power-up to gain an extra life.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How can I pause the game?</summary>
-      <div class="faq-answer">Click the Pause button or press the Space key on your keyboard. Use Resume to continue playing.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>What does the W power-up do?</summary>
-      <div class="faq-answer">The W power-up temporarily makes your paddle wider, helping you catch the ball more easily.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Does the game have multiple levels?</summary>
-      <div class="faq-answer">Yes. Clear all the bricks in a level to move to the next level. Later levels can contain more bricks and stronger bricks.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Can I play in fullscreen mode?</summary>
-      <div class="faq-answer">Yes. Press the Fullscreen button in the game controls. Press Exit Fullscreen or use your device's back/escape control to leave fullscreen mode.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Is my best score saved?</summary>
-      <div class="faq-answer">Your best score is saved in your browser on the same device using local storage. Clearing browser data may remove this saved score.</div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Do I need to install anything?</summary>
-      <div class="faq-answer">No installation is required. Open the game page in a supported web browser and press Play Now.</div>
-    </details>
-  </section>
+  </div>
 
   <footer class="footer">
     <a href="index.html">More Games</a>
@@ -509,6 +564,7 @@ canvas{
     <a href="terms.html">Terms</a>
     <p style="margin-top:8px">© 2026 PlayNova. All rights reserved.</p>
   </footer>
+
 </main>
 
 <script>
@@ -530,7 +586,12 @@ const statusEl=$("gameStatus");
 const stage=$("game-stage"),fsBtn=$("fullscreen-btn");
 
 const W=canvas.width,H=canvas.height;
-const COLORS=["#22d3ee","#a855f7","#ec4899","#fbbf24","#34d399"];
+const infoModal=$("infoModal");
+const infoTitle=$("infoTitle");
+const closeInfo=$("closeInfo");
+
+const BEST_TAB_TITLE="How to Play";
+const FAQ_TAB_TITLE="Frequently Asked Questions";
 
 let bestScore=0,score=0,level=1,lives=3,combo=0;
 let soundOn=true,running=false,paused=false;
@@ -543,6 +604,46 @@ const paddle={
   speed:8.5,wideTimer:0
 };
 const ball={x:W/2,y:paddle.y-11,r:7.5,vx:4.1,vy:-4.4};
+
+/* GUIDE MODAL */
+function openInfo(tabName){
+  infoModal.classList.add("show");
+  infoModal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  showInfoTab(tabName||"how-to-play");
+}
+function closeInfoModal(){
+  infoModal.classList.remove("show");
+  infoModal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+function showInfoTab(tabName){
+  document.querySelectorAll(".info-content").forEach(section=>{
+    section.classList.toggle("active",section.id===tabName);
+  });
+  document.querySelectorAll(".info-tab").forEach(tab=>{
+    tab.classList.toggle("active",tab.dataset.tab===tabName);
+  });
+  infoTitle.textContent=tabName==="faqs"?FAQ_TAB_TITLE:BEST_TAB_TITLE;
+}
+document.querySelectorAll("[data-open-info]").forEach(button=>{
+  button.addEventListener("click",e=>{
+    e.preventDefault();
+    openInfo(button.dataset.openInfo);
+  });
+});
+document.querySelectorAll(".info-tab").forEach(tab=>{
+  tab.addEventListener("click",()=>showInfoTab(tab.dataset.tab));
+});
+closeInfo.addEventListener("click",closeInfoModal);
+infoModal.addEventListener("click",e=>{
+  if(e.target===infoModal)closeInfoModal();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&infoModal.classList.contains("show")){
+    closeInfoModal();
+  }
+});
 
 function rounded(x,y,w,h,r){
   ctx.beginPath();
