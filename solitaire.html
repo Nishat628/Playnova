@@ -105,9 +105,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  background:linear-gradient(165deg,#ffffff 0%,#fff9eb 65%,#ffefd1 100%);
  border:1.5px solid #e2cfa8;
  box-shadow:0 4px 8px #001c1e75,inset 0 1px 0 #ffffff;
- user-select:none;-webkit-user-select:none;touch-action:none;
- font-weight:900;overflow:hidden;
- transition:transform .14s ease,box-shadow .14s ease
+ user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ font-weight:900;overflow:hidden
 }
 .foundation-slot .card,.waste-slot .card{position:relative;width:100%;height:100%}
 
@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .card.selected{
  outline:3px solid var(--gold);outline-offset:1px;z-index:40!important;
- transform:translateY(-3px)
+ box-shadow:0 0 14px #ffd43b99,0 6px 12px #00000080
 }
 .card.hinted{
  outline:3px dashed #7ef9ff;outline-offset:1px;z-index:39!important;
@@ -755,6 +755,14 @@ function cardLabel(card){
  return RANKS[card.rank]+SUITS[card.suit];
 }
 
+function sameSource(a,b){
+ if(!a||!b||a.type!==b.type)return false;
+ if(a.type==="waste")return true;
+ if(a.type==="foundation")return a.foundation===b.foundation;
+ if(a.type==="column")return a.col===b.col&&a.index===b.index;
+ return false;
+}
+
 function render(){
  document.querySelectorAll(".foundation-slot").forEach((slot,i)=>{
   slot.classList.toggle("no-outline",!save.settings.cardSpots);
@@ -769,6 +777,9 @@ function render(){
    a.className="ace-mark";a.textContent="A";
    slot.append(a);
   }
+  slot.onclick=()=>{
+   if(selected&&moveStack(selected,{type:"foundation",foundation:i}))return;
+  };
  });
 
  const wasteEl=$("wasteSlot");
@@ -826,13 +837,6 @@ function render(){
    colEl.append(el);
   });
   colEl.addEventListener("click",()=>onColumnTap(col));
-  colEl.addEventListener("pointerup",e=>{
-   if(dragData&&dragData.source){
-    e.preventDefault();
-    moveStack(dragData.source,{type:"column",col});
-    dragData=null;
-   }
-  });
   tab.append(colEl);
  });
 }
@@ -847,19 +851,21 @@ function bindCard(el,source){
  });
  el.addEventListener("pointerdown",e=>{
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  dragData={source,x:e.clientX,y:e.clientY,dragged:false};
-  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  dragData={source,el,x:e.clientX,y:e.clientY,dragged:false};
  });
- el.addEventListener("pointermove",e=>{
+ window.addEventListener("pointermove",function onMove(e){
   if(!dragData||dragData.source!==source)return;
-  if(Math.hypot(e.clientX-dragData.x,e.clientY-dragData.y)>8){
-   dragData.dragged=true;el.style.opacity=".65";
+  if(Math.hypot(e.clientX-dragData.x,e.clientY-dragData.y)>10){
+   dragData.dragged=true;
+   dragData.el.style.opacity=".65";
   }
  });
- el.addEventListener("pointerup",e=>{
+ window.addEventListener("pointerup",function onUp(e){
   if(!dragData||dragData.source!==source)return;
-  el.style.opacity="";
-  if(dragData.dragged){
+  const wasDragged=dragData.dragged;
+  dragData.el.style.opacity="";
+  dragData=null;
+  if(wasDragged){
    suppressClick=true;
    const hit=document.elementFromPoint(e.clientX,e.clientY);
    const colHit=hit&&hit.closest(".column");
@@ -867,19 +873,18 @@ function bindCard(el,source){
    if(colHit)moveStack(source,{type:"column",col:+colHit.dataset.col});
    else if(fndHit)moveStack(source,{type:"foundation",foundation:+fndHit.dataset.foundation});
   }
-  dragData=null;
  });
 }
 
 function onCardTap(source){
  hinted=null;
- if(selected&&!(selected.type===source.type&&selected.col===source.col&&selected.index===source.index)){
+ if(selected&&!sameSource(selected,source)){
   if(source.type==="column"&&moveStack(selected,{type:"column",col:source.col}))return;
   if(source.type==="foundation"&&moveStack(selected,{type:"foundation",foundation:source.foundation}))return;
  }
  if(autoShiftCard(source))return;
 
- if(selected&&selected.type===source.type&&selected.col===source.col&&selected.index===source.index){
+ if(selected&&sameSource(selected,source)){
   selected=null;render();return;
  }
  if(source.type==="column"){
@@ -888,7 +893,9 @@ function onCardTap(source){
    if(!cards[i].face)return;
   }
  }
- selected=source;render();
+ selected=source;
+ render();
+ toast("No open spot for "+cardLabel(source.card)+" right now — tap Stock or Hints");
 }
 
 function onColumnTap(col){
@@ -900,6 +907,7 @@ function onColumnTap(col){
   if(autoShiftCard(src))return;
   selected=src;
   render();
+  toast("No open spot for "+cardLabel(src.card)+" right now — tap Stock or Hints");
  }
 }
 
