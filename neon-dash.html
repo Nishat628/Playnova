@@ -138,7 +138,7 @@ canvas {
 }
 
 .shield-pill {
-  background: #0b2d3ed9;
+  background: #0b2d3ee6;
   border: 1.5px solid #00f5ff;
   color: #00f5ff;
   font-size: 11px;
@@ -155,19 +155,19 @@ canvas {
 
 .level-toast {
   position: absolute;
-  top: 18%;
+  top: 16%;
   left: 50%;
   transform: translateX(-50%) scale(0.9);
   background: linear-gradient(90deg, #ff35d3, #00f5ff);
   color: #080817;
-  font-size: clamp(16px, 4vw, 24px);
+  font-size: clamp(15px, 3.8vw, 22px);
   font-weight: 900;
-  padding: 8px 20px;
+  padding: 7px 18px;
   border-radius: 999px;
   box-shadow: 0 0 24px #00f5ffaa;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s;
+  transition: opacity 0.2s, transform 0.2s;
   z-index: 8;
 }
 
@@ -186,8 +186,8 @@ canvas {
   flex-direction: column;
   text-align: center;
   padding: 20px;
-  background: #080817b8;
-  backdrop-filter: blur(3px);
+  background: #080817cc;
+  backdrop-filter: blur(4px);
 }
 
 .overlay.hidden {
@@ -202,10 +202,11 @@ canvas {
 }
 
 .overlay p {
-  color: #ddd;
+  color: #e2e8f0;
   margin-bottom: 16px;
   line-height: 1.5;
   font-size: clamp(13px, 2.8vw, 16px);
+  max-width: 420px;
 }
 
 .best-badge {
@@ -222,13 +223,14 @@ button {
   cursor: pointer;
   font-weight: 800;
   border-radius: 10px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   color: #080817;
   background: #00f5ff;
   box-shadow: 0 0 14px #00f5ff55;
   transition: 0.15s;
   touch-action: manipulation;
-  font-size: 13px;
+  font-size: 12.5px;
+  white-space: nowrap;
 }
 
 button:active:not(:disabled) {
@@ -244,23 +246,23 @@ button:disabled {
 .controls {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .controls button {
   flex: 1;
-  min-width: 72px;
-  padding: 12px 8px;
+  min-width: 0;
+  padding: 12px 6px;
+  font-size: 11.5px;
 }
 
 #jumpBtn {
-  flex: 1.7;
+  flex: 1.45;
   background: #ff35d3;
   color: #fff;
   box-shadow: 0 0 16px #ff35d366;
-  font-size: 15px;
+  font-size: 13.5px;
 }
 
 .sec-btn {
@@ -354,6 +356,7 @@ button:disabled {
   font-weight: 700;
   text-align: left;
   box-shadow: none;
+  white-space: normal;
 }
 
 .set-row:hover, .link-row:hover {
@@ -551,7 +554,7 @@ const W = canvas.width;
 const H = canvas.height;
 const ground = 435;
 
-const BASE_SPEED = 330;
+const BASE_SPEED = 335;
 const GRAVITY = 2850;
 const JUMP_VELOCITY = -980;
 
@@ -567,6 +570,7 @@ let player;
 let obstacles = [];
 let collectibles = [];
 let particles = [];
+let popups = [];
 let trail = [];
 
 let scoreFloat = 0;
@@ -576,14 +580,17 @@ let best = Number(localStorage.getItem("neonDashBest")) || 0;
 let speedMultiplier = 1.0;
 let elapsedTime = 0;
 let spawnTimer = 0;
-let coinTimer = 1.2;
+let coinTimer = 1.0;
+let shakeTimer = 0;
+let shakeIntensity = 0;
 let running = false;
 let paused = false;
 let gameOver = false;
-let soundOn = true;
+let soundOn = localStorage.getItem("neonDashSound") !== "off";
 let animationId;
 let lastTimestamp = 0;
 let audioCtx = null;
+let levelToastTimer = null;
 
 bestEl.textContent = best;
 
@@ -628,11 +635,21 @@ function createInitialPlayer() {
   };
 }
 
+function triggerShake(duration = 0.18, intensity = 7) {
+  shakeTimer = Math.max(shakeTimer, duration);
+  shakeIntensity = Math.max(shakeIntensity, intensity);
+}
+
+function addPopup(text, x, y, color = "#ffd43b") {
+  popups.push({ text, x, y, vy: -65, life: 0.75, maxLife: 0.75, color });
+}
+
 function resetGame() {
   player = createInitialPlayer();
   obstacles = [];
   collectibles = [];
   particles = [];
+  popups = [];
   trail = [];
 
   scoreFloat = 0;
@@ -641,7 +658,8 @@ function resetGame() {
   speedMultiplier = 1.0;
   elapsedTime = 0;
   spawnTimer = 0.7;
-  coinTimer = 1.0;
+  coinTimer = 0.9;
+  shakeTimer = 0;
   running = true;
   paused = false;
   gameOver = false;
@@ -652,6 +670,7 @@ function resetGame() {
   speedEl.textContent = "1.0x";
   pauseBtn.textContent = "PAUSE";
   shieldPill.classList.remove("active");
+  levelToast.classList.remove("show");
   newBestBadge.classList.add("hidden");
 
   startOverlay.classList.add("hidden");
@@ -683,7 +702,12 @@ function jump() {
     player.scaleX = 0.82;
     player.scaleY = 1.2;
     playTone(isDouble ? 660 : 480, 0.09, "triangle");
-    createParticles(player.x + player.w / 2, player.y + player.h, 7, isDouble ? "#ffd43b" : getTheme().main);
+    createParticles(
+      player.x + player.w / 2,
+      player.y + player.h,
+      isDouble ? 10 : 7,
+      isDouble ? "#ffd43b" : getTheme().main
+    );
   }
 }
 
@@ -735,12 +759,14 @@ function createParticles(x, y, count = 14, color = "#00f5ff") {
 }
 
 function showLevelUp(lvl) {
+  if (gameOver) return;
   levelToast.textContent = "LEVEL " + lvl + "!";
   levelToast.classList.add("show");
   playTone(523, 0.08);
   setTimeout(() => playTone(659, 0.08), 80);
   setTimeout(() => playTone(784, 0.14), 160);
-  setTimeout(() => levelToast.classList.remove("show"), 1400);
+  clearTimeout(levelToastTimer);
+  levelToastTimer = setTimeout(() => levelToast.classList.remove("show"), 1300);
 }
 
 function drawBackground() {
@@ -782,6 +808,14 @@ function drawBackground() {
     ctx.moveTo(x, ground + 18);
     ctx.lineTo(x - 40, H);
     ctx.stroke();
+  }
+
+  // Subtle double-jump charge indicators near ground under player
+  if (player && running) {
+    for (let j = 0; j < 2; j++) {
+      ctx.fillStyle = j < player.jumpsLeft ? theme.main : "#ffffff24";
+      ctx.fillRect(player.x + 4 + j * 18, ground + 8, 12, 4);
+    }
   }
 }
 
@@ -891,6 +925,20 @@ function drawParticles() {
   ctx.globalAlpha = 1;
 }
 
+function drawPopups() {
+  for (const p of popups) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.font = "900 16px Arial";
+    ctx.textAlign = "center";
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 10;
+    ctx.fillText(p.text, p.x, p.y);
+    ctx.restore();
+  }
+}
+
 function updatePlayer(dt) {
   const wasInAir = player.jumpsLeft < 2;
   if (player.invulnTimer > 0) player.invulnTimer -= dt;
@@ -944,7 +992,7 @@ function updateCollectibles(dt) {
   coinTimer -= dt;
   if (coinTimer <= 0) {
     createCollectible();
-    coinTimer = 1.4 + Math.random() * 1.6;
+    coinTimer = 1.2 + Math.random() * 1.4;
   }
   const moveDelta = BASE_SPEED * speedMultiplier * dt;
   for (const c of collectibles) c.x -= moveDelta;
@@ -959,6 +1007,17 @@ function updateParticles(dt) {
     p.life -= dt;
   }
   particles = particles.filter(p => p.life > 0);
+
+  for (const p of popups) {
+    p.y += p.vy * dt;
+    p.life -= dt;
+  }
+  popups = popups.filter(p => p.life > 0);
+
+  if (shakeTimer > 0) {
+    shakeTimer = Math.max(0, shakeTimer - dt);
+    if (shakeTimer === 0) shakeIntensity = 0;
+  }
 }
 
 function checkCollisions() {
@@ -971,11 +1030,13 @@ function checkCollisions() {
         scoreFloat += 15;
         playTone(880, 0.08);
         createParticles(c.x, c.y, 10, "#ffd43b");
+        addPopup("+15", c.x, c.y - 10, "#ffd43b");
       } else {
         player.hasShield = true;
         shieldPill.classList.add("active");
         playTone(720, 0.14, "triangle");
         createParticles(c.x, c.y, 14, "#00f5ff");
+        addPopup("SHIELD!", c.x, c.y - 10, "#00f5ff");
       }
       collectibles.splice(i, 1);
     }
@@ -997,8 +1058,10 @@ function checkCollisions() {
         player.invulnTimer = 1.0;
         shieldPill.classList.remove("active");
         obstacles.splice(i, 1);
+        triggerShake(0.16, 6);
         playTone(300, 0.15, "sawtooth");
         createParticles(player.x + player.w / 2, player.y + player.h / 2, 16, "#00f5ff");
+        addPopup("SAVED!", player.x + player.w / 2, player.y - 10, "#00f5ff");
         return;
       }
       endGame();
@@ -1027,6 +1090,9 @@ function endGame() {
   running = false;
   gameOver = true;
   cancelAnimationFrame(animationId);
+  clearTimeout(levelToastTimer);
+  levelToast.classList.remove("show");
+  triggerShake(0.24, 9);
   playTone(180, 0.25, "sawtooth", 0.06);
 
   createParticles(player.x + player.w / 2, player.y + player.h / 2, 22, getTheme().obs);
@@ -1048,12 +1114,20 @@ function endGame() {
 }
 
 function draw() {
+  ctx.save();
+  if (shakeTimer > 0) {
+    const dx = (Math.random() - 0.5) * shakeIntensity * 2;
+    const dy = (Math.random() - 0.5) * shakeIntensity * 2;
+    ctx.translate(dx, dy);
+  }
   drawBackground();
   drawTrail();
   drawCollectibles();
   drawPlayer();
   drawObstacles();
   drawParticles();
+  drawPopups();
+  ctx.restore();
 }
 
 function loop(timestamp) {
@@ -1117,6 +1191,7 @@ modalBody.addEventListener("click", e => {
   const soundRow = e.target.closest("#toggleSoundRow");
   if (soundRow) {
     soundOn = !soundOn;
+    localStorage.setItem("neonDashSound", soundOn ? "on" : "off");
     openSettingsMenu();
     return;
   }
