@@ -1,18 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#080914">
-
 <title>Neon Drift Legends - Free Online Drift Racing Game | PlayNova</title>
 
 <meta name="description" content="Play Neon Drift Legends, a free online drift racing game. Drive a neon sports car, dodge traffic, master drifting and beat your high score on PlayNova.">
-
 <meta name="keywords" content="Neon Drift Legends, free drift racing game, online racing game, neon car game, arcade racing game, PlayNova games">
-
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://playnovagames.online/neon-drift-legends.html">
 
 <style>
@@ -27,12 +24,15 @@
   --muted:#a5a8c7;
 }
 
-*{
-  box-sizing:border-box;
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
 }
 
 body{
-  margin:0;
   background:radial-gradient(ellipse at top,#19112f,#080914 65%);
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
@@ -59,9 +59,7 @@ header{
   letter-spacing:2px;
 }
 
-.logo span{
-  color:var(--cyan);
-}
+.logo span{color:var(--cyan)}
 
 .home-link{
   color:#d9dcff;
@@ -99,6 +97,7 @@ h1{
   padding:12px;
   background:#101123;
   border-bottom:1px solid var(--border);
+  flex-shrink:0;
 }
 
 .stat{
@@ -114,17 +113,14 @@ h1{
   margin-top:4px;
 }
 
-#score{
-  color:var(--cyan);
-}
-
-#best{
-  color:var(--pink);
-}
+#score{color:var(--cyan)}
+#best{color:var(--pink)}
 
 .canvas-wrap{
   position:relative;
   background:#070817;
+  min-width:0;
+  overflow:hidden;
 }
 
 canvas{
@@ -195,6 +191,7 @@ canvas{
   padding:12px;
   background:#0d0e20;
   border-top:1px solid var(--border);
+  flex-shrink:0;
 }
 
 .action-group{
@@ -214,6 +211,11 @@ canvas{
   font-weight:700;
 }
 
+.small-button:active,
+.button:active{
+  transform:scale(.97);
+}
+
 .keyboard-hint{
   color:var(--muted);
   font-size:12px;
@@ -228,6 +230,7 @@ canvas{
   padding:12px;
   background:#090a17;
   border-top:1px solid var(--border);
+  flex-shrink:0;
 }
 
 .control-group{
@@ -246,6 +249,8 @@ canvas{
   font-size:20px;
   font-weight:900;
   touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
 }
 
 .mobile-controls .drift-button{
@@ -258,54 +263,137 @@ canvas{
   font-size:12px;
 }
 
-.content-section{
-  margin-top:22px;
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:16px;
-  background:#101122;
+/* HOW TO PLAY POPUP */
+
+.guide-overlay{
+  position:fixed;
+  inset:0;
+  z-index:100001;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:#050610ed;
+  backdrop-filter:blur(9px);
 }
 
-.content-section h2{
-  margin-top:0;
-  font-size:22px;
+.guide-modal{
+  width:min(700px,100%);
+  max-height:min(90vh,780px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#111326;
+  border:1px solid #464875;
+  border-radius:18px;
+  box-shadow:0 0 45px #7c3aed35;
 }
 
-.content-section h3{
-  font-size:17px;
-  margin-top:22px;
+.guide-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 18px;
+  border-bottom:1px solid var(--border);
 }
 
-.content-section p,
-.content-section li{
+.guide-header h2{
+  margin:0;
+  font-size:18px;
+}
+
+.guide-close{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border:1px solid #45466d;
+  border-radius:10px;
+  background:#20213b;
+  color:white;
+  font-size:23px;
+  cursor:pointer;
+}
+
+.guide-tabs{
+  display:flex;
+  gap:7px;
+  padding:11px 13px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--border);
+}
+
+.guide-tab{
+  flex:0 0 auto;
+  padding:9px 12px;
+  border:1px solid #414365;
+  border-radius:9px;
+  background:#191a30;
   color:#c0c2dc;
-  font-size:14px;
-  line-height:1.8;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
 }
 
-.content-section ul{
+.guide-tab.active{
+  background:linear-gradient(90deg,#17485a,#24214d);
+  border-color:var(--cyan);
+  color:white;
+}
+
+.guide-content{
+  padding:18px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  color:#c0c2dc;
+  line-height:1.7;
+}
+
+.guide-section h3{
+  color:white;
+  font-size:18px;
+  margin:0 0 10px;
+}
+
+.guide-section h4{
+  color:#b9f8ff;
+  font-size:14px;
+  margin:19px 0 6px;
+}
+
+.guide-section p,
+.guide-section li{
+  font-size:13px;
+}
+
+.guide-section ul,
+.guide-section ol{
   padding-left:22px;
 }
 
-.faq details{
-  border-top:1px solid #292b48;
-  padding:13px 0;
+.guide-section li{margin:6px 0}
+
+.guide-section details{
+  background:#0d0e20;
+  border:1px solid #303251;
+  border-radius:10px;
+  padding:12px;
+  margin:9px 0;
 }
 
-.faq summary{
+.guide-section summary{
   cursor:pointer;
+  color:#e5e7ff;
+  font-size:13px;
   font-weight:700;
-  font-size:14px;
 }
 
-.faq details p{
-  margin-bottom:0;
-}
+.guide-section details p{margin-bottom:0}
 
 .game-links{
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
+  gap:9px;
 }
 
 .game-links a{
@@ -316,13 +404,14 @@ canvas{
   border-radius:10px;
   padding:10px 13px;
   font-size:13px;
-  transition:.2s;
 }
 
 .game-links a:hover{
   background:#252747;
   border-color:var(--cyan);
 }
+
+.hidden{display:none!important}
 
 footer{
   text-align:center;
@@ -331,96 +420,212 @@ footer{
   padding:20px 0;
 }
 
+/* FULLSCREEN GAME */
+
+.game-box:fullscreen,
+.game-box.pseudo-fullscreen{
+  position:fixed!important;
+  inset:0!important;
+  z-index:99999!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  background:#050610!important;
+  box-shadow:none!important;
+}
+
+.game-box:fullscreen .hud,
+.game-box.pseudo-fullscreen .hud{
+  flex:0 0 auto;
+  padding:7px 10px;
+  gap:5px;
+}
+
+.game-box:fullscreen .stat,
+.game-box.pseudo-fullscreen .stat{
+  font-size:10px;
+}
+
+.game-box:fullscreen .stat strong,
+.game-box.pseudo-fullscreen .stat strong{
+  font-size:16px;
+  margin-top:2px;
+}
+
+.game-box:fullscreen .canvas-wrap,
+.game-box.pseudo-fullscreen .canvas-wrap{
+  flex:1 1 0;
+  min-height:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.game-box:fullscreen canvas,
+.game-box.pseudo-fullscreen canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  aspect-ratio:auto;
+  object-fit:contain;
+}
+
+.game-box:fullscreen .controls-bar,
+.game-box.pseudo-fullscreen .controls-bar{
+  flex:0 0 auto;
+  padding:7px 10px;
+  gap:6px;
+}
+
+.game-box:fullscreen .small-button,
+.game-box.pseudo-fullscreen .small-button{
+  padding:8px 10px;
+  font-size:11px;
+}
+
+.game-box:fullscreen .mobile-controls,
+.game-box.pseudo-fullscreen .mobile-controls{
+  flex:0 0 auto;
+  padding:6px 10px;
+  gap:8px;
+}
+
+.game-box:fullscreen .mobile-controls button,
+.game-box.pseudo-fullscreen .mobile-controls button{
+  min-width:48px;
+  min-height:42px;
+  font-size:17px;
+}
+
+.game-box:fullscreen .mobile-controls .drift-button,
+.game-box:fullscreen .mobile-controls .boost-button,
+.game-box.pseudo-fullscreen .mobile-controls .drift-button,
+.game-box.pseudo-fullscreen .mobile-controls .boost-button{
+  font-size:11px;
+}
+
+/* Mobile normal mode */
+
 @media(max-width:650px){
-  .container{
-    padding:10px;
+  .container{padding:10px}
+  .mobile-controls{display:flex}
+  .keyboard-hint{display:none}
+  .hud{padding:9px}
+  .stat strong{font-size:16px}
+}
+
+/* Mobile fullscreen portrait */
+
+@media(max-width:650px) and (orientation:portrait){
+  .game-box:fullscreen .hud,
+  .game-box.pseudo-fullscreen .hud{
+    padding:6px 3px;
   }
 
-  .mobile-controls{
-    display:flex;
+  .game-box:fullscreen .stat,
+  .game-box.pseudo-fullscreen .stat{
+    font-size:9px;
   }
 
-  .keyboard-hint{
-    display:none;
+  .game-box:fullscreen .stat strong,
+  .game-box.pseudo-fullscreen .stat strong{
+    font-size:14px;
   }
 
-  .content-section{
-    padding:16px;
+  .game-box:fullscreen .mobile-controls,
+  .game-box.pseudo-fullscreen .mobile-controls{
+    padding:5px;
   }
 
-  .hud{
-    padding:9px;
-  }
-
-  .stat strong{
-    font-size:16px;
+  .game-box:fullscreen .mobile-controls button,
+  .game-box.pseudo-fullscreen .mobile-controls button{
+    min-width:47px;
+    min-height:40px;
   }
 }
 
-/* FULLSCREEN GAME FIX */
+/* Mobile landscape fullscreen */
 
-.game-box:fullscreen {
-  width: 100vw;
-  height: 100vh;
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-  display: flex;
-  flex-direction: column;
-  background: #050610;
-  overflow: hidden;
+@media(max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .game-box:fullscreen .hud,
+  .game-box.pseudo-fullscreen .hud{
+    padding:3px 8px;
+  }
+
+  .game-box:fullscreen .stat strong,
+  .game-box.pseudo-fullscreen .stat strong{
+    font-size:13px;
+  }
+
+  .game-box:fullscreen .mobile-controls,
+  .game-box.pseudo-fullscreen .mobile-controls{
+    padding:3px 8px;
+  }
+
+  .game-box:fullscreen .mobile-controls button,
+  .game-box.pseudo-fullscreen .mobile-controls button{
+    min-height:34px;
+    min-width:43px;
+    font-size:15px;
+  }
+
+  .game-box:fullscreen .controls-bar,
+  .game-box.pseudo-fullscreen .controls-bar{
+    padding:3px 8px;
+  }
+
+  .game-box:fullscreen .small-button,
+  .game-box.pseudo-fullscreen .small-button{
+    padding:5px 8px;
+  }
 }
 
-.game-box:fullscreen .hud {
-  flex-shrink: 0;
+@media(max-width:420px){
+  .guide-overlay{padding:7px}
+  .guide-modal{max-height:95vh}
+  .guide-header{padding:12px}
+  .guide-content{padding:13px}
+  .guide-header h2{font-size:15px}
 }
 
-.game-box:fullscreen .canvas-wrap {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  overflow: hidden;
+/* Browser fullscreen compatibility */
+
+.game-box:-webkit-full-screen{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
 }
 
-.game-box:fullscreen canvas {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
+.game-box:-webkit-full-screen .canvas-wrap{
+  flex:1;
+  min-height:0;
+  display:flex;
 }
 
-.game-box:fullscreen .controls-bar {
-  flex-shrink: 0;
+.game-box:-webkit-full-screen canvas{
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:contain;
 }
-
-.game-box:fullscreen .mobile-controls {
-  flex-shrink: 0;
-}
-
-/* Android / Chrome fullscreen support */
-
-.game-box:-webkit-full-screen {
-  width: 100vw;
-  height: 100vh;
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.game-box:-webkit-full-screen .canvas-wrap {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-}
-
-.game-box:-webkit-full-screen canvas {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-
 </style>
 </head>
 
@@ -439,7 +644,7 @@ footer{
 Master the curves, dodge traffic and become the legend of the neon highway.
 </p>
 
-<div class="game-box">
+<div class="game-box" id="gameBox">
 
   <div class="hud">
     <div class="stat">
@@ -470,9 +675,7 @@ Master the curves, dodge traffic and become the legend of the neon highway.
     </canvas>
 
     <div class="overlay" id="overlay">
-
       <div class="modal">
-
         <h2 id="overlayTitle">Neon Drift Legends</h2>
 
         <p id="overlayText">
@@ -487,31 +690,26 @@ Master the curves, dodge traffic and become the legend of the neon highway.
         <p style="font-size:12px">
           Desktop: Arrow keys / A-D, Space to drift, Shift to boost.
         </p>
-
       </div>
-
     </div>
 
   </div>
 
   <div class="controls-bar">
 
-    <button class="small-button" id="pauseButton">
-      Ⅱ Pause
-    </button>
+    <button class="small-button" id="pauseButton">Ⅱ Pause</button>
 
     <div class="keyboard-hint">
       ← → Steer • Space Drift • Shift Boost
     </div>
 
     <div class="action-group">
-      <button class="small-button" id="soundButton">
-        🔊 Sound ON
-      </button>
-      <button class="small-button" id="restartButton">
-        ↻ Restart
-      </button>
+      <button class="small-button" id="soundButton">🔊 Sound ON</button>
+      <button class="small-button" id="restartButton">↻ Restart</button>
+      <button class="small-button" id="fullscreenButton">⛶ Fullscreen</button>
     </div>
+
+    <button class="small-button" id="openGuide">ⓘ How to Play</button>
 
   </div>
 
@@ -530,119 +728,212 @@ Master the curves, dodge traffic and become the legend of the neon highway.
 
 </div>
 
-<!-- GAME DESCRIPTION -->
-
-<section class="content-section">
-
-<h2>About Neon Drift Legends</h2>
-
-<p>
-Neon Drift Legends is a free online arcade drift racing game by PlayNova.
-Drive a futuristic sports car through a glowing night-time highway,
-avoid traffic and earn points by drifting around turns.
-As your distance increases, the road becomes faster and more challenging.
-</p>
-
-<h3>How to Play Neon Drift Legends</h3>
-
-<ul>
-<li>Use the left and right controls to steer your car.</li>
-<li>Avoid traffic vehicles and stay on the road.</li>
-<li>Hold the Drift control while steering to earn drift points.</li>
-<li>Use Boost for a short burst of speed.</li>
-<li>Survive as long as possible and beat your best score.</li>
-</ul>
-
-<h3>Game Controls</h3>
-
-<p>
-<strong>Desktop:</strong> Arrow keys or A/D to steer, Space to drift,
-Shift to boost and P to pause.
-</p>
-
-<p>
-<strong>Mobile:</strong> Use the on-screen steering, drift and boost buttons.
-</p>
-
-<h3>Tips and Strategy</h3>
-
-<ul>
-<li>Make small steering movements to stay in control.</li>
-<li>Drift while turning instead of drifting continuously.</li>
-<li>Save boost for open road sections.</li>
-<li>Watch the traffic ahead and plan your moves early.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
-
-<div class="faq">
-
-<details>
-<summary>Is Neon Drift Legends free to play?</summary>
-<p>Yes. Neon Drift Legends is free to play online on PlayNova.</p>
-</details>
-
-<details>
-<summary>Can I play Neon Drift Legends on mobile?</summary>
-<p>Yes. The game supports mobile and tablet touch controls.</p>
-</details>
-
-<details>
-<summary>How do I drift in the game?</summary>
-<p>Hold Space on desktop or hold the DRIFT button on mobile while steering.</p>
-</details>
-
-<details>
-<summary>How do I use the speed boost?</summary>
-<p>Hold Shift on desktop or press and hold BOOST on mobile. Boost energy recharges gradually.</p>
-</details>
-
-<details>
-<summary>Does Neon Drift Legends save my high score?</summary>
-<p>Your best score is saved in your browser on the same device when browser storage is available.</p>
-</details>
-
-</div>
-
-</section>
-
-<!-- PLAYNOVA GAME BUTTONS -->
-
-<section class="content-section">
-
-<h2>More Games by PlayNova</h2>
-
-<p>
-Enjoy more free online games from PlayNova. Choose another game below:
-</p>
-
-<div class="game-links">
-
-<a href="neon-tower-defense.html">Neon Tower Defense</a>
-<a href="neon-dash.html">Neon Dash</a>
-<a href="neon-road-rush.html">Neon Road Rush</a>
-<a href="snake-dash.html">Snake Dash</a>
-<a href="nova-2048.html">Nova 2048</a>
-<a href="match-3.html">Match 3</a>
-<a href="city-tycoon.html">City Tycoon</a>
-<a href="typing-challenge.html">Typing Challenge</a>
-<a href="solitaire.html">Solitaire</a>
-<a href="nova-blocks.html">Nova Blocks</a>
-<a href="fruit-merge-mania.html">Fruit Merge Mania</a>
-<a href="bubble-shooter.html">Bubble Shooter</a>
-<a href="neon-space-invaders.html">Neon Space Invaders</a>
-<a href="neon-space-shooter.html">Neon Space Shooter</a>
-<a href="swarm-surge.html">Swarm Surge</a>
-<a href="index.html">PlayNova Home</a>
-
-</div>
-
-</section>
-
 <footer>
 © PlayNova • Neon Drift Legends • Free Online Racing Game
 </footer>
 
+</div>
+
+<!-- HOW TO PLAY GUIDE POPUP -->
+
+<div class="guide-overlay hidden" id="guideOverlay">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+
+    <div class="guide-header">
+      <h2 id="guideTitle">NEON DRIFT LEGENDS GUIDE</h2>
+      <button class="guide-close" id="closeGuide" aria-label="Close guide">×</button>
+    </div>
+
+    <div class="guide-tabs">
+      <button class="guide-tab active" data-guide-tab="how">How to Play</button>
+      <button class="guide-tab" data-guide-tab="about">About Game</button>
+      <button class="guide-tab" data-guide-tab="tips">Tips & Strategy</button>
+      <button class="guide-tab" data-guide-tab="faqs">FAQs</button>
+      <button class="guide-tab" data-guide-tab="more">More Games</button>
+    </div>
+
+    <div class="guide-content">
+
+      <section class="guide-section" data-guide-panel="how">
+        <h3>How to Play Neon Drift Legends</h3>
+
+        <p>
+          Race through a futuristic neon highway, avoid traffic and use
+          drifting skills to increase your score. Travel as far as possible
+          without crashing.
+        </p>
+
+        <h4>Getting Started</h4>
+        <ol>
+          <li>Press Start Racing to begin your drive.</li>
+          <li>Use the left and right controls to steer your car.</li>
+          <li>Avoid traffic vehicles and stay within the road boundaries.</li>
+          <li>Hold the Drift control while steering to earn drift points.</li>
+          <li>Use Boost for a temporary burst of speed.</li>
+          <li>Travel farther, earn more points and beat your best score.</li>
+        </ol>
+
+        <h4>Desktop Controls</h4>
+        <ul>
+          <li><b>Left Arrow / A:</b> Steer left.</li>
+          <li><b>Right Arrow / D:</b> Steer right.</li>
+          <li><b>Space:</b> Drift while steering.</li>
+          <li><b>Shift:</b> Activate speed boost.</li>
+          <li><b>P:</b> Pause or resume the race.</li>
+        </ul>
+
+        <h4>Mobile Controls</h4>
+        <ul>
+          <li><b>Left button:</b> Steer left.</li>
+          <li><b>Right button:</b> Steer right.</li>
+          <li><b>DRIFT:</b> Hold while turning to earn drift points.</li>
+          <li><b>BOOST:</b> Hold to use your available boost energy.</li>
+        </ul>
+
+        <h4>Game Controls</h4>
+        <ul>
+          <li><b>Pause:</b> Temporarily stop the race.</li>
+          <li><b>Resume:</b> Continue a paused race.</li>
+          <li><b>Restart:</b> Start a fresh race.</li>
+          <li><b>Sound:</b> Turn game audio on or off.</li>
+          <li><b>Fullscreen:</b> Expand the racing game to your screen.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section hidden" data-guide-panel="about">
+        <h3>About Neon Drift Legends</h3>
+
+        <p>
+          Neon Drift Legends is a free online arcade drift racing game by
+          PlayNova. Drive a futuristic sports car through a glowing night-time
+          highway, avoid traffic and earn points by drifting around turns.
+        </p>
+
+        <h4>Your Mission</h4>
+        <p>
+          Your mission is to survive as long as possible on the neon highway.
+          Avoid other vehicles, control your car and build your score.
+          One collision ends your current race.
+        </p>
+
+        <h4>Game Features</h4>
+        <ul>
+          <li>Neon-themed futuristic racing environment.</li>
+          <li>Arcade-style car steering and drifting.</li>
+          <li>Traffic vehicles and collision challenges.</li>
+          <li>Boost energy that gradually recharges.</li>
+          <li>Distance, score and drift score tracking.</li>
+          <li>Best score saved in your browser when storage is available.</li>
+          <li>Keyboard and mobile touch controls.</li>
+          <li>Fullscreen, pause, restart and sound controls.</li>
+        </ul>
+
+        <p>
+          Play directly in your browser without downloading or installing
+          an additional game application.
+        </p>
+      </section>
+
+      <section class="guide-section hidden" data-guide-panel="tips">
+        <h3>Tips & Strategy</h3>
+
+        <ul>
+          <li><b>Steer smoothly:</b> Make small steering movements to keep your car under control.</li>
+          <li><b>Drift through turns:</b> Hold Drift while steering to build drift points.</li>
+          <li><b>Watch the road:</b> Look ahead and prepare for traffic before it gets close.</li>
+          <li><b>Save your boost:</b> Use boost when you have enough open road to handle the extra speed.</li>
+          <li><b>Avoid the edges:</b> Moving too far outside the road can end your race.</li>
+          <li><b>Balance speed and control:</b> Faster driving makes the challenge more difficult.</li>
+          <li><b>Practice your timing:</b> Learn when to steer, drift and boost instead of holding every control continuously.</li>
+        </ul>
+
+        <h4>How to Improve Your Score</h4>
+        <ol>
+          <li>Keep your car safely on the road.</li>
+          <li>Build distance by surviving longer.</li>
+          <li>Drift during turns to earn additional points.</li>
+          <li>Use boost strategically.</li>
+          <li>Try to beat your previous best score on each run.</li>
+        </ol>
+      </section>
+
+      <section class="guide-section hidden" data-guide-panel="faqs">
+        <h3>Frequently Asked Questions</h3>
+
+        <details>
+          <summary>Is Neon Drift Legends free to play?</summary>
+          <p>Yes. Neon Drift Legends is free to play online on PlayNova.</p>
+        </details>
+
+        <details>
+          <summary>Can I play Neon Drift Legends on mobile?</summary>
+          <p>Yes. The game supports mobile and tablet touch controls.</p>
+        </details>
+
+        <details>
+          <summary>How do I drift in the game?</summary>
+          <p>Hold Space on desktop or hold the DRIFT button on mobile while steering.</p>
+        </details>
+
+        <details>
+          <summary>How do I use the speed boost?</summary>
+          <p>Hold Shift on desktop or press and hold BOOST on mobile. Boost energy recharges gradually when you are not using it.</p>
+        </details>
+
+        <details>
+          <summary>How do I avoid traffic?</summary>
+          <p>Watch the vehicles ahead and steer into an open lane before reaching them.</p>
+        </details>
+
+        <details>
+          <summary>Does Neon Drift Legends save my high score?</summary>
+          <p>Your best score is saved in your browser on the same device when browser storage is available.</p>
+        </details>
+
+        <details>
+          <summary>Can I pause and restart the game?</summary>
+          <p>Yes. Use the Pause button to pause the race and Restart to begin a new run.</p>
+        </details>
+
+        <details>
+          <summary>Does the game support fullscreen?</summary>
+          <p>Yes. Press Fullscreen to expand the game area. Use Exit Fullscreen to return to the normal page view.</p>
+        </details>
+
+        <details>
+          <summary>Can I turn off the game sound?</summary>
+          <p>Yes. Use the Sound button to turn the game audio on or off.</p>
+        </details>
+      </section>
+
+      <section class="guide-section hidden" data-guide-panel="more">
+        <h3>More Games by PlayNova</h3>
+        <p>
+          Explore more free browser games from the PlayNova arcade collection.
+        </p>
+
+        <div class="game-links">
+          <a href="neon-tower-defense.html">Neon Tower Defense</a>
+          <a href="neon-dash.html">Neon Dash</a>
+          <a href="neon-road-rush.html">Neon Road Rush</a>
+          <a href="snake-dash.html">Snake Dash</a>
+          <a href="nova-2048.html">Nova 2048</a>
+          <a href="match-3.html">Match 3</a>
+          <a href="city-tycoon.html">City Tycoon</a>
+          <a href="typing-challenge.html">Typing Challenge</a>
+          <a href="solitaire.html">Solitaire</a>
+          <a href="nova-blocks.html">Nova Blocks</a>
+          <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+          <a href="bubble-shooter.html">Bubble Shooter</a>
+          <a href="neon-space-invaders.html">Neon Space Invaders</a>
+          <a href="neon-space-shooter.html">Neon Space Shooter</a>
+          <a href="swarm-surge.html">Swarm Surge</a>
+          <a href="index.html">PlayNova Home</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
 </div>
 
 <!-- SEO STRUCTURED DATA -->
@@ -726,10 +1017,11 @@ try {
 bestElement.textContent = bestScore;
 
 /* =========================
-   CAR RACE & DRIFT AUDIO
+   AUDIO SYSTEM
 ========================= */
 
 let audioContext = null;
+
 let soundEnabled = true;
 
 let engineOsc1 = null;
@@ -747,10 +1039,14 @@ let driftGain = null;
 
 function initAudio(){
   if(!audioContext){
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext || window.webkitAudioContext;
+
     if(!AudioCtx) return;
+
     audioContext = new AudioCtx();
   }
+
   if(audioContext.state === "suspended"){
     audioContext.resume();
   }
@@ -758,31 +1054,56 @@ function initAudio(){
 
 function createNoiseBuffer(context){
   const length = context.sampleRate * 2;
-  const buffer = context.createBuffer(1, length, context.sampleRate);
+
+  const buffer = context.createBuffer(
+    1,
+    length,
+    context.sampleRate
+  );
+
   const data = buffer.getChannelData(0);
+
   for(let i = 0; i < length; i++){
     data[i] = Math.random() * 2 - 1;
   }
+
   return buffer;
 }
 
-function playTone(freq, duration, type="sine", volume=0.08, endFreq=null){
+function playTone(
+  freq,
+  duration,
+  type="sine",
+  volume=0.08,
+  endFreq=null
+){
   if(!soundEnabled) return;
+
   initAudio();
+
   if(!audioContext) return;
 
   const now = audioContext.currentTime;
+
   const osc = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
+
   if(endFreq){
-    osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFreq), now + duration);
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(1,endFreq),
+      now + duration
+    );
   }
 
   gain.gain.setValueAtTime(volume, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    now + duration
+  );
 
   osc.connect(gain);
   gain.connect(audioContext.destination);
@@ -797,7 +1118,6 @@ function startRaceSound(){
   const now = audioContext.currentTime;
   const noiseBuffer = createNoiseBuffer(audioContext);
 
-  /* Car engine sound */
   engineOsc1 = audioContext.createOscillator();
   engineOsc2 = audioContext.createOscillator();
   engineFilter = audioContext.createBiquadFilter();
@@ -819,7 +1139,6 @@ function startRaceSound(){
   engineFilter.connect(engineGain);
   engineGain.connect(audioContext.destination);
 
-  /* Road / exhaust rumble */
   roadNoise = audioContext.createBufferSource();
   roadNoise.buffer = noiseBuffer;
   roadNoise.loop = true;
@@ -835,7 +1154,6 @@ function startRaceSound(){
   roadFilter.connect(roadGain);
   roadGain.connect(audioContext.destination);
 
-  /* Tire drift screech */
   driftNoise = audioContext.createBufferSource();
   driftNoise.buffer = noiseBuffer;
   driftNoise.loop = true;
@@ -862,32 +1180,73 @@ function updateRaceSound(){
   if(!engineOsc1 || !audioContext) return;
 
   const now = audioContext.currentTime;
-  const speedRatio = Math.max(0, (speed - 200) / 230);
-  const targetFreq = boosting ? 168 : 74 + speedRatio * 74;
 
-  engineOsc1.frequency.setTargetAtTime(targetFreq, now, 0.07);
+  const speedRatio = Math.max(
+    0,
+    (speed - 200) / 230
+  );
+
+  const targetFreq =
+    boosting ? 168 : 74 + speedRatio * 74;
+
+  engineOsc1.frequency.setTargetAtTime(
+    targetFreq,now,0.07
+  );
+
   if(engineOsc2){
-    engineOsc2.frequency.setTargetAtTime(targetFreq * 2, now, 0.07);
+    engineOsc2.frequency.setTargetAtTime(
+      targetFreq * 2,now,0.07
+    );
   }
+
   if(engineFilter){
-    engineFilter.frequency.setTargetAtTime(boosting ? 820 : 250 + speedRatio * 340, now, 0.07);
+    engineFilter.frequency.setTargetAtTime(
+      boosting ? 820 : 250 + speedRatio * 340,
+      now,
+      0.07
+    );
   }
+
   if(engineGain){
-    engineGain.gain.setTargetAtTime(boosting ? 0.058 : 0.038 + speedRatio * 0.012, now, 0.07);
+    engineGain.gain.setTargetAtTime(
+      boosting ? 0.058 : 0.038 + speedRatio * 0.012,
+      now,
+      0.07
+    );
   }
+
   if(roadFilter){
-    roadFilter.frequency.setTargetAtTime(boosting ? 950 : 300 + speedRatio * 380, now, 0.07);
+    roadFilter.frequency.setTargetAtTime(
+      boosting ? 950 : 300 + speedRatio * 380,
+      now,
+      0.07
+    );
   }
+
   if(roadGain){
-    roadGain.gain.setTargetAtTime(boosting ? 0.042 : 0.02 + speedRatio * 0.015, now, 0.07);
+    roadGain.gain.setTargetAtTime(
+      boosting ? 0.042 : 0.02 + speedRatio * 0.015,
+      now,
+      0.07
+    );
   }
+
   if(driftGain){
-    driftGain.gain.setTargetAtTime(drifting ? 0.024 : 0.0001, now, 0.06);
+    driftGain.gain.setTargetAtTime(
+      drifting ? 0.024 : 0.0001,
+      now,
+      0.06
+    );
   }
 }
 
 function stopRaceSound(){
-  [engineOsc1, engineOsc2, roadNoise, driftNoise].forEach(node => {
+  [
+    engineOsc1,
+    engineOsc2,
+    roadNoise,
+    driftNoise
+  ].forEach(node=>{
     if(node){
       try{
         node.stop();
@@ -895,16 +1254,25 @@ function stopRaceSound(){
       }catch(e){}
     }
   });
+
   engineOsc1 = null;
   engineOsc2 = null;
   roadNoise = null;
   driftNoise = null;
 
-  [engineFilter, engineGain, roadFilter, roadGain, driftFilter, driftGain].forEach(item => {
+  [
+    engineFilter,
+    engineGain,
+    roadFilter,
+    roadGain,
+    driftFilter,
+    driftGain
+  ].forEach(item=>{
     if(item){
-      try{ item.disconnect(); }catch(e){}
+      try{item.disconnect();}catch(e){}
     }
   });
+
   engineFilter = null;
   engineGain = null;
   roadFilter = null;
@@ -914,40 +1282,49 @@ function stopRaceSound(){
 }
 
 function soundStart(){
-  playTone(150, 0.16, "sawtooth", 0.09, 340);
-  setTimeout(() => playTone(340, 0.22, "sawtooth", 0.09, 600), 130);
+  playTone(150,0.16,"sawtooth",0.09,340);
+
+  setTimeout(()=>{
+    playTone(340,0.22,"sawtooth",0.09,600);
+  },130);
 }
 
 function soundBoost(){
-  playTone(170, 0.36, "sawtooth", 0.095, 680);
+  playTone(170,0.36,"sawtooth",0.095,680);
 }
 
 function soundCrash(){
-  playTone(145, 0.55, "sawtooth", 0.14, 30);
-  playTone(75, 0.42, "square", 0.07, 22);
+  playTone(145,0.55,"sawtooth",0.14,30);
+  playTone(75,0.42,"square",0.07,22);
 }
 
 function toggleSound(){
   soundEnabled = !soundEnabled;
+
   if(!soundEnabled){
     stopRaceSound();
     soundButton.textContent = "🔇 Sound OFF";
   }else{
     initAudio();
+
     soundButton.textContent = "🔊 Sound ON";
-    playTone(520, 0.12, "sine", 0.07, 740);
+
+    playTone(520,0.12,"sine",0.07,740);
+
     if(gameState === "running"){
       startRaceSound();
     }
   }
 }
 
-soundButton.addEventListener("click", () => {
+soundButton.addEventListener("click",()=>{
   initAudio();
   toggleSound();
 });
 
-/* START GAME */
+/* =========================
+   GAME START / RESET
+========================= */
 
 function startGame(){
 
@@ -974,6 +1351,11 @@ function startGame(){
   drifting = false;
   boosting = false;
   prevBoosting = false;
+
+  keys.left = false;
+  keys.right = false;
+  keys.drift = false;
+  keys.boost = false;
 
   gameState = "running";
 
@@ -1002,11 +1384,15 @@ function pauseGame(){
       "RESUME"
     );
 
+    $("pauseButton").textContent = "▶ Resume";
+
   }else if(gameState === "paused"){
 
     gameState = "running";
 
     $("overlay").style.display = "none";
+    $("pauseButton").textContent = "Ⅱ Pause";
+
     startRaceSound();
 
     lastTime = performance.now();
@@ -1020,10 +1406,14 @@ function endGame(){
   if(gameState !== "running") return;
 
   gameState = "over";
+
   stopRaceSound();
   soundCrash();
 
-  bestScore = Math.max(bestScore,Math.floor(score));
+  bestScore = Math.max(
+    bestScore,
+    Math.floor(score)
+  );
 
   try{
     localStorage.setItem(
@@ -1041,6 +1431,8 @@ function endGame(){
     " m. Try again and beat your record!",
     "RACE AGAIN"
   );
+
+  $("pauseButton").textContent = "Ⅱ Pause";
 }
 
 /* OVERLAY */
@@ -1083,7 +1475,7 @@ function roadPosition(y){
     curve * perspective * 95;
 }
 
-/* DRAW BACKGROUND AND ROAD */
+/* DRAW ROAD */
 
 function drawRoad(){
 
@@ -1183,9 +1575,7 @@ function drawRoad(){
     if(markerY<0) markerY+=600;
 
     const perspective = markerY/540;
-
     const roadX = roadPosition(markerY);
-
     const markerWidth = 8+perspective*7;
 
     ctx.fillStyle = "#b9f8ff";
@@ -1209,7 +1599,6 @@ function drawRoad(){
   }
 
   ctx.globalAlpha = 1;
-
 }
 
 /* DRAW CAR */
@@ -1221,8 +1610,6 @@ function drawCar(x,y,scale,color,isPlayer=false){
   ctx.translate(x,y);
   ctx.scale(scale,scale);
 
-  /* Shadow */
-
   ctx.fillStyle = "#0009";
 
   ctx.beginPath();
@@ -1232,8 +1619,6 @@ function drawCar(x,y,scale,color,isPlayer=false){
   );
 
   ctx.fill();
-
-  /* Car body */
 
   ctx.fillStyle = color;
 
@@ -1251,8 +1636,6 @@ function drawCar(x,y,scale,color,isPlayer=false){
   ctx.closePath();
   ctx.fill();
 
-  /* Windshield */
-
   ctx.fillStyle =
     isPlayer ? "#a6f8ff" : "#202b4a";
 
@@ -1268,22 +1651,16 @@ function drawCar(x,y,scale,color,isPlayer=false){
   ctx.closePath();
   ctx.fill();
 
-  /* Lights */
-
   ctx.fillStyle =
     isPlayer ? "#ff42c8" : "#35e9ff";
 
   ctx.fillRect(-22,23,10,5);
   ctx.fillRect(12,23,10,5);
 
-  /* Wheels */
-
   ctx.fillStyle = "#080914";
 
   ctx.fillRect(-29,-10,7,16);
   ctx.fillRect(22,-10,7,16);
-
-  /* Player neon outline */
 
   if(isPlayer){
 
@@ -1301,7 +1678,7 @@ function drawCar(x,y,scale,color,isPlayer=false){
   ctx.restore();
 }
 
-/* DRAW BOOST METER */
+/* BOOST METER */
 
 function drawBoostMeter(){
 
@@ -1332,8 +1709,6 @@ function drawGame(){
 
   drawRoad();
 
-  /* Traffic cars */
-
   traffic.forEach(car=>{
 
     const perspective = car.y/540;
@@ -1351,8 +1726,6 @@ function drawGame(){
     );
   });
 
-  /* Player */
-
   const playerScreenX =
     roadPosition(500)+playerX*260;
 
@@ -1363,8 +1736,6 @@ function drawGame(){
     "#35e9ff",
     true
   );
-
-  /* Drift particles */
 
   particles.forEach(particle=>{
 
@@ -1389,8 +1760,6 @@ function drawGame(){
   ctx.globalAlpha = 1;
 
   drawBoostMeter();
-
-  /* Boost screen effect */
 
   if(boosting){
 
@@ -1433,6 +1802,7 @@ function updateGame(delta){
   if(boosting && !prevBoosting){
     soundBoost();
   }
+
   prevBoosting = boosting;
 
   if(boosting){
@@ -1449,8 +1819,6 @@ function updateGame(delta){
       boost+13*delta
     );
   }
-
-  /* Speed increases gradually */
 
   speed = Math.min(
     430,
@@ -1477,7 +1845,6 @@ function updateGame(delta){
       (speed*0.04+Math.abs(steering)*22)*delta;
 
     driftScore += earned;
-
     score += earned*1.8;
 
     const playerScreenX =
@@ -1550,14 +1917,9 @@ function updateGame(delta){
     }
   }
 
-  /* Road edge collision */
-
   if(Math.abs(playerX)>1.12){
-
     endGame();
   }
-
-  /* Update particles */
 
   particles.forEach(particle=>{
 
@@ -1585,7 +1947,6 @@ function gameLoop(timestamp){
   lastTime = timestamp;
 
   updateGame(delta);
-
   drawGame();
 
   requestAnimationFrame(gameLoop);
@@ -1698,6 +2059,7 @@ function holdButton(id,key){
   button.addEventListener("pointerup",release);
   button.addEventListener("pointercancel",release);
   button.addEventListener("pointerleave",release);
+  button.addEventListener("lostpointercapture",release);
 }
 
 holdButton("leftButton","left");
@@ -1707,51 +2069,176 @@ holdButton("boostButton","boost");
 
 /* PAUSE WHEN TAB IS HIDDEN */
 
-document.addEventListener(
-  "visibilitychange",
-  ()=>{
-    if(
-      document.hidden &&
-      gameState==="running"
-    ){
-      pauseGame();
-    }
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden && gameState==="running"){
+    pauseGame();
   }
-);
-
-/* FULLSCREEN FIX */
-
-const fullscreenButton = document.createElement("button");
-
-fullscreenButton.className = "small-button";
-fullscreenButton.textContent = "⛶ Fullscreen";
-
-$("restartButton").parentElement.appendChild(
-  fullscreenButton
-);
-
-fullscreenButton.addEventListener("click", async () => {
-
-  const gameBox = document.querySelector(".game-box");
-
-  try {
-
-    if (!document.fullscreenElement) {
-
-      await gameBox.requestFullscreen();
-
-    } else {
-
-      await document.exitFullscreen();
-
-    }
-
-  } catch (error) {
-
-    alert("Fullscreen is not supported by this browser.");
-  }
-
 });
+
+/* =========================
+   HOW TO PLAY POPUP
+========================= */
+
+const guideOverlay = $("guideOverlay");
+
+function openGuide(){
+  guideOverlay.classList.remove("hidden");
+  document.body.style.overflow="hidden";
+}
+
+function closeGuide(){
+  guideOverlay.classList.add("hidden");
+  document.body.style.overflow="";
+}
+
+$("openGuide").addEventListener("click",openGuide);
+$("closeGuide").addEventListener("click",closeGuide);
+
+guideOverlay.addEventListener("click",event=>{
+  if(event.target===guideOverlay){
+    closeGuide();
+  }
+});
+
+document.querySelectorAll("[data-guide-tab]").forEach(tab=>{
+
+  tab.addEventListener("click",()=>{
+
+    const target = tab.dataset.guideTab;
+
+    document.querySelectorAll("[data-guide-tab]").forEach(button=>{
+      button.classList.toggle("active",button===tab);
+    });
+
+    document.querySelectorAll("[data-guide-panel]").forEach(panel=>{
+      panel.classList.toggle(
+        "hidden",
+        panel.dataset.guidePanel!==target
+      );
+    });
+  });
+});
+
+/* =========================
+   FULLSCREEN
+========================= */
+
+const gameBox = $("gameBox");
+const fullscreenButton = $("fullscreenButton");
+
+function isNativeFullscreen(){
+  return Boolean(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement
+  );
+}
+
+function isPseudoFullscreen(){
+  return gameBox.classList.contains("pseudo-fullscreen");
+}
+
+function syncFullscreenButton(){
+
+  const active =
+    isNativeFullscreen() || isPseudoFullscreen();
+
+  fullscreenButton.textContent = active
+    ? "✕ Exit Fullscreen"
+    : "⛶ Fullscreen";
+}
+
+async function enterFullscreen(){
+
+  if(gameBox.requestFullscreen){
+    await gameBox.requestFullscreen();
+    return;
+  }
+
+  if(gameBox.webkitRequestFullscreen){
+    gameBox.webkitRequestFullscreen();
+    return;
+  }
+
+  gameBox.classList.add("pseudo-fullscreen");
+}
+
+async function exitFullscreen(){
+
+  if(document.exitFullscreen && isNativeFullscreen()){
+    await document.exitFullscreen();
+
+  }else if(
+    document.webkitExitFullscreen &&
+    isNativeFullscreen()
+  ){
+    document.webkitExitFullscreen();
+  }
+
+  gameBox.classList.remove("pseudo-fullscreen");
+}
+
+fullscreenButton.addEventListener("click",async()=>{
+
+  try{
+
+    if(!isNativeFullscreen()&&!isPseudoFullscreen()){
+      await enterFullscreen();
+    }else{
+      await exitFullscreen();
+    }
+
+  }catch(error){
+
+    if(!isPseudoFullscreen()){
+      gameBox.classList.add("pseudo-fullscreen");
+    }else{
+      gameBox.classList.remove("pseudo-fullscreen");
+    }
+  }
+
+  syncFullscreenButton();
+});
+
+document.addEventListener(
+  "fullscreenchange",
+  syncFullscreenButton
+);
+
+document.addEventListener(
+  "webkitfullscreenchange",
+  syncFullscreenButton
+);
+
+/* ESCAPE KEY */
+
+window.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape"){
+
+    if(!guideOverlay.classList.contains("hidden")){
+      closeGuide();
+    }
+
+    if(isPseudoFullscreen()){
+      gameBox.classList.remove("pseudo-fullscreen");
+      syncFullscreenButton();
+    }
+  }
+});
+
+/* RESET HELD CONTROLS WHEN WINDOW LOSES FOCUS */
+
+window.addEventListener("blur",()=>{
+  keys.left=false;
+  keys.right=false;
+  keys.drift=false;
+  keys.boost=false;
+});
+
+/* INITIAL STATE */
+
+updateHUD();
+syncFullscreenButton();
 
 </script>
 
