@@ -21,7 +21,7 @@
  --back1:#0b5656;
  --back2:#147373;
  --gold:#f6c744;
- --ivory:#fffdf6;
+ --ivory:#fffdf7;
  --cardW:clamp(44px,12.8vw,72px);
  --cardH:calc(var(--cardW)*1.46);
  --gap:clamp(3px,.95vw,7px);
@@ -64,8 +64,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  gap:var(--gap);align-items:start;margin-bottom:16px
 }
 .foundation-slot,.waste-slot{
- width:100%;height:var(--cardH);border-radius:7px;
- background:#ffffff1a;border:1px solid #ffffff30;
+ width:100%;height:var(--cardH);border-radius:8px;
+ background:#ffffff1c;border:1.5px solid #ffffff38;
  display:grid;place-items:center;position:relative;
  box-shadow:inset 0 2px 6px #00232444
 }
@@ -73,18 +73,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  background:transparent;border-color:transparent;box-shadow:none
 }
 .foundation-slot .ace-mark,.waste-slot .waste-mark{
- font-size:clamp(24px,7.2vw,38px);font-weight:900;color:#ffffff42;user-select:none
+ font-size:clamp(22px,6.8vw,36px);font-weight:900;color:#ffffff4d;user-select:none
 }
 .stock-wrap{width:100%;position:relative}
 .stock-slot{
- width:100%;height:var(--cardH);border-radius:7px;
- background:#ffffff1a;border:1px solid #ffffff30;
+ width:100%;height:var(--cardH);border-radius:8px;
+ background:#ffffff1c;border:1.5px solid #ffffff38;
  display:grid;place-items:center;position:relative;cursor:pointer
 }
 .stock-count{
  position:absolute;top:2px;left:4px;z-index:10;
  font-size:12px;font-weight:900;color:#fff;
- background:#043335d9;padding:1px 5px;border-radius:5px;
+ background:#043335e6;padding:1px 6px;border-radius:6px;
  text-shadow:0 1px 2px #000
 }
 
@@ -94,35 +94,63 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .column{
  position:relative;min-width:0;min-height:calc(var(--cardH) + 140px);
- border-radius:7px
+ border-radius:8px
 }
-.column.outlined{border:1px dashed #ffffff24}
+.column.outlined{border:1px dashed #ffffff29}
 
+/* Colorful & Attractive Card Styling */
 .card{
  position:absolute;left:0;top:0;width:100%;height:var(--cardH);
- border-radius:7px;background:var(--ivory);
- border:1px solid #c7c1b6;
- box-shadow:0 3px 6px #001f2066,inset 0 1px 0 #ffffff;
+ border-radius:8px;
+ background:linear-gradient(165deg,#ffffff 0%,#fff9eb 65%,#ffefd1 100%);
+ border:1.5px solid #e2cfa8;
+ box-shadow:0 4px 8px #001c1e75,inset 0 1px 0 #ffffff;
  user-select:none;-webkit-user-select:none;touch-action:none;
- font-weight:900;overflow:hidden
+ font-weight:900;overflow:hidden;
+ transition:transform .14s ease,box-shadow .14s ease
 }
 .foundation-slot .card,.waste-slot .card{position:relative;width:100%;height:100%}
-.card.red{color:#d92638}
-.card.black{color:#151d26}
+
+/* Suit-specific vibrant color palettes */
+.card.suit-0{
+ color:#182238;
+ border-color:#b7c6e8;
+ background:linear-gradient(165deg,#ffffff 0%,#f4f7ff 70%,#e5ecff 100%)
+}
+.card.suit-1{
+ color:#e11d48;
+ border-color:#fecdd3;
+ background:linear-gradient(165deg,#ffffff 0%,#fff3f6 70%,#ffe2e8 100%)
+}
+.card.suit-2{
+ color:#0f7648;
+ border-color:#bbf7d0;
+ background:linear-gradient(165deg,#ffffff 0%,#f2fdf7 70%,#dcfce9 100%)
+}
+.card.suit-3{
+ color:#ea580c;
+ border-color:#fed7aa;
+ background:linear-gradient(165deg,#ffffff 0%,#fff7ed 70%,#ffedd5 100%)
+}
+
 .card.face-down-edge{
- background:linear-gradient(180deg,#e9f5f3 0 2px,#0f7272 2px 4px,#e9f5f3 4px 6px,#0f7272 6px 8px,#fffdf6 8px 100%);
- border-color:#9fc9c4
+ box-shadow:0 5px 9px #001c1e80,0 2px 0 #0ea5a5,0 4px 0 #fffdf7,0 5px 0 #0f766e
 }
 .card.back{
- background:linear-gradient(145deg,#178484,#094e50);
- border:2px solid #e6f4f1;
- box-shadow:0 3px 6px #001f2066,inset 0 0 0 2px #ffffff2b
+ background:
+  radial-gradient(circle at 20% 20%,#ff7eb3 0%,transparent 38%),
+  radial-gradient(circle at 80% 80%,#38bdf8 0%,transparent 42%),
+  linear-gradient(145deg,#7c3aed,#2563eb 52%,#0d9488);
+ border:2px solid #fffdf7;
+ box-shadow:0 4px 8px #001c1e75,inset 0 0 0 2px #ffffff38
 }
 .card.back::after{
- content:"❖";position:absolute;inset:4px;
- border:1px solid #ffffff55;border-radius:4px;
- display:grid;place-items:center;color:#e8f8f5;
- font-size:clamp(18px,5.4vw,28px);opacity:.9
+ content:"✦";position:absolute;inset:4px;
+ border:1.5px solid #ffffff77;border-radius:5px;
+ background:repeating-linear-gradient(45deg,#ffffff12 0 4px,transparent 4px 8px);
+ display:grid;place-items:center;color:#fff7ae;
+ font-size:clamp(18px,5.4vw,28px);
+ text-shadow:0 2px 6px #00000066
 }
 .card-top{
  position:absolute;top:2px;left:3px;right:3px;
@@ -139,26 +167,28 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 }
 .card-suit-lg{
  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
- font-size:clamp(22px,6.5vw,36px);line-height:1
+ font-size:clamp(22px,6.5vw,36px);line-height:1;
+ filter:drop-shadow(0 1px 1px #00000018)
 }
 .card-court{
  position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
  width:clamp(28px,8vw,42px);height:clamp(24px,6.8vw,34px);
- border-radius:5px;
- background:linear-gradient(180deg,#fff2b2,#e6981e);
- border:1px solid #a85e0a;
+ border-radius:6px;
+ background:linear-gradient(180deg,#fff3a1,#f59e0b);
+ border:1.5px solid #b45309;
  display:grid;place-items:center;
- font-size:clamp(14px,4.2vw,21px);color:#4d1919;
- box-shadow:inset 0 1px 0 #fffbe0
+ font-size:clamp(14px,4.2vw,21px);color:#451a03;
+ box-shadow:inset 0 1px 0 #fffbeb,0 1px 3px #00000028
 }
 .card.selected{
- outline:3px solid var(--gold);outline-offset:1px;z-index:40!important
+ outline:3px solid var(--gold);outline-offset:1px;z-index:40!important;
+ transform:translateY(-3px)
 }
 .card.hinted{
  outline:3px dashed #7ef9ff;outline-offset:1px;z-index:39!important;
- box-shadow:0 0 14px #7ef9ff99
+ box-shadow:0 0 14px #7ef9ffaa
 }
-.card.movable{cursor:grab}
+.card.movable{cursor:pointer}
 
 .bottom-nav{
  position:fixed;bottom:0;left:0;right:0;z-index:30;
@@ -193,7 +223,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  width:min(100%,440px);max-height:88dvh;overflow:auto;
  background:linear-gradient(180deg,#127373,#0a4c4e);
  border:2px solid #63b5b2;border-radius:20px;padding:18px;
- box-shadow:0 20px 60px #000b
+ box-shadow:0 20px 60px #000b;position:relative
 }
 .modal-head{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -206,6 +236,41 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  border:2px solid #fffdf6;color:#fff;font-size:18px;font-weight:900;
  display:grid;place-items:center;flex-shrink:0
 }
+
+/* Congratulations Banner & Confetti */
+.congrats-card{
+ text-align:center;
+ background:linear-gradient(160deg,#1b2e5e,#111d3d);
+ border:2px solid #ffd43b;border-radius:16px;
+ padding:16px 14px;margin-bottom:14px;
+ box-shadow:0 8px 24px #00000066
+}
+.congrats-badge{
+ display:inline-block;
+ background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);
+ color:#101828;font-size:12px;font-weight:900;
+ padding:4px 12px;border-radius:999px;margin-bottom:8px;
+ letter-spacing:.5px
+}
+.congrats-title{
+ font-size:24px;font-weight:900;color:#ffe066;
+ text-shadow:0 2px 8px #00000088;margin-bottom:4px
+}
+.congrats-sub{
+ font-size:13px;color:#e6fff9;margin-bottom:10px
+}
+.confetti-layer{
+ position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden
+}
+.confetti-piece{
+ position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;
+ animation:confettiFall var(--dur,2.4s) linear forwards
+}
+@keyframes confettiFall{
+ 0%{transform:translateY(0) rotate(0deg);opacity:1}
+ 100%{transform:translateY(105dvh) rotate(720deg);opacity:0}
+}
+
 .play-menu-frame{
  background:linear-gradient(180deg,#132346,#0b1630);
  border:2px solid #d9e8ff;border-radius:18px;padding:18px 14px;
@@ -310,8 +375,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  align-items:flex-start;justify-content:space-between;padding:3px 4px;
  font-size:13px;font-weight:900;color:#16202a
 }
-.mini-card.red{color:#d92638}
-.mini-card.back{background:var(--back2);color:#fff;align-items:center;justify-content:center}
+.mini-card.red{color:#e11d48}
+.mini-card.back{background:linear-gradient(145deg,#7c3aed,#2563eb);color:#fff;align-items:center;justify-content:center}
 .tut-text{text-align:center;font-size:13px;line-height:1.55;color:#e6fff9;margin-bottom:12px}
 .tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
 .tut-dot{width:8px;height:8px;border-radius:50%;background:#ffffff35}
@@ -388,6 +453,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  </div>
 </div>
 
+<div class="confetti-layer" id="confettiLayer"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -570,6 +636,38 @@ function moveStack(source,dest){
  return true;
 }
 
+/* Auto-shift tapped card to its valid Foundation or Tableau spot */
+function autoShiftCard(source){
+ if(!source||gameWon)return false;
+ if(source.type==="column"){
+  const cards=tableau[source.col];
+  for(let i=source.index;i<cards.length;i++){
+   if(!cards[i].face)return false;
+  }
+ }
+ const cards=source.type==="column"?tableau[source.col].slice(source.index):[source.card];
+ if(!cards.length)return false;
+
+ // 1. Try Foundation first if single top card
+ if(cards.length===1&&source.type!=="foundation"){
+  for(let f=0;f<4;f++){
+   if(moveStack(source,{type:"foundation",foundation:f}))return true;
+  }
+ }
+
+ // 2. Try valid Tableau columns (prefer non-empty targets first, then empty column for King)
+ for(let d=0;d<7;d++){
+  if(source.type==="column"&&source.col===d)continue;
+  if(tableau[d].length>0&&moveStack(source,{type:"column",col:d}))return true;
+ }
+ for(let d=0;d<7;d++){
+  if(source.type==="column"&&source.col===d)continue;
+  if(tableau[d].length===0&&moveStack(source,{type:"column",col:d}))return true;
+ }
+
+ return false;
+}
+
 function drawStock(){
  if(gameWon)return;
  saveHistory();
@@ -589,6 +687,28 @@ function drawStock(){
  updateHeader();render();
 }
 
+function launchConfetti(){
+ const layer=$("confettiLayer");
+ layer.innerHTML="";
+ const colors=["#ffd43b","#ff6b6b","#51cf66","#339af0","#cc5de8","#ff922b"];
+ for(let i=0;i<42;i++){
+  const piece=document.createElement("span");
+  piece.className="confetti-piece";
+  piece.style.left=Math.random()*100+"%";
+  piece.style.background=colors[i%colors.length];
+  piece.style.setProperty("--dur",(1.8+Math.random()*1.5).toFixed(2)+"s");
+  piece.style.animationDelay=(Math.random()*0.45).toFixed(2)+"s";
+  layer.append(piece);
+ }
+ setTimeout(()=>{layer.innerHTML=""},3600);
+}
+
+function playWinChime(){
+ [523.25,659.25,783.99,1046.5].forEach((freq,idx)=>{
+  setTimeout(()=>playTone(freq),idx*110);
+ });
+}
+
 function checkWin(){
  const total=foundations.reduce((a,b)=>a+b.length,0);
  if(total===52&&!gameWon){
@@ -605,13 +725,15 @@ function checkWin(){
    save.level=Math.max(save.level,Math.min(500,level+1));
   }
   persist();
-  setTimeout(()=>showWin(),240);
+  playWinChime();
+  if(save.settings.victoryAnim)launchConfetti();
+  setTimeout(()=>showWin(),260);
  }
 }
 
 function createCardEl(card,extra=""){
  const el=document.createElement("div");
- el.className="card "+(card.face?card.color:"back")+" "+extra;
+ el.className="card "+(card.face?(card.color+" suit-"+card.suit):"back")+(extra?" "+extra:"");
  if(!card.face){
   el.setAttribute("aria-label","Face down card");
   return el;
@@ -716,8 +838,10 @@ function render(){
 }
 
 function bindCard(el,source){
+ let suppressClick=false;
  el.addEventListener("click",e=>{
   e.stopPropagation();
+  if(suppressClick){suppressClick=false;return}
   if(!save.settings.tapMove)return;
   onCardTap(source);
  });
@@ -736,6 +860,7 @@ function bindCard(el,source){
   if(!dragData||dragData.source!==source)return;
   el.style.opacity="";
   if(dragData.dragged){
+   suppressClick=true;
    const hit=document.elementFromPoint(e.clientX,e.clientY);
    const colHit=hit&&hit.closest(".column");
    const fndHit=hit&&hit.closest(".foundation-slot");
@@ -748,12 +873,14 @@ function bindCard(el,source){
 
 function onCardTap(source){
  hinted=null;
- if(selected){
+ if(selected&&!(selected.type===source.type&&selected.col===source.col&&selected.index===source.index)){
   if(source.type==="column"&&moveStack(selected,{type:"column",col:source.col}))return;
   if(source.type==="foundation"&&moveStack(selected,{type:"foundation",foundation:source.foundation}))return;
-  if(selected.type===source.type&&selected.col===source.col&&selected.index===source.index){
-   selected=null;render();return;
-  }
+ }
+ if(autoShiftCard(source))return;
+
+ if(selected&&selected.type===source.type&&selected.col===source.col&&selected.index===source.index){
+  selected=null;render();return;
  }
  if(source.type==="column"){
   const cards=tableau[source.col];
@@ -769,7 +896,9 @@ function onColumnTap(col){
  if(selected&&moveStack(selected,{type:"column",col}))return;
  const cards=tableau[col];
  if(cards.length&&cards[cards.length-1].face){
-  selected={type:"column",col,index:cards.length-1,card:cards[cards.length-1]};
+  const src={type:"column",col,index:cards.length-1,card:cards[cards.length-1]};
+  if(autoShiftCard(src))return;
+  selected=src;
   render();
  }
 }
@@ -840,7 +969,7 @@ function openHowToPlay(){
    <li><strong>Empty Columns:</strong> Only a King (K) or a valid face-up sequence starting with a King can be placed into an empty tableau column.</li>
    <li><strong>Foundation Piles:</strong> Stack all 52 cards into the four top foundation slots by matching suit from Ace (A) up to King (K).</li>
    <li><strong>Stock &amp; Waste:</strong> Tap the stock pile on the top right to draw cards into the waste slot beside it. When the stock runs out, tap to recycle the waste pile.</li>
-   <li><strong>Hints &amp; Undo:</strong> Tapping <em>Hints</em> highlights a suggested card or stock draw so you decide the move yourself, while <em>Undo</em> lets you step back anytime.</li>
+   <li><strong>Tap to Auto-Move &amp; Hints:</strong> Tapping a card automatically moves it when a valid spot is open, while <em>Hints</em> highlights a suggested move and <em>Undo</em> steps back anytime.</li>
   </ul>
   <h3>Frequently Asked Questions (FAQ)</h3>
   <p><strong>Are all 500+ Solitaire levels free to play?</strong><br>
@@ -1028,10 +1157,14 @@ function renderTutorial(){
 }
 
 function showWin(){
- if(save.settings.victoryAnim)toast("Level cleared! Moves: "+moves+" · Score: "+score);
- openModal("Level Complete!",`
-  <p style="text-align:center;font-size:32px;color:#ffd43b">★ ★ ★</p>
-  <p style="text-align:center">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
+ openModal("Congratulations!",`
+  <div class="congrats-card">
+   <div class="congrats-badge">🎊 YOU WON! 🎊</div>
+   <div class="congrats-title">Congratulations!</div>
+   <div class="congrats-sub">Awesome job completing ${dailyMode?("Daily "+dailyKey):("Level "+level)}!</div>
+   <p style="font-size:28px;color:#ffd43b;margin:6px 0">★ ★ ★</p>
+   <p style="margin:0">Moves: <strong>${moves}</strong> · Score: <strong>${score}</strong></p>
+  </div>
   <div class="play-menu-frame">
    <button class="menu-pill-btn lime" data-win="next">Next Level</button>
    <button class="menu-pill-btn amber" data-win="journey">Solitaire Journey</button>
