@@ -1,16 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090712" />
-  <meta name="description" content="Play Swarm Surge free online on PlayNova. Dodge incoming hazards, collect energy cores, and survive escalating waves." />
-  <meta property="og:title" content="Swarm Surge — PlayNova Arcade" />
-  <meta property="og:description" content="Dodge incoming hazards and collect energy cores in Swarm Surge on PlayNova." />
-  <meta property="og:type" content="website" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Swarm Surge — PlayNova Arcade</title>
-
   <style>
     :root {
       --bg: #090712;
@@ -25,19 +18,9 @@
       --warn: #fbbf24;
       --danger: #fb7185;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      max-width: 100%;
-      min-height: 100%;
-      overflow-x: hidden;
+      width: 100%; max-width: 100%; min-height: 100%; overflow-x: hidden;
       background:
         radial-gradient(circle at 20% 10%, rgba(139,92,246,.24), transparent 45%),
         radial-gradient(circle at 85% 18%, rgba(34,211,238,.18), transparent 45%),
@@ -45,476 +28,175 @@
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
-    body {
-      min-height: 100vh;
-      padding: 12px;
-    }
-
-    button {
-      font: inherit;
-    }
+    body { min-height: 100vh; padding: 12px; }
+    button { font: inherit; }
 
     .app {
-      width: 100%;
-      max-width: 560px;
-      min-width: 0;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      width: 100%; max-width: 560px; min-width: 0; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
     }
 
     .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg,var(--cyan),var(--accent));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: .9rem;
-      color: #090712;
-      flex: 0 0 auto;
+      display: grid; place-items: center; font-weight: 900; font-size: .9rem; color: #090712; flex: 0 0 auto;
+    }
+    .brand h1 { font-size: .94rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: .66rem; color: var(--muted); letter-spacing: .8px; text-transform: uppercase; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn, .back-btn {
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: .8rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
     }
 
-    .brand h1 {
-      font-size: .94rem;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand p {
-      font-size: .66rem;
-      color: var(--muted);
-      letter-spacing: .8px;
-      text-transform: uppercase;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .icon-btn,
-    .back-btn {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: .8rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 8px;
-    }
-
+    .stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
     .stat {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 6px;
-      text-align: center;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 6px; text-align: center;
     }
-
-    .stat-label {
-      font-size: .62rem;
-      color: var(--muted);
-      letter-spacing: .7px;
-      text-transform: uppercase;
-    }
-
-    .stat-val {
-      font-size: .98rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
+    .stat-label { font-size: .62rem; color: var(--muted); letter-spacing: .7px; text-transform: uppercase; }
+    .stat-val { font-size: .98rem; font-weight: 800; margin-top: 2px; }
     .stat-val.good { color: var(--good); }
     .stat-val.warn { color: var(--warn); }
     .stat-val.cyan { color: var(--cyan); }
 
-    .play-area {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Game and controls fullscreen wrapper */
+    .play-area { position: relative; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
     .game-box {
-      position: relative;
-      width: 100%;
-      background: #070510;
-      border: 1px solid rgba(34,211,238,.36);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0,0,0,.45);
+      position: relative; width: 100%; background: #070510;
+      border: 1px solid rgba(34,211,238,.36); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.45);
     }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 520 / 360;
-      touch-action: none;
-      cursor: crosshair;
-    }
+    canvas { display: block; width: 100%; height: 360px; touch-action: none; cursor: crosshair; }
 
     .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(9,6,20,.9);
-      backdrop-filter: blur(3px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 18px;
-      text-align: center;
-      z-index: 4;
+      position: absolute; inset: 0; background: rgba(9,6,20,.9); backdrop-filter: blur(3px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 18px; text-align: center; z-index: 4;
     }
-
-    .overlay.show {
-      display: flex;
-    }
-
+    .overlay.show { display: flex; }
     .thumb-preview {
-      width: 100%;
-      max-width: 220px;
-      aspect-ratio: 16 / 9;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid rgba(34,211,238,.4);
-      box-shadow: 0 8px 20px rgba(0,0,0,.5);
+      width: 100%; max-width: 220px; aspect-ratio: 16 / 9; border-radius: 11px;
+      overflow: hidden; border: 1px solid rgba(34,211,238,.4); box-shadow: 0 8px 20px rgba(0,0,0,.5);
     }
-
-    .thumb-preview svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .overlay h2 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .overlay p {
-      font-size: .85rem;
-      color: #cbd5e1;
-      max-width: 295px;
-      line-height: 1.5;
-    }
-
+    .thumb-preview svg { width: 100%; height: 100%; display: block; }
+    .overlay h2 { font-size: 1.35rem; font-weight: 900; color: #fff; }
+    .overlay p { font-size: .85rem; color: #cbd5e1; max-width: 295px; line-height: 1.5; }
     .start-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 24px;
-      font-size: .92rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #090712;
-      background: linear-gradient(135deg,var(--cyan),var(--good));
+      border: none; border-radius: 12px; padding: 12px 24px; font-size: .92rem; font-weight: 800;
+      cursor: pointer; color: #090712; background: linear-gradient(135deg,var(--cyan),var(--good));
     }
 
-    .utility-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .utility-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .utility-btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 12px 8px;
-      font-size: .82rem;
-      font-weight: 750;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      border-radius: 11px; padding: 12px 8px; font-size: .82rem; font-weight: 750; cursor: pointer;
     }
+    .utility-btn:hover { border-color: var(--accent); background: var(--panel-2); }
 
-    .utility-btn:hover {
-      border-color: var(--accent);
-      background: var(--panel-2);
+    /* Fullscreen */
+    .play-area:fullscreen,
+    .play-area:-webkit-full-screen {
+      width: 100vw; height: 100vh; min-height: 100vh; max-width: none;
+      padding: 10px; gap: 8px; background: #090712;
+      display: flex; flex-direction: column; justify-content: center; overflow: hidden;
     }
-
-    .play-area:fullscreen {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      max-width: none;
-      padding: 10px;
-      gap: 8px;
-      background: #090712;
-      justify-content: center;
-      overflow: hidden;
+    .play-area:fullscreen .game-box,
+    .play-area:-webkit-full-screen .game-box {
+      flex: 1 1 auto; width: 100%; height: 100%; min-height: 0;
+      display: flex; align-items: stretch; justify-content: stretch; border-radius: 12px;
     }
-
-    .play-area:fullscreen .game-box {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
+    .play-area:fullscreen canvas,
+    .play-area:-webkit-full-screen canvas {
+      width: 100%; height: 100%; display: block;
     }
+    .play-area:fullscreen .utility-bar,
+    .play-area:-webkit-full-screen .utility-bar { flex: 0 0 auto; }
+    .play-area:fullscreen .utility-btn,
+    .play-area:-webkit-full-screen .utility-btn { padding: 10px; }
 
-    .play-area:fullscreen canvas {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      aspect-ratio: auto;
-      object-fit: contain;
-    }
-
-    .play-area:fullscreen .utility-bar {
-      flex: 0 0 auto;
-    }
-
-    .play-area:fullscreen .utility-btn {
-      padding: 10px;
-    }
-
+    /* Guide popup */
     .guide-modal {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      background: rgba(4,3,12,.9);
-      backdrop-filter: blur(8px);
+      position: absolute; inset: 0; z-index: 20; display: flex; align-items: center;
+      justify-content: center; padding: 12px; background: rgba(4,3,12,.9); backdrop-filter: blur(8px);
     }
-
-    .guide-modal[hidden] {
-      display: none;
-    }
-
+    .guide-modal[hidden] { display: none; }
     .guide-panel {
-      width: 100%;
-      max-width: 470px;
-      max-height: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: #151126;
-      border: 1px solid rgba(167,139,250,.35);
-      border-radius: 18px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      width: 100%; max-width: 470px; max-height: 100%; display: flex; flex-direction: column;
+      overflow: hidden; background: #151126; border: 1px solid rgba(167,139,250,.35);
+      border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6);
     }
-
     .guide-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 15px 16px;
-      border-bottom: 1px solid var(--border);
-      background: #1b1530;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 15px 16px; border-bottom: 1px solid var(--border); background: #1b1530;
     }
-
-    .guide-header h2 {
-      font-size: 1rem;
-      font-weight: 850;
-    }
-
+    .guide-header h2 { font-size: 1rem; font-weight: 850; }
     .close-guide {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #2a2045;
-      color: white;
-      font-size: 1.2rem;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 9px;
+      background: #2a2045; color: white; font-size: 1.2rem; cursor: pointer;
     }
-
     .guide-tabs {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 6px;
-      padding: 10px 12px;
-      background: #110d20;
-      flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 6px;
+      padding: 10px 12px; background: #110d20;
     }
-
     .guide-tab {
-      padding: 9px 5px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #1b1530;
-      color: #c4b5fd;
-      font-size: .76rem;
-      font-weight: 750;
-      cursor: pointer;
+      padding: 9px 5px; border: 1px solid var(--border); border-radius: 9px;
+      background: #1b1530; color: #c4b5fd; font-size: .76rem; font-weight: 750; cursor: pointer;
     }
-
     .guide-tab.active {
-      color: #fff;
-      background: linear-gradient(135deg,#6d3bd1,#43328b);
-      border-color: #a78bfa;
+      color: #fff; background: linear-gradient(135deg,#6d3bd1,#43328b); border-color: #a78bfa;
     }
-
-    .guide-content {
-      padding: 16px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      line-height: 1.65;
-      min-height: 0;
-    }
-
-    .guide-section[hidden] {
-      display: none;
-    }
-
-    .guide-section h3 {
-      color: #c4b5fd;
-      font-size: .96rem;
-      margin: 0 0 8px;
-    }
-
-    .guide-section h4 {
-      color: #a5f3fc;
-      font-size: .84rem;
-      margin: 14px 0 5px;
-    }
-
-    .guide-section p {
-      color: #d1cbe3;
-      font-size: .83rem;
-      margin-bottom: 11px;
-    }
-
-    .guide-section ul,
-    .guide-section ol {
-      padding-left: 20px;
-      color: #d1cbe3;
-      font-size: .83rem;
-      margin: 5px 0 13px;
-    }
-
-    .guide-section li {
-      margin-bottom: 7px;
-    }
-
+    .guide-content { padding: 16px; overflow-y: auto; overscroll-behavior: contain; line-height: 1.65; }
+    .guide-section[hidden] { display: none; }
+    .guide-section h3 { color: #c4b5fd; font-size: .96rem; margin: 0 0 8px; }
+    .guide-section h4 { color: #a5f3fc; font-size: .84rem; margin: 14px 0 5px; }
+    .guide-section p { color: #d1cbe3; font-size: .83rem; margin-bottom: 11px; }
+    .guide-section ul, .guide-section ol { padding-left: 20px; color: #d1cbe3; font-size: .83rem; margin: 5px 0 13px; }
+    .guide-section li { margin-bottom: 7px; }
     .guide-note {
-      padding: 11px 12px;
-      border: 1px solid rgba(34,211,238,.2);
-      background: rgba(34,211,238,.07);
-      border-radius: 10px;
-      color: #c8f7ff;
-      font-size: .8rem;
-      margin-top: 12px;
+      padding: 11px 12px; border: 1px solid rgba(34,211,238,.2); background: rgba(34,211,238,.07);
+      border-radius: 10px; color: #c8f7ff; font-size: .8rem; margin-top: 12px;
     }
-
-    .game-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
+    .game-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .game-links a {
-      color: #f5f3ff;
-      text-decoration: none;
-      background: #241b40;
-      border: 1px solid rgba(255,255,255,.14);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: .76rem;
-      font-weight: 700;
+      color: #f5f3ff; text-decoration: none; background: #241b40;
+      border: 1px solid rgba(255,255,255,.14); padding: 7px 10px; border-radius: 8px;
+      font-size: .76rem; font-weight: 700;
     }
-
-    .game-links a:hover {
-      border-color: var(--cyan);
-    }
-
+    .game-links a:hover { border-color: var(--cyan); }
     .guide-footer {
-      padding: 10px 15px;
-      border-top: 1px solid var(--border);
-      color: #a79ec7;
-      font-size: .72rem;
-      text-align: center;
-      flex-shrink: 0;
-      line-height: 2;
+      padding: 10px 15px; border-top: 1px solid var(--border); color: #a79ec7;
+      font-size: .72rem; text-align: center;
     }
-
-    .guide-footer a {
-      color: #c4b5fd;
-      text-decoration: none;
-      margin: 0 5px;
-    }
+    .guide-footer a { color: #c4b5fd; text-decoration: none; margin: 0 5px; }
 
     @media (max-width: 380px) {
       body { padding: 8px; }
       .top-bar { padding: 9px; }
-      .icon-btn, .back-btn {
-        padding: 7px 8px;
-        font-size: .74rem;
-      }
+      .icon-btn, .back-btn { padding: 7px 8px; font-size: .74rem; }
       .guide-content { padding: 13px; }
     }
-
     @media (orientation: landscape) and (max-height: 500px) {
-      .play-area:fullscreen {
-        flex-direction: row;
-        align-items: stretch;
-      }
-
-      .play-area:fullscreen .game-box {
-        flex: 1 1 auto;
-      }
-
-      .play-area:fullscreen .utility-bar {
-        width: 145px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+      .play-area:fullscreen,
+      .play-area:-webkit-full-screen { flex-direction: row; align-items: stretch; }
+      .play-area:fullscreen .game-box,
+      .play-area:-webkit-full-screen .game-box { flex: 1 1 auto; }
+      .play-area:fullscreen .utility-bar,
+      .play-area:-webkit-full-screen .utility-bar {
+        width: 145px; display: flex; flex-direction: column; justify-content: center;
       }
     }
   </style>
 </head>
-
 <body>
-  <main class="app">
-
+  <div class="app">
     <header class="top-bar">
       <div class="brand">
         <div class="badge">SS</div>
@@ -523,7 +205,6 @@
           <p>PlayNova Arcade</p>
         </div>
       </div>
-
       <div class="top-actions">
         <button id="soundBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
         <a href="index.html" class="back-btn">← Games</a>
@@ -545,11 +226,10 @@
       </div>
     </section>
 
+    <!-- Game and controls fullscreen wrapper -->
     <section class="play-area" id="playArea">
-
-      <div class="game-box">
+      <div class="game-box" id="gameBox">
         <canvas id="gameCanvas" width="520" height="360" aria-label="Swarm Surge game area"></canvas>
-
         <div id="overlay" class="overlay show">
           <div class="thumb-preview" aria-hidden="true">
             <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
@@ -572,7 +252,6 @@
               <circle cx="160" cy="88" r="34" fill="none" stroke="#22d3ee" stroke-opacity=".25" stroke-width="2" />
             </svg>
           </div>
-
           <h2 id="overlayTitle">Swarm Surge</h2>
           <p id="overlayDesc">Drag or use Arrow/WASD keys to dodge red hazards and collect glowing cores.</p>
           <button id="startBtn" class="start-btn" type="button">▶ Play Now</button>
@@ -584,26 +263,22 @@
         <button id="fullscreenBtn" class="utility-btn" type="button">⛶ Fullscreen</button>
       </div>
 
+      <!-- Guide popup -->
       <div id="guideModal" class="guide-modal" hidden aria-hidden="true">
         <div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-
           <div class="guide-header">
             <h2 id="guideTitle">Swarm Surge Guide</h2>
             <button id="closeGuide" class="close-guide" type="button" aria-label="Close guide">×</button>
           </div>
-
           <div class="guide-tabs" role="tablist" aria-label="Game guide sections">
             <button class="guide-tab active" type="button" data-tab="how" role="tab" aria-selected="true">How to Play</button>
             <button class="guide-tab" type="button" data-tab="about" role="tab" aria-selected="false">About Game</button>
             <button class="guide-tab" type="button" data-tab="faq" role="tab" aria-selected="false">FAQs</button>
           </div>
-
           <div class="guide-content">
-
             <section class="guide-section" id="tab-how">
               <h3>How to Play Swarm Surge</h3>
               <p>Control your glowing energy core inside the arena. Avoid incoming red hazards and collect glowing energy cores to increase your score.</p>
-
               <h4>Game Controls</h4>
               <ul>
                 <li><strong>Mobile:</strong> Touch and drag inside the game arena to move your player.</li>
@@ -611,7 +286,6 @@
                 <li><strong>Sound:</strong> Use the sound button in the top bar to turn sound effects on or off.</li>
                 <li><strong>Fullscreen:</strong> Expand the game area and controls to fill your screen.</li>
               </ul>
-
               <h4>Game Rules</h4>
               <ol>
                 <li>Press Play Now to begin.</li>
@@ -621,7 +295,6 @@
                 <li>Survive as long as possible to increase your score and reach higher waves.</li>
                 <li>If a hazard touches your player, the game ends.</li>
               </ol>
-
               <h4>Tips for Survival</h4>
               <ul>
                 <li>Keep moving instead of staying in one place.</li>
@@ -630,7 +303,6 @@
                 <li>Collect energy cores when the path is safe.</li>
                 <li>Be extra careful as the waves become more challenging.</li>
               </ul>
-
               <div class="guide-note">
                 Pro Tip: Avoid moving directly toward a hazard just to collect one energy core. Survival is your first priority!
               </div>
@@ -639,7 +311,6 @@
             <section class="guide-section" id="tab-about" hidden>
               <h3>About Swarm Surge</h3>
               <p>Swarm Surge is a fast-paced arcade survival game from PlayNova. Guide your glowing energy core through a dangerous arena filled with incoming hazards. Collect energy orbs, earn points and survive increasingly challenging waves.</p>
-
               <h4>Game Features</h4>
               <ul>
                 <li>Fast-paced arcade survival gameplay.</li>
@@ -651,13 +322,10 @@
                 <li>Sound effects and fullscreen support.</li>
                 <li>Responsive gameplay for mobile and desktop.</li>
               </ul>
-
               <h4>Scoring System</h4>
               <p>Your score increases while you survive. Collecting a glowing energy core gives you an additional 25 points. Your best score is saved locally in your browser.</p>
-
               <h4>More Games on PlayNova</h4>
               <p>Discover more arcade and casual games from PlayNova:</p>
-
               <div class="game-links">
                 <a href="index.html">All Games</a>
                 <a href="stack-tower.html">Stack Tower</a>
@@ -673,37 +341,26 @@
 
             <section class="guide-section" id="tab-faq" hidden>
               <h3>Frequently Asked Questions</h3>
-
               <h4>1. Is Swarm Surge free to play?</h4>
               <p>Yes. Swarm Surge is free to play online on PlayNova.</p>
-
               <h4>2. How do I move my player?</h4>
               <p>On mobile, touch and drag inside the arena. On desktop, use the Arrow keys or WASD keys.</p>
-
               <h4>3. What are the red objects?</h4>
               <p>Red objects are hazards. Avoid touching them because contact ends your current game.</p>
-
               <h4>4. What are the glowing energy cores?</h4>
               <p>Gold and green glowing cores are collectibles. Each collected core adds 25 points to your score.</p>
-
               <h4>5. What are waves?</h4>
               <p>Waves represent your progress. As your score increases, the wave number rises and the challenge becomes more intense.</p>
-
               <h4>6. Does my best score get saved?</h4>
               <p>Yes. Your best score is stored in your browser's local storage on the device you are using.</p>
-
               <h4>7. Can I play on a mobile phone?</h4>
               <p>Yes. The game supports touch-and-drag controls for mobile devices.</p>
-
               <h4>8. Can I turn off sound?</h4>
               <p>Yes. Tap the sound button in the top bar to switch sound effects on or off.</p>
-
               <h4>9. How do I play again?</h4>
               <p>After a game ends, press the Play Again button to start a new round.</p>
             </section>
-
           </div>
-
           <div class="guide-footer">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
@@ -712,35 +369,28 @@
             <a href="terms.html">Terms</a>
             <a href="disclaimer.html">Disclaimer</a>
           </div>
-
         </div>
       </div>
-
     </section>
-  </main>
+  </div>
 
   <script>
     (function () {
       "use strict";
-
       const BEST_KEY = "playnova_swarm_surge_best_v1";
-
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
-
+      const gameBox = document.getElementById("gameBox");
       const scoreEl = document.getElementById("scoreEl");
       const bestEl = document.getElementById("bestEl");
       const waveEl = document.getElementById("waveEl");
-
       const overlay = document.getElementById("overlay");
       const overlayTitle = document.getElementById("overlayTitle");
       const overlayDesc = document.getElementById("overlayDesc");
       const startBtn = document.getElementById("startBtn");
-
       const soundBtn = document.getElementById("soundBtn");
       const fullscreenBtn = document.getElementById("fullscreenBtn");
       const playArea = document.getElementById("playArea");
-
       const guideBtn = document.getElementById("guideBtn");
       const guideModal = document.getElementById("guideModal");
       const closeGuide = document.getElementById("closeGuide");
@@ -748,43 +398,48 @@
       const guideSections = document.querySelectorAll(".guide-section");
 
       const keys = {};
-
       let pointerActive = false;
       let pointerTarget = null;
-
-      let player = {
-        x: 260,
-        y: 240,
-        r: 13,
-        speed: 270
-      };
-
+      let player = { x: 260, y: 240, r: 13, speed: 270 };
       let hazards = [];
       let gems = [];
-
       let score = 0;
       let bestScore = 0;
       let wave = 1;
-
       let spawnTimer = 0;
       let gemTimer = 0;
-
       let running = false;
       let soundOn = true;
       let audioCtx = null;
       let lastTime = 0;
       let rafId = null;
 
+      function isFullscreen() {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      }
+
+      function resizeCanvas() {
+        if (isFullscreen()) {
+          const rect = gameBox.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            canvas.width = Math.round(rect.width);
+            canvas.height = Math.round(rect.height);
+          }
+        } else {
+          canvas.width = 520;
+          canvas.height = 360;
+        }
+        player.x = Math.max(player.r + 4, Math.min(canvas.width - player.r - 4, player.x));
+        player.y = Math.max(player.r + 4, Math.min(canvas.height - player.r - 4, player.y));
+        draw();
+      }
+
       function loadBest() {
         try {
-          bestScore = Math.max(
-            0,
-            parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0
-          );
+          bestScore = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0);
         } catch (e) {
           bestScore = 0;
         }
-
         bestEl.textContent = String(bestScore);
       }
 
@@ -792,7 +447,6 @@
         if (score > bestScore) {
           bestScore = score;
           bestEl.textContent = String(bestScore);
-
           try {
             localStorage.setItem(BEST_KEY, String(bestScore));
           } catch (e) {}
@@ -801,33 +455,21 @@
 
       function beep(freq, dur, type) {
         if (!soundOn) return;
-
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return;
-
-          if (!audioCtx) {
-            audioCtx = new Ctx();
-          }
-
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-
           osc.type = type || "triangle";
           osc.frequency.setValueAtTime(freq, now);
-
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.exponentialRampToValueAtTime(0.065, now + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-
           osc.start(now);
           osc.stop(now + dur + 0.02);
         } catch (e) {}
@@ -841,36 +483,17 @@
       function spawnHazard() {
         const w = canvas.width;
         const h = canvas.height;
-
         const edge = Math.floor(Math.random() * 4);
+        let x = 0, y = 0;
+        if (edge === 0) { x = Math.random() * w; y = -14; }
+        else if (edge === 1) { x = w + 14; y = Math.random() * h; }
+        else if (edge === 2) { x = Math.random() * w; y = h + 14; }
+        else { x = -14; y = Math.random() * h; }
 
-        let x = 0;
-        let y = 0;
-
-        if (edge === 0) {
-          x = Math.random() * w;
-          y = -14;
-        } else if (edge === 1) {
-          x = w + 14;
-          y = Math.random() * h;
-        } else if (edge === 2) {
-          x = Math.random() * w;
-          y = h + 14;
-        } else {
-          x = -14;
-          y = Math.random() * h;
-        }
-
-        const angle =
-          Math.atan2(player.y - y, player.x - x) +
-          (Math.random() - 0.5) * 0.45;
-
+        const angle = Math.atan2(player.y - y, player.x - x) + (Math.random() - 0.5) * 0.45;
         const baseSpeed = 95 + wave * 16 + Math.random() * 45;
-
         hazards.push({
-          x: x,
-          y: y,
-          r: 10 + Math.random() * 4,
+          x: x, y: y, r: 10 + Math.random() * 4,
           vx: Math.cos(angle) * baseSpeed,
           vy: Math.sin(angle) * baseSpeed
         });
@@ -878,41 +501,26 @@
 
       function spawnGem() {
         if (gems.length >= 3) return;
-
         const pad = 28;
-
         gems.push({
-          x: pad + Math.random() * (canvas.width - pad * 2),
-          y: pad + Math.random() * (canvas.height - pad * 2),
+          x: pad + Math.random() * Math.max(20, canvas.width - pad * 2),
+          y: pad + Math.random() * Math.max(20, canvas.height - pad * 2),
           r: 8,
           color: Math.random() < 0.5 ? "#fbbf24" : "#34d399"
         });
       }
 
       function resetGame() {
-        player = {
-          x: canvas.width * 0.5,
-          y: canvas.height * 0.65,
-          r: 13,
-          speed: 270
-        };
-
+        player = { x: canvas.width * 0.5, y: canvas.height * 0.65, r: 13, speed: 270 };
         hazards = [];
         gems = [];
-
         score = 0;
         wave = 1;
-
         spawnTimer = 0.35;
         gemTimer = 0.2;
-
         pointerActive = false;
         pointerTarget = null;
-
-        for (const key in keys) {
-          keys[key] = false;
-        }
-
+        for (const key in keys) keys[key] = false;
         spawnGem();
         updateHud();
         draw();
@@ -921,34 +529,21 @@
       function gameOver() {
         running = false;
         pointerActive = false;
-
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         saveBest();
         beep(170, 0.24, "sawtooth");
-
         overlayTitle.textContent = "Core Hit!";
-        overlayDesc.textContent =
-          "Score: " + Math.floor(score) +
-          " • Best: " + bestScore +
-          " • Wave " + wave;
-
+        overlayDesc.textContent = "Score: " + Math.floor(score) + " • Best: " + bestScore + " • Wave " + wave;
         startBtn.textContent = "↻ Play Again";
         overlay.classList.add("show");
       }
 
       function update(dt) {
         if (!running || dt <= 0) return;
-
         score += dt * (12 + wave * 3);
         wave = 1 + Math.floor(score / 180);
 
-        let dx = 0;
-        let dy = 0;
-
+        let dx = 0, dy = 0;
         if (keys["ArrowLeft"] || keys["a"] || keys["A"]) dx -= 1;
         if (keys["ArrowRight"] || keys["d"] || keys["D"]) dx += 1;
         if (keys["ArrowUp"] || keys["w"] || keys["W"]) dy -= 1;
@@ -956,42 +551,29 @@
 
         if (dx !== 0 || dy !== 0) {
           const len = Math.hypot(dx, dy);
-
           player.x += (dx / len) * player.speed * dt;
           player.y += (dy / len) * player.speed * dt;
-
         } else if (pointerActive && pointerTarget) {
           const toX = pointerTarget.x - player.x;
           const toY = pointerTarget.y - player.y;
           const dist = Math.hypot(toX, toY);
-
           if (dist > 2) {
             const step = Math.min(dist, player.speed * 1.15 * dt);
-
             player.x += (toX / dist) * step;
             player.y += (toY / dist) * step;
           }
         }
 
-        player.x = Math.max(
-          player.r + 4,
-          Math.min(canvas.width - player.r - 4, player.x)
-        );
-
-        player.y = Math.max(
-          player.r + 4,
-          Math.min(canvas.height - player.r - 4, player.y)
-        );
+        player.x = Math.max(player.r + 4, Math.min(canvas.width - player.r - 4, player.x));
+        player.y = Math.max(player.r + 4, Math.min(canvas.height - player.r - 4, player.y));
 
         spawnTimer -= dt;
-
         if (spawnTimer <= 0) {
           spawnHazard();
           spawnTimer = Math.max(0.24, 0.92 - wave * 0.065);
         }
 
         gemTimer -= dt;
-
         if (gemTimer <= 0) {
           spawnGem();
           gemTimer = 2.2;
@@ -999,11 +581,7 @@
 
         for (let i = gems.length - 1; i >= 0; i--) {
           const g = gems[i];
-
-          if (
-            Math.hypot(player.x - g.x, player.y - g.y) <=
-            player.r + g.r + 3
-          ) {
+          if (Math.hypot(player.x - g.x, player.y - g.y) <= player.r + g.r + 3) {
             gems.splice(i, 1);
             score += 25;
             beep(740, 0.07, "triangle");
@@ -1012,26 +590,15 @@
 
         for (let i = hazards.length - 1; i >= 0; i--) {
           const hObj = hazards[i];
-
           hObj.x += hObj.vx * dt;
           hObj.y += hObj.vy * dt;
-
-          if (
-            Math.hypot(player.x - hObj.x, player.y - hObj.y) <
-            player.r + hObj.r - 2
-          ) {
+          if (Math.hypot(player.x - hObj.x, player.y - hObj.y) < player.r + hObj.r - 2) {
             saveBest();
             updateHud();
             gameOver();
             return;
           }
-
-          if (
-            hObj.x < -50 ||
-            hObj.x > canvas.width + 50 ||
-            hObj.y < -50 ||
-            hObj.y > canvas.height + 50
-          ) {
+          if (hObj.x < -50 || hObj.x > canvas.width + 50 || hObj.y < -50 || hObj.y > canvas.height + 50) {
             hazards.splice(i, 1);
           }
         }
@@ -1043,118 +610,68 @@
       function draw() {
         const w = canvas.width;
         const h = canvas.height;
-
         ctx.clearRect(0, 0, w, h);
-
         ctx.fillStyle = "#080614";
         ctx.fillRect(0, 0, w, h);
 
         ctx.strokeStyle = "rgba(139,92,246,.12)";
         ctx.lineWidth = 1;
-
         for (let gx = 32; gx < w; gx += 32) {
-          ctx.beginPath();
-          ctx.moveTo(gx, 0);
-          ctx.lineTo(gx, h);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
         }
-
         for (let gy = 32; gy < h; gy += 32) {
-          ctx.beginPath();
-          ctx.moveTo(0, gy);
-          ctx.lineTo(w, gy);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
         }
 
         for (const g of gems) {
           ctx.save();
-
-          ctx.beginPath();
-          ctx.arc(g.x, g.y, g.r + 5, 0, Math.PI * 2);
-          ctx.fillStyle = g.color;
-          ctx.globalAlpha = 0.15;
-          ctx.fill();
-
+          ctx.beginPath(); ctx.arc(g.x, g.y, g.r + 5, 0, Math.PI * 2);
+          ctx.fillStyle = g.color; ctx.globalAlpha = 0.15; ctx.fill();
           ctx.globalAlpha = 1;
-          ctx.beginPath();
-          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-          ctx.fillStyle = g.color;
-          ctx.fill();
-
+          ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.fillStyle = g.color; ctx.fill();
           ctx.restore();
         }
 
         for (const hObj of hazards) {
           ctx.save();
-
-          ctx.beginPath();
-          ctx.arc(hObj.x, hObj.y, hObj.r + 4, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(251,113,133,.16)";
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(hObj.x, hObj.y, hObj.r, 0, Math.PI * 2);
-          ctx.fillStyle = "#fb7185";
-          ctx.fill();
-
+          ctx.beginPath(); ctx.arc(hObj.x, hObj.y, hObj.r + 4, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251,113,133,.16)"; ctx.fill();
+          ctx.beginPath(); ctx.arc(hObj.x, hObj.y, hObj.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#fb7185"; ctx.fill();
           ctx.restore();
         }
 
-        ctx.beginPath();
-        ctx.arc(player.x, player.y, player.r + 7, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34,211,238,.2)";
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(player.x, player.y, player.r + 7, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(34,211,238,.2)"; ctx.fill();
 
-        ctx.beginPath();
-        ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-        ctx.fillStyle = "#22d3ee";
-        ctx.fill();
-
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#22d3ee"; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "#ffffff"; ctx.stroke();
       }
 
       function loop(now) {
         if (!running) return;
-
-        const dt = Math.min(
-          0.05,
-          Math.max(0.001, (now - lastTime) / 1000)
-        );
-
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
-
         update(dt);
         draw();
-
-        if (running) {
-          rafId = requestAnimationFrame(loop);
-        }
+        if (running) rafId = requestAnimationFrame(loop);
       }
 
       function startGame() {
         resetGame();
-
         overlay.classList.remove("show");
         running = true;
-
         lastTime = performance.now();
-
         beep(540, 0.07, "sine");
-
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-        }
-
+        if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(loop);
       }
 
       function updatePointerPos(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-
         if (!rect.width || !rect.height) return;
-
         pointerTarget = {
           x: ((clientX - rect.left) / rect.width) * canvas.width,
           y: ((clientY - rect.top) / rect.height) * canvas.height
@@ -1162,78 +679,46 @@
       }
 
       canvas.addEventListener("pointerdown", function (e) {
-        if (!running || !guideModal.hidden) return;
-
+        if (!running) return;
         e.preventDefault();
-
         pointerActive = true;
         updatePointerPos(e.clientX, e.clientY);
-
-        try {
-          canvas.setPointerCapture(e.pointerId);
-        } catch (err) {}
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       });
-
       canvas.addEventListener("pointermove", function (e) {
         if (!pointerActive || !running) return;
-
         updatePointerPos(e.clientX, e.clientY);
       });
-
-      function stopPointer() {
-        pointerActive = false;
-      }
-
+      function stopPointer() { pointerActive = false; }
       canvas.addEventListener("pointerup", stopPointer);
       canvas.addEventListener("pointercancel", stopPointer);
       canvas.addEventListener("lostpointercapture", stopPointer);
 
       window.addEventListener("keydown", function (e) {
         if (!guideModal.hidden) return;
-
         const key = e.key;
-
-        if (
-          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(key)
-        ) {
-          e.preventDefault();
-        }
-
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(key)) e.preventDefault();
         keys[key] = true;
       });
-
-      window.addEventListener("keyup", function (e) {
-        keys[e.key] = false;
-      });
+      window.addEventListener("keyup", function (e) { keys[e.key] = false; });
 
       startBtn.addEventListener("click", startGame);
 
       soundBtn.addEventListener("click", function () {
         soundOn = !soundOn;
-
         soundBtn.textContent = soundOn ? "🔊" : "🔇";
-        soundBtn.setAttribute(
-          "aria-label",
-          soundOn ? "Turn sound off" : "Turn sound on"
-        );
-
-        if (soundOn) {
-          beep(520, 0.06, "sine");
-        }
+        soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
+        if (soundOn) beep(520, 0.06, "sine");
       });
 
       async function toggleFullscreen() {
         try {
-          if (!document.fullscreenElement) {
-            if (playArea.requestFullscreen) {
-              await playArea.requestFullscreen();
-            } else if (playArea.webkitRequestFullscreen) {
-              playArea.webkitRequestFullscreen();
-            } else {
-              fullscreenBtn.textContent = "Fullscreen unavailable";
-            }
-          } else if (document.exitFullscreen) {
-            await document.exitFullscreen();
+          if (!isFullscreen()) {
+            if (playArea.requestFullscreen) await playArea.requestFullscreen();
+            else if (playArea.webkitRequestFullscreen) playArea.webkitRequestFullscreen();
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
           }
         } catch (e) {
           fullscreenBtn.textContent = "Fullscreen unavailable";
@@ -1242,77 +727,58 @@
 
       fullscreenBtn.addEventListener("click", toggleFullscreen);
 
-      function updateFullscreenButton() {
-        fullscreenBtn.textContent = document.fullscreenElement
-          ? "⛶ Exit Fullscreen"
-          : "⛶ Fullscreen";
+      function handleFullscreenChange() {
+        fullscreenBtn.textContent = isFullscreen() ? "⛶ Exit Fullscreen" : "⛶ Fullscreen";
+        setTimeout(resizeCanvas, 60);
       }
 
-      document.addEventListener("fullscreenchange", updateFullscreenButton);
+      document.addEventListener("fullscreenchange", handleFullscreenChange);
+      document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+      window.addEventListener("resize", function () {
+        if (isFullscreen()) resizeCanvas();
+      });
 
+      function openGuideModal() {
+        pointerActive = false;
+        for (const key in keys) keys[key] = false;
+        guideModal.hidden = false;
+        guideModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        selectGuideTab("how");
+        closeGuide.focus();
+      }
+      function closeGuideModal() {
+        guideModal.hidden = true;
+        guideModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        guideBtn.focus();
+      }
       function selectGuideTab(tabName) {
         guideTabs.forEach(function (tab) {
           const isActive = tab.dataset.tab === tabName;
-
           tab.classList.toggle("active", isActive);
           tab.setAttribute("aria-selected", isActive ? "true" : "false");
         });
-
         guideSections.forEach(function (section) {
           section.hidden = section.id !== "tab-" + tabName;
         });
       }
 
-      function openGuideModal() {
-        pointerActive = false;
-
-        for (const key in keys) {
-          keys[key] = false;
-        }
-
-        guideModal.hidden = false;
-        guideModal.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-        selectGuideTab("how");
-        closeGuide.focus();
-      }
-
-      function closeGuideModal() {
-        guideModal.hidden = true;
-        guideModal.setAttribute("aria-hidden", "true");
-
-        document.body.style.overflow = "";
-
-        guideBtn.focus();
-      }
-
       guideBtn.addEventListener("click", openGuideModal);
       closeGuide.addEventListener("click", closeGuideModal);
-
       guideTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          selectGuideTab(tab.dataset.tab);
-        });
+        tab.addEventListener("click", function () { selectGuideTab(tab.dataset.tab); });
       });
-
       guideModal.addEventListener("click", function (e) {
-        if (e.target === guideModal) {
-          closeGuideModal();
-        }
+        if (e.target === guideModal) closeGuideModal();
       });
-
       document.addEventListener("keydown", function (e) {
-        if (!guideModal.hidden && e.key === "Escape") {
-          closeGuideModal();
-        }
+        if (!guideModal.hidden && e.key === "Escape") closeGuideModal();
       });
 
       loadBest();
       resetGame();
       draw();
-
     })();
   </script>
 </body>
