@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,13 +6,38 @@
 <meta name="theme-color" content="#090711">
 <meta name="description" content="Play Block Blast online free on PlayNova. Place colorful block shapes on an 8x8 grid, clear rows and columns, build combos, and beat your high score.">
 <title>Block Blast | PlayNova</title>
+<link rel="canonical" href="https://playnovagames.online/block-blast.html">
+<meta property="og:title" content="Block Blast | PlayNova">
+<meta property="og:description" content="Play Block Blast online free on PlayNova. Place colorful block shapes on an 8x8 grid, clear rows and columns, build combos, and beat your high score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/block-blast.html">
+<meta property="og:site_name" content="PlayNova">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Block Blast | PlayNova">
+<meta name="twitter:description" content="Play Block Blast online free on PlayNova. Clear rows and columns, build combos, and beat your high score.">
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM10JTZY7H"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Block Blast",
+  "description":"Play Block Blast online free on PlayNova. Place colorful block shapes on an 8x8 grid, clear rows and columns, build combos, and beat your high score.",
+  "genre":["Puzzle","Casual"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://playnovagames.online/block-blast.html",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "publisher":{"@type":"Organization","name":"PlayNova","url":"https://playnovagames.online/"}
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-ZM10JTZY7H');
+gtag('config', 'G-T97V3MGW7D');
 </script>
 
 <style>
@@ -1295,13 +1319,13 @@ document.getElementById("fullscreenBtn").addEventListener("click",async()=>{
       if (gameStageEl.requestFullscreen) {
         await gameStageEl.requestFullscreen();
       } else if (gameStageEl.webkitRequestFullscreen) {
-        gameStageEl.webkitRequestFullscreen();
+        await gameStageEl.webkitRequestFullscreen();
       }
     } else {
       if (document.exitFullscreen) {
         await document.exitFullscreen();
       } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
+        await document.webkitExitFullscreen();
       }
     }
   } catch(e) {}
