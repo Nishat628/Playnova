@@ -449,7 +449,7 @@ footer {
   <canvas id="gameCanvas" width="960" height="540"
    aria-label="Neon Moto Rush motorcycle racing game"></canvas>
 
-  <div class="overlay" id="overlay">
+  <div class="overlay hidden" id="overlay">
    <div class="overlay-card">
     <h2 id="overlayTitle">NEON MOTO RUSH</h2>
     <p id="overlayText">
@@ -1256,13 +1256,14 @@ function togglePause() {
  }
 }
 
-/* MOBILE TOUCH CONTROLS */
+/* MOBILE TOUCH CONTROLS (AUTO-START IF READY) */
 
 function bindHoldButton(id,keyName) {
  const button=document.getElementById(id);
 
  button.addEventListener("pointerdown",event=>{
   event.preventDefault();
+  if(state==="ready") startGame();
   keys[keyName]=true;
 
   if(button.setPointerCapture) {
@@ -1294,6 +1295,10 @@ window.addEventListener("keydown",event=>{
 
  if(["arrowleft","arrowright"," "].includes(key)) {
   event.preventDefault();
+ }
+
+ if((key==="arrowleft" || key==="a" || key==="arrowright" || key==="d" || key===" ") && state==="ready") {
+  startGame();
  }
 
  if(key==="arrowleft" || key==="a") keys.left=true;
