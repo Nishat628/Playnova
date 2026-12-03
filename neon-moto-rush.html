@@ -57,7 +57,7 @@ html,body {
 }
 
 body {
- padding:18px;
+ padding:14px;
  background:radial-gradient(ellipse at top,#21123d 0%,#080914 55%);
 }
 
@@ -69,22 +69,24 @@ button {
 
 .page {
  width:100%;
- max-width:1100px;
+ max-width:680px;
  margin:auto;
+ display:flex;
+ flex-direction:column;
 }
 
 header {
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:12px;
- margin-bottom:16px;
+ gap:10px;
+ margin-bottom:10px;
 }
 
 .logo {
- font-size:25px;
+ font-size:21px;
  font-weight:900;
- letter-spacing:2px;
+ letter-spacing:1.5px;
  color:#d8b4fe;
  text-decoration:none;
 }
@@ -98,59 +100,44 @@ header {
  text-decoration:none;
  background:#211b3a;
  border:1px solid #6842a1;
- padding:10px 15px;
+ padding:8px 13px;
  border-radius:9px;
- font-size:13px;
-}
-
-h1 {
- text-align:center;
- font-size:clamp(25px,5vw,39px);
- margin:14px 0 6px;
- background:linear-gradient(90deg,#22d3ee,#c084fc);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
-
-.subtitle {
- text-align:center;
- color:var(--muted);
- font-size:14px;
- margin:0 0 18px;
+ font-size:12px;
 }
 
 .game-shell {
  background:#0d1021;
  border:1px solid #45306d;
  border-radius:16px;
- padding:12px;
+ padding:10px;
  box-shadow:0 0 35px #8b5cf633;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
 }
 
 .hud {
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
- gap:9px;
- margin-bottom:10px;
+ gap:7px;
 }
 
 .stat {
  background:#19172d;
  border:1px solid #393052;
  border-radius:9px;
- padding:8px 12px;
+ padding:7px 8px;
  min-width:0;
  text-align:center;
- font-size:12px;
+ font-size:11px;
  color:#bbb4d6;
 }
 
 .stat strong {
  display:block;
  color:white;
- font-size:18px;
- margin-top:3px;
+ font-size:17px;
+ margin-top:2px;
 }
 
 #boostBar {
@@ -192,7 +179,7 @@ canvas {
  justify-content:center;
  align-items:center;
  padding:15px;
- background:#050611d9;
+ background:#050611b8;
  text-align:center;
  line-height:1.5;
  z-index:5;
@@ -203,66 +190,64 @@ canvas {
 }
 
 .overlay-card {
- width:min(390px,100%);
- padding:22px;
- background:#131329;
+ width:min(360px,100%);
+ padding:18px;
+ background:#131329f2;
  border:1px solid #8651c9;
  border-radius:16px;
  box-shadow:0 0 30px #a855f744;
 }
 
 .overlay-card h2 {
- margin:0 0 8px;
+ margin:0 0 6px;
  color:#d8b4fe;
- font-size:28px;
+ font-size:24px;
 }
 
 .overlay-card p {
  color:#c4bfd7;
- font-size:14px;
+ font-size:13px;
+ margin:0 0 10px;
 }
 
 .primary-btn {
  border:0;
  border-radius:9px;
- padding:13px 23px;
+ padding:11px 22px;
  background:linear-gradient(100deg,#9333ea,#2563eb);
  color:white;
- font-size:15px;
+ font-size:14px;
  font-weight:bold;
- margin:5px;
 }
 
-/* STEERING CONTROLS */
+/* STEERING CONTROLS BELOW ROAD */
 .controls {
  display:flex;
  justify-content:center;
  align-items:center;
- gap:35px;
- margin-top:12px;
+ gap:36px;
 }
 
 .control-btn {
- min-width:78px;
- min-height:48px;
+ min-width:86px;
+ min-height:50px;
  border:1px solid #7650a7;
  border-radius:10px;
  background:#211b38;
  color:white;
- font-size:19px;
+ font-size:20px;
  font-weight:bold;
  touch-action:none;
  user-select:none;
 }
 
-/* BOOST HAS ITS OWN ROW BELOW THE ROAD */
+/* ACTION ROW BELOW STEERING */
 .action-row {
  display:flex;
  justify-content:center;
  align-items:center;
- gap:9px;
+ gap:8px;
  flex-wrap:wrap;
- margin-top:12px;
 }
 
 .action-row button {
@@ -270,18 +255,18 @@ canvas {
  border-radius:8px;
  background:#1a1830;
  color:white;
- padding:10px 15px;
- font-size:13px;
+ padding:9px 13px;
+ font-size:12px;
 }
 
 .boost-btn {
- min-width:115px;
- min-height:43px;
+ min-width:108px;
+ min-height:42px;
  background:linear-gradient(100deg,#075985,#6b21a8) !important;
  border:1px solid #22d3ee !important;
  color:white;
  font-weight:bold;
- font-size:14px !important;
+ font-size:13px !important;
  touch-action:none;
  user-select:none;
 }
@@ -291,22 +276,33 @@ button:active {
 }
 
 .content {
- margin-top:25px;
- padding:22px;
+ margin-top:22px;
+ padding:20px;
  background:#111326;
  border:1px solid #302849;
  border-radius:13px;
  line-height:1.7;
 }
 
+.content h1 {
+ margin:0 0 8px;
+ font-size:clamp(22px,4.5vw,32px);
+ background:linear-gradient(90deg,#22d3ee,#c084fc);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
 .content h2 {
  color:#d8b4fe;
- font-size:21px;
+ font-size:20px;
+ margin-top:18px;
 }
 
 .content h3 {
  color:#67e8f9;
- font-size:17px;
+ font-size:16px;
+ margin-top:12px;
 }
 
 .content p,.content li {
@@ -318,6 +314,7 @@ button:active {
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
  gap:10px;
+ margin-top:10px;
 }
 
 .game-links a {
@@ -326,7 +323,7 @@ button:active {
  color:white;
  background:#201936;
  border:1px solid #493466;
- padding:12px;
+ padding:11px;
  text-align:center;
  border-radius:9px;
  font-size:13px;
@@ -335,71 +332,12 @@ button:active {
 footer {
  text-align:center;
  color:#88849e;
- padding:25px 5px;
+ padding:22px 5px;
  font-size:12px;
 }
 
-/* FULLSCREEN */
-.game-shell:fullscreen {
- position:fixed;
- inset:0;
- width:100vw;
- height:100vh;
- height:100dvh;
- max-width:none;
- margin:0;
- padding:8px;
- border:0;
- border-radius:0;
- box-shadow:none;
- background:#080914;
- z-index:99999;
- display:grid;
- grid-template-rows:auto minmax(0,1fr) auto auto;
- gap:8px;
- overflow:hidden;
-}
-
-.game-shell:fullscreen .hud {
- margin:0;
-}
-
-.game-shell:fullscreen .canvas-wrap {
- width:100%;
- height:100%;
- min-height:0;
- display:flex;
- justify-content:center;
- align-items:center;
- overflow:hidden;
-}
-
-.game-shell:fullscreen canvas {
- width:100%;
- height:100%;
- max-width:100%;
- max-height:100%;
- object-fit:contain;
- aspect-ratio:auto;
-}
-
-.game-shell:fullscreen .controls,
-.game-shell:fullscreen .action-row {
- margin:0;
-}
-
-.game-shell:fullscreen .control-btn {
- min-height:42px;
-}
-
-.game-shell:fullscreen .action-row button {
- padding:8px 13px;
-}
-
-.game-shell:fullscreen .overlay {
- border-radius:0;
-}
-
+/* PORTRAIT FULLSCREEN LAYOUT */
+.game-shell:fullscreen,
 .game-shell:-webkit-full-screen {
  position:fixed;
  inset:0;
@@ -408,34 +346,54 @@ footer {
  height:100dvh;
  max-width:none;
  margin:0;
- padding:8px;
+ padding:10px;
  border:0;
  border-radius:0;
+ box-shadow:none;
  background:#080914;
  z-index:99999;
- display:grid;
- grid-template-rows:auto minmax(0,1fr) auto auto;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ align-items:center;
  gap:8px;
  overflow:hidden;
 }
 
-.game-shell:-webkit-full-screen .canvas-wrap {
- min-height:0;
- display:flex;
- align-items:center;
- justify-content:center;
+.game-shell:fullscreen .hud,
+.game-shell:fullscreen .controls,
+.game-shell:fullscreen .action-row,
+.game-shell:-webkit-full-screen .hud,
+.game-shell:-webkit-full-screen .controls,
+.game-shell:-webkit-full-screen .action-row {
+ width:100%;
+ max-width:560px;
 }
 
+.game-shell:fullscreen .canvas-wrap,
+.game-shell:-webkit-full-screen .canvas-wrap {
+ flex:1 1 auto;
+ min-height:0;
+ width:100%;
+ max-width:560px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+}
+
+.game-shell:fullscreen canvas,
 .game-shell:-webkit-full-screen canvas {
  width:100%;
- height:100%;
- object-fit:contain;
- aspect-ratio:auto;
+ height:auto;
+ max-width:100%;
+ max-height:100%;
+ aspect-ratio:16/9;
 }
 
 @media(max-width:600px) {
  body {
-  padding:9px;
+  padding:8px;
  }
 
  .game-shell {
@@ -447,96 +405,21 @@ footer {
  }
 
  .stat {
-  padding:7px 3px;
+  padding:6px 3px;
   font-size:10px;
  }
 
  .stat strong {
-  font-size:16px;
- }
-
- .content {
-  padding:16px;
+  font-size:15px;
  }
 
  .control-btn {
-  min-width:75px;
-  min-height:52px;
+  min-width:80px;
+  min-height:50px;
  }
 
  .controls {
-  gap:45px;
- }
-
- .game-shell:fullscreen,
- .game-shell:-webkit-full-screen {
-  padding:5px;
-  gap:5px;
- }
-
- .game-shell:fullscreen .stat,
- .game-shell:-webkit-full-screen .stat {
-  padding:5px 2px;
-  font-size:9px;
- }
-
- .game-shell:fullscreen .stat strong,
- .game-shell:-webkit-full-screen .stat strong {
-  font-size:14px;
- }
-
- .game-shell:fullscreen .control-btn,
- .game-shell:-webkit-full-screen .control-btn {
-  min-height:39px;
-  min-width:65px;
-  font-size:16px;
- }
-
- .game-shell:fullscreen .boost-btn,
- .game-shell:-webkit-full-screen .boost-btn {
-  min-width:95px;
-  min-height:37px;
-  font-size:12px !important;
- }
-
- .game-shell:fullscreen .action-row button,
- .game-shell:-webkit-full-screen .action-row button {
-  padding:7px 10px;
-  font-size:11px;
- }
-}
-
-@media(orientation:landscape) and (max-height:500px) {
- .game-shell:fullscreen,
- .game-shell:-webkit-full-screen {
-  grid-template-rows:auto minmax(0,1fr) auto auto;
- }
-
- .game-shell:fullscreen .hud,
- .game-shell:-webkit-full-screen .hud {
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:5px;
- }
-
- .game-shell:fullscreen .controls,
- .game-shell:-webkit-full-screen .controls {
-  position:absolute;
-  left:10px;
-  right:10px;
-  bottom:75px;
-  justify-content:space-between;
-  pointer-events:none;
- }
-
- .game-shell:fullscreen .control-btn,
- .game-shell:-webkit-full-screen .control-btn {
-  pointer-events:auto;
-  opacity:.9;
- }
-
- .game-shell:fullscreen .action-row,
- .game-shell:-webkit-full-screen .action-row {
-  justify-content:center;
+  gap:40px;
  }
 }
 </style>
@@ -549,9 +432,6 @@ footer {
  <a class="logo" href="https://playnovagames.online/">PLAY<span>NOVA</span></a>
  <a class="home-link" href="https://playnovagames.online/">← All Games</a>
 </header>
-
-<h1>NEON MOTO RUSH</h1>
-<p class="subtitle">Ride fast. Dodge traffic. Beat your record.</p>
 
 <main class="game-shell" id="gameShell">
 
@@ -573,20 +453,20 @@ footer {
    <div class="overlay-card">
     <h2 id="overlayTitle">NEON MOTO RUSH</h2>
     <p id="overlayText">
-     Race through the neon highway, dodge traffic and use your boost!
+     Ride fast. Dodge traffic. Beat your record.
     </p>
     <button class="primary-btn" id="startBtn">START RACING</button>
    </div>
   </div>
  </div>
 
- <!-- LEFT AND RIGHT CONTROLS ONLY -->
+ <!-- LEFT AND RIGHT CONTROLS BELOW ROAD -->
  <div class="controls">
   <button class="control-btn" id="leftBtn">◀</button>
   <button class="control-btn" id="rightBtn">▶</button>
  </div>
 
- <!-- BOOST MOVED OUT OF THE ROAD AREA -->
+ <!-- BOOST & ACTION BUTTONS BELOW CONTROLS -->
  <div class="action-row">
   <button class="boost-btn" id="boostBtn">⚡ BOOST</button>
   <button id="pauseBtn">Ⅱ Pause</button>
@@ -598,7 +478,7 @@ footer {
 </main>
 
 <section class="content">
- <h2>About Neon Moto Rush</h2>
+ <h1>NEON MOTO RUSH</h1>
  <p>
   Neon Moto Rush is a free online motorcycle arcade racing game
   developed for PlayNova. Ride through a futuristic neon highway,
@@ -977,7 +857,6 @@ function drawBackground() {
  ctx.fillStyle = sky;
  ctx.fillRect(0,0,W,H);
 
- /* FULL ROAD SHAPE (TOP TO BOTTOM) */
  ctx.fillStyle="#171923";
  ctx.beginPath();
  ctx.moveTo(270,0);
@@ -987,7 +866,6 @@ function drawBackground() {
  ctx.closePath();
  ctx.fill();
 
- /* ROAD EDGE GLOW */
  ctx.strokeStyle="#22d3ee";
  ctx.lineWidth=6;
  ctx.shadowColor="#22d3ee";
@@ -1002,7 +880,6 @@ function drawBackground() {
 
  ctx.shadowBlur=0;
 
- /* LANE MARKINGS */
  const shift=roadOffset%70;
 
  for(let i=-1;i<11;i++) {
@@ -1209,7 +1086,6 @@ function update(dt) {
   player.lean*=0.8;
  }
 
- /* EXTRA STEERING SPACE FOR WIDER ROAD */
  player.x=clamp(player.x,235,725);
 
  roadOffset+=speed*step;
@@ -1447,7 +1323,6 @@ startBtn.addEventListener("click",startGame);
 pauseBtn.addEventListener("click",togglePause);
 document.getElementById("restartBtn").addEventListener("click",startGame);
 
-/* BOOST SOUND ON TOUCH */
 const boostButton=document.getElementById("boostBtn");
 
 boostButton.addEventListener("pointerdown",()=>{
@@ -1456,7 +1331,7 @@ boostButton.addEventListener("pointerdown",()=>{
  }
 });
 
-/* FULLSCREEN */
+/* PORTRAIT FULLSCREEN */
 
 const fullscreenBtn=document.getElementById("fullscreenBtn");
 
@@ -1474,7 +1349,7 @@ async function toggleFullscreen() {
 
    if(screen.orientation && screen.orientation.lock) {
     try {
-     await screen.orientation.lock("landscape");
+     await screen.orientation.lock("portrait");
     } catch(e) {}
    }
 
@@ -1486,7 +1361,9 @@ async function toggleFullscreen() {
    }
 
    if(screen.orientation && screen.orientation.unlock) {
-    screen.orientation.unlock();
+    try {
+     screen.orientation.unlock();
+    } catch(e) {}
    }
   }
  } catch(error) {
