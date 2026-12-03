@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -346,22 +345,25 @@ button{font-family:inherit}
 
 .guide-tabs{
   display:flex;
-  gap:7px;
-  padding:12px 14px;
-  overflow-x:auto;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:10px 12px;
+  background:#110d20;
   border-bottom:1px solid var(--line);
 }
 
 .guide-tab{
-  flex:0 0 auto;
+  flex:1 1 auto;
+  text-align:center;
   border:1px solid #493263;
-  background:#0e0a19;
+  background:#1b1530;
   color:#c5badc;
   border-radius:9px;
-  padding:9px 12px;
+  padding:8px 10px;
   font-size:12px;
   font-weight:700;
   cursor:pointer;
+  white-space:nowrap;
 }
 
 .guide-tab.active{
@@ -693,6 +695,8 @@ button{font-family:inherit}
   .guide-overlay{padding:8px}
   .guide-modal{max-height:94vh}
   .guide-header{padding:12px}
+  .guide-tabs{padding:8px 10px;gap:5px}
+  .guide-tab{padding:7px 8px;font-size:11px}
   .guide-content{padding:13px}
 }
 </style>
