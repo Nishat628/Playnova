@@ -754,12 +754,21 @@ function updateRoadGeometry() {
 
 bestEl.textContent = best;
 
-/* SPORT CAR PALETTES (INCLUDING MCLAREN 720S GT3 FROM IMAGE) */
+/* SPORT CAR PALETTES (MCLAREN 720S GT3 FEATURED) */
+const mclarenGT3Model = {
+ body:"#ff7a00",
+ accent:"#1d4ed8",
+ stripe:"#ffffff",
+ wing:"#ff7a00",
+ isMcLarenGT3:true,
+ name:"McLaren 720S GT3"
+};
+
 const sportCarModels = [
- { body:"#ff7a00", accent:"#2563eb", stripe:"#ffffff", wing:"#ff7a00", isMcLarenGT3:true, name:"McLaren 720S GT3" },
+ mclarenGT3Model,
+ mclarenGT3Model,
  { body:"#ff2a6d", accent:"#ffd166", stripe:"#ffffff", name:"Crimson GT" },
  { body:"#00e5ff", accent:"#a855f7", stripe:"#e0f2fe", name:"Cyan Turbo" },
- { body:"#ff7b00", accent:"#ffe600", stripe:"#fff7ed", name:"Solar Viper" },
  { body:"#22c55e", accent:"#bef264", stripe:"#dcfce7", name:"Venom RS" },
  { body:"#a855f7", accent:"#f472b6", stripe:"#f3e8ff", name:"Violet Drift" },
  { body:"#3b82f6", accent:"#38bdf8", stripe:"#eff6ff", name:"Cobalt R" }
@@ -1165,13 +1174,131 @@ function drawBike(x, y, scale, color) {
  ctx.restore();
 }
 
-/* DRAW COLORFUL SPORT CARS & MCLAREN 720S GT3 */
+/* DRAW MCLAREN 720S GT3 & SPORT CARS */
 function drawSportCar(car) {
  ctx.save();
  ctx.translate(car.x, car.y);
 
  const w = car.width;
  const h = car.height;
+
+ if (car.isMcLarenGT3) {
+  /* GROUND SHADOW */
+  ctx.fillStyle = "rgba(0,0,0,.55)";
+  ctx.beginPath();
+  ctx.roundRect(-w/2 + 4, -h/2 + 6, w + 4, h + 4, 12);
+  ctx.fill();
+
+  /* SCULPTED MCLAREN 720S GT3 BODY */
+  ctx.shadowColor = "#ff7a00";
+  ctx.shadowBlur = 20;
+  const bodyGrad = ctx.createLinearGradient(0, -h/2, 0, h/2);
+  bodyGrad.addColorStop(0, "#ffa62b");
+  bodyGrad.addColorStop(0.35, "#ff7a00");
+  bodyGrad.addColorStop(1, "#d95300");
+  ctx.fillStyle = bodyGrad;
+
+  ctx.beginPath();
+  ctx.moveTo(-w/2 + 6, -h/2 + 2);
+  ctx.lineTo(w/2 - 6, -h/2 + 2);
+  ctx.lineTo(w/2 + 2, -h/2 + 22);
+  ctx.lineTo(w/2 + 3, h/2 - 12);
+  ctx.lineTo(w/2 - 4, h/2 + 2);
+  ctx.lineTo(-w/2 + 4, h/2 + 2);
+  ctx.lineTo(-w/2 - 3, h/2 - 12);
+  ctx.lineTo(-w/2 - 2, -h/2 + 22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  /* FRONT CARBON SPLITTER & LOUVERS */
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(-w/2 + 3, -h/2, w - 6, 5);
+  ctx.fillStyle = "#111827";
+  ctx.fillRect(-16, -h/2 + 10, 10, 4);
+  ctx.fillRect(6, -h/2 + 10, 10, 4);
+
+  /* BLUE & WHITE GT3 SIDE POD LIVERY */
+  ctx.fillStyle = "#1d4ed8";
+  ctx.fillRect(-w/2 - 1, -6, 7, 28);
+  ctx.fillRect(w/2 - 6, -6, 7, 28);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(-w/2, 4, 5, 11);
+  ctx.fillRect(w/2 - 5, 4, 5, 11);
+
+  /* BLACK RACING STRIPE DOWN CENTER */
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(-3.5, -h/2 + 5, 7, h - 10);
+
+  /* COCKPIT CANOPY & WINDSHIELD */
+  ctx.fillStyle = "#070b14";
+  ctx.beginPath();
+  ctx.moveTo(-w/2 + 9, -h/2 + 24);
+  ctx.lineTo(w/2 - 9, -h/2 + 24);
+  ctx.lineTo(w/2 - 7, h/2 - 22);
+  ctx.lineTo(-w/2 + 7, h/2 - 22);
+  ctx.closePath();
+  ctx.fill();
+
+  /* WINDSHIELD REFLECTION */
+  ctx.strokeStyle = "rgba(186,230,253,.45)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-w/2 + 12, -h/2 + 29);
+  ctx.lineTo(w/2 - 12, -h/2 + 36);
+  ctx.stroke();
+
+  /* REAR DIFFUSER & DUAL EXHAUSTS */
+  ctx.fillStyle = "#090d16";
+  ctx.fillRect(-w/2 + 5, h/2 - 7, w - 10, 7);
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillRect(-9, h/2 - 5, 6, 3);
+  ctx.fillRect(3, h/2 - 5, 6, 3);
+
+  /* GIANT GT3 REAR WING WITH BLUE/ORANGE ENDPLATES */
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(-w/2 - 7, h/2 - 15, 5, 14);
+  ctx.fillRect(w/2 + 2, h/2 - 15, 5, 14);
+
+  ctx.fillStyle = "#1d4ed8";
+  ctx.fillRect(-w/2 - 7, h/2 - 15, 5, 6);
+  ctx.fillRect(w/2 + 2, h/2 - 15, 5, 6);
+
+  ctx.fillStyle = "#ff7a00";
+  ctx.beginPath();
+  ctx.roundRect(-w/2 - 8, h/2 - 16, w + 16, 7, 2);
+  ctx.fill();
+
+  /* SHARP MCLAREN HEADLIGHTS */
+  ctx.fillStyle = "#fef08a";
+  ctx.shadowColor = "#fef08a";
+  ctx.shadowBlur = 12;
+  ctx.beginPath();
+  ctx.moveTo(-w/2 + 4, -h/2 + 3);
+  ctx.lineTo(-7, -h/2 + 6);
+  ctx.lineTo(-w/2 + 5, -h/2 + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(w/2 - 4, -h/2 + 3);
+  ctx.lineTo(7, -h/2 + 6);
+  ctx.lineTo(w/2 - 5, -h/2 + 12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  /* LED TAILLIGHT BAR */
+  ctx.fillStyle = "#ff2a55";
+  ctx.shadowColor = "#ff2a55";
+  ctx.shadowBlur = 10;
+  ctx.fillRect(-w/2 + 7, h/2 - 9, w - 14, 3.5);
+  ctx.shadowBlur = 0;
+
+  ctx.restore();
+  return;
+ }
 
  /* SHADOW */
  ctx.fillStyle = "rgba(0,0,0,.45)";
@@ -1181,38 +1308,23 @@ function drawSportCar(car) {
 
  /* AERODYNAMIC SPORT BODY */
  ctx.shadowColor = car.body;
- ctx.shadowBlur = car.isMcLarenGT3 ? 18 : 14;
+ ctx.shadowBlur = 14;
  const grad = ctx.createLinearGradient(-w/2, -h/2, w/2, h/2);
- grad.addColorStop(0, car.isMcLarenGT3 ? "#ff9e1b" : car.accent);
- grad.addColorStop(0.5, car.body);
- grad.addColorStop(1, "#d95b00");
+ grad.addColorStop(0, car.accent);
+ grad.addColorStop(0.45, car.body);
+ grad.addColorStop(1, car.body);
  ctx.fillStyle = grad;
  ctx.beginPath();
  ctx.roundRect(-w/2, -h/2, w, h, 14);
  ctx.fill();
  ctx.shadowBlur = 0;
 
- if (car.isMcLarenGT3) {
-  /* MCLAREN 720S GT3 BLUE & WHITE SIDE LIVERY */
-  ctx.fillStyle = car.accent;
-  ctx.fillRect(-w/2 + 2, -6, 6, 26);
-  ctx.fillRect(w/2 - 8, -6, 6, 26);
-
-  ctx.fillStyle = car.stripe;
-  ctx.fillRect(-w/2 + 3, 2, 4, 14);
-  ctx.fillRect(w/2 - 7, 2, 4, 14);
-
-  /* CENTER GT3 RACING STRIPE */
-  ctx.fillStyle = "#111827";
-  ctx.fillRect(-3, -h/2 + 5, 6, h - 10);
- } else {
-  /* RACING STRIPES */
-  ctx.fillStyle = car.stripe;
-  ctx.globalAlpha = 0.75;
-  ctx.fillRect(-6, -h/2 + 4, 4, h - 8);
-  ctx.fillRect(2, -h/2 + 4, 4, h - 8);
-  ctx.globalAlpha = 1;
- }
+ /* RACING STRIPES */
+ ctx.fillStyle = car.stripe;
+ ctx.globalAlpha = 0.75;
+ ctx.fillRect(-6, -h/2 + 4, 4, h - 8);
+ ctx.fillRect(2, -h/2 + 4, 4, h - 8);
+ ctx.globalAlpha = 1;
 
  /* FRONT HOOD VENTS */
  ctx.fillStyle = "#0b0f19";
@@ -1233,17 +1345,9 @@ function drawSportCar(car) {
  ctx.lineTo(w/2 - 12, -h/2 + 33);
  ctx.stroke();
 
- /* REAR GT3 WING / SPORT SPOILER */
- if (car.isMcLarenGT3) {
-  ctx.fillStyle = "#0f172a";
-  ctx.fillRect(-w/2 - 5, h/2 - 12, 4, 10);
-  ctx.fillRect(w/2 + 1, h/2 - 12, 4, 10);
-  ctx.fillStyle = car.body;
-  ctx.fillRect(-w/2 - 6, h/2 - 13, w + 12, 6);
- } else {
-  ctx.fillStyle = car.accent;
-  ctx.fillRect(-w/2 - 2, h/2 - 11, w + 4, 6);
- }
+ /* REAR SPORT SPOILER */
+ ctx.fillStyle = car.accent;
+ ctx.fillRect(-w/2 - 2, h/2 - 11, w + 4, 6);
 
  /* HEADLIGHTS */
  ctx.fillStyle = "#fef08a";
@@ -1367,8 +1471,8 @@ function spawnTraffic() {
  traffic.push({
   x: lane + random(-14, 14),
   y: -60,
-  width: 54,
-  height: 86,
+  width: model.isMcLarenGT3 ? 58 : 54,
+  height: model.isMcLarenGT3 ? 90 : 86,
   body: model.body,
   accent: model.accent,
   stripe: model.stripe,
