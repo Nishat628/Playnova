@@ -754,8 +754,9 @@ function updateRoadGeometry() {
 
 bestEl.textContent = best;
 
-/* SPORT CAR PALETTES */
+/* SPORT CAR PALETTES (INCLUDING MCLAREN 720S GT3 FROM IMAGE) */
 const sportCarModels = [
+ { body:"#ff7a00", accent:"#2563eb", stripe:"#ffffff", wing:"#ff7a00", isMcLarenGT3:true, name:"McLaren 720S GT3" },
  { body:"#ff2a6d", accent:"#ffd166", stripe:"#ffffff", name:"Crimson GT" },
  { body:"#00e5ff", accent:"#a855f7", stripe:"#e0f2fe", name:"Cyan Turbo" },
  { body:"#ff7b00", accent:"#ffe600", stripe:"#fff7ed", name:"Solar Viper" },
@@ -1164,7 +1165,7 @@ function drawBike(x, y, scale, color) {
  ctx.restore();
 }
 
-/* DRAW COLORFUL SPORT CARS */
+/* DRAW COLORFUL SPORT CARS & MCLAREN 720S GT3 */
 function drawSportCar(car) {
  ctx.save();
  ctx.translate(car.x, car.y);
@@ -1180,23 +1181,38 @@ function drawSportCar(car) {
 
  /* AERODYNAMIC SPORT BODY */
  ctx.shadowColor = car.body;
- ctx.shadowBlur = 14;
+ ctx.shadowBlur = car.isMcLarenGT3 ? 18 : 14;
  const grad = ctx.createLinearGradient(-w/2, -h/2, w/2, h/2);
- grad.addColorStop(0, car.accent);
- grad.addColorStop(0.45, car.body);
- grad.addColorStop(1, car.body);
+ grad.addColorStop(0, car.isMcLarenGT3 ? "#ff9e1b" : car.accent);
+ grad.addColorStop(0.5, car.body);
+ grad.addColorStop(1, "#d95b00");
  ctx.fillStyle = grad;
  ctx.beginPath();
  ctx.roundRect(-w/2, -h/2, w, h, 14);
  ctx.fill();
  ctx.shadowBlur = 0;
 
- /* RACING STRIPES */
- ctx.fillStyle = car.stripe;
- ctx.globalAlpha = 0.75;
- ctx.fillRect(-6, -h/2 + 4, 4, h - 8);
- ctx.fillRect(2, -h/2 + 4, 4, h - 8);
- ctx.globalAlpha = 1;
+ if (car.isMcLarenGT3) {
+  /* MCLAREN 720S GT3 BLUE & WHITE SIDE LIVERY */
+  ctx.fillStyle = car.accent;
+  ctx.fillRect(-w/2 + 2, -6, 6, 26);
+  ctx.fillRect(w/2 - 8, -6, 6, 26);
+
+  ctx.fillStyle = car.stripe;
+  ctx.fillRect(-w/2 + 3, 2, 4, 14);
+  ctx.fillRect(w/2 - 7, 2, 4, 14);
+
+  /* CENTER GT3 RACING STRIPE */
+  ctx.fillStyle = "#111827";
+  ctx.fillRect(-3, -h/2 + 5, 6, h - 10);
+ } else {
+  /* RACING STRIPES */
+  ctx.fillStyle = car.stripe;
+  ctx.globalAlpha = 0.75;
+  ctx.fillRect(-6, -h/2 + 4, 4, h - 8);
+  ctx.fillRect(2, -h/2 + 4, 4, h - 8);
+  ctx.globalAlpha = 1;
+ }
 
  /* FRONT HOOD VENTS */
  ctx.fillStyle = "#0b0f19";
@@ -1217,9 +1233,17 @@ function drawSportCar(car) {
  ctx.lineTo(w/2 - 12, -h/2 + 33);
  ctx.stroke();
 
- /* REAR SPORT SPOILER */
- ctx.fillStyle = car.accent;
- ctx.fillRect(-w/2 - 2, h/2 - 11, w + 4, 6);
+ /* REAR GT3 WING / SPORT SPOILER */
+ if (car.isMcLarenGT3) {
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(-w/2 - 5, h/2 - 12, 4, 10);
+  ctx.fillRect(w/2 + 1, h/2 - 12, 4, 10);
+  ctx.fillStyle = car.body;
+  ctx.fillRect(-w/2 - 6, h/2 - 13, w + 12, 6);
+ } else {
+  ctx.fillStyle = car.accent;
+  ctx.fillRect(-w/2 - 2, h/2 - 11, w + 4, 6);
+ }
 
  /* HEADLIGHTS */
  ctx.fillStyle = "#fef08a";
@@ -1348,6 +1372,7 @@ function spawnTraffic() {
   body: model.body,
   accent: model.accent,
   stripe: model.stripe,
+  isMcLarenGT3: Boolean(model.isMcLarenGT3),
   speed: random(0.84, 1.26),
   passed: false,
   nearMissed: false
