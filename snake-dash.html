@@ -489,21 +489,22 @@ canvas{
   margin:0 5px;
 }
 
-/* ===== FULLSCREEN LAYOUT FIX ===== */
+/* ===== FULLSCREEN PORTRAIT LAYOUT ===== */
 
 #gamePage:fullscreen{
   width:100vw;
   max-width:none;
   height:100vh;
   height:100dvh;
-  padding:8px;
+  padding:10px;
   margin:0;
-  gap:6px;
+  gap:8px;
   overflow:hidden;
   background:#080b18;
   display:flex;
   flex-direction:column;
   align-items:center;
+  justify-content:space-between;
 }
 
 #gamePage:fullscreen .topbar,
@@ -511,41 +512,40 @@ canvas{
 #gamePage:fullscreen .game-actions,
 #gamePage:fullscreen .controls-panel{
   width:100%;
-  max-width:560px;
+  max-width:520px;
 }
 
 #gamePage:fullscreen .topbar{
   flex-shrink:0;
-  padding:6px 10px;
+  padding:8px 12px;
 }
 
 #gamePage:fullscreen .brand-mark{
-  width:32px;
-  height:32px;
-  font-size:18px;
+  width:36px;
+  height:36px;
+  font-size:20px;
 }
 
 #gamePage:fullscreen .stats{
   flex-shrink:0;
-  gap:5px;
+  gap:6px;
 }
 
 #gamePage:fullscreen .stat{
-  padding:5px 3px;
+  padding:7px 4px;
 }
 
 #gamePage:fullscreen .stat-value{
-  font-size:15px;
+  font-size:17px;
   margin-top:2px;
 }
 
 #gamePage:fullscreen .game-shell{
-  flex:1 1 auto;
-  min-height:0;
-  width:auto;
+  flex:0 1 auto;
+  width:min(88vw, 44dvh, 460px);
   max-width:100%;
   aspect-ratio:1/1;
-  padding:5px;
+  padding:7px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -554,156 +554,81 @@ canvas{
 #gamePage:fullscreen .game-inner{
   width:100%;
   height:100%;
-  max-width:100%;
-  max-height:100%;
   aspect-ratio:1/1;
 }
 
 #gamePage:fullscreen .overlay{
-  padding:12px;
+  padding:14px;
 }
 
 #gamePage:fullscreen .overlay-icon{
-  width:46px;
-  height:46px;
-  font-size:24px;
-  border-radius:14px;
-  margin-bottom:6px;
+  width:52px;
+  height:52px;
+  font-size:26px;
+  border-radius:16px;
+  margin-bottom:8px;
 }
 
 #gamePage:fullscreen .overlay h2{
-  font-size:20px;
+  font-size:22px;
   margin-bottom:4px;
 }
 
 #gamePage:fullscreen .overlay p{
   font-size:12px;
-  line-height:1.4;
+  line-height:1.45;
 }
 
 #gamePage:fullscreen .primary-btn{
-  padding:9px 18px;
-  margin-top:8px;
-  font-size:12px;
+  padding:10px 20px;
+  margin-top:10px;
+  font-size:13px;
 }
 
 #gamePage:fullscreen .overlay-guide{
-  margin-top:6px;
+  margin-top:8px;
 }
 
 #gamePage:fullscreen .game-actions{
   flex-shrink:0;
-  gap:5px;
+  gap:6px;
 }
 
 #gamePage:fullscreen .action-btn{
-  padding:6px 3px;
+  padding:8px 4px;
 }
 
 #gamePage:fullscreen .action-btn span{
-  font-size:14px;
+  font-size:15px;
   margin-bottom:2px;
 }
 
 #gamePage:fullscreen .controls-panel{
   flex-shrink:0;
-  padding:7px;
+  padding:9px 11px;
 }
 
 #gamePage:fullscreen .controls-heading{
-  margin-bottom:5px;
+  margin-bottom:6px;
 }
 
 #gamePage:fullscreen .dpad{
-  width:165px;
-  gap:4px;
+  width:176px;
+  gap:5px;
 }
 
 #gamePage:fullscreen .dpad button{
-  height:36px;
-  font-size:17px;
+  height:40px;
+  font-size:18px;
 }
 
 #gamePage:fullscreen .control-hint{
-  margin-top:5px;
+  margin-top:6px;
   font-size:9px;
 }
 
 #gamePage:fullscreen .footer{
   display:none;
-}
-
-/* Landscape Fullscreen: Square Board Left, Controls + Actions Right */
-@media (orientation:landscape){
-  #gamePage:fullscreen{
-    display:grid;
-    grid-template-columns:auto minmax(180px,220px);
-    grid-template-rows:auto auto minmax(0,1fr);
-    justify-content:center;
-    align-items:stretch;
-    gap:6px;
-  }
-
-  #gamePage:fullscreen .topbar,
-  #gamePage:fullscreen .stats{
-    grid-column:1 / -1;
-    max-width:none;
-  }
-
-  #gamePage:fullscreen .game-shell{
-    grid-column:1;
-    grid-row:3;
-    width:auto;
-    height:100%;
-    max-height:100%;
-    aspect-ratio:1/1;
-    justify-self:center;
-  }
-
-  #gamePage:fullscreen .game-inner{
-    width:100%;
-    height:100%;
-    aspect-ratio:1/1;
-  }
-
-  #gamePage:fullscreen .controls-panel,
-  #gamePage:fullscreen .game-actions{
-    max-width:none;
-  }
-
-  /* Right sidebar stacked cleanly */
-  #gamePage:fullscreen{
-    grid-template-areas:
-      "top top"
-      "stats stats"
-      "board side";
-  }
-
-  #gamePage:fullscreen .topbar{
-    grid-area:top;
-  }
-
-  #gamePage:fullscreen .stats{
-    grid-area:stats;
-  }
-
-  #gamePage:fullscreen .game-shell{
-    grid-area:board;
-  }
-
-  #gamePage:fullscreen .controls-panel{
-    grid-column:2;
-    grid-row:3;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    padding:8px;
-  }
-
-  #gamePage:fullscreen .game-actions{
-    display:none;
-  }
 }
 
 @media(max-width:390px){
@@ -714,65 +639,6 @@ canvas{
   .stat-value{font-size:18px}
   .game-shell{padding:6px}
   .action-btn{font-size:10px}
-}
-
-/* Small landscape screens */
-@media (orientation:landscape) and (max-height:520px){
-  #gamePage:fullscreen{
-    padding:5px;
-    gap:4px;
-  }
-
-  #gamePage:fullscreen .topbar{
-    padding:4px 8px;
-  }
-
-  #gamePage:fullscreen .brand-mark{
-    width:26px;
-    height:26px;
-    font-size:15px;
-  }
-
-  #gamePage:fullscreen .stats{
-    gap:4px;
-  }
-
-  #gamePage:fullscreen .stat{
-    padding:3px;
-  }
-
-  #gamePage:fullscreen .stat-label{
-    font-size:8px;
-  }
-
-  #gamePage:fullscreen .stat-value{
-    font-size:13px;
-    margin-top:1px;
-  }
-
-  #gamePage:fullscreen .controls-panel{
-    padding:6px;
-  }
-
-  #gamePage:fullscreen .controls-heading{
-    font-size:10px;
-    margin-bottom:2px;
-  }
-
-  #gamePage:fullscreen .dpad{
-    max-width:136px;
-  }
-
-  #gamePage:fullscreen .dpad button{
-    height:32px;
-    font-size:15px;
-  }
-
-  #gamePage:fullscreen .control-hint{
-    font-size:8px;
-    line-height:1.25;
-    margin-top:3px;
-  }
 }
 </style>
 </head>
@@ -1493,441 +1359,4 @@ function drawSnake(){
       });
     }
 
-    ctx.restore();
-  }
-}
-
-function drawParticles(){
-  for(let i=particles.length-1;i>=0;i--){
-    const p=particles[i];
-
-    p.x+=p.vx;
-    p.y+=p.vy;
-    p.vx*=.97;
-    p.vy*=.97;
-    p.life--;
-
-    if(p.life<=0){
-      particles.splice(i,1);
-      continue;
-    }
-
-    ctx.globalAlpha=Math.max(0,p.life/p.maxLife);
-    ctx.fillStyle=p.color;
-    ctx.shadowColor=p.color;
-    ctx.shadowBlur=10;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-    ctx.fill();
-  }
-
-  ctx.globalAlpha=1;
-  ctx.shadowBlur=0;
-}
-
-function draw(time=0){
-  ctx.clearRect(0,0,SIZE,SIZE);
-
-  drawBackground();
-  drawFood(time);
-  drawGem(time);
-  drawParticles();
-  drawSnake();
-
-  if(gem){
-    ctx.save();
-
-    ctx.fillStyle="rgba(255,209,102,.85)";
-    ctx.font="bold 13px system-ui";
-    ctx.textAlign="center";
-
-    ctx.fillText(
-      "BONUS",
-      gem.x*CELL+CELL/2,
-      gem.y*CELL-5
-    );
-
-    ctx.restore();
-  }
-}
-
-function gameLoop(now){
-  if(!running || paused) return;
-
-  if(!lastTime) lastTime=now;
-
-  const delta=Math.min(now-lastTime,100);
-
-  lastTime=now;
-  accumulator+=delta;
-
-  if(gemTimer>0){
-    gemTimer-=delta/1000;
-
-    if(gemTimer<=0 && !gem){
-      spawnGem();
-    }
-  }
-
-  while(accumulator>=getSpeed() && running && !paused){
-    accumulator-=getSpeed();
-    step();
-  }
-
-  draw(now);
-
-  if(running && !paused){
-    animationId=requestAnimationFrame(gameLoop);
-  }
-}
-
-function startGame(){
-  if(animationId){
-    cancelAnimationFrame(animationId);
-  }
-
-  resetGame();
-
-  overlay.classList.remove("show");
-
-  running=true;
-  paused=false;
-  gameEnded=false;
-
-  lastTime=performance.now();
-  accumulator=0;
-
-  pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
-
-  beep(520,.08,"sine");
-
-  animationId=requestAnimationFrame(gameLoop);
-}
-
-function endGame(){
-  running=false;
-  paused=false;
-  gameEnded=true;
-
-  if(animationId){
-    cancelAnimationFrame(animationId);
-  }
-
-  animationId=null;
-
-  saveBest();
-  updateHUD();
-
-  beep(180,.25,"sawtooth");
-
-  overlayIcon.textContent="💥";
-  overlayTitle.textContent="Game Over!";
-
-  overlayText.textContent=
-    "Your snake adventure has ended. Ready for another run?";
-
-  overlayScore.textContent="Score: "+score+"  •  Best: "+best;
-
-  mainOverlayBtn.textContent="↻ Play Again";
-
-  overlay.classList.add("show");
-
-  pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
-
-  draw(performance.now());
-}
-
-function togglePause(){
-  if(!running && !paused) return;
-
-  if(paused){
-    paused=false;
-    running=true;
-
-    lastTime=performance.now();
-
-    pauseBtn.innerHTML="<span>Ⅱ</span>Pause";
-
-    overlay.classList.remove("show");
-
-    animationId=requestAnimationFrame(gameLoop);
-
-  }else{
-    paused=true;
-    running=false;
-
-    if(animationId){
-      cancelAnimationFrame(animationId);
-    }
-
-    animationId=null;
-
-    overlayIcon.textContent="⏸";
-    overlayTitle.textContent="Game Paused";
-
-    overlayText.textContent=
-      "Take your time. Your snake is safe. Resume when you are ready.";
-
-    overlayScore.textContent="Current Score: "+score;
-
-    mainOverlayBtn.textContent="▶ Resume Game";
-
-    overlay.classList.add("show");
-
-    pauseBtn.innerHTML="<span>▶</span>Resume";
-  }
-}
-
-function showGuide(){
-  running=false;
-  paused=false;
-
-  if(animationId){
-    cancelAnimationFrame(animationId);
-  }
-
-  animationId=null;
-
-  document.getElementById("gamePage").style.display="none";
-  document.getElementById("guidePage").style.display="flex";
-
-  window.scrollTo(0,0);
-
-  history.replaceState(
-    null,
-    "",
-    window.location.pathname+"#guide"
-  );
-}
-
-function showGame(){
-  document.getElementById("guidePage").style.display="none";
-  document.getElementById("gamePage").style.display="flex";
-
-  window.scrollTo(0,0);
-
-  history.replaceState(
-    null,
-    "",
-    window.location.pathname
-  );
-
-  if(!gameEnded && score===0 && !running){
-    overlayIcon.textContent="🐍";
-    overlayTitle.textContent="Nova Snake Dash";
-
-    overlayText.textContent=
-      "Collect glowing energy orbs, grow your snake and avoid hitting the walls or your own tail.";
-
-    overlayScore.textContent="";
-    mainOverlayBtn.textContent="▶ Start Game";
-
-    overlay.classList.add("show");
-  }
-}
-
-/* ===== FULLSCREEN FIX ===== */
-
-async function toggleFullscreen(){
-  const target=document.getElementById("gamePage");
-
-  try{
-    if(!document.fullscreenElement){
-
-      if(target.requestFullscreen){
-        await target.requestFullscreen();
-      }else{
-        alert("Fullscreen is not supported in this browser.");
-        return;
-      }
-
-      if(screen.orientation && screen.orientation.lock){
-        try{
-          await screen.orientation.lock("landscape");
-        }catch(e){}
-      }
-
-      fullscreenBtn.innerHTML=
-        "<span>⛶</span>Exit Fullscreen";
-
-    }else{
-
-      await document.exitFullscreen();
-
-      if(screen.orientation && screen.orientation.unlock){
-        screen.orientation.unlock();
-      }
-
-      fullscreenBtn.innerHTML=
-        "<span>⛶</span>Fullscreen";
-    }
-
-  }catch(e){
-    console.log("Fullscreen error:",e);
-  }
-}
-
-document.addEventListener("fullscreenchange",function(){
-
-  if(document.fullscreenElement){
-    fullscreenBtn.innerHTML=
-      "<span>⛶</span>Exit Fullscreen";
-  }else{
-    fullscreenBtn.innerHTML=
-      "<span>⛶</span>Fullscreen";
-  }
-
-});
-
-/* ===== BUTTON EVENTS ===== */
-
-mainOverlayBtn.addEventListener("click",function(){
-  if(paused){
-    togglePause();
-  }else{
-    startGame();
-  }
-});
-
-document.getElementById("restartBtn").addEventListener("click",function(){
-  startGame();
-});
-
-pauseBtn.addEventListener("click",togglePause);
-
-fullscreenBtn.addEventListener("click",toggleFullscreen);
-
-document.getElementById("guideBtn").addEventListener("click",showGuide);
-
-document.getElementById("overlayGuideBtn").addEventListener("click",showGuide);
-
-document.getElementById("backToGameTop").addEventListener("click",showGame);
-
-document.getElementById("backToGameBottom").addEventListener("click",showGame);
-
-/* SOUND */
-
-soundBtn.addEventListener("click",function(){
-  soundOn=!soundOn;
-
-  soundBtn.textContent=soundOn?"🔊":"🔇";
-
-  if(soundOn){
-    beep(540,.07,"sine");
-  }
-});
-
-/* ARROW BUTTON CONTROLS */
-
-document.querySelectorAll("[data-dir]").forEach(button=>{
-
-  button.addEventListener("click",function(){
-
-    const map={
-      up:{x:0,y:-1},
-      down:{x:0,y:1},
-      left:{x:-1,y:0},
-      right:{x:1,y:0}
-    };
-
-    const d=map[button.dataset.dir];
-
-    setDirection(d.x,d.y);
-
-  });
-
-});
-
-/* KEYBOARD CONTROLS */
-
-document.addEventListener("keydown",function(e){
-
-  const key=e.key.toLowerCase();
-
-  const directions={
-    arrowup:{x:0,y:-1},
-    w:{x:0,y:-1},
-
-    arrowdown:{x:0,y:1},
-    s:{x:0,y:1},
-
-    arrowleft:{x:-1,y:0},
-    a:{x:-1,y:0},
-
-    arrowright:{x:1,y:0},
-    d:{x:1,y:0}
-  };
-
-  if(directions[key]){
-    e.preventDefault();
-
-    const d=directions[key];
-
-    setDirection(d.x,d.y);
-  }
-
-  if(key===" " || key==="escape"){
-
-    if(
-      document.getElementById("gamePage").style.display!=="none" &&
-      !document.fullscreenElement
-    ){
-      e.preventDefault();
-      togglePause();
-    }
-  }
-
-});
-
-/* MOBILE SWIPE CONTROLS */
-
-let touchStartX=0;
-let touchStartY=0;
-
-canvas.addEventListener("touchstart",function(e){
-
-  if(!e.touches || !e.touches.length) return;
-
-  touchStartX=e.touches[0].clientX;
-  touchStartY=e.touches[0].clientY;
-
-},{passive:true});
-
-canvas.addEventListener("touchend",function(e){
-
-  if(!e.changedTouches || !e.changedTouches.length) return;
-
-  const dx=e.changedTouches[0].clientX-touchStartX;
-  const dy=e.changedTouches[0].clientY-touchStartY;
-
-  if(Math.max(Math.abs(dx),Math.abs(dy))<18) return;
-
-  if(Math.abs(dx)>Math.abs(dy)){
-    setDirection(dx>0?1:-1,0);
-  }else{
-    setDirection(0,dy>0?1:-1);
-  }
-
-},{passive:true});
-
-/* AUTO PAUSE WHEN PLAYER LEAVES PAGE */
-
-document.addEventListener("visibilitychange",function(){
-
-  if(document.hidden && running){
-    togglePause();
-  }
-
-});
-
-/* INITIALIZE */
-
-loadBest();
-resetGame();
-
-})();
-</script>
-
-</body>
-</html>
+    ctx.restore
