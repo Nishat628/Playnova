@@ -3,12 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PlayNova Ludo</title>
+  <title>PlayNova Ludo — Play Free Online Ludo vs Bot, Local & Live Rooms</title>
+  <meta name="description" content="Play PlayNova Ludo online for free on mobile or desktop. Enjoy vs Bot, Pass & Play, and real-time Online Room multiplayer with room codes. Fast, mobile-friendly browser board game." />
+  <meta name="keywords" content="PlayNova Ludo, online ludo game, ludo vs bot, pass and play ludo, multiplayer ludo room code, free browser board game, mobile ludo" />
+  <link rel="canonical" href="https://playnovagames.online/ludo.html" />
+  <meta property="og:title" content="PlayNova Ludo — Free Online Multiplayer Board Game" />
+  <meta property="og:description" content="Roll the dice, race your tokens home, and play vs Bot, Pass & Play, or Online Room with friends on PlayNova." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playnovagames.online/ludo.html" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM10JTZY7H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZM10JTZY7H');
+  </script>
+
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 12px;
+      padding: 12px 12px 32px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: #0f172a;
       color: #f8fafc;
@@ -17,15 +34,45 @@
       align-items: center;
       min-height: 100vh;
     }
-    h1 {
+    .game-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin: 4px 0 10px;
-      font-size: 1.4rem;
-      letter-spacing: 0.5px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.4px;
       color: #facc15;
     }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-ghost {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #334155; }
+
     .panel {
       width: 100%;
-      max-width: 420px;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 14px;
@@ -90,15 +137,16 @@
     .badge-red { background: #ef4444; color: #fff; }
     .badge-green { background: #22c55e; color: #052e16; }
 
+    /* Classic Ludo Board Design */
     .board-wrap {
       width: 100%;
-      max-width: 420px;
       aspect-ratio: 1 / 1;
       background: #ffffff;
       border-radius: 14px;
       padding: 6px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5);
       position: relative;
+      border: 2px solid #e2e8f0;
     }
     .grid {
       width: 100%;
@@ -106,49 +154,106 @@
       display: grid;
       grid-template-columns: repeat(15, 1fr);
       grid-template-rows: repeat(15, 1fr);
-      border: 2px solid #1e293b;
+      border: 2px solid #0f172a;
       position: relative;
+      background: #ffffff;
     }
     .cell {
-      border: 0.5px solid #cbd5e1;
+      border: 0.6px solid #64748b;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
-      color: #475569;
+      font-size: 0.72rem;
+      color: #0f172a;
+      background: #ffffff;
     }
-    .c-red { background: #ef4444; }
-    .c-green { background: #22c55e; }
-    .c-yellow { background: #eab308; }
-    .c-blue { background: #3b82f6; }
-    .c-safe::after { content: "★"; font-size: 0.7rem; color: #0f172a; opacity: 0.55; }
-    .c-home { background: #f8fafc; font-weight: 800; color: #0f172a; }
+    .c-red { background: #e11d48; }
+    .c-green { background: #16a34a; }
+    .c-yellow { background: #facc15; }
+    .c-blue { background: #2563eb; }
 
+    .c-red-soft { background: #fecdd3; }
+    .c-green-soft { background: #bbf7d0; }
+    .c-yellow-soft { background: #fef08a; }
+    .c-blue-soft { background: #bfdbfe; }
+
+    .c-yard-box {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 2px #0f172a;
+      pointer-events: none;
+    }
+    .c-safe::after {
+      content: "★";
+      font-size: 0.78rem;
+      color: #0f172a;
+      opacity: 0.72;
+    }
+    .c-home-center {
+      background: conic-gradient(
+        from 45deg,
+        #16a34a 0deg 90deg,
+        #facc15 90deg 180deg,
+        #2563eb 180deg 270deg,
+        #e11d48 270deg 360deg
+      );
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+
+    /* 3D Glossy Tokens (Gotiyan) */
     .token {
-      width: 72%;
-      height: 72%;
+      width: 78%;
+      height: 78%;
       border-radius: 50%;
       border: 2px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+      box-shadow:
+        0 3px 6px rgba(0,0,0,0.45),
+        inset 0 2px 4px rgba(255,255,255,0.65),
+        inset 0 -2px 4px rgba(0,0,0,0.35);
       position: relative;
       z-index: 5;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
     }
-    .token-red { background: #dc2626; }
-    .token-green { background: #16a34a; }
+    .token::after {
+      content: "";
+      width: 42%;
+      height: 42%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    }
+    .token-red {
+      background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48 65%, #9f1239);
+    }
+    .token-green {
+      background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a 65%, #166534);
+    }
+    .token-yellow {
+      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207);
+    }
+    .token-blue {
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb 65%, #1e40af);
+    }
     .token-movable {
-      animation: pulse 0.8s infinite alternate;
-      outline: 2px solid #0f172a;
+      animation: pulse 0.75s infinite alternate;
+      outline: 2.5px solid #0f172a;
+      z-index: 10;
     }
     @keyframes pulse {
       from { transform: scale(0.92); }
-      to { transform: scale(1.12); }
+      to { transform: scale(1.16); }
     }
 
+    /* Controls & 3D Pip Dice */
     .controls {
       width: 100%;
-      max-width: 420px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -160,56 +265,285 @@
       padding: 12px;
     }
     .dice-box {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 14px;
-      background: #f8fafc;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
       color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      font-weight: 900;
-      box-shadow: inset 0 -3px 0 #cbd5e1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 8px;
+      gap: 2px;
+      box-shadow:
+        0 5px 0 #94a3b8,
+        0 8px 14px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
+    .dice-box.rolling {
+      transform: rotate(18deg) scale(1.06);
+    }
+    .pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: transparent;
+      align-self: center;
+      justify-self: center;
+    }
+    .pip.on {
+      background: #0f172a;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+    }
+    .dice-box.dice-red .pip.on { background: #e11d48; }
+    .dice-box.dice-green .pip.on { background: #16a34a; }
+
     .msg {
       flex: 1;
       font-size: 0.85rem;
       color: #e2e8f0;
       line-height: 1.35;
     }
+
+    /* SEO & Info Sections (Matching PlayNova Layout) */
+    .info-section {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      line-height: 1.55;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .info-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: #facc15;
+    }
+    .info-section h3 {
+      margin: 12px 0 6px;
+      font-size: 0.96rem;
+      color: #f8fafc;
+    }
+    .info-section p { margin: 0 0 10px; }
+    .info-section ul, .info-section ol {
+      margin: 0 0 10px;
+      padding-left: 20px;
+    }
+    .info-section li { margin-bottom: 6px; }
+
+    .faq-item {
+      border-top: 1px solid #334155;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      color: #cbd5e1;
+      margin: 0;
+      font-size: 0.86rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .quick-links a {
+      text-decoration: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .quick-links a:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    /* Modals for How to Play & Settings */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 16px;
+      padding: 18px;
+      color: #f8fafc;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #facc15;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 0.9rem;
+    }
+    .setting-row:last-of-type { border-bottom: none; }
   </style>
 </head>
 <body>
-  <h1>PlayNova Ludo</h1>
-
-  <div class="panel">
-    <div class="modes">
-      <button id="mBot" class="btn-active" onclick="setMode('bot')">vs Bot</button>
-      <button id="mLocal" onclick="setMode('local')">Pass & Play</button>
-      <button id="mOnline" onclick="setMode('online')">Online Room</button>
+  <div class="game-container">
+    <div class="top-header">
+      <h1>PlayNova Ludo</h1>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" onclick="openModal('howToPlayModal')">How to Play</button>
+        <button type="button" class="btn-ghost" onclick="openModal('settingsModal')">Settings</button>
+      </div>
     </div>
 
-    <div id="onlineBox" class="room-box">
-      <button class="btn-success" onclick="createOnlineRoom()">Create Room</button>
-      <input id="roomInput" type="text" placeholder="Room Code (e.g. 4821)" maxlength="6" />
-      <button class="btn-primary" onclick="joinOnlineRoom()">Join</button>
+    <div class="panel">
+      <div class="modes">
+        <button id="mBot" class="btn-active" onclick="setMode('bot')">vs Bot</button>
+        <button id="mLocal" onclick="setMode('local')">Pass & Play</button>
+        <button id="mOnline" onclick="setMode('online')">Online Room</button>
+      </div>
+
+      <div id="onlineBox" class="room-box">
+        <button class="btn-success" onclick="createOnlineRoom()">Create Room</button>
+        <input id="roomInput" type="text" placeholder="Room Code (e.g. 4821)" maxlength="6" />
+        <button class="btn-primary" onclick="joinOnlineRoom()">Join</button>
+      </div>
+
+      <div class="status-bar" style="margin-top: 8px;">
+        <span>Turn: <span id="turnBadge" class="badge badge-red">RED</span></span>
+        <span id="roomLabel" style="font-size:0.8rem; color:#94a3b8;">vs Bot</span>
+      </div>
     </div>
 
-    <div class="status-bar" style="margin-top: 8px;">
-      <span>Turn: <span id="turnBadge" class="badge badge-red">RED</span></span>
-      <span id="roomLabel" style="font-size:0.8rem; color:#94a3b8;">vs Bot</span>
+    <div class="board-wrap">
+      <div id="board" class="grid"></div>
+    </div>
+
+    <div class="controls">
+      <div id="diceBox" class="dice-box dice-red" aria-label="Dice"></div>
+      <div id="msgText" class="msg">Select a mode and tap Roll Dice to start!</div>
+      <button id="rollBtn" class="btn-warn" onclick="handleRoll()">Roll Dice</button>
+    </div>
+
+    <!-- SEO Description & How to Play -->
+    <section class="info-section" aria-label="About PlayNova Ludo">
+      <h2>PlayNova Ludo — Free Online Board Game</h2>
+      <p>
+        <strong>PlayNova Ludo</strong> brings classic tabletop dice strategy straight to your mobile browser with zero downloads required. Challenge the computer in <strong>vs Bot</strong> mode, share one screen with a friend in <strong>Pass &amp; Play</strong>, or create a 4-digit code in <strong>Online Room</strong> mode to play live across different locations.
+      </p>
+      <h3>Key Features</h3>
+      <ul>
+        <li><strong>Three Game Modes:</strong> Instant solo practice against a bot, local two-player turns, and live room-code multiplayer.</li>
+        <li><strong>Mobile-First Controls:</strong> Responsive touch layout with clear glowing token highlights on valid moves.</li>
+        <li><strong>Classic Rules &amp; Safe Stars:</strong> Roll a 6 to deploy tokens, capture opponent pieces on standard tiles, and protect tokens on star safe squares.</li>
+      </ul>
+      <h3>Quick Rules</h3>
+      <ol>
+        <li>Tap <strong>Roll Dice</strong> on your turn and roll a <strong>6</strong> to bring a token out of the yard.</li>
+        <li>Tap any highlighted token to advance clockwise around the track toward the center home.</li>
+        <li>Rolling a <strong>6</strong> awards an extra dice roll; getting all 4 tokens home wins the match.</li>
+      </ol>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="info-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions (FAQs)</h2>
+      <div class="faq-item">
+        <div class="faq-q">Is PlayNova Ludo free to play on mobile?</div>
+        <p class="faq-a">Yes, PlayNova Ludo runs directly in mobile and desktop browsers for free with no app installation needed.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I play Online Room mode with a friend?</div>
+        <p class="faq-a">Select <strong>Online Room</strong>, tap <strong>Create Room</strong> to generate a 4-digit room code, and share that code with your friend so they can enter it and tap <strong>Join</strong>.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I turn sound effects off or restart a match?</div>
+        <p class="faq-a">Yes, tap the <strong>Settings</strong> button at the top of the game to toggle sound effects or reset the current board anytime.</p>
+      </div>
+    </section>
+
+    <!-- Internal Navigation & Related Games Links -->
+    <nav class="info-section" aria-label="PlayNova Navigation">
+      <h2>Explore More on PlayNova</h2>
+      <div class="quick-links">
+        <a href="https://playnovagames.online/">Home</a>
+        <a href="https://playnovagames.online/#games">All Games</a>
+        <a href="https://playnovagames.online/neon-dash.html">Neon Dash</a>
+        <a href="https://playnovagames.online/nova-2048.html">Nova 2048</a>
+        <a href="https://playnovagames.online/match-3.html">Match 3</a>
+        <a href="https://playnovagames.online/city-tycoon.html">City Tycoon</a>
+        <a href="https://playnovagames.online/bubble-shooter.html">Bubble Shooter</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="howToPlayModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'howToPlayModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>How to Play Ludo</h3>
+        <button type="button" class="btn-ghost" onclick="closeModal('howToPlayModal')">✕</button>
+      </div>
+      <ol style="margin:0 0 14px; padding-left:18px; font-size:0.86rem; line-height:1.5; color:#e2e8f0;">
+        <li>Roll a <strong>6</strong> to move a token from your yard onto the starting square.</li>
+        <li>Tap any glowing token to move it by the rolled dice number.</li>
+        <li>Land on an opponent's token (outside ★ safe cells) to send it back to its yard.</li>
+        <li>Rolling a <strong>6</strong> gives you a bonus roll. First player with all 4 tokens in home wins!</li>
+      </ol>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('howToPlayModal')">Got It</button>
     </div>
   </div>
 
-  <div class="board-wrap">
-    <div id="board" class="grid"></div>
-  </div>
-
-  <div class="controls">
-    <div id="diceBox" class="dice-box">🎲</div>
-    <div id="msgText" class="msg">Mode chunein aur Roll Dice dabaein!</div>
-    <button id="rollBtn" class="btn-warn" onclick="handleRoll()">Roll Dice</button>
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'settingsModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Game Settings</h3>
+        <button type="button" class="btn-ghost" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="setting-row">
+        <span>Sound Effects</span>
+        <button id="soundToggleBtn" type="button" class="btn-success" onclick="toggleSound()">ON</button>
+      </div>
+      <div class="setting-row">
+        <span>Current Mode</span>
+        <span id="settingsModeVal" style="color:#94a3b8; font-weight:700;">vs Bot</span>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button type="button" class="btn-warn" style="flex:1;" onclick="resetCurrentGame()">Restart Match</button>
+        <button type="button" class="btn-ghost" onclick="closeModal('settingsModal')">Close</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -231,6 +565,75 @@
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (e) {}
     const db = getDatabase(app);
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // 3x3 pip positions for dice faces 1..6
+    const PIP_MAP = {
+      1: [4],
+      2: [2, 6],
+      3: [2, 4, 6],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+
+    function renderDiceFace(value, color) {
+      const box = document.getElementById("diceBox");
+      box.className = `dice-box dice-${color || "red"}`;
+      box.innerHTML = "";
+      const activePips = new Set(PIP_MAP[value] || [4]);
+      for (let i = 0; i < 9; i++) {
+        const pip = document.createElement("span");
+        pip.className = activePips.has(i) ? "pip on" : "pip";
+        box.appendChild(pip);
+      }
+    }
+
+    function playTone(freq = 520, duration = 0.09, type = "sine") {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {}
+    }
+
+    window.openModal = function(id) {
+      document.getElementById(id).classList.add("open");
+      const modeNames = { bot: "vs Bot", local: "Pass & Play", online: "Online Room" };
+      document.getElementById("settingsModeVal").textContent = modeNames[state.mode] || "vs Bot";
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove("open");
+    };
+
+    window.closeOnBackdrop = function(event, id) {
+      if (event.target.id === id) closeModal(id);
+    };
+
+    window.toggleSound = function() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      btn.textContent = soundEnabled ? "ON" : "OFF";
+      btn.className = soundEnabled ? "btn-success" : "btn-ghost";
+      if (soundEnabled) playTone(660, 0.1, "triangle");
+    };
+
+    window.resetCurrentGame = function() {
+      setMode(state.mode);
+      closeModal("settingsModal");
+    };
 
     const RED_PATH = [
       [6,1],[6,2],[6,3],[6,4],[6,5],
@@ -292,16 +695,47 @@
           cell.className = "cell";
           cell.dataset.rc = `${r},${c}`;
 
-          if (r < 6 && c < 6) cell.classList.add("c-red");
-          else if (r < 6 && c > 8) cell.classList.add("c-green");
-          else if (r > 8 && c > 8) cell.classList.add("c-yellow");
-          else if (r > 8 && c < 6) cell.classList.add("c-blue");
-          else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
-            cell.classList.add("c-home");
-            if (r === 7 && c === 7) cell.textContent = "★";
+          // Four colored corner quadrants with classic white inner home yards
+          if (r < 6 && c < 6) {
+            cell.classList.add("c-red");
+            if (r >= 1 && r <= 4 && c >= 1 && c <= 4) cell.classList.add("c-yard-box");
+          } else if (r < 6 && c > 8) {
+            cell.classList.add("c-green");
+            if (r >= 1 && r <= 4 && c >= 10 && c <= 13) cell.classList.add("c-yard-box");
+          } else if (r > 8 && c > 8) {
+            cell.classList.add("c-yellow");
+            if (r >= 10 && r <= 13 && c >= 10 && c <= 13) cell.classList.add("c-yard-box");
+          } else if (r > 8 && c < 6) {
+            cell.classList.add("c-blue");
+            if (r >= 10 && r <= 13 && c >= 1 && c <= 4) cell.classList.add("c-yard-box");
+          } else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
+            if (r === 7 && c === 7) {
+              cell.classList.add("c-home-center");
+              cell.textContent = "★";
+            } else if (r === 7 && c < 7) {
+              cell.classList.add("c-red");
+            } else if (r === 7 && c > 7) {
+              cell.classList.add("c-yellow");
+            } else if (c === 7 && r < 7) {
+              cell.classList.add("c-green");
+            } else if (c === 7 && r > 7) {
+              cell.classList.add("c-blue");
+            }
+          } else {
+            // Colored home-stretch tracks & start squares
+            if (r === 7 && c >= 1 && c <= 5) cell.classList.add("c-red");
+            else if (r === 6 && c === 1) cell.classList.add("c-red");
+            else if (c === 7 && r >= 1 && r <= 5) cell.classList.add("c-green");
+            else if (r === 1 && c === 8) cell.classList.add("c-green");
+            else if (r === 7 && c >= 9 && c <= 13) cell.classList.add("c-yellow");
+            else if (r === 8 && c === 13) cell.classList.add("c-yellow");
+            else if (c === 7 && r >= 9 && r <= 13) cell.classList.add("c-blue");
+            else if (r === 13 && c === 6) cell.classList.add("c-blue");
           }
 
-          if (SAFE_CELLS.has(`${r},${c}`)) cell.classList.add("c-safe");
+          if (SAFE_CELLS.has(`${r},${c}`) && !(r === 7 && c === 7)) {
+            cell.classList.add("c-safe");
+          }
           board.appendChild(cell);
         }
       }
@@ -327,8 +761,7 @@
       badge.textContent = state.winner ? `${state.winner.toUpperCase()} WINS!` : state.turn.toUpperCase();
       badge.className = `badge badge-${state.winner || state.turn}`;
 
-      const diceFaces = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-      document.getElementById("diceBox").textContent = state.dice ? diceFaces[state.dice] : "🎲";
+      renderDiceFace(state.dice || 6, state.turn);
 
       const isMyTurnInOnline = state.mode !== "online" || state.turn === state.myColor;
       const isBotTurn = state.mode === "bot" && state.turn === "green";
@@ -364,6 +797,7 @@
           const [or, oc] = getTokenCoord(opp, i, oStep);
           if (or === nr && oc === nc) {
             state.tokens[opp][i] = 0;
+            playTone(260, 0.16, "sawtooth");
           }
         }
       });
@@ -372,7 +806,8 @@
     function checkWin(color) {
       if (state.tokens[color].every((s) => s === 56)) {
         state.winner = color;
-        document.getElementById("msgText").textContent = `${color.toUpperCase()} jeet gaya!`;
+        document.getElementById("msgText").textContent = `${color.toUpperCase()} wins the game!`;
+        playTone(784, 0.25, "triangle");
       }
     }
 
@@ -383,6 +818,7 @@
 
       const nextStep = cur === 0 ? 1 : cur + state.dice;
       state.tokens[color][idx] = nextStep;
+      playTone(580, 0.08, "sine");
       checkCapture(color, nextStep);
       checkWin(color);
 
@@ -391,9 +827,11 @@
       if (!extraTurn && !state.winner) {
         state.turn = color === "red" ? "green" : "red";
       }
-      document.getElementById("msgText").textContent = extraTurn
-        ? "6 aaya! Dobara Roll Dice karein."
-        : `${state.turn.toUpperCase()} ki bari.`;
+      if (!state.winner) {
+        document.getElementById("msgText").textContent = extraTurn
+          ? "Rolled a 6! Tap Roll Dice again."
+          : `${state.turn.toUpperCase()}'s turn.`;
+      }
 
       syncState();
       render();
@@ -404,16 +842,21 @@
 
     window.handleRoll = function() {
       if (state.rolled || state.winner) return;
+      const diceBox = document.getElementById("diceBox");
+      diceBox.classList.add("rolling");
+      setTimeout(() => diceBox.classList.remove("rolling"), 220);
+
       const d = Math.floor(Math.random() * 6) + 1;
       state.dice = d;
       state.rolled = true;
+      playTone(440 + d * 40, 0.08, "triangle");
 
       const movableIndices = state.tokens[state.turn]
         .map((s, idx) => (canMoveToken(s, d) ? idx : -1))
         .filter((idx) => idx !== -1);
 
       if (movableIndices.length === 0) {
-        document.getElementById("msgText").textContent = `${d} aaya — koi chal nahi!`;
+        document.getElementById("msgText").textContent = `Rolled ${d} — no valid move available.`;
         setTimeout(() => {
           state.rolled = false;
           state.turn = state.turn === "red" ? "green" : "red";
@@ -424,7 +867,7 @@
           }
         }, 750);
       } else {
-        document.getElementById("msgText").textContent = `${d} aaya — chamakti goti par tap karein.`;
+        document.getElementById("msgText").textContent = `Rolled ${d} — tap a glowing token to move.`;
       }
 
       syncState();
@@ -433,9 +876,14 @@
 
     function botTurn() {
       if (state.winner || state.turn !== "green") return;
+      const diceBox = document.getElementById("diceBox");
+      diceBox.classList.add("rolling");
+      setTimeout(() => diceBox.classList.remove("rolling"), 220);
+
       const d = Math.floor(Math.random() * 6) + 1;
       state.dice = d;
       state.rolled = true;
+      playTone(420 + d * 35, 0.08, "triangle");
       render();
 
       setTimeout(() => {
@@ -448,21 +896,24 @@
           const cur = state.tokens.green[chosen];
           const nextStep = cur === 0 ? 1 : cur + d;
           state.tokens.green[chosen] = nextStep;
+          playTone(580, 0.08, "sine");
           checkCapture("green", nextStep);
           checkWin("green");
 
           const extra = d === 6 && !state.winner;
           state.rolled = false;
           if (!extra && !state.winner) state.turn = "red";
-          document.getElementById("msgText").textContent = extra
-            ? "Bot ko 6 mila! Bot dobara khelega."
-            : "Aapki (RED) bari!";
+          if (!state.winner) {
+            document.getElementById("msgText").textContent = extra
+              ? "Bot rolled a 6! Bot takes another turn."
+              : "Your (RED) turn!";
+          }
           render();
           if (extra && !state.winner) setTimeout(botTurn, 750);
         } else {
           state.rolled = false;
           state.turn = "red";
-          document.getElementById("msgText").textContent = `Bot ka ${d} aaya, chal nahi thi. Aapki bari!`;
+          document.getElementById("msgText").textContent = `Bot rolled ${d} with no valid move. Your turn!`;
           render();
         }
       }, 650);
@@ -487,7 +938,7 @@
       document.getElementById("onlineBox").classList.toggle("show", mode === "online");
       document.getElementById("roomLabel").textContent =
         mode === "bot" ? "vs Bot" : mode === "local" ? "Pass & Play" : "Online Room";
-      document.getElementById("msgText").textContent = "Roll Dice dabakar game shuru karein.";
+      document.getElementById("msgText").textContent = "Tap Roll Dice to start the game.";
       render();
     };
 
@@ -528,7 +979,7 @@
         tokens: { red: [0, 0, 0, 0], green: [0, 0, 0, 0] },
         winner: null
       }).then(() => {
-        document.getElementById("msgText").textContent = `Room ${code} ban gaya! Dost ko code bhejein.`;
+        document.getElementById("msgText").textContent = `Room ${code} created! Share code with a friend.`;
         listenRoom(code);
       });
     };
@@ -540,10 +991,10 @@
         if (snap.exists()) {
           state.roomCode = code;
           state.myColor = "green";
-          document.getElementById("msgText").textContent = `Room ${code} join ho gaya! Aap GREEN hain.`;
+          document.getElementById("msgText").textContent = `Joined Room ${code}! You are GREEN.`;
           listenRoom(code);
         } else {
-          alert("Yeh Room Code nahi mila!");
+          alert("Room code not found!");
         }
       });
     };
