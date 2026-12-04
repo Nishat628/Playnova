@@ -62,7 +62,16 @@
       margin: 0;
       padding: 8px 6px 18px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0f172a;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(168, 85, 247, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(236, 72, 153, 0.2), transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          #2a0d3b 0px,
+          #2a0d3b 14px,
+          #220930 14px,
+          #220930 28px
+        );
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -86,42 +95,62 @@
       padding: 0 2px;
       flex-wrap: wrap;
     }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 0.4px;
       color: #facc15;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(145deg, #3b1252, #1e092b);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
     }
     .header-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .btn-ghost {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #e2e8f0;
+      background: rgba(30, 12, 46, 0.9);
+      border: 1px solid #6b21a8;
+      color: #f3e8ff;
       padding: 6px 9px;
       border-radius: 9px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-ghost:hover { background: #334155; }
+    .btn-ghost:hover { background: #4c1d95; }
 
     .panel {
       width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 9px 10px;
+      background: rgba(29, 10, 44, 0.92);
+      border: 1.5px solid #7e22ce;
+      border-radius: 13px;
+      padding: 8px 10px;
       margin-bottom: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
     }
     .modes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     button {
       border: none;
@@ -130,7 +159,7 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
-      background: #334155;
+      background: #4c1d95;
       color: #fff;
       transition: transform 0.1s, opacity 0.2s;
     }
@@ -138,13 +167,17 @@
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: #2563eb; }
     .btn-success { background: #16a34a; }
-    .btn-warn { background: #eab308; color: #0f172a; }
-    .btn-active { outline: 2px solid #facc15; background: #475569; }
+    .btn-warn {
+      background: linear-gradient(145deg, #fde047, #eab308);
+      color: #1e1b4b;
+      box-shadow: 0 3px 0 #a16207;
+    }
+    .btn-active { outline: 2px solid #facc15; background: #6d28d9; }
 
     .room-box {
       display: none;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 7px;
       flex-wrap: wrap;
     }
     .room-box.show { display: flex; }
@@ -153,8 +186,8 @@
       min-width: 120px;
       padding: 8px 10px;
       border-radius: 9px;
-      border: 1px solid #475569;
-      background: #0f172a;
+      border: 1px solid #7e22ce;
+      background: #140520;
       color: #fff;
       font-size: 0.88rem;
     }
@@ -163,29 +196,31 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
     .badge {
       padding: 3px 9px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.76rem;
+      font-weight: 800;
+      font-size: 0.74rem;
       text-transform: uppercase;
     }
     .badge-red { background: #ef4444; color: #fff; }
     .badge-green { background: #22c55e; color: #052e16; }
 
-    /* Expanded Colourful Ludo Board Design */
+    /* Reference Wooden + Coloured Ludo Board */
     .board-wrap {
       width: 100%;
       max-width: 98vw;
       aspect-ratio: 1 / 1;
-      background: linear-gradient(145deg, #c28840, #8b5a2b);
-      border-radius: 14px;
-      padding: 5px;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+      background: linear-gradient(145deg, #c68b44, #7c491d);
+      border-radius: 15px;
+      padding: 6px;
+      box-shadow:
+        0 14px 30px rgba(0,0,0,0.6),
+        inset 0 2px 3px rgba(255, 224, 178, 0.55);
       position: relative;
-      border: 2px solid #f59e0b;
+      border: 2px solid #eab308;
     }
     .grid {
       width: 100%;
@@ -193,42 +228,42 @@
       display: grid;
       grid-template-columns: repeat(15, 1fr);
       grid-template-rows: repeat(15, 1fr);
-      border: 2px solid #1e293b;
+      border: 2px solid #1e1b18;
       position: relative;
-      background: #f8fafc;
-      border-radius: 9px;
+      background: #ffffff;
+      border-radius: 10px;
       overflow: hidden;
     }
     .cell {
-      border: 0.6px solid #94a3b8;
+      border: 0.65px solid #64748b;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #0f172a;
-      background: #f8fafc;
+      background: #ffffff;
     }
     .c-red { background: #dc2626; }
     .c-green { background: #16a34a; }
     .c-yellow { background: #eab308; }
     .c-blue { background: #2563eb; }
 
-    /* Coloured Yard Overlays with Dark Token Slots */
+    /* Coloured Yard Overlays with Recessed Slots */
     .yard-overlay {
       position: absolute;
       width: 39.8%;
       height: 39.8%;
       border-radius: 10px;
-      border: 2px solid #1e293b;
+      border: 2px solid #1e1b18;
       pointer-events: none;
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
       place-items: center;
-      padding: 10%;
-      box-shadow: inset 0 2px 6px rgba(255,255,255,0.25), inset 0 -3px 6px rgba(0,0,0,0.25);
+      padding: 11%;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.28), inset 0 -3px 6px rgba(0,0,0,0.28);
     }
     .yard-tl { top: 0.2%; left: 0.2%; background: #16a34a; }
     .yard-tr { top: 0.2%; right: 0.2%; background: #eab308; }
@@ -239,16 +274,16 @@
       width: 58%;
       height: 58%;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.28);
+      background: rgba(15, 23, 42, 0.3);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
     }
 
     .c-safe::after {
       content: "★";
-      font-size: 0.85rem;
-      color: #334155;
-      opacity: 0.85;
+      font-size: 0.88rem;
+      color: #475569;
+      opacity: 0.9;
     }
     .c-home-center {
       background: conic-gradient(
@@ -263,16 +298,16 @@
       text-shadow: 0 1px 2px rgba(0,0,0,0.8);
     }
 
-    /* 3D Coin-Style Glossy Tokens (Gotiyan) */
+    /* Gold-Trimmed Coin Tokens (Reference Style) */
     .token {
-      width: 82%;
-      height: 82%;
+      width: 84%;
+      height: 84%;
       border-radius: 50%;
-      border: 2px solid #fef08a;
+      border: 2.2px solid #facc15;
       box-shadow:
-        0 3px 6px rgba(0,0,0,0.5),
-        inset 0 2px 3px rgba(255,255,255,0.7),
-        inset 0 -2px 4px rgba(0,0,0,0.4);
+        0 3px 6px rgba(0,0,0,0.55),
+        inset 0 2px 3px rgba(255,255,255,0.65),
+        inset 0 -2px 4px rgba(0,0,0,0.45);
       position: relative;
       z-index: 6;
       cursor: pointer;
@@ -282,12 +317,16 @@
       transition: transform 0.15s ease;
     }
     .token::after {
-      content: "";
-      width: 56%;
-      height: 56%;
+      content: "✦";
+      font-size: 0.52rem;
+      color: #fef9c3;
+      width: 60%;
+      height: 60%;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(254, 240, 138, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .token-red {
       background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 65%, #7f1d1d);
@@ -305,23 +344,37 @@
       to { transform: scale(1.16); }
     }
 
-    /* Controls & 3D Pip Dice */
+    /* Bottom Control Bar with Avatar + 3D Pip Dice */
     .controls {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
       margin-top: 9px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(29, 10, 44, 0.92);
+      border: 1.5px solid #7e22ce;
+      border-radius: 13px;
+      padding: 9px 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .player-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid #facc15;
+      background: linear-gradient(145deg, #6b21a8, #3b0764);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
     }
     .dice-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 13px;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #ffffff, #e2e8f0);
       color: #0f172a;
       display: grid;
@@ -330,8 +383,8 @@
       padding: 7px;
       gap: 2px;
       box-shadow:
-        0 5px 0 #94a3b8,
-        0 8px 14px rgba(0,0,0,0.4);
+        0 4px 0 #94a3b8,
+        0 7px 12px rgba(0,0,0,0.45);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
@@ -339,8 +392,8 @@
       transform: rotate(18deg) scale(1.06);
     }
     .pip {
-      width: 8.5px;
-      height: 8.5px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: transparent;
       align-self: center;
@@ -355,9 +408,9 @@
 
     .msg {
       flex: 1;
-      font-size: 0.84rem;
-      color: #e2e8f0;
-      line-height: 1.32;
+      font-size: 0.82rem;
+      color: #f3e8ff;
+      line-height: 1.3;
     }
 
     /* Modals */
@@ -365,7 +418,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(10, 3, 18, 0.82);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -377,12 +430,12 @@
       max-width: 410px;
       max-height: 84vh;
       overflow-y: auto;
-      background: #1e293b;
-      border: 1px solid #475569;
+      background: #1e0b2e;
+      border: 1.5px solid #7e22ce;
       border-radius: 16px;
       padding: 18px;
       color: #f8fafc;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.65);
     }
     .modal-header {
       display: flex;
@@ -396,26 +449,26 @@
       color: #facc15;
     }
     .guide-block {
-      border-top: 1px solid #334155;
+      border-top: 1px solid #4c1d95;
       padding-top: 10px;
       margin-top: 10px;
       font-size: 0.84rem;
       line-height: 1.5;
-      color: #cbd5e1;
+      color: #e9d5ff;
     }
     .guide-block h4 {
       margin: 0 0 6px;
       font-size: 0.92rem;
-      color: #f8fafc;
+      color: #ffffff;
     }
     .faq-q {
       font-weight: 700;
-      color: #f8fafc;
+      color: #ffffff;
       margin: 8px 0 2px;
     }
     .faq-a {
       margin: 0 0 8px;
-      color: #cbd5e1;
+      color: #e9d5ff;
     }
     .quick-links {
       display: flex;
@@ -425,24 +478,20 @@
     }
     .quick-links a {
       text-decoration: none;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #93c5fd;
+      background: #140520;
+      border: 1px solid #6b21a8;
+      color: #fde047;
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 600;
-    }
-    .quick-links a:hover {
-      border-color: #facc15;
-      color: #facc15;
     }
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 10px 0;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid #4c1d95;
       font-size: 0.9rem;
     }
     .setting-row:last-of-type { border-bottom: none; }
@@ -451,7 +500,10 @@
 <body>
   <div class="game-container">
     <div class="top-header">
-      <h1>PlayNova Ludo</h1>
+      <div class="brand-left">
+        <h1>PlayNova Ludo</h1>
+        <span class="coin-pill">🪙 <span id="coinBalance">1000</span></span>
+      </div>
       <div class="header-actions">
         <button type="button" class="btn-ghost" onclick="openModal('fullGuideModal')">Full Guide</button>
         <button type="button" class="btn-ghost" onclick="openModal('howToPlayModal')">How to Play</button>
@@ -467,14 +519,14 @@
       </div>
 
       <div id="onlineBox" class="room-box">
-        <button class="btn-success" onclick="createOnlineRoom()">Create Room</button>
+        <button class="btn-success" onclick="createOnlineRoom()">Create Room (100🪙)</button>
         <input id="roomInput" type="text" placeholder="Room Code (e.g. 4821)" maxlength="6" />
-        <button class="btn-primary" onclick="joinOnlineRoom()">Join</button>
+        <button class="btn-primary" onclick="joinOnlineRoom()">Join (100🪙)</button>
       </div>
 
       <div class="status-bar" style="margin-top: 6px;">
         <span>Turn: <span id="turnBadge" class="badge badge-red">RED</span></span>
-        <span id="roomLabel" style="font-size:0.8rem; color:#94a3b8;">vs Bot</span>
+        <span id="roomLabel" style="font-size:0.8rem; color:#fde047; font-weight:700;">Win Prize: +250 🪙</span>
       </div>
     </div>
 
@@ -499,13 +551,14 @@
     </div>
 
     <div class="controls">
+      <div id="playerAvatar" class="player-avatar" aria-label="Player">👤</div>
       <div id="diceBox" class="dice-box dice-red" aria-label="Dice"></div>
       <div id="msgText" class="msg">Select a mode and tap Roll Dice to start!</div>
       <button id="rollBtn" class="btn-warn" onclick="handleRoll()">Roll Dice</button>
     </div>
   </div>
 
-  <!-- Full Guide Modal (Includes Description, Features, Rules, FAQs & Links) -->
+  <!-- Full Guide Modal -->
   <div id="fullGuideModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'fullGuideModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -513,28 +566,25 @@
         <button type="button" class="btn-ghost" onclick="closeModal('fullGuideModal')">✕</button>
       </div>
 
-      <p style="margin:0 0 8px; font-size:0.85rem; line-height:1.5; color:#cbd5e1;">
-        <strong>PlayNova Ludo</strong> brings classic tabletop dice strategy straight to your mobile or desktop browser with zero downloads required. Challenge the computer in <strong>vs Bot</strong> mode, share one screen with a friend in <strong>Pass &amp; Play</strong>, or create a 4-digit code in <strong>Online Room</strong> mode to play live.
+      <p style="margin:0 0 8px; font-size:0.85rem; line-height:1.5; color:#e9d5ff;">
+        <strong>PlayNova Ludo</strong> brings classic tabletop dice strategy and coins rewards straight to your mobile or desktop browser. Challenge the computer in <strong>vs Bot</strong>, share one screen in <strong>Pass &amp; Play</strong>, or play live with a 4-digit code in <strong>Online Room</strong>.
       </p>
 
       <div class="guide-block">
-        <h4>Key Features &amp; Game Modes</h4>
+        <h4>Coins System &amp; Modes</h4>
         <ul style="margin:0; padding-left:18px;">
-          <li><strong>vs Bot:</strong> Play as RED against the GREEN computer opponent.</li>
-          <li><strong>Pass &amp; Play:</strong> Take turns on the same device between RED and GREEN.</li>
-          <li><strong>Online Room:</strong> Tap <strong>Create Room</strong> to get a 4-digit room code; your friend enters the code and taps <strong>Join</strong> to play live.</li>
-          <li><strong>Safe Stars &amp; Captures:</strong> Roll a <strong>6</strong> to deploy tokens, land on <strong>★</strong> safe cells for protection, and capture opponent pieces on normal tiles.</li>
+          <li><strong>Coins Balance:</strong> Start with <strong>1,000 🪙</strong> and win <strong>+250 🪙</strong> per match victory.</li>
+          <li><strong>Online Room Entry:</strong> Creating or joining an online room uses <strong>100 🪙</strong>, and the winner takes the <strong>+250 🪙</strong> reward.</li>
+          <li><strong>vs Bot &amp; Pass &amp; Play:</strong> Play free against the bot or with a friend on one device.</li>
         </ul>
       </div>
 
       <div class="guide-block">
         <h4>Frequently Asked Questions (FAQs)</h4>
-        <div class="faq-q">Is PlayNova Ludo free to play on mobile?</div>
-        <p class="faq-a">Yes, PlayNova Ludo runs directly in mobile and desktop browsers for free with no app installation needed.</p>
+        <div class="faq-q">Are my coins saved on my device?</div>
+        <p class="faq-a">Yes, your coin balance is saved automatically in your browser storage, and you can also claim bonus coins inside Settings.</p>
         <div class="faq-q">How do I play Online Room mode with a friend?</div>
-        <p class="faq-a">Select <strong>Online Room</strong>, tap <strong>Create Room</strong> to generate a 4-digit room code, and share that code with your friend so they can enter it and tap <strong>Join</strong>.</p>
-        <div class="faq-q">Can I turn sound effects off or restart a match?</div>
-        <p class="faq-a">Yes, tap <strong>Settings</strong> at the top to toggle sound effects or restart the current board anytime.</p>
+        <p class="faq-a">Tap <strong>Online Room</strong>, tap <strong>Create Room</strong> to get a 4-digit room code, and share it with your friend to join.</p>
       </div>
 
       <div class="guide-block">
@@ -556,11 +606,10 @@
         <h3>How to Play Ludo</h3>
         <button type="button" class="btn-ghost" onclick="closeModal('howToPlayModal')">✕</button>
       </div>
-      <ol style="margin:0 0 14px; padding-left:18px; font-size:0.86rem; line-height:1.5; color:#e2e8f0;">
-        <li>Roll a <strong>6</strong> to move a token from your yard onto the starting square.</li>
-        <li>Tap any highlighted token to move it by the rolled dice number.</li>
-        <li>Land on an opponent's token (outside ★ safe cells) to send it back to its yard.</li>
-        <li>Rolling a <strong>6</strong> gives you a bonus roll. First player with all 4 tokens in home wins!</li>
+      <ol style="margin:0 0 14px; padding-left:18px; font-size:0.86rem; line-height:1.5; color:#f3e8ff;">
+        <li>Roll a <strong>6</strong> to move a coin token from your yard onto the starting square.</li>
+        <li>Tap any highlighted token to move it forward and capture opponent tokens on normal squares.</li>
+        <li>Rolling a <strong>6</strong> gives an extra roll. Bring all 4 tokens home to win <strong>+250 🪙</strong>!</li>
       </ol>
       <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('howToPlayModal')">Got It</button>
     </div>
@@ -570,7 +619,7 @@
   <div id="settingsModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'settingsModal')">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Game Settings</h3>
+        <h3>Game Settings &amp; Coins</h3>
         <button type="button" class="btn-ghost" onclick="closeModal('settingsModal')">✕</button>
       </div>
       <div class="setting-row">
@@ -578,8 +627,12 @@
         <button id="soundToggleBtn" type="button" class="btn-success" onclick="toggleSound()">ON</button>
       </div>
       <div class="setting-row">
-        <span>Current Mode</span>
-        <span id="settingsModeVal" style="color:#94a3b8; font-weight:700;">vs Bot</span>
+        <span>Coins Balance</span>
+        <span style="color:#fde047; font-weight:800;">🪙 <span id="settingsCoinVal">1000</span></span>
+      </div>
+      <div class="setting-row">
+        <span>Free Coins Bonus</span>
+        <button type="button" class="btn-warn" onclick="claimBonusCoins()">+100 🪙</button>
       </div>
       <div style="margin-top:14px; display:flex; gap:8px;">
         <button type="button" class="btn-warn" style="flex:1;" onclick="resetCurrentGame()">Restart Match</button>
@@ -604,6 +657,27 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+
+    const COIN_STORAGE_KEY = "playnova_ludo_coins_v1";
+    const WIN_REWARD = 250;
+    const ROOM_COST = 100;
+
+    let coins = Number(localStorage.getItem(COIN_STORAGE_KEY));
+    if (!Number.isFinite(coins) || coins < 0) coins = 1000;
+
+    function updateCoins(delta, setExact = null) {
+      coins = typeof setExact === "number" ? Math.max(0, setExact) : Math.max(0, coins + delta);
+      localStorage.setItem(COIN_STORAGE_KEY, String(coins));
+      document.getElementById("coinBalance").textContent = coins;
+      const sVal = document.getElementById("settingsCoinVal");
+      if (sVal) sVal.textContent = coins;
+    }
+
+    window.claimBonusCoins = function() {
+      updateCoins(100);
+      playTone(740, 0.14, "triangle");
+      document.getElementById("msgText").textContent = "Claimed +100 🪙 bonus!";
+    };
 
     let soundEnabled = true;
     let audioCtx = null;
@@ -648,8 +722,7 @@
 
     window.openModal = function(id) {
       document.getElementById(id).classList.add("open");
-      const modeNames = { bot: "vs Bot", local: "Pass & Play", online: "Online Room" };
-      document.getElementById("settingsModeVal").textContent = modeNames[state.mode] || "vs Bot";
+      updateCoins(0);
     };
 
     window.closeModal = function(id) {
@@ -721,7 +794,8 @@
         red: [0, 0, 0, 0],
         green: [0, 0, 0, 0]
       },
-      winner: null
+      winner: null,
+      rewardClaimed: false
     };
 
     function buildGrid() {
@@ -793,6 +867,7 @@
       badge.textContent = state.winner ? `${state.winner.toUpperCase()} WINS!` : state.turn.toUpperCase();
       badge.className = `badge badge-${state.winner || state.turn}`;
 
+      document.getElementById("playerAvatar").textContent = state.turn === "red" ? "👤" : "🤖";
       renderDiceFace(state.dice || 6, state.turn);
 
       const isMyTurnInOnline = state.mode !== "online" || state.turn === state.myColor;
@@ -838,7 +913,14 @@
     function checkWin(color) {
       if (state.tokens[color].every((s) => s === 56)) {
         state.winner = color;
-        document.getElementById("msgText").textContent = `${color.toUpperCase()} wins the game!`;
+        const playerWon = state.mode === "online" ? color === state.myColor : color === "red";
+        if (playerWon && !state.rewardClaimed) {
+          state.rewardClaimed = true;
+          updateCoins(WIN_REWARD);
+          document.getElementById("msgText").textContent = `${color.toUpperCase()} wins! +${WIN_REWARD} 🪙 added!`;
+        } else {
+          document.getElementById("msgText").textContent = `${color.toUpperCase()} wins the match!`;
+        }
         playTone(784, 0.25, "triangle");
       }
     }
@@ -960,7 +1042,8 @@
         dice: null,
         rolled: false,
         tokens: { red: [0, 0, 0, 0], green: [0, 0, 0, 0] },
-        winner: null
+        winner: null,
+        rewardClaimed: false
       };
       ["mBot", "mLocal", "mOnline"].forEach((id) => document.getElementById(id).classList.remove("btn-active"));
       if (mode === "bot") document.getElementById("mBot").classList.add("btn-active");
@@ -969,7 +1052,7 @@
 
       document.getElementById("onlineBox").classList.toggle("show", mode === "online");
       document.getElementById("roomLabel").textContent =
-        mode === "bot" ? "vs Bot" : mode === "local" ? "Pass & Play" : "Online Room";
+        mode === "online" ? `Prize: +${WIN_REWARD} 🪙` : `Win Prize: +${WIN_REWARD} 🪙`;
       document.getElementById("msgText").textContent = "Tap Roll Dice to start the game.";
       render();
     };
@@ -994,16 +1077,28 @@
         state.dice = data.dice;
         state.rolled = data.rolled;
         state.tokens = data.tokens || { red: [0, 0, 0, 0], green: [0, 0, 0, 0] };
-        state.winner = data.winner || null;
-        document.getElementById("roomLabel").textContent = `Room: ${code} (${state.myColor.toUpperCase()})`;
+        if (data.winner && !state.winner) {
+          state.winner = data.winner;
+          if (data.winner === state.myColor && !state.rewardClaimed) {
+            state.rewardClaimed = true;
+            updateCoins(WIN_REWARD);
+          }
+        }
+        document.getElementById("roomLabel").textContent = `Room ${code} (${state.myColor.toUpperCase()})`;
         render();
       });
     }
 
     window.createOnlineRoom = function() {
+      if (coins < ROOM_COST) {
+        alert(`You need at least ${ROOM_COST} 🪙 to create an online room!`);
+        return;
+      }
+      updateCoins(-ROOM_COST);
       const code = Math.floor(1000 + Math.random() * 9000).toString();
       state.roomCode = code;
       state.myColor = "red";
+      state.rewardClaimed = false;
       set(ref(db, "ludoRooms/" + code), {
         turn: "red",
         dice: null,
@@ -1011,7 +1106,7 @@
         tokens: { red: [0, 0, 0, 0], green: [0, 0, 0, 0] },
         winner: null
       }).then(() => {
-        document.getElementById("msgText").textContent = `Room ${code} created! Share code with a friend.`;
+        document.getElementById("msgText").textContent = `Room ${code} created (-${ROOM_COST} 🪙)! Share code.`;
         listenRoom(code);
       });
     };
@@ -1019,11 +1114,17 @@
     window.joinOnlineRoom = function() {
       const code = document.getElementById("roomInput").value.trim();
       if (!code) return;
+      if (coins < ROOM_COST) {
+        alert(`You need at least ${ROOM_COST} 🪙 to join an online room!`);
+        return;
+      }
       get(ref(db, "ludoRooms/" + code)).then((snap) => {
         if (snap.exists()) {
+          updateCoins(-ROOM_COST);
           state.roomCode = code;
           state.myColor = "green";
-          document.getElementById("msgText").textContent = `Joined Room ${code}! You are GREEN.`;
+          state.rewardClaimed = false;
+          document.getElementById("msgText").textContent = `Joined Room ${code} (-${ROOM_COST} 🪙)! You are GREEN.`;
           listenRoom(code);
         } else {
           alert("Room code not found!");
@@ -1031,6 +1132,7 @@
       });
     };
 
+    updateCoins(0);
     render();
   </script>
 </body>
