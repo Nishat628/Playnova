@@ -60,7 +60,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 12px 12px 32px;
+      padding: 12px 12px 24px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: #0f172a;
       color: #f8fafc;
@@ -107,6 +107,8 @@
       cursor: pointer;
     }
     .btn-ghost:hover { background: #334155; }
+
+    .view-hidden { display: none !important; }
 
     .panel {
       width: 100%;
@@ -341,14 +343,19 @@
       line-height: 1.35;
     }
 
-    /* SEO & Info Sections */
+    /* Separate Description Page View */
+    .desc-page {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .info-section {
       width: 100%;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 14px;
       padding: 16px;
-      margin-top: 14px;
       line-height: 1.55;
       font-size: 0.9rem;
       color: #cbd5e1;
@@ -458,90 +465,98 @@
     <div class="top-header">
       <h1>PlayNova Ludo</h1>
       <div class="header-actions">
+        <button id="descToggleBtn" type="button" class="btn-ghost" onclick="toggleDescriptionPage()">Description</button>
         <button type="button" class="btn-ghost" onclick="openModal('fullGuideModal')">Full Guide</button>
         <button type="button" class="btn-ghost" onclick="openModal('howToPlayModal')">How to Play</button>
         <button type="button" class="btn-ghost" onclick="openModal('settingsModal')">Settings</button>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="modes">
-        <button id="mBot" class="btn-active" onclick="setMode('bot')">vs Bot</button>
-        <button id="mLocal" onclick="setMode('local')">Pass & Play</button>
-        <button id="mOnline" onclick="setMode('online')">Online Room</button>
+    <!-- Main Game Screen Only -->
+    <div id="gameScreen" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <div class="panel">
+        <div class="modes">
+          <button id="mBot" class="btn-active" onclick="setMode('bot')">vs Bot</button>
+          <button id="mLocal" onclick="setMode('local')">Pass & Play</button>
+          <button id="mOnline" onclick="setMode('online')">Online Room</button>
+        </div>
+
+        <div id="onlineBox" class="room-box">
+          <button class="btn-success" onclick="createOnlineRoom()">Create Room</button>
+          <input id="roomInput" type="text" placeholder="Room Code (e.g. 4821)" maxlength="6" />
+          <button class="btn-primary" onclick="joinOnlineRoom()">Join</button>
+        </div>
+
+        <div class="status-bar" style="margin-top: 8px;">
+          <span>Turn: <span id="turnBadge" class="badge badge-red">RED</span></span>
+          <span id="roomLabel" style="font-size:0.8rem; color:#94a3b8;">vs Bot</span>
+        </div>
       </div>
 
-      <div id="onlineBox" class="room-box">
-        <button class="btn-success" onclick="createOnlineRoom()">Create Room</button>
-        <input id="roomInput" type="text" placeholder="Room Code (e.g. 4821)" maxlength="6" />
-        <button class="btn-primary" onclick="joinOnlineRoom()">Join</button>
+      <div class="board-wrap">
+        <div id="board" class="grid"></div>
+        <div class="yard-overlay yard-tl"></div>
+        <div class="yard-overlay yard-tr"></div>
+        <div class="yard-overlay yard-bl"></div>
+        <div class="yard-overlay yard-br"></div>
       </div>
 
-      <div class="status-bar" style="margin-top: 8px;">
-        <span>Turn: <span id="turnBadge" class="badge badge-red">RED</span></span>
-        <span id="roomLabel" style="font-size:0.8rem; color:#94a3b8;">vs Bot</span>
+      <div class="controls">
+        <div id="diceBox" class="dice-box dice-red" aria-label="Dice"></div>
+        <div id="msgText" class="msg">Select a mode and tap Roll Dice to start!</div>
+        <button id="rollBtn" class="btn-warn" onclick="handleRoll()">Roll Dice</button>
       </div>
     </div>
 
-    <div class="board-wrap">
-      <div id="board" class="grid"></div>
-      <div class="yard-overlay yard-tl"></div>
-      <div class="yard-overlay yard-tr"></div>
-      <div class="yard-overlay yard-bl"></div>
-      <div class="yard-overlay yard-br"></div>
+    <!-- Separate Description Page View (Shown when Description button is tapped) -->
+    <div id="descriptionPage" class="desc-page view-hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <button type="button" class="btn-primary" onclick="toggleDescriptionPage(false)">← Back to Game</button>
+      </div>
+
+      <section class="info-section" aria-label="About PlayNova Ludo">
+        <h2>PlayNova Ludo — Free Online Board Game</h2>
+        <p>
+          <strong>PlayNova Ludo</strong> brings classic tabletop dice strategy straight to your mobile browser with zero downloads required. Challenge the computer in <strong>vs Bot</strong> mode, share one screen with a friend in <strong>Pass &amp; Play</strong>, or create a 4-digit code in <strong>Online Room</strong> mode to play live across different locations.
+        </p>
+        <h3>Key Features</h3>
+        <ul>
+          <li><strong>Three Game Modes:</strong> Instant solo practice against a bot, local two-player turns, and live room-code multiplayer.</li>
+          <li><strong>Mobile-First Controls:</strong> Responsive touch layout with clear glowing token highlights on valid moves.</li>
+          <li><strong>Classic Rules &amp; Safe Stars:</strong> Roll a 6 to deploy tokens, capture opponent pieces on standard tiles, and protect tokens on star safe squares.</li>
+        </ul>
+        <h3>Quick Rules</h3>
+        <ol>
+          <li>Tap <strong>Roll Dice</strong> on your turn and roll a <strong>6</strong> to bring a token out of the yard.</li>
+          <li>Tap any highlighted token to advance clockwise around the track toward the center home.</li>
+          <li>Rolling a <strong>6</strong> awards an extra dice roll; getting all 4 tokens home wins the match.</li>
+        </ol>
+      </section>
+
+      <section class="info-section" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions (FAQs)</h2>
+        <div class="faq-item">
+          <div class="faq-q">Is PlayNova Ludo free to play on mobile?</div>
+          <p class="faq-a">Yes, PlayNova Ludo runs directly in mobile and desktop browsers for free with no app installation needed.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I play Online Room mode with a friend?</div>
+          <p class="faq-a">Select <strong>Online Room</strong>, tap <strong>Create Room</strong> to generate a 4-digit room code, and share that code with your friend so they can enter it and tap <strong>Join</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I turn sound effects off or restart a match?</div>
+          <p class="faq-a">Yes, tap the <strong>Settings</strong> button at the top of the game to toggle sound effects or reset the current board anytime.</p>
+        </div>
+      </section>
+
+      <nav class="info-section" aria-label="PlayNova Navigation">
+        <h2>Explore More on PlayNova</h2>
+        <div class="quick-links">
+          <a href="https://playnovagames.online/">Home</a>
+          <a href="https://playnovagames.online/ludo.html">PlayNova Ludo</a>
+        </div>
+      </nav>
     </div>
-
-    <div class="controls">
-      <div id="diceBox" class="dice-box dice-red" aria-label="Dice"></div>
-      <div id="msgText" class="msg">Select a mode and tap Roll Dice to start!</div>
-      <button id="rollBtn" class="btn-warn" onclick="handleRoll()">Roll Dice</button>
-    </div>
-
-    <!-- SEO Description & How to Play -->
-    <section class="info-section" aria-label="About PlayNova Ludo">
-      <h2>PlayNova Ludo — Free Online Board Game</h2>
-      <p>
-        <strong>PlayNova Ludo</strong> brings classic tabletop dice strategy straight to your mobile browser with zero downloads required. Challenge the computer in <strong>vs Bot</strong> mode, share one screen with a friend in <strong>Pass &amp; Play</strong>, or create a 4-digit code in <strong>Online Room</strong> mode to play live across different locations.
-      </p>
-      <h3>Key Features</h3>
-      <ul>
-        <li><strong>Three Game Modes:</strong> Instant solo practice against a bot, local two-player turns, and live room-code multiplayer.</li>
-        <li><strong>Mobile-First Controls:</strong> Responsive touch layout with clear glowing token highlights on valid moves.</li>
-        <li><strong>Classic Rules &amp; Safe Stars:</strong> Roll a 6 to deploy tokens, capture opponent pieces on standard tiles, and protect tokens on star safe squares.</li>
-      </ul>
-      <h3>Quick Rules</h3>
-      <ol>
-        <li>Tap <strong>Roll Dice</strong> on your turn and roll a <strong>6</strong> to bring a token out of the yard.</li>
-        <li>Tap any highlighted token to advance clockwise around the track toward the center home.</li>
-        <li>Rolling a <strong>6</strong> awards an extra dice roll; getting all 4 tokens home wins the match.</li>
-      </ol>
-    </section>
-
-    <!-- FAQs Section -->
-    <section class="info-section" aria-label="Frequently Asked Questions">
-      <h2>Frequently Asked Questions (FAQs)</h2>
-      <div class="faq-item">
-        <div class="faq-q">Is PlayNova Ludo free to play on mobile?</div>
-        <p class="faq-a">Yes, PlayNova Ludo runs directly in mobile and desktop browsers for free with no app installation needed.</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do I play Online Room mode with a friend?</div>
-        <p class="faq-a">Select <strong>Online Room</strong>, tap <strong>Create Room</strong> to generate a 4-digit room code, and share that code with your friend so they can enter it and tap <strong>Join</strong>.</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can I turn sound effects off or restart a match?</div>
-        <p class="faq-a">Yes, tap the <strong>Settings</strong> button at the top of the game to toggle sound effects or reset the current board anytime.</p>
-      </div>
-    </section>
-
-    <!-- Custom Domain Navigation Links -->
-    <nav class="info-section" aria-label="PlayNova Navigation">
-      <h2>Explore More on PlayNova</h2>
-      <div class="quick-links">
-        <a href="https://playnovagames.online/">Home</a>
-        <a href="https://playnovagames.online/ludo.html">PlayNova Ludo</a>
-      </div>
-    </nav>
   </div>
 
   <!-- Full Guide Modal -->
@@ -667,6 +682,25 @@
         osc.stop(audioCtx.currentTime + duration);
       } catch (err) {}
     }
+
+    window.toggleDescriptionPage = function(forceShow) {
+      const gameScreen = document.getElementById("gameScreen");
+      const descPage = document.getElementById("descriptionPage");
+      const btn = document.getElementById("descToggleBtn");
+      const showDesc = typeof forceShow === "boolean" ? forceShow : descPage.classList.contains("view-hidden");
+
+      if (showDesc) {
+        gameScreen.classList.add("view-hidden");
+        descPage.classList.remove("view-hidden");
+        btn.classList.add("btn-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        descPage.classList.add("view-hidden");
+        gameScreen.classList.remove("view-hidden");
+        btn.classList.remove("btn-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
 
     window.openModal = function(id) {
       document.getElementById(id).classList.add("open");
