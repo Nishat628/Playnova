@@ -190,16 +190,6 @@ nav a:hover { color:#d8b4fe; }
 
 .primary-btn:hover { transform:translateY(-3px); }
 
-.secondary-btn {
-  display:inline-block;
-  padding:14px 22px;
-  border:1px solid #65447e;
-  border-radius:9px;
-  color:#e4d4f3;
-  font-size:12px;
-  font-weight:700;
-}
-
 .hero-decoration {
   position:absolute;
   right:12%;
@@ -272,48 +262,9 @@ nav a:hover { color:#d8b4fe; }
   line-height:1.6;
 }
 
-.section-link {
-  color:#d8b4fe;
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-/* ORIGINALS HORIZONTAL ROW */
-
-.originals-section {
-  padding-top:48px;
-}
-
-.originals-row {
-  display:grid;
-  grid-auto-flow:column;
-  grid-auto-columns:165px;
-  gap:15px;
-  overflow-x:auto;
-  padding:5px 2px 18px;
-  scrollbar-width:thin;
-  scrollbar-color:#7540a1 #171120;
-}
-
-.original-card {
-  min-width:0;
-  transition:.25s;
-}
-
-.original-card:hover { transform:translateY(-5px); }
-
-.original-card .game-thumb {
-  border-radius:15px;
-}
-
-.original-card .game-title {
-  font-size:12px;
-}
-
 /* FEATURED GAME */
 
-.featured-section { padding-top:25px; }
+.featured-section { padding-top:48px; }
 
 .featured {
   min-height:260px;
@@ -430,6 +381,7 @@ nav a:hover { color:#d8b4fe; }
 /* GAME CARDS */
 
 .game-card {
+  position:relative;
   display:block;
   min-width:0;
   transition:transform .25s;
@@ -438,6 +390,7 @@ nav a:hover { color:#d8b4fe; }
 .game-card:hover { transform:translateY(-5px); }
 
 .game-thumb {
+  position:relative;
   width:100%;
   aspect-ratio:1/1;
   overflow:hidden;
@@ -445,6 +398,21 @@ nav a:hover { color:#d8b4fe; }
   background:#171120;
   border:1px solid #ffffff20;
   box-shadow:0 8px 22px #0005;
+}
+
+.game-badge {
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:2;
+  background:linear-gradient(135deg,#fde047,#eab308);
+  color:#1e1b4b;
+  font-size:9px;
+  font-weight:900;
+  padding:3px 7px;
+  border-radius:999px;
+  letter-spacing:.5px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.45);
 }
 
 .game-thumb img {
@@ -629,8 +597,6 @@ footer p {
 
   .section-heading p { font-size:10px; }
 
-  .originals-row { grid-auto-columns:135px; gap:12px; }
-
   .featured {
     grid-template-columns:1fr;
   }
@@ -709,7 +675,6 @@ footer p {
 
     <div class="hero-actions">
       <a href="#games" class="primary-btn">EXPLORE GAMES →</a>
-      <a href="#originals" class="secondary-btn">OUR ORIGINALS</a>
     </div>
   </div>
 
@@ -722,22 +687,6 @@ footer p {
   <div class="info-item"><span>✦</span> Free to Play</div>
   <div class="info-item"><span>⚡</span> Instant Play</div>
   <div class="info-item"><span>◈</span> New Adventures</div>
-</section>
-
-<!-- PLAYNOVA ORIGINALS -->
-
-<section class="container originals-section" id="originals">
-
-  <div class="section-heading">
-    <div>
-      <h2>PlayNova Originals</h2>
-      <p>Discover games from the PlayNova universe.</p>
-    </div>
-    <a href="#games" class="section-link">VIEW ALL →</a>
-  </div>
-
-  <div class="originals-row" id="originalsRow"></div>
-
 </section>
 
 <!-- FEATURED GAME -->
@@ -872,22 +821,28 @@ const games = [
   {name:"Typing Rush",file:"typing-rush.html",category:"skill",image:"1796129055550.jpg"},
   {name:"Neon Highway",file:"neon-highway.html",category:"racing",image:"1796141696026.jpg"},
   {name:"Crystal Cave Escape",file:"crystal-cave-escape.html",category:"adventure",image:"file_0000000012ec8207aeebd7383b248857.png"},
-    {name:"PlayNova Ludo",file:"ludo.html",tag:"NEW"},
-
+  {name:"PlayNova Ludo",file:"ludo.html",category:"strategy",image:"1796035388565.jpg",tag:"NEW"}
 
 ];
 
 /* CREATE GAME CARD */
 
-function createGameCard(game, extraClass="") {
+function createGameCard(game) {
 
   const card = document.createElement("a");
 
   card.href = game.file;
-  card.className = "game-card " + extraClass;
+  card.className = "game-card";
 
   const thumb = document.createElement("div");
   thumb.className = "game-thumb";
+
+  if(game.tag) {
+    const badge = document.createElement("span");
+    badge.className = "game-badge";
+    badge.textContent = game.tag;
+    thumb.appendChild(badge);
+  }
 
   const img = document.createElement("img");
   img.src = game.image;
@@ -901,15 +856,13 @@ function createGameCard(game, extraClass="") {
   title.className = "game-title";
   title.textContent = game.name;
 
+  const play = document.createElement("span");
+  play.className = "play-now";
+  play.textContent = "PLAY NOW →";
+
   card.appendChild(thumb);
   card.appendChild(title);
-
-  if(!extraClass.includes("original-card")) {
-    const play = document.createElement("span");
-    play.className = "play-now";
-    play.textContent = "PLAY NOW →";
-    card.appendChild(play);
-  }
+  card.appendChild(play);
 
   return card;
 }
@@ -923,30 +876,6 @@ games.forEach(game => {
   card.dataset.category = game.category;
   card.dataset.name = game.name.toLowerCase();
   gameGrid.appendChild(card);
-});
-
-/* PLAYNOVA ORIGINALS ROW */
-
-const originalsRow = document.getElementById("originalsRow");
-
-const originalNames = [
-  "Nova 2048",
-  "Neon Dash",
-  "Neon Space Shooter",
-  "Neon Moto Rush",
-  "Typing Rush",
-  "Fruit Merge Mania",
-  "Neon Drift Legends",
-  "Neon Space Invaders"
-];
-
-originalNames.forEach(name => {
-  const game = games.find(item => item.name === name);
-  if(game) {
-    originalsRow.appendChild(
-      createGameCard(game,"original-card")
-    );
-  }
 });
 
 /* SEARCH AND FILTER */
