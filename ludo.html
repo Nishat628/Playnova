@@ -117,16 +117,89 @@ function tone(freq=500,duration=.08,type="sine"){if(!soundOn)return;try{if(!audi
 function event(name,params={}){if(typeof gtag==="function")gtag("event",name,{game_name:"PlayNova Ludo",...params})}
 function setMessage(t){document.getElementById("msgText").textContent=t}
 function renderDice(value){const box=document.getElementById("diceBox");box.innerHTML="";const map={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};const on=new Set(map[value||6]);for(let i=0;i<9;i++){const p=document.createElement("span");p.className="pip"+(on.has(i)?" on":"");box.appendChild(p)}box.setAttribute("aria-label","Dice showing "+(value||6))}
+
 function buildBoard(){
- const board=document.getElementById("board");board.innerHTML="";const cells={};
- for(let r=0;r<15;r++)for(let c=0;c<15;c++){const el=document.createElement("div");el.className="cell";el.dataset.rc=`${r},${c}`;cells[`${r},${c}`]=el;board.appendChild(el)}
- [{color:"green",r:0,c:0},{color:"yellow",r:0,c:9},{color:"red",r:9,c:0},{color:"blue",r:9,c:9}].forEach(y=>{for(let r=y.r;r<y.r+6;r++)for(let c=y.c;c<y.c+6;c++)cells[`${r},${c}`].classList.add(y.color)});
- TRACK.forEach(([r,c],i)=>{const el=cells[`${r},${c}`];el.classList.add("track");if(SAFE.has(i))el.classList.add("safe")});
- Object.entries(HOME_LANES).forEach(([color,coords])=>coords.forEach(([r,c])=>cells[`${r},${c}`].classList.add("home-"+color)));
- COLORS.forEach(color=>{const[r,c]=TRACK[OFFSETS[color]];cells[`${r},${c}`].classList.add(color,"safe")});
- const center=cells["7,7"];center.classList.add("center");center.textContent="★";
- [{color:"green",style:"--player:var(--green)"},{color:"yellow",style:"--player:var(--yellow)"},{color:"red",style:"--player:var(--red)"},{color:"blue",style:"--player:var(--blue)"}].forEach(y=>{const yard=document.createElement("div");yard.className="yard "+y.color;yard.style.cssText=y.style;for(let i=0;i<4;i++){const slot=document.createElement("div");slot.className="yard-slot";yard.appendChild(slot)}board.appendChild(yard)});
+ const board=document.getElementById("board");
+ board.innerHTML="";
+ const cells={};
+
+ // Create 15 x 15 board
+ for(let r=0;r<15;r++){
+  for(let c=0;c<15;c++){
+   const el=document.createElement("div");
+   el.className="cell";
+   el.dataset.rc=`${r},${c}`;
+   cells[`${r},${c}`]=el;
+   board.appendChild(el);
+  }
+ }
+
+ // Correct four coloured home areas
+ const houses=[
+  {color:"red",r:0,c:0},
+  {color:"green",r:0,c:9},
+  {color:"blue",r:9,c:0},
+  {color:"yellow",r:9,c:9}
+ ];
+
+ houses.forEach(h=>{
+  for(let r=h.r;r<h.r+6;r++){
+   for(let c=h.c;c<h.c+6;c++){
+    cells[`${r},${c}`].classList.add(h.color);
+   }
+  }
+ });
+
+ // Main playing track
+ TRACK.forEach(([r,c],i)=>{
+  const el=cells[`${r},${c}`];
+  el.classList.add("track");
+  if(SAFE.has(i))el.classList.add("safe");
+ });
+
+ // Correct coloured home lanes
+ Object.entries(HOME_LANES).forEach(([color,coords])=>{
+  coords.forEach(([r,c])=>{
+   cells[`${r},${c}`].classList.add("home-"+color);
+  });
+ });
+
+ // Correct starting squares for all four players
+ COLORS.forEach(color=>{
+  const [r,c]=TRACK[OFFSETS[color]];
+  cells[`${r},${c}`].classList.add(color,"safe");
+ });
+
+ // Centre finish area
+ const center=cells["7,7"];
+ center.classList.add("center");
+ center.textContent="★";
+
+ // Four matching home yards and token slots
+ const yardPositions=[
+  {color:"red",position:"left:0;top:0"},
+  {color:"green",position:"right:0;top:0"},
+  {color:"blue",position:"left:0;bottom:0"},
+  {color:"yellow",position:"right:0;bottom:0"}
+ ];
+
+ yardPositions.forEach(item=>{
+  const yard=document.createElement("div");
+  yard.className="yard "+item.color;
+  yard.style.cssText=
+   item.position+
+   `;--player:var(--${item.color})`;
+
+  for(let i=0;i<4;i++){
+   const slot=document.createElement("div");
+   slot.className="yard-slot";
+   yard.appendChild(slot);
+  }
+
+  board.appendChild(yard);
+ });
 }
+
 function render(){
  buildBoard();const board=document.getElementById("board");
  COLORS.forEach(color=>state.tokens[color].forEach((step,i)=>{const[r,c]=coord(color,step,i),cell=board.querySelector(`[data-rc="${r},${c}"]`);if(!cell)return;const token=document.createElement("button");token.type="button";token.className=`token ${color}`;token.textContent=String(i+1);token.setAttribute("aria-label",`${color} token ${i+1}`);const movable=!state.winner&&state.rolled&&state.turn===color&&isHumanTurn()&&canMove(step,state.dice);if(movable){token.classList.add("movable");token.addEventListener("click",()=>moveToken(color,i))}else token.disabled=true;cell.appendChild(token)}));
@@ -138,7 +211,7 @@ function captureIfNeeded(color,step){if(step<1||step>51)return false;const idx=t
 function finishCheck(color){if(state.tokens[color].every(s=>s===57)){state.winner=color;state.rolled=false;busy=false;setMessage(`${LABELS[color]} wins the match!`);if(state.mode!=="online"||color===myColor){updateCoins(250);lastRewardKey=`${roomCode||"local"}-${color}`;setMessage(`${LABELS[color]} wins! +250 coins added.`)}tone(780,.3,"triangle");event("ludo_match_win",{winner:color,mode:state.mode});persistRoom();render();return true}return false}
 function nextTurn(){state.rolled=false;state.dice=null;state.turn=COLORS[(COLORS.indexOf(state.turn)+1)%4]}
 function moveToken(color,index){
- if(!state.rolled||state.turn!==color||!isHumanTurn()||busy)return;const current=state.tokens[color][index];if(!canMove(current,state.dice))return;
+ if(!sta.e(current,state.dice))return;
  const rolled=state.dice,next=current===0?1:current+rolled;state.tokens[color][index]=next;tone(560,.08);const captured=captureIfNeeded(color,next),won=finishCheck(color);
  if(!won){if(rolled!==6&&!captured)nextTurn();else{state.rolled=false;state.dice=null;setMessage(captured?`${LABELS[color]} captured a token — roll again!`:`${LABELS[color]} rolled a six — roll again!`)}if(!state.winner)setMessage(`${LABELS[state.turn]}'s turn.`)}
  event("ludo_token_move",{player:color,steps:next,mode:state.mode});persistRoom();render();scheduleBot();
