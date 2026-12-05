@@ -85,7 +85,7 @@ button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulati
  <div class="mode-grid"><button class="mode-btn active" id="mBot" type="button" onclick="setMode('bot')">🤖 vs Bots</button><button class="mode-btn" id="mLocal" type="button" onclick="setMode('local')">👥 Pass &amp; Play</button><button class="mode-btn" id="mOnline" type="button" onclick="setMode('online')">🌐 Online</button></div>
  <div id="roomTools" style="display:none">
   <button class="auto-btn" id="autoMatchBtn" type="button" onclick="autoMatch()">⚡ Auto Match · 100 coins</button>
-  <div class="room-tools show"><button class="primary" type="button" onclick="createPrivateRoom()">Create Room</button><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="6-digit room code" aria-label="Room code"><button class="secondary" type="button" onclick="joinOnlineRoom()">Join Room</button></div>
+  <div class="room-tools show"><button class="primary" id="createRoomBtn" type="button" onclick="createPrivateRoom()">Create Room</button><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="6-digit room code" aria-label="Room code"><button class="secondary" type="button" onclick="joinOnlineRoom()">Join Room</button></div>
   <div class="share-panel" id="sharePanel"><div class="share-title">INVITE FRIENDS TO YOUR ROOM</div><input class="share-url" id="shareUrl" readonly aria-label="Room invite link"><div class="share-actions"><button class="secondary" type="button" onclick="copyRoomLink()">Copy Invite Link</button><button class="secondary" type="button" onclick="shareWhatsApp()">Share WhatsApp</button><button class="secondary" type="button" onclick="copyRoomCode()">Copy Room Code</button><button class="secondary" type="button" onclick="shareNative()">More Share Options</button></div><div class="room-status" id="roomStatus">Share this invite link with friends. They can open it and join your room.</div></div>
   <p class="room-note">Create a private room and share its invite link or six-digit code. Friends open the link, then tap Join Room. Auto Match searches for another player and adds bots if no one joins. Online rooms currently use 100 virtual coins per player.</p>
  </div>
@@ -120,7 +120,9 @@ const HOME_LANES={red:[[1,7],[2,7],[3,7],[4,7],[5,7]],green:[[7,13],[7,12],[7,11
 const TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const SAFE=new Set([0,8,13,21,26,34,39,47]),COIN_KEY="playnova_ludo_coins_v2";
 let coins=Number(localStorage.getItem(COIN_KEY));if(!Number.isFinite(coins)||coins<0)coins=1000;
-let soundOn=true,audioCtx=null,roomCode=null,myColor="red",roomUnsubscribe=null,queueUnsubscribe=null,matchFallbackTimer=null,botTimer=null,noMoveTimer=null,busy=false,lastRewardKey=null,clientId=null;
+let soundOn=true,audioCtx=null,roomCode=null,myColor="red",roomUnsubscribe=null,queueUnsubscribe=null,matchFallbackTimer=null,botTimer=null,noMoveTimer=null,busy=false,lastRewardKey=null;
+let clientId=localStorage.getItem("playnova_ludo_uid")||("u_"+Math.random().toString(36).slice(2,10));
+localStorage.setItem("playnova_ludo_uid",clientId);
 
 function freshGame(mode="bot"){return{mode,autoBots:false,turn:"red",dice:null,rolled:false,winner:null,tokens:{red:[0,0,0,0],green:[0,0,0,0],yellow:[0,0,0,0],blue:[0,0,0,0]},players:{red:true,green:mode!=="online",yellow:mode!=="online",blue:mode!=="online"},playerIds:{}}}
 let state=freshGame("bot");
@@ -147,16 +149,16 @@ function render(){buildBoard();const board=document.getElementById("board"),canH
  COLORS.forEach(color=>{const finished=state.tokens[color].filter(s=>s===57).length;document.getElementById(`count-${color}`).textContent=`${finished} / 4 home`;document.getElementById(`card-${color}`).classList.toggle("active",state.turn===color&&!state.winner)});
  document.getElementById("turnName").textContent=state.winner?`${LABELS[state.winner]} WINS`:LABELS[state.turn];document.getElementById("turnDot").style.background=`var(--${state.turn})`;renderDice(state.dice);document.getElementById("rollBtn").disabled=!canHumanAct||state.rolled||busy;document.getElementById("rollBtn").textContent=state.rolled?"SELECT TOKEN":"ROLL DICE"}
 
-let auth=null,db=null,authPromise=null;
+let auth=null,db=null,authPromise=null,cloudReady=false;
 try{
  const firebaseConfig={apiKey:"AIzaSyCW5U5sbOVRqHfLZgS33G5wbzsxZLc-p8c",authDomain:"playnova-ludo-74537.firebaseapp.com",databaseURL:"https://playnova-ludo-74537-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"playnova-ludo-74537",storageBucket:"playnova-ludo-74537.firebasestorage.app",messagingSenderId:"479129896908",appId:"1:479129896908:web:5eb3e97bc0f1695cf43f69"};
  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
- authPromise=signInAnonymously(auth).then(({user})=>{clientId=user.uid;return user}).catch(()=>{return null});
- onAuthStateChanged(auth,user=>{if(user)clientId=user.uid});
+ authPromise=signInAnonymously(auth).then(({user})=>{clientId=user.uid;cloudReady=true;return true}).catch(()=>false);
+ onAuthStateChanged(auth,user=>{if(user){clientId=user.uid;cloudReady=true}});
 }catch(e){console.warn("Firebase init skipped:",e)}
-async function ensureAuth(){if(!auth)return false;if(auth.currentUser){clientId=auth.currentUser.uid;return true}try{await authPromise;return!!auth.currentUser}catch(e){return false}}
+async function ensureAuth(){if(!auth)return false;if(auth.currentUser){clientId=auth.currentUser.uid;cloudReady=true;return true}try{const ok=await authPromise;return!!(ok&&auth.currentUser)}catch(e){return false}}
 
-function persistRoom(){if(db&&state.mode==="online"&&roomCode)update(ref(db,`ludoRooms/${roomCode}`),{game:state,updatedAt:Date.now()}).catch(()=>setMessage("Could not sync with room.")) }
+function persistRoom(){if(db&&cloudReady&&state.mode==="online"&&roomCode)update(ref(db,`ludoRooms/${roomCode}`),{game:state,updatedAt:Date.now()}).catch(()=>{})}
 function captureIfNeeded(color,step){if(step<1||step>51)return false;const idx=trackIndex(color,step);if(SAFE.has(idx))return false;const[r,c]=TRACK[idx];let captured=false;COLORS.filter(x=>x!==color).forEach(other=>state.tokens[other].forEach((s,i)=>{if(s>=1&&s<=51){const[or,oc]=coord(other,s,i);if(or===r&&oc===c){state.tokens[other][i]=0;captured=true}}}));if(captured){tone(220,.18,"sawtooth");setMessage(`${LABELS[color]} captured an opponent token!`)}return captured}
 function finishCheck(color){if(state.tokens[color].every(s=>s===57)){state.winner=color;state.rolled=false;busy=false;setMessage(`${LABELS[color]} wins the match!`);if(state.mode!=="online"||color===myColor){updateCoins(250);lastRewardKey=`${roomCode||"local"}-${color}`;setMessage(`${LABELS[color]} wins! +250 coins added.`)}tone(780,.3,"triangle");event("ludo_match_win",{winner:color,mode:state.mode});persistRoom();render();return true}return false}
 function nextTurn(){state.rolled=false;state.dice=null;state.turn=COLORS[(COLORS.indexOf(state.turn)+1)%4]}
@@ -166,22 +168,104 @@ function wouldCapture(color,step,dice){const next=step===0?1:step+dice;if(next<1
 function botTurn(){if(!isBotSeat(state.turn)||state.winner||busy)return;if(state.mode==="online"&&myColor!=="red")return;busy=true;render();setMessage(`${LABELS[state.turn]} is thinking…`);botTimer=setTimeout(()=>{busy=false;const color=state.turn,dice=1+Math.floor(Math.random()*6);state.dice=dice;state.rolled=true;tone(400+dice*40,.08);const choices=state.tokens[color].map((s,i)=>({s,i})).filter(x=>canMove(x.s,dice));if(!choices.length){setMessage(`${LABELS[color]} rolled ${dice}. No move.`);render();persistRoom();setTimeout(()=>{nextTurn();setMessage(`${LABELS[color]}'s turn.`);render();persistRoom();scheduleBot()},700);return}let chosen=choices.find(x=>wouldCapture(color,x.s,dice));if(!chosen)chosen=choices.find(x=>x.s===0)||choices.sort((a,b)=>b.s-a.s)[0];const next=chosen.s===0?1:chosen.s+dice;state.tokens[color][chosen.i]=next;const captured=captureIfNeeded(color,next),won=finishCheck(color);if(!won){if(dice!==6&&!captured)nextTurn();else{state.rolled=false;state.dice=null;setMessage(`${LABELS[color]} gets another roll!`)}}render();persistRoom();if(!state.winner)scheduleBot()},700)}
 function scheduleBot(){if(isBotSeat(state.turn)&&!state.winner&&!busy)botTurn()}
 function stopRoomListener(){if(roomUnsubscribe){roomUnsubscribe();roomUnsubscribe=null}if(queueUnsubscribe){queueUnsubscribe();queueUnsubscribe=null}if(matchFallbackTimer){clearTimeout(matchFallbackTimer);matchFallbackTimer=null}if(noMoveTimer){clearTimeout(noMoveTimer);noMoveTimer=null}}
-function showSharePanel(code){const url=new URL(location.href);url.searchParams.set("room",code);url.hash="";document.getElementById("shareUrl").value=url.toString();document.getElementById("sharePanel").classList.add("show");document.getElementById("roomStatus").textContent=`Room ${code} is ready. Send this invite link to friends. They will join as the next available colour.`}
+function showSharePanel(code,synced=true){const url=new URL(location.href);url.searchParams.set("room",code);url.hash="";document.getElementById("shareUrl").value=url.toString();document.getElementById("sharePanel").classList.add("show");document.getElementById("roomStatus").textContent=synced?`Room ${code} created. Share this link or 6-digit code with friends.`:`Room code ${code} generated. Enable Anonymous Auth in Firebase for live online sync.`}
 function hideSharePanel(){document.getElementById("sharePanel").classList.remove("show")}
-function setMode(mode){if(botTimer)clearTimeout(botTimer);stopRoomListener();busy=false;roomCode=null;myColor="red";hideSharePanel();state=freshGame(mode);["bot","local","online"].forEach(m=>document.getElementById(m==="bot"?"mBot":m==="local"?"mLocal":"mOnline").classList.toggle("active",m===mode));document.getElementById("roomTools").style.display=mode==="online"?"block":"none";if(mode==="bot"){state.players={red:true,green:false,yellow:false,blue:false};setMessage("You are Red. Three bots are your opponents.")}else if(mode==="local"){state.players={red:true,green:true,yellow:true,blue:true};setMessage("Pass & Play: Red starts. Share the device.")}else{state.players={red:false,green:false,yellow:false,blue:false};setMessage("Online mode selected. Create a room or enter a friend's invite code.")}render();event("ludo_mode_select",{mode})}
+function setMode(mode){if(botTimer)clearTimeout(botTimer);stopRoomListener();busy=false;roomCode=null;myColor="red";hideSharePanel();state=freshGame(mode);["bot","local","online"].forEach(m=>document.getElementById(m==="bot"?"mBot":m==="local"?"mLocal":"mOnline").classList.toggle("active",m===mode));document.getElementById("roomTools").style.display=mode==="online"?"block":"none";if(mode==="bot"){state.players={red:true,green:false,yellow:false,blue:false};setMessage("You are Red. Three bots are your opponents.")}else if(mode==="local"){state.players={red:true,green:true,yellow:true,blue:true};setMessage("Pass & Play: Red starts. Share the device.")}else{state.players={red:false,green:false,yellow:false,blue:false};setMessage("Online mode selected. Tap Create Room or Auto Match.")}render();event("ludo_mode_select",{mode})}
 function resetCurrentGame(){if(state.mode==="online"){setMessage("Online match cannot be reset from one device. Create a new room to start again.");return}setMode(state.mode)}
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true}catch(e){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();return ok}}
 window.copyRoomLink=async()=>{const url=document.getElementById("shareUrl").value;if(!url)return;const ok=await copyText(url);document.getElementById("roomStatus").textContent=ok?"Invite link copied. Send it to your friend.":"Copy failed. Please select and copy the link manually."};
 window.copyRoomCode=async()=>{if(!roomCode)return;const ok=await copyText(roomCode);document.getElementById("roomStatus").textContent=ok?`Room code ${roomCode} copied.`:"Copy failed. Please copy the room code manually."};
 window.shareWhatsApp=()=>{const url=document.getElementById("shareUrl").value;if(!url)return;const msg=encodeURIComponent(`Join my PlayNova Ludo game! Open this invite link and enter the room: ${url}`);window.open(`https://wa.me/?text=${msg}`,"_blank","noopener,noreferrer")};
 window.shareNative=async()=>{const url=document.getElementById("shareUrl").value;if(!url)return;const data={title:"Join my PlayNova Ludo room",text:`Play Ludo with me! Room code: ${roomCode}`,url};if(navigator.share){try{await navigator.share(data)}catch(e){}}else window.copyRoomLink()};
-async function autoMatch(){if(!db)return setMessage("Online matchmaking unavailable.");if(coins<100){alert("You need 100 virtual coins for Auto Match.");return}const btn=document.getElementById("autoMatchBtn");btn.disabled=true;setMessage("Connecting to online matchmaking…");try{if(!(await ensureAuth()))throw new Error("Anonymous sign-in failed");stopRoomListener();const qSnap=await get(ref(db,"ludoQueue/waiting")),waiting=qSnap.val();if(waiting&&waiting.roomCode&&waiting.hostId!==clientId&&(Date.now()-(waiting.createdAt||0)<45000)){const targetCode=waiting.roomCode,roomRef=ref(db,`ludoRooms/${targetCode}`);let assignedSeat=null;const tx=await runTransaction(roomRef,cur=>{if(!cur||!cur.game||cur.game.winner)return;const g=cur.game;g.playerIds=g.playerIds||{};const seat=COLORS.find(c=>!g.playerIds[c]);if(!seat)return;assignedSeat=seat;g.playerIds[seat]=clientId;g.players=g.players||{};g.players[seat]=true;g.autoBots=true;cur.game=g;cur.updatedAt=Date.now();return cur});if(tx.committed&&assignedSeat){await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});updateCoins(-100);roomCode=targetCode;myColor=assignedSeat;state={...tx.snapshot.val().game,mode:"online"};document.getElementById("roomInput").value=targetCode;startRoomListener(targetCode);closeModal("lobbyModal");setMessage(`Matched! You are ${LABELS[myColor]} in room ${targetCode}.`);event("ludo_auto_match",{room_code:targetCode,matched:true});render();scheduleBot();return}}
- const code=String(Math.floor(100000+Math.random()*900000)),initial=freshGame("online");initial.autoBots=true;initial.players={red:true,green:false,yellow:false,blue:false};initial.playerIds={red:clientId};await set(ref(db,`ludoRooms/${code}`),{game:initial,createdAt:Date.now(),updatedAt:Date.now()});const queueRef=ref(db,"ludoQueue/waiting");await set(queueRef,{roomCode:code,hostId:clientId,createdAt:Date.now()});onDisconnect(queueRef).remove().catch(()=>{});updateCoins(-100);roomCode=code;myColor="red";state=initial;document.getElementById("roomInput").value=code;startRoomListener(code);closeModal("lobbyModal");setMessage(`Searching opponents in room ${code}…`);event("ludo_auto_match",{room_code:code,matched:false});render();queueUnsubscribe=onValue(ref(db,`ludoRooms/${code}/game/playerIds`),snap=>{const pids=snap.val()||{};if(Object.keys(pids).length>=2){remove(ref(db,"ludoQueue/waiting")).catch(()=>{});if(matchFallbackTimer){clearTimeout(matchFallbackTimer);matchFallbackTimer=null}setMessage(`Opponent connected! Match live in room ${code}.`)}});
- matchFallbackTimer=setTimeout(async()=>{await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});if(roomCode===code&&state.mode==="online"&&!state.winner&&Object.keys(state.playerIds||{}).length<2){state.autoBots=true;persistRoom();setMessage("Auto Match ready with bots! Roll the dice.");render();scheduleBot()}},6000)
- }catch(e){console.error(e);setMessage("Auto Match failed. Check Firebase settings.")}finally{btn.disabled=false}}
-async function createPrivateRoom(){if(!db)return setMessage("Online rooms unavailable.");if(coins<100){alert("You need 100 virtual coins to create a room.");return}if(!(await ensureAuth())){setMessage("Sign-in failed. Check Firebase Auth.");return}stopRoomListener();const code=String(Math.floor(100000+Math.random()*900000)),initial=freshGame("online");initial.autoBots=false;initial.players={red:true,green:false,yellow:false,blue:false};initial.playerIds={red:clientId};try{await set(ref(db,`ludoRooms/${code}`),{game:initial,createdAt:Date.now(),updatedAt:Date.now()});updateCoins(-100);roomCode=code;myColor="red";state=initial;startRoomListener(code);document.getElementById("roomInput").value=code;showSharePanel(code);setMessage(`Room ${code} created. Share the invite link with friends.`);document.getElementById("roomStatus").textContent=`Room ${code} created. Copy the link or share it on WhatsApp. Waiting for friends to join.`;event("ludo_room_create",{room_code:code});render()}catch(e){console.error(e);setMessage("Room could not be created.")}}
-async function joinOnlineRoom(){if(!db)return setMessage("Online rooms unavailable.");const code=document.getElementById("roomInput").value.trim();if(!/^\d{6}$/.test(code)){alert("Enter a valid 6-digit room code.");return}if(coins<100){alert("You need 100 virtual coins to join a room.");return}if(!(await ensureAuth())){setMessage("Sign-in failed. Check Firebase Auth.");return}stopRoomListener();try{const roomRef=ref(db,`ludoRooms/${code}`);let assignedSeat=null;const result=await runTransaction(roomRef,current=>{if(!current||!current.game||current.game.winner)return;const g=current.game;g.playerIds=g.playerIds||{};const existing=COLORS.find(c=>g.playerIds[c]===clientId);if(existing){assignedSeat=existing;return current}const seat=COLORS.find(c=>!g.playerIds[c]);if(!seat)return;assignedSeat=seat;g.playerIds[seat]=clientId;g.players=g.players||{};g.players[seat]=true;current.game=g;current.updatedAt=Date.now();return current});if(!result.committed||!assignedSeat){alert("Room is unavailable, already finished, or full.");return}await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});myColor=assignedSeat;updateCoins(-100);roomCode=code;state={...result.snapshot.val().game,mode:"online"};startRoomListener(code);setMessage(`Joined room ${code} as ${LABELS[myColor]}. Waiting for your turn.`);event("ludo_room_join",{room_code:code,player:myColor});closeModal("lobbyModal");render()}catch(e){console.error(e);setMessage("Could not join room.")}}
-function startRoomListener(code){if(!db)return;if(roomUnsubscribe){roomUnsubscribe();roomUnsubscribe=null}roomUnsubscribe=onValue(ref(db,`ludoRooms/${code}/game`),snap=>{const remote=snap.val();if(!remote)return;const oldWinner=state.winner;state={...remote,mode:"online"};if(state.winner&&state.winner===myColor&&oldWinner!==state.winner){const rewardKey=`${code}-${state.winner}`;if(lastRewardKey!==rewardKey){updateCoins(250);lastRewardKey=rewardKey;setMessage(`${LABELS[state.winner]} wins! +250 coins added.`)}}else if(state.winner)setMessage(`${LABELS[state.winner]} wins the online match.`);else if(state.turn!==myColor&&!isBotSeat(state.turn))setMessage(`${LABELS[state.turn]}'s turn. Waiting for the player.`);render();scheduleBot()},err=>{console.error(err);setMessage("Room connection lost.")})}
+
+async function createPrivateRoom(){
+ if(coins<100){alert("You need 100 virtual coins to create a room.");return}
+ const btn=document.getElementById("createRoomBtn");
+ btn.disabled=true;
+ stopRoomListener();
+ const code=String(Math.floor(100000+Math.random()*900000));
+ const initial=freshGame("online");
+ initial.autoBots=false;
+ initial.players={red:true,green:false,yellow:false,blue:false};
+ initial.playerIds={red:clientId};
+ updateCoins(-100);
+ roomCode=code;
+ myColor="red";
+ state=initial;
+ document.getElementById("roomInput").value=code;
+ let synced=false;
+ try{
+  const authed=await ensureAuth();
+  if(authed&&db){
+   await set(ref(db,`ludoRooms/${code}`),{game:initial,createdAt:Date.now(),updatedAt:Date.now()});
+   startRoomListener(code);
+   synced=true;
+  }
+ }catch(e){console.warn("Room cloud sync error:",e)}
+ showSharePanel(code,synced);
+ setMessage(synced?`Room ${code} created. Share the code or link.`:`Room code ${code} ready (enable Anonymous Auth in Firebase for online sync).`);
+ event("ludo_room_create",{room_code:code,synced});
+ render();
+ btn.disabled=false;
+}
+
+async function autoMatch(){
+ if(coins<100){alert("You need 100 virtual coins for Auto Match.");return}
+ const btn=document.getElementById("autoMatchBtn");
+ btn.disabled=true;
+ stopRoomListener();
+ const code=String(Math.floor(100000+Math.random()*900000));
+ const initial=freshGame("online");
+ initial.autoBots=true;
+ initial.players={red:true,green:false,yellow:false,blue:false};
+ initial.playerIds={red:clientId};
+ updateCoins(-100);
+ roomCode=code;
+ myColor="red";
+ state=initial;
+ document.getElementById("roomInput").value=code;
+ showSharePanel(code,false);
+ closeModal("lobbyModal");
+ setMessage(`Room ${code} started. Searching opponents (bots in 6s)…`);
+ render();
+ try{
+  const authed=await ensureAuth();
+  if(authed&&db){
+   const qSnap=await get(ref(db,"ludoQueue/waiting")),waiting=qSnap.val();
+   if(waiting&&waiting.roomCode&&waiting.hostId!==clientId&&(Date.now()-(waiting.createdAt||0)<45000)){
+    const targetCode=waiting.roomCode,roomRef=ref(db,`ludoRooms/${targetCode}`);let assignedSeat=null;
+    const tx=await runTransaction(roomRef,cur=>{if(!cur||!cur.game||cur.game.winner)return;const g=cur.game;g.playerIds=g.playerIds||{};const seat=COLORS.find(c=>!g.playerIds[c]);if(!seat)return;assignedSeat=seat;g.playerIds[seat]=clientId;g.players=g.players||{};g.players[seat]=true;g.autoBots=true;cur.game=g;cur.updatedAt=Date.now();return cur});
+    if(tx.committed&&assignedSeat){
+     await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});
+     roomCode=targetCode;myColor=assignedSeat;state={...tx.snapshot.val().game,mode:"online"};
+     document.getElementById("roomInput").value=targetCode;
+     showSharePanel(targetCode,true);
+     startRoomListener(targetCode);
+     setMessage(`Matched! You are ${LABELS[myColor]} in room ${targetCode}.`);
+     event("ludo_auto_match",{room_code:targetCode,matched:true});
+     render();scheduleBot();btn.disabled=false;return;
+    }
+   }
+   await set(ref(db,`ludoRooms/${code}`),{game:initial,createdAt:Date.now(),updatedAt:Date.now()});
+   const queueRef=ref(db,"ludoQueue/waiting");
+   await set(queueRef,{roomCode:code,hostId:clientId,createdAt:Date.now()});
+   onDisconnect(queueRef).remove().catch(()=>{});
+   showSharePanel(code,true);
+   startRoomListener(code);
+   queueUnsubscribe=onValue(ref(db,`ludoRooms/${code}/game/playerIds`),snap=>{const pids=snap.val()||{};if(Object.keys(pids).length>=2){remove(ref(db,"ludoQueue/waiting")).catch(()=>{});if(matchFallbackTimer){clearTimeout(matchFallbackTimer);matchFallbackTimer=null}setMessage(`Opponent connected! Match live in room ${code}.`)}});
+  }
+ }catch(e){console.warn("AutoMatch cloud error:",e)}
+ matchFallbackTimer=setTimeout(async()=>{
+  if(db&&cloudReady)await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});
+  if(roomCode===code&&state.mode==="online"&&!state.winner&&Object.keys(state.playerIds||{}).length<2){
+   state.autoBots=true;persistRoom();setMessage(`Room ${code} ready with bots! Roll the dice.`);render();scheduleBot();
+  }
+ },6000);
+ btn.disabled=false;
+}
+
+async function joinOnlineRoom(){const code=document.getElementById("roomInput").value.trim();if(!/^\d{6}$/.test(code)){alert("Enter a valid 6-digit room code.");return}if(coins<100){alert("You need 100 virtual coins to join a room.");return}if(!(await ensureAuth())){setMessage("Enable Anonymous Auth in Firebase to join online rooms.");return}stopRoomListener();try{const roomRef=ref(db,`ludoRooms/${code}`);let assignedSeat=null;const result=await runTransaction(roomRef,current=>{if(!current||!current.game||current.game.winner)return;const g=current.game;g.playerIds=g.playerIds||{};const existing=COLORS.find(c=>g.playerIds[c]===clientId);if(existing){assignedSeat=existing;return current}const seat=COLORS.find(c=>!g.playerIds[c]);if(!seat)return;assignedSeat=seat;g.playerIds[seat]=clientId;g.players=g.players||{};g.players[seat]=true;current.game=g;current.updatedAt=Date.now();return current});if(!result.committed||!assignedSeat){alert("Room is unavailable, already finished, or full.");return}await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});myColor=assignedSeat;updateCoins(-100);roomCode=code;state={...result.snapshot.val().game,mode:"online"};startRoomListener(code);setMessage(`Joined room ${code} as ${LABELS[myColor]}. Waiting for your turn.`);event("ludo_room_join",{room_code:code,player:myColor});closeModal("lobbyModal");render()}catch(e){console.error(e);setMessage("Could not join room.")}}
+function startRoomListener(code){if(!db||!cloudReady)return;if(roomUnsubscribe){roomUnsubscribe();roomUnsubscribe=null}roomUnsubscribe=onValue(ref(db,`ludoRooms/${code}/game`),snap=>{const remote=snap.val();if(!remote)return;const oldWinner=state.winner;state={...remote,mode:"online"};if(state.winner&&state.winner===myColor&&oldWinner!==state.winner){const rewardKey=`${code}-${state.winner}`;if(lastRewardKey!==rewardKey){updateCoins(250);lastRewardKey=rewardKey;setMessage(`${LABELS[state.winner]} wins! +250 coins added.`)}}else if(state.winner)setMessage(`${LABELS[state.winner]} wins the online match.`);else if(state.turn!==myColor&&!isBotSeat(state.turn))setMessage(`${LABELS[state.turn]}'s turn. Waiting for the player.`);render();scheduleBot()},err=>{console.error(err)})}
 
 window.setMode=setMode;window.handleRoll=handleRoll;window.autoMatch=autoMatch;window.createPrivateRoom=createPrivateRoom;window.joinOnlineRoom=joinOnlineRoom;window.resetCurrentGame=resetCurrentGame;
 window.toggleSound=()=>{soundOn=!soundOn;document.getElementById("soundSetting").textContent=soundOn?"🔊 Sound On":"🔇 Muted";tone(620,.08)};
