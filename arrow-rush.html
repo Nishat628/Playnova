@@ -31,9 +31,7 @@
   -webkit-tap-highlight-color:transparent;
 }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   min-height:100vh;
@@ -165,9 +163,7 @@ button {
   text-shadow:0 0 12px rgba(57,233,255,.5);
 }
 
-.stat:last-child strong {
-  color:#d7a2ff;
-}
+.stat:last-child strong { color:#d7a2ff; }
 
 .arena {
   position:relative;
@@ -198,9 +194,7 @@ button {
   backdrop-filter:blur(7px);
 }
 
-.overlay.hidden {
-  display:none;
-}
+.overlay.hidden { display:none; }
 
 .overlay-card {
   width:min(100%,340px);
@@ -286,51 +280,63 @@ button {
   border-color:var(--purple);
 }
 
-.instructions {
-  margin-top:19px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
+/* HOW TO PLAY TOGGLE BUTTON */
+
+.guide-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
   gap:10px;
-}
-
-.info-card {
-  padding:15px;
-  background:rgba(255,255,255,.035);
-  border:1px solid var(--border);
+  width:100%;
+  margin-top:17px;
+  padding:16px;
+  border:1px solid rgba(57,233,255,.35);
   border-radius:13px;
-}
-
-.info-card h3 {
-  font-size:13px;
-  margin-bottom:8px;
-  color:#d7a2ff;
-}
-
-.info-card p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-}
-
-.guide-link {
-  display:block;
-  margin-top:18px;
-  text-align:center;
+  background:linear-gradient(110deg,rgba(168,85,247,.16),rgba(57,233,255,.09));
   color:var(--cyan);
   font-size:13px;
-  font-weight:800;
-  text-decoration:none;
+  font-weight:900;
+  letter-spacing:1.2px;
+  transition:.2s;
 }
 
-.guide-link:hover {
-  text-decoration:underline;
+.guide-toggle:hover {
+  border-color:var(--cyan);
+  background:linear-gradient(110deg,rgba(168,85,247,.25),rgba(57,233,255,.15));
+  box-shadow:0 0 20px rgba(57,233,255,.1);
 }
 
-/* COMPLETE HOW TO PLAY GUIDE */
+.guide-toggle .arrow {
+  font-size:17px;
+  transition:transform .25s;
+}
+
+.guide-toggle[aria-expanded="true"] .arrow {
+  transform:rotate(180deg);
+}
+
+/* GUIDE HIDDEN BY DEFAULT */
 
 .guide-section {
-  margin-top:35px;
-  scroll-margin-top:20px;
+  display:none;
+  margin-top:25px;
+  scroll-margin-top:15px;
+  animation:guideReveal .35s ease;
+}
+
+.guide-section.show {
+  display:block;
+}
+
+@keyframes guideReveal {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .guide-heading {
@@ -400,18 +406,8 @@ button {
   margin-bottom:3px;
 }
 
-.guide-card li::marker {
-  color:var(--cyan);
-}
-
-.guide-card strong {
-  color:#fff;
-}
-
-.guide-card .highlight {
-  color:var(--cyan);
-  font-weight:800;
-}
+.guide-card li::marker { color:var(--cyan); }
+.guide-card strong { color:#fff; }
 
 .guide-grid {
   display:grid;
@@ -501,9 +497,7 @@ button {
   margin-bottom:15px;
 }
 
-.guide-play .primary-btn {
-  max-width:260px;
-}
+.guide-play .primary-btn { max-width:260px; }
 
 .footer {
   text-align:center;
@@ -514,9 +508,7 @@ button {
 }
 
 @media(max-width:480px) {
-  .page {
-    padding:13px 10px 25px;
-  }
+  .page { padding:13px 10px 25px; }
 
   .arena {
     height:64vh;
@@ -524,25 +516,10 @@ button {
     max-height:560px;
   }
 
-  .heading {
-    margin-bottom:13px;
-  }
-
-  .stat strong {
-    font-size:18px;
-  }
-
-  .instructions {
-    grid-template-columns:1fr;
-  }
-
-  .guide-grid {
-    grid-template-columns:1fr;
-  }
-
-  .guide-card {
-    padding:16px;
-  }
+  .heading { margin-bottom:13px; }
+  .stat strong { font-size:18px; }
+  .guide-grid { grid-template-columns:1fr; }
+  .guide-card { padding:16px; }
 }
 
 @media(max-height:650px) and (orientation:landscape) {
@@ -630,30 +607,18 @@ button {
   </div>
 </main>
 
-<section class="instructions">
-  <div class="info-card">
-    <h3>HOW TO MOVE</h3>
-    <p>
-      Desktop: Use ← → or A / D keys.<br>
-      Mobile: Touch and drag left or right.
-    </p>
-  </div>
-
-  <div class="info-card">
-    <h3>YOUR MISSION</h3>
-    <p>
-      Avoid the neon barriers. Collect cyan energy crystals.
-      Survive to earn more points.
-    </p>
-  </div>
-</section>
-
-<button class="guide-link" id="guideLink" type="button">
-  How to Play Arrow Rush ↓
+<!-- GUIDE TOGGLE BUTTON -->
+<button
+  class="guide-toggle"
+  id="guideToggle"
+  type="button"
+  aria-expanded="false"
+  aria-controls="how-to-play">
+  <span id="guideToggleText">HOW TO PLAY ARROW RUSH</span>
+  <span class="arrow" aria-hidden="true">⌄</span>
 </button>
 
-<!-- COMPLETE GUIDE ON SAME PAGE -->
-
+<!-- GUIDE: HIDDEN UNTIL BUTTON IS CLICKED -->
 <section class="guide-section" id="how-to-play">
 
   <div class="guide-heading">
@@ -821,7 +786,7 @@ button {
       Enter the neon arena, dodge the barriers and
       beat your personal record!
     </p>
-    <button class="primary-btn" id="playFromGuide">
+    <button class="primary-btn" id="playFromGuide" type="button">
       PLAY ARROW RUSH NOW
     </button>
   </div>
@@ -1591,21 +1556,57 @@ $("overHomeBtn").addEventListener("click",() => {
   });
 });
 
-/* HOW TO PLAY - SAME PAGE NAVIGATION */
+/* HOW TO PLAY: EXPAND AND COLLAPSE */
+
+const guide = $("how-to-play");
+const guideToggle = $("guideToggle");
+const guideToggleText = $("guideToggleText");
 
 function openGuide() {
-  $("how-to-play").scrollIntoView({
+  guide.classList.add("show");
+  guideToggle.setAttribute("aria-expanded","true");
+  guideToggleText.textContent = "HIDE HOW TO PLAY";
+
+  setTimeout(() => {
+    guide.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  },50);
+}
+
+function closeGuide() {
+  guide.classList.remove("show");
+  guideToggle.setAttribute("aria-expanded","false");
+  guideToggleText.textContent = "HOW TO PLAY ARROW RUSH";
+
+  guideToggle.scrollIntoView({
     behavior:"smooth",
-    block:"start"
+    block:"center"
   });
 }
 
+function toggleGuide() {
+  if(guide.classList.contains("show")) {
+    closeGuide();
+  } else {
+    openGuide();
+  }
+}
+
+guideToggle.addEventListener("click",toggleGuide);
+
+/* HOW TO PLAY FROM START SCREEN */
+
 $("startHelpBtn").addEventListener("click",openGuide);
-$("guideLink").addEventListener("click",openGuide);
 
 /* PLAY FROM GUIDE */
 
 $("playFromGuide").addEventListener("click",() => {
+  guide.classList.remove("show");
+  guideToggle.setAttribute("aria-expanded","false");
+  guideToggleText.textContent = "HOW TO PLAY ARROW RUSH";
+
   $("gameArea").scrollIntoView({
     behavior:"smooth",
     block:"center"
