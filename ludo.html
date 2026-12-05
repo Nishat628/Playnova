@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090711">
+<meta name="theme-color" content="#140b1e">
 <meta name="description" content="Play PlayNova Ludo free online with four players. Race Red, Green, Yellow and Blue tokens home in classic Ludo, play against bots, pass and play, or join friends in an online room.">
 <meta name="keywords" content="PlayNova Ludo, four player ludo, online ludo game, ludo vs bot, multiplayer ludo, free browser board game">
 <meta name="robots" content="index,follow">
@@ -23,46 +23,181 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T97V3MGW7D');</script>
 <style>
-:root{--bg:#090711;--line:rgba(192,132,252,.22);--purple:#a855f7;--gold:#f5c451;--text:#f8f7ff;--muted:#aaa3bd;--red:#ef4444;--green:#22c55e;--yellow:#facc15;--blue:#3b82f6}
+:root{
+ --bg:#180c24;
+ --bg2:#261238;
+ --panel:rgba(36,20,54,.86);
+ --line:rgba(255,255,255,.14);
+ --gold:#f5c451;
+ --text:#f9f6ff;
+ --muted:#c4b8d6;
+ --red:#ef4444;
+ --green:#22c55e;
+ --yellow:#facc15;
+ --blue:#3b82f6;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;padding:12px 10px 26px;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(126,34,206,.24),transparent 36%),radial-gradient(ellipse at 100% 70%,rgba(168,85,247,.13),transparent 35%),var(--bg)}
-button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}
-.app{width:min(100%,640px);margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 11px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#9333ea,#4c1d95);border:1px solid #ffffff2e;box-shadow:0 8px 25px #6b21a844;font-size:20px;flex-shrink:0}
-.brand h1{font-size:clamp(18px,4vw,23px);line-height:1.1;margin:0;letter-spacing:-.5px}
-.brand p{margin:3px 0 0;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
-.top-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.icon-btn,.soft-btn{background:#211832;color:#eee7ff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap}
-.icon-btn:active,.soft-btn:active,.primary:active,.secondary:active,.auto-btn:active{transform:scale(.97)}
-.coin{display:inline-flex;align-items:center;gap:5px;color:#ffe29a;background:#32240f;border:1px solid #8d6928;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap}
-.panel{background:linear-gradient(145deg,rgba(31,23,48,.97),rgba(19,15,31,.97));border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:10px;box-shadow:0 12px 30px #0003}
-.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.mode-btn{padding:10px 6px;border-radius:11px;color:#cfc5e5;background:#241a35;border:1px solid transparent;font-size:12px;font-weight:800}
-.mode-btn.active{color:white;background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#c084fc;box-shadow:0 5px 16px #7e22ce44}
-.room-tools{display:none;gap:7px;flex-wrap:wrap;margin-top:9px}
-.room-tools.show{display:flex}
-.room-tools input{flex:1;min-width:110px;background:#0e0a17;color:white;border:1px solid #594071;border-radius:10px;padding:9px 11px;font-size:12px;outline:none}
-.primary{background:linear-gradient(135deg,#f7d477,#d99a28);color:#241707;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #8b5b16}
-.secondary{background:#35214e;color:#f4eaff;border:1px solid #70449a;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800}
-.auto-btn{background:linear-gradient(135deg,#22c55e,#15803d);color:#ffffff;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #14532d}
-.room-note{font-size:11px;color:var(--muted);width:100%;line-height:1.4}
-.status-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#c9c0d9}
-.turn-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#2a2038;border:1px solid var(--line);font-weight:900;color:white}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--turn,var(--red));box-shadow:0 0 10px var(--turn,var(--red))}
-.prize{color:#f5d58b;font-weight:800}
-.player-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
-.player-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#171222;padding:7px 4px;text-align:center;position:relative;overflow:hidden}
-.player-card.active{border-color:var(--player);box-shadow:0 0 0 1px var(--player),0 5px 20px color-mix(in srgb,var(--player) 22%,transparent)}
-.avatar{width:25px;height:25px;margin:0 auto 3px;border-radius:50%;display:grid;place-items:center;background:var(--player);color:#fff;font-size:12px;font-weight:950;box-shadow:inset 0 2px 3px #ffffff55,0 3px 8px #0005}
-.player-card.yellow .avatar{color:#382800}
-.player-card strong{display:block;font-size:10px;letter-spacing:.3px}
-.player-card small{display:block;color:var(--muted);font-size:9px;margin-top:1px;white-space:nowrap}
+html,body{
+ margin:0;
+ padding:0;
+ width:100%;
+ height:100dvh;
+ overflow:hidden;
+ color:var(--text);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:
+  radial-gradient(circle at 50% 0%,rgba(168,85,247,.26),transparent 45%),
+  radial-gradient(circle at 50% 100%,rgba(236,72,153,.14),transparent 50%),
+  repeating-radial-gradient(circle at 20px 20px,rgba(255,255,255,.02) 0 2px,transparent 2px 14px),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+}
+button,input{font:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:not-allowed}
 
-.board-shell{width:min(100%,540px);margin:0 auto;position:relative;padding:7px;border-radius:18px;background:linear-gradient(145deg,#d6a85c,#80501e 48%,#e0b66d);border:1px solid #f7d58d;box-shadow:0 16px 40px #0009,inset 0 2px 4px #fff8}
-.board{width:100%;aspect-ratio:1;position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));overflow:hidden;border-radius:12px;border:2px solid #49341d;background:#fff}
-.cell{min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;border:.5px solid #dcd6cc;background:#fff}
+.game-screen{
+ width:min(100%,520px);
+ height:100dvh;
+ margin:0 auto;
+ padding:8px 10px max(8px,env(safe-area-inset-bottom));
+ display:grid;
+ grid-template-rows:auto auto 1fr auto;
+ gap:7px;
+ align-items:center;
+ justify-items:center;
+}
+
+/* Top HUD like 3rd screenshot */
+.hud-top{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.hud-left{display:flex;align-items:center;gap:6px}
+.hud-btn{
+ height:36px;
+ min-width:38px;
+ padding:0 10px;
+ border-radius:10px;
+ background:linear-gradient(180deg,#524a61,#332d3d);
+ color:#fff;
+ border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 3px 0 #1b1722,0 5px 10px #0006;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.3px;
+}
+.hud-btn:active,.pill-btn:active,.roll-action:active,.primary:active,.secondary:active,.auto-btn:active{transform:translateY(1px)}
+.mode-tag{
+ height:36px;
+ padding:0 10px;
+ border-radius:10px;
+ background:rgba(255,255,255,.08);
+ border:1px solid var(--line);
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ font-size:11px;
+ font-weight:800;
+ color:#efe8ff;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.gem-pill{
+ height:36px;
+ padding:0 11px;
+ border-radius:999px;
+ background:linear-gradient(180deg,#3b2b14,#22180b);
+ border:1px solid rgba(245,196,81,.55);
+ color:#ffe49e;
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ font-size:12px;
+ font-weight:900;
+ box-shadow:0 3px 8px #0006;
+}
+
+/* Compact 4-player strip */
+.players-bar{
+ width:100%;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:5px;
+}
+.p-chip{
+ background:rgba(24,13,38,.82);
+ border:1px solid rgba(255,255,255,.1);
+ border-radius:10px;
+ padding:4px 5px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-width:0;
+}
+.p-chip.active{
+ border-color:var(--c);
+ box-shadow:0 0 0 1px var(--c),0 0 12px color-mix(in srgb,var(--c) 35%,transparent);
+ background:rgba(48,26,74,.92);
+}
+.p-badge{
+ width:18px;height:18px;border-radius:50%;
+ background:var(--c);color:#fff;
+ font-size:10px;font-weight:950;
+ display:grid;place-items:center;flex-shrink:0;
+}
+.p-chip.yellow .p-badge{color:#291b00}
+.p-meta{min-width:0;line-height:1.1;text-align:left}
+.p-meta strong{display:block;font-size:9px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-meta small{display:block;font-size:8px;color:var(--muted);white-space:nowrap}
+
+/* Square Board centered and sized to fit available height */
+.board-wrap{
+ width:100%;
+ height:100%;
+ min-height:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.board-frame{
+ aspect-ratio:1 / 1;
+ width:min(100%,100%);
+ height:min(100%,100%);
+ max-width:100%;
+ max-height:100%;
+ padding:6px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#d8ab5e,#7d4e1d 50%,#e2b970);
+ border:1px solid #f8da96;
+ box-shadow:0 14px 32px #000a,inset 0 1px 3px #fff7;
+ display:flex;
+}
+.board{
+ width:100%;
+ height:100%;
+ position:relative;
+ display:grid;
+ grid-template-columns:repeat(15,minmax(0,1fr));
+ grid-template-rows:repeat(15,minmax(0,1fr));
+ overflow:hidden;
+ border-radius:11px;
+ border:2px solid #48321b;
+ background:#fff;
+}
+.cell{
+ min-width:0;min-height:0;
+ position:relative;
+ display:flex;align-items:center;justify-content:center;
+ border:.5px solid #dcd6cc;
+ background:#fff;
+}
 .cell.track{background:#fffdf7}
 .cell.red{background:#dc2626}
 .cell.green{background:#16a34a}
@@ -72,130 +207,225 @@ button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulati
 .cell.home-green{background:#86efac}
 .cell.home-yellow{background:#fde047}
 .cell.home-blue{background:#93c5fd}
-.cell.safe:after{content:"★";font-size:clamp(7px,1.8vw,13px);color:#72551d;opacity:1;text-shadow:0 1px 2px #fff}
+.cell.safe:after{
+ content:"★";
+ font-size:clamp(7px,1.8vw,13px);
+ color:#72551d;
+ text-shadow:0 1px 2px #fff;
+}
 
-/* Yards & exact centered slot rings */
-.yard{position:absolute;width:40%;height:40%;pointer-events:none;z-index:2;border-radius:10px;border:2.5px solid #ffffff;box-shadow:inset 0 0 0 2px #ffffff55,0 3px 9px #0006}
+/* Yard & centered slot rings */
+.yard{
+ position:absolute;width:40%;height:40%;
+ pointer-events:none;z-index:2;
+ border-radius:9px;
+ border:2.5px solid #ffffff;
+ box-shadow:inset 0 0 0 2px #ffffff55,0 3px 8px #0006;
+}
 .yard.red{left:0;top:0;background:linear-gradient(145deg,#ef4444,#991b1b)}
 .yard.green{right:0;top:0;background:linear-gradient(145deg,#22c55e,#14532d)}
 .yard.yellow{right:0;bottom:0;background:linear-gradient(145deg,#facc15,#a16207)}
 .yard.blue{left:0;bottom:0;background:linear-gradient(145deg,#3b82f6,#1e3a8a)}
 
-.yard-ring{position:absolute;width:20%;height:20%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.95);border:2.5px solid rgba(255,255,255,.8);box-shadow:inset 0 2px 5px #0004,0 2px 5px #0005}
+.yard-ring{
+ position:absolute;width:20%;height:20%;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+ background:rgba(255,255,255,.95);
+ border:2px solid rgba(255,255,255,.85);
+ box-shadow:inset 0 2px 5px #0004,0 2px 5px #0005;
+}
 .yard-ring.p0{left:25%;top:25%}
 .yard-ring.p1{left:75%;top:25%}
 .yard-ring.p2{left:25%;top:75%}
 .yard-ring.p3{left:75%;top:75%}
 
-.token{width:84%;height:84%;min-width:6px;min-height:6px;border-radius:50%;border:2px solid #ffffff;box-shadow:0 3px 6px #000b,inset 0 2px 3px #ffffff55;z-index:5;position:relative;display:grid;place-items:center;color:white;font-size:clamp(6px,1.3vw,10px);font-weight:950;cursor:pointer}
+.token{
+ width:84%;height:84%;min-width:6px;min-height:6px;
+ border-radius:50%;
+ border:2px solid #ffffff;
+ box-shadow:0 3px 6px #000b,inset 0 2px 3px #ffffff55;
+ z-index:5;position:relative;
+ display:grid;place-items:center;
+ color:#fff;font-size:clamp(6px,1.3vw,10px);font-weight:950;
+ cursor:pointer;
+}
 .token.in-yard{width:76%;height:76%}
 .token.red{background:radial-gradient(circle at 30% 25%,#f87171,#b91c1c 58%,#450a0a)}
 .token.green{background:radial-gradient(circle at 30% 25%,#4ade80,#15803d 58%,#052e16)}
 .token.yellow{background:radial-gradient(circle at 30% 25%,#fde047,#ca8a04 58%,#713f12);color:#241500}
 .token.blue{background:radial-gradient(circle at 30% 25%,#60a5fa,#1d4ed8 58%,#172554)}
-.token.movable{outline:2px solid #ffffff;box-shadow:0 0 0 3.5px #facc15,0 0 14px #ffffff;animation:bob .65s ease-in-out infinite alternate}
+.token.movable{
+ outline:2px solid #ffffff;
+ box-shadow:0 0 0 3.5px #facc15,0 0 14px #ffffff;
+ animation:bob .65s ease-in-out infinite alternate;
+}
 @keyframes bob{to{transform:scale(1.12)}}
 
-.cell.center{background:conic-gradient(from 45deg,#16a34a 0 25%,#eab308 0 50%,#2563eb 0 75%,#dc2626 0);color:white;font-weight:950;font-size:clamp(10px,2.8vw,20px);text-shadow:0 2px 4px #0009}
-
-.controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-.dice{width:50px;height:50px;border-radius:12px;background:linear-gradient(145deg,#fff,#d9dce5);color:#151323;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;gap:2px;box-shadow:0 4px 0 #89909e,0 7px 12px #0005;transition:transform .2s}
-.dice.rolling{transform:rotate(16deg) scale(1.08)}
-.pip{width:6.5px;height:6.5px;border-radius:50%;background:transparent;align-self:center;justify-self:center}
-.pip.on{background:#191526}
-.message{font-size:12px;line-height:1.38;color:#e7ddf7;min-width:0}
-.roll-btn{min-width:112px;padding:11px 14px}
-
-.tool-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.tool-row button{padding:8px 5px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.help-text{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 2px 0;text-align:center}
-.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:#07040dd9;z-index:50}
-.modal.open{display:flex}
-.dialog{width:min(100%,440px);max-height:85vh;overflow:auto;background:#191326;border:1px solid #8050a7;border-radius:19px;padding:18px;box-shadow:0 25px 70px #000b}
-.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.dialog h2{font-size:18px;margin:0;color:#f6d68f}
-.dialog p,.dialog li{font-size:12px;line-height:1.6;color:#ddd4eb}
-.dialog ol{padding-left:20px}
-.close{background:#30243f;color:white;border-radius:9px;padding:7px 10px}
-.setting{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff16;font-size:13px}
-.footer{text-align:center;color:#817990;font-size:10px;margin-top:12px}
-.footer a{color:#c99aff;text-decoration:none}
-
-@media(max-width:480px){
- body{padding:9px 7px 22px}
- .board-shell{padding:5px;border-radius:15px}
- .board{border-radius:9px}
- .controls{grid-template-columns:auto 1fr;gap:8px}
- .roll-btn{grid-column:1/-1;width:100%;padding:11px}
- .dice{width:46px;height:46px}
- .pip{width:6px;height:6px}
+.cell.center{
+ background:conic-gradient(from 45deg,#16a34a 0 25%,#eab308 0 50%,#2563eb 0 75%,#dc2626 0);
+ color:#fff;font-weight:950;font-size:clamp(10px,2.8vw,20px);
+ text-shadow:0 2px 4px #0009;
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Bottom Dock like 3rd screenshot */
+.dock{
+ width:100%;
+ background:rgba(28,15,44,.88);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:7px 9px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.dock-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.dice{
+ width:44px;height:44px;flex-shrink:0;
+ border-radius:11px;
+ background:linear-gradient(145deg,#fff,#d8dce6);
+ color:#151323;
+ display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+ padding:6px;gap:2px;
+ box-shadow:0 3px 0 #89909e,0 6px 10px #0006;
+ transition:transform .2s;
+}
+.dice.rolling{transform:rotate(16deg) scale(1.08)}
+.pip{width:6px;height:6px;border-radius:50%;background:transparent;align-self:center;justify-self:center}
+.pip.on{background:#191526}
+.dock-msg{
+ font-size:11px;line-height:1.32;color:#efe8ff;
+ overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.dock-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pill-btn{
+ height:36px;padding:0 9px;border-radius:10px;
+ background:rgba(255,255,255,.09);
+ border:1px solid var(--line);
+ color:#f4ecff;font-size:11px;font-weight:800;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+.roll-action{
+ height:38px;padding:0 13px;border-radius:11px;
+ background:linear-gradient(135deg,#f7d477,#d99a28);
+ color:#241707;font-size:11px;font-weight:950;letter-spacing:.4px;
+ box-shadow:0 3px 0 #8b5b16;
+ white-space:nowrap;
+}
+
+/* Modals for Mode/Online, Settings, Rules */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(7,4,13,.82);z-index:50}
+.modal.open{display:flex}
+.dialog{
+ width:min(100%,420px);max-height:86dvh;overflow:auto;
+ background:#1b1229;border:1px solid rgba(192,132,252,.35);
+ border-radius:18px;padding:16px;box-shadow:0 24px 60px #000c;
+}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dialog h2{font-size:16px;margin:0;color:#f7d88e}
+.dialog p,.dialog li{font-size:12px;line-height:1.55;color:#e2d8f2}
+.dialog ol{padding-left:18px;margin:0 0 12px}
+.close{background:#302342;color:#fff;border-radius:9px;padding:6px 10px;font-size:12px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.mode-btn{padding:9px 5px;border-radius:10px;color:#d6cce8;background:#271a3b;border:1px solid transparent;font-size:11px;font-weight:850}
+.mode-btn.active{color:#fff;background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#c084fc}
+.room-box{display:none;flex-direction:column;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.room-box.show{display:flex}
+.room-row{display:flex;gap:6px;flex-wrap:wrap}
+.room-row input{flex:1;min-width:110px;background:#0f0918;color:#fff;border:1px solid #60437a;border-radius:9px;padding:9px 10px;font-size:12px;outline:none}
+.primary{background:linear-gradient(135deg,#f7d477,#d99a28);color:#241707;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:950;box-shadow:0 3px 0 #8b5b16}
+.secondary{background:#34214d;color:#f5ecff;border:1px solid #72459c;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800}
+.auto-btn{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:950;box-shadow:0 3px 0 #14532d}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px}
+.muted-note{font-size:10px;color:var(--muted);line-height:1.4;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
- <div class="brand">
-  <div class="brand-mark">♟</div>
-  <div><h1>PlayNova Ludo</h1><p>Classic • Four Players</p></div>
- </div>
- <div class="top-actions">
-  <span class="coin">🪙 <span id="coinBalance">1,000</span></span>
-  <button class="icon-btn" type="button" onclick="openModal('settingsModal')">⚙ Settings</button>
- </div>
-</header>
+<div class="game-screen">
+ <header class="hud-top">
+  <div class="hud-left">
+   <button class="hud-btn" type="button" onclick="openModal('modeModal')" aria-label="Game Modes and Online">🎮 <span id="modeLabel">Bots</span></button>
+   <button class="hud-btn" type="button" onclick="openModal('settingsModal')" aria-label="Settings">⚙</button>
+   <button class="hud-btn" type="button" onclick="openModal('howModal')" aria-label="How to Play">?</button>
+  </div>
+  <div class="gem-pill">🪙 <span id="coinBalance">1,000</span></div>
+ </header>
 
-<section class="panel">
- <div class="mode-grid">
-  <button class="mode-btn active" id="mBot" type="button" onclick="setMode('bot')">🤖 vs Bots</button>
-  <button class="mode-btn" id="mLocal" type="button" onclick="setMode('local')">👥 Pass &amp; Play</button>
-  <button class="mode-btn" id="mOnline" type="button" onclick="setMode('online')">🌐 Online Room</button>
+ <div class="players-bar">
+  <div class="p-chip active" style="--c:var(--red)" id="card-red"><span class="p-badge">R</span><div class="p-meta"><strong>RED</strong><small id="count-red">0/4 home</small></div></div>
+  <div class="p-chip" style="--c:var(--green)" id="card-green"><span class="p-badge">G</span><div class="p-meta"><strong>GREEN</strong><small id="count-green">0/4 home</small></div></div>
+  <div class="p-chip yellow" style="--c:var(--yellow)" id="card-yellow"><span class="p-badge">Y</span><div class="p-meta"><strong>YELLOW</strong><small id="count-yellow">0/4 home</small></div></div>
+  <div class="p-chip" style="--c:var(--blue)" id="card-blue"><span class="p-badge">B</span><div class="p-meta"><strong>BLUE</strong><small id="count-blue">0/4 home</small></div></div>
  </div>
- <div class="room-tools" id="roomTools">
-  <button class="auto-btn" id="autoMatchBtn" type="button" onclick="autoMatch()">⚡ Auto Match</button>
-  <button class="primary" type="button" onclick="createPrivateRoom()">Create Room</button>
-  <input id="roomInput" inputmode="numeric" maxlength="6" placeholder="Room code" aria-label="Room code">
-  <button class="secondary" type="button" onclick="joinOnlineRoom()">Join Room</button>
-  <div class="room-note">Tap <strong>Auto Match</strong> for instant matchmaking (bots join if no player joins within 6s), or use a private code.</div>
- </div>
- <div class="status-row">
-  <span>Turn: <span class="turn-pill"><i class="dot" id="turnDot"></i><span id="turnName">RED</span></span></span>
-  <span class="prize">Win reward: +250 🪙</span>
- </div>
-</section>
 
-<div class="player-strip">
- <div class="player-card active" style="--player:var(--red)" id="card-red"><div class="avatar">R</div><strong>RED</strong><small id="count-red">0 / 4 home</small></div>
- <div class="player-card" style="--player:var(--green)" id="card-green"><div class="avatar">G</div><strong>GREEN</strong><small id="count-green">0 / 4 home</small></div>
- <div class="player-card yellow" style="--player:var(--yellow)" id="card-yellow"><div class="avatar">Y</div><strong>YELLOW</strong><small id="count-yellow">0 / 4 home</small></div>
- <div class="player-card" style="--player:var(--blue)" id="card-blue"><div class="avatar">B</div><strong>BLUE</strong><small id="count-blue">0 / 4 home</small></div>
+ <main class="board-wrap">
+  <div class="board-frame">
+   <div class="board" id="board" aria-label="Four player Ludo board"></div>
+  </div>
+ </main>
+
+ <footer class="dock">
+  <div class="dock-left">
+   <div class="dice" id="diceBox" aria-label="Dice showing 6"></div>
+   <div class="dock-msg" id="msgText" aria-live="polite">Red's turn. Roll to start!</div>
+  </div>
+  <div class="dock-actions">
+   <button class="pill-btn" type="button" onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound">🔊</button>
+   <button class="pill-btn" type="button" onclick="resetCurrentGame()" aria-label="Restart Game">↻</button>
+   <button class="roll-action" id="rollBtn" type="button" onclick="handleRoll()">ROLL</button>
+  </div>
+ </footer>
 </div>
 
-<main class="board-shell"><div class="board" id="board" aria-label="Four player Ludo board"></div></main>
-
-<section class="panel" style="margin-top:10px">
- <div class="controls">
-  <div class="dice" id="diceBox" aria-label="Dice showing 6"></div>
-  <div class="message" id="msgText" aria-live="polite">Red's turn. Roll the dice to begin!</div>
-  <button class="primary roll-btn" id="rollBtn" type="button" onclick="handleRoll()">ROLL DICE</button>
+<!-- Mode & Online Matchmaking Modal -->
+<div class="modal" id="modeModal" onclick="backdropClose(event,'modeModal')">
+ <div class="dialog">
+  <div class="dialog-head"><h2>Game Mode &amp; Online</h2><button class="close" onclick="closeModal('modeModal')">✕</button></div>
+  <div class="mode-grid">
+   <button class="mode-btn active" id="mBot" type="button" onclick="setMode('bot')">🤖 vs Bots</button>
+   <button class="mode-btn" id="mLocal" type="button" onclick="setMode('local')">👥 Pass &amp; Play</button>
+   <button class="mode-btn" id="mOnline" type="button" onclick="setMode('online')">🌐 Online</button>
+  </div>
+  <div class="room-box" id="roomBox">
+   <div class="room-row">
+    <button class="auto-btn" id="autoMatchBtn" type="button" onclick="autoMatch()">⚡ Auto Match</button>
+    <button class="primary" type="button" onclick="createPrivateRoom()">Create Room</button>
+   </div>
+   <div class="room-row">
+    <input id="roomInput" inputmode="numeric" maxlength="6" placeholder="6-digit room code" aria-label="Room code">
+    <button class="secondary" type="button" onclick="joinOnlineRoom()">Join Room</button>
+   </div>
+   <p class="muted-note">Auto Match connects you automatically (bots join in 6s if no player joins). Entry: 100 coins · Win: +250 coins.</p>
+  </div>
  </div>
- <div class="tool-row">
-  <button class="secondary" type="button" onclick="toggleSound()">🔊 <span id="soundLabel">Sound On</span></button>
-  <button class="secondary" type="button" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-  <button class="secondary" type="button" onclick="resetCurrentGame()">↻ Restart</button>
-  <button class="secondary" type="button" onclick="openModal('howModal')">? Rules</button>
- </div>
- <p class="help-text">Tap a glowing token after rolling. A 6 brings a token out and gives a bonus roll.</p>
-</section>
-
-<div class="footer">© <span id="year"></span> PlayNova Games · <a href="https://playnovagames.online/">More Games</a></div>
 </div>
 
-<div class="modal" id="howModal" onclick="backdropClose(event,'howModal')"><div class="dialog"><div class="dialog-head"><h2>How to Play Ludo</h2><button class="close" onclick="closeModal('howModal')">✕</button></div><ol><li>Each player controls four tokens of their colour.</li><li>Roll a six to move a token out of your yard onto its starting square.</li><li>Tap one of your highlighted tokens to move it by the dice number.</li><li>Land on an opponent on a non-safe square to send that token back to its yard.</li><li>Safe squares protect tokens. Exact counting is required to reach the finish.</li><li>Bring all four tokens home to win the match.</li></ol><p><strong>Modes:</strong> Vs Bots lets one human play Red against three bots. Pass &amp; Play shares one device. Online Room supports Auto Match and private friend codes.</p><button class="primary" style="width:100%" onclick="closeModal('howModal')">Got it</button></div></div>
+<!-- Rules Modal -->
+<div class="modal" id="howModal" onclick="backdropClose(event,'howModal')">
+ <div class="dialog">
+  <div class="dialog-head"><h2>How to Play Ludo</h2><button class="close" onclick="closeModal('howModal')">✕</button></div>
+  <ol>
+   <li>Each player has 4 tokens. Roll a 6 to bring a token out onto the start tile.</li>
+   <li>Tap a glowing token to move it by the rolled number.</li>
+   <li>Landing on an opponent on a non-safe tile sends their token back to yard.</li>
+   <li>Star tiles are safe. Exact roll is needed to reach home.</li>
+   <li>First to bring all 4 tokens home wins (+250 coins).</li>
+  </ol>
+  <button class="primary" style="width:100%" onclick="closeModal('howModal')">Got it</button>
+ </div>
+</div>
 
-<div class="modal" id="settingsModal" onclick="backdropClose(event,'settingsModal')"><div class="dialog"><div class="dialog-head"><h2>Game Settings</h2><button class="close" onclick="closeModal('settingsModal')">✕</button></div><div class="setting"><span>Sound effects</span><button class="secondary" id="soundSetting" onclick="toggleSound()">On</button></div><div class="setting"><span>Coin balance</span><strong style="color:#f5d58b">🪙 <span id="settingsCoins">1,000</span></strong></div><div class="setting"><span>Free bonus</span><button class="primary" onclick="claimBonus()">+100 🪙</button></div><p>Coins are virtual game points stored in this browser. They have no cash value.</p><button class="secondary" style="width:100%;margin-top:12px" onclick="closeModal('settingsModal')">Close</button></div></div>
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal" onclick="backdropClose(event,'settingsModal')">
+ <div class="dialog">
+  <div class="dialog-head"><h2>Settings</h2><button class="close" onclick="closeModal('settingsModal')">✕</button></div>
+  <div class="setting"><span>Sound effects</span><button class="secondary" id="soundSetting" onclick="toggleSound()">On</button></div>
+  <div class="setting"><span>Coins</span><strong style="color:#f5d58b">🪙 <span id="settingsCoins">1,000</span></strong></div>
+  <div class="setting"><span>Free bonus</span><button class="primary" onclick="claimBonus()">+100 🪙</button></div>
+  <p class="muted-note">Virtual coins are stored locally in your browser. © <span id="year"></span> PlayNova Games</p>
+ </div>
+</div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -228,7 +458,7 @@ let soundOn=true,audioCtx=null,roomCode=null,myColor="red",roomUnsubscribe=null,
 let clientId=localStorage.getItem("playnova_ludo_client_id");if(!clientId){clientId="p"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("playnova_ludo_client_id",clientId);}
 
 let authReady=false;
-const authPromise=signInAnonymously(auth).catch(err=>{console.error("Auth error:",err);setMessage("Authentication failed. Check Firebase Anonymous Auth settings.")});
+const authPromise=signInAnonymously(auth).catch(err=>{console.error("Auth error:",err)});
 onAuthStateChanged(auth,user=>{if(user){authReady=true;clientId=user.uid}});
 async function ensureAuth(){if(authReady&&auth.currentUser)return true;await authPromise;return!!auth.currentUser}
 
@@ -350,20 +580,20 @@ function render(){
 
  COLORS.forEach(color=>{
   const finished=state.tokens[color].filter(s=>s===57).length;
-  document.getElementById(`count-${color}`).textContent=`${finished} / 4 home`;
+  document.getElementById(`count-${color}`).textContent=`${finished}/4`;
   document.getElementById(`card-${color}`).classList.toggle("active",state.turn===color&&!state.winner);
  });
 
- document.getElementById("turnName").textContent=state.winner?`${LABELS[state.winner]} WINS`:LABELS[state.turn];
- document.getElementById("turnDot").style.background=`var(--${state.turn})`;
+ document.getElementById("dotTurn")?.style.setProperty("background",`var(--${state.turn})`);
+ document.getElementById("modeLabel").textContent=state.mode==="bot"?"Bots":state.mode==="local"?"Local":(roomCode?`Room ${roomCode}`:"Online");
  renderDice(state.dice);
  document.getElementById("rollBtn").disabled=!canHumanAct||state.rolled||busy;
- document.getElementById("rollBtn").textContent=state.rolled?"SELECT TOKEN":"ROLL DICE";
+ document.getElementById("rollBtn").textContent=state.rolled?"MOVE":"ROLL";
 }
 
 function persistRoom(){
  if(state.mode==="online"&&roomCode){
-  update(ref(db,`ludoRooms/${roomCode}`),{game:state,updatedAt:Date.now()}).catch(()=>setMessage("Could not sync with the room. Check Firebase connection and rules."));
+  update(ref(db,`ludoRooms/${roomCode}`),{game:state,updatedAt:Date.now()}).catch(()=>setMessage("Sync error. Check connection."));
  }
 }
 
@@ -379,18 +609,18 @@ function captureIfNeeded(color,step){
    if(or===r&&oc===c){state.tokens[other][i]=0;captured=true;}
   }
  }));
- if(captured){tone(220,.18,"sawtooth");setMessage(`${LABELS[color]} captured an opponent token!`)}
+ if(captured){tone(220,.18,"sawtooth");setMessage(`${LABELS[color]} captured a token!`)}
  return captured;
 }
 
 function finishCheck(color){
  if(state.tokens[color].every(s=>s===57)){
   state.winner=color;state.rolled=false;busy=false;
-  setMessage(`${LABELS[color]} wins the match!`);
+  setMessage(`${LABELS[color]} wins!`);
   if(state.mode!=="online"||color===myColor){
    updateCoins(250);
    lastRewardKey=`${roomCode||"local"}-${color}`;
-   setMessage(`${LABELS[color]} wins! +250 coins added.`);
+   setMessage(`${LABELS[color]} wins! +250 coins.`);
   }
   tone(780,.3,"triangle");
   event("ludo_match_win",{winner:color,mode:state.mode});
@@ -438,7 +668,7 @@ function handleRoll(){
  const valid=state.tokens[state.turn].some(s=>canMove(s,dice));
  if(!valid){
   busy=true;
-  setMessage(`${LABELS[state.turn]} rolled ${dice}. No valid move.`);
+  setMessage(`${LABELS[state.turn]} rolled ${dice}. No move.`);
   render();
   persistRoom();
   if(noMoveTimer)clearTimeout(noMoveTimer);
@@ -449,9 +679,9 @@ function handleRoll(){
    persistRoom();
    render();
    scheduleBot();
-  },850);
+  },800);
  }else{
-  setMessage(`${LABELS[state.turn]} rolled ${dice}. Tap a glowing token.`);
+  setMessage(`${LABELS[state.turn]} rolled ${dice}. Tap glowing token.`);
   render();
   persistRoom();
  }
@@ -474,7 +704,7 @@ function botTurn(){
  if(!isBotSeat(state.turn)||state.winner||busy)return;
  if(state.mode==="online"&&myColor!=="red")return;
  busy=true;render();
- setMessage(`${LABELS[state.turn]} is thinking…`);
+ setMessage(`${LABELS[state.turn]} thinking…`);
  botTimer=setTimeout(()=>{
   busy=false;
   const color=state.turn,dice=1+Math.floor(Math.random()*6);
@@ -484,7 +714,7 @@ function botTurn(){
   if(!choices.length){
    setMessage(`${LABELS[color]} rolled ${dice}. No move.`);
    render();persistRoom();
-   setTimeout(()=>{nextTurn();setMessage(`${LABELS[color]}'s turn.`);render();persistRoom();scheduleBot()},700);
+   setTimeout(()=>{nextTurn();setMessage(`${LABELS[color]}'s turn.`);render();persistRoom();scheduleBot()},650);
    return;
   }
   let chosen=choices.find(x=>wouldCapture(color,x.s,dice));
@@ -494,11 +724,12 @@ function botTurn(){
   const captured=captureIfNeeded(color,next),won=finishCheck(color);
   if(!won){
    if(dice!==6&&!captured)nextTurn();
-   else{state.rolled=false;state.dice=null;setMessage(`${LABELS[color]} gets another roll!`)}
+   else{state.rolled=false;state.dice=null;}
+   if(!state.winner)setMessage(`${LABELS[color]}'s turn.`);
   }
   render();persistRoom();
   if(!state.winner)scheduleBot();
- },700);
+ },650);
 }
 
 function scheduleBot(){if(isBotSeat(state.turn)&&!state.winner&&!busy)botTurn()}
@@ -516,26 +747,27 @@ function setMode(mode){
  busy=false;roomCode=null;myColor="red";
  state=freshGame(mode);
  ["bot","local","online"].forEach(m=>document.getElementById(m==="bot"?"mBot":m==="local"?"mLocal":"mOnline").classList.toggle("active",m===mode));
- document.getElementById("roomTools").classList.toggle("show",mode==="online");
- if(mode==="bot"){state.players={red:true,green:false,yellow:false,blue:false};setMessage("You are Red. Three bots are your opponents.")}
- else if(mode==="local"){state.players={red:true,green:true,yellow:true,blue:true};setMessage("Pass & Play: Red starts. Share the device.")}
- else{state.players={red:false,green:false,yellow:false,blue:false};setMessage("Tap Auto Match for quick play or create/join a private room.")}
+ document.getElementById("roomBox").classList.toggle("show",mode==="online");
+ if(mode==="bot"){state.players={red:true,green:false,yellow:false,blue:false};setMessage("Red vs Bots. Roll to start!")}
+ else if(mode==="local"){state.players={red:true,green:true,yellow:true,blue:true};setMessage("Pass & Play: Red starts.")}
+ else{state.players={red:false,green:false,yellow:false,blue:false};setMessage("Tap Auto Match or create/join room.")}
  render();
  event("ludo_mode_select",{mode});
 }
 
 function resetCurrentGame(){
- if(state.mode==="online"){setMessage("Online match cannot be reset from one device. Start a new match or room.");return}
+ if(state.mode==="online"){setMessage("Start a new match from 🎮 menu.");return}
  setMode(state.mode);
 }
 
 async function autoMatch(){
- if(coins<100){alert("You need 100 virtual coins for Auto Match.");return}
- if(!(await ensureAuth())){setMessage("Sign-in in progress or blocked. Try again.");return}
+ if(coins<100){alert("Need 100 coins for Auto Match.");return}
+ if(!(await ensureAuth())){setMessage("Auth failed. Check Firebase.");return}
  stopRoomListener();
  const btn=document.getElementById("autoMatchBtn");
  btn.disabled=true;
- setMessage("Searching for online players…");
+ setMessage("Finding match…");
+ closeModal("modeModal");
  try{
   const qSnap=await get(ref(db,"ludoQueue/waiting"));
   const waiting=qSnap.val();
@@ -566,7 +798,7 @@ async function autoMatch(){
     state={...tx.snapshot.val().game,mode:"online"};
     document.getElementById("roomInput").value=targetCode;
     startRoomListener(targetCode);
-    setMessage(`Matched! You are ${LABELS[myColor]} in room ${targetCode}.`);
+    setMessage(`Matched as ${LABELS[myColor]} (${targetCode})!`);
     event("ludo_auto_match",{room_code:targetCode,matched:true});
     btn.disabled=false;
     render();
@@ -591,27 +823,25 @@ async function autoMatch(){
   state=initial;
   document.getElementById("roomInput").value=code;
   startRoomListener(code);
-  setMessage(`Searching opponents (Room ${code})… Bots join in 6s if alone.`);
+  setMessage(`Room ${code}: searching (bots in 6s)…`);
   event("ludo_auto_match",{room_code:code,matched:false});
 
   queueUnsubscribe=onValue(ref(db,`ludoRooms/${code}/game/playerIds`),snap=>{
    const pids=snap.val()||{};
-   const humanCount=Object.keys(pids).length;
-   if(humanCount>=2){
+   if(Object.keys(pids).length>=2){
     remove(ref(db,"ludoQueue/waiting")).catch(()=>{});
     if(matchFallbackTimer){clearTimeout(matchFallbackTimer);matchFallbackTimer=null}
-    setMessage(`Opponent connected! Match live in room ${code}.`);
+    setMessage(`Opponent joined room ${code}!`);
    }
   });
 
   matchFallbackTimer=setTimeout(async()=>{
    await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});
    if(roomCode===code&&state.mode==="online"&&!state.winner){
-    const humanCount=Object.keys(state.playerIds||{}).length;
-    if(humanCount<2){
+    if(Object.keys(state.playerIds||{}).length<2){
      state.autoBots=true;
      persistRoom();
-     setMessage("Auto Match ready with bots! Roll the dice.");
+     setMessage("Bots joined! Roll dice.");
      render();
      scheduleBot();
     }
@@ -619,15 +849,15 @@ async function autoMatch(){
   },6000);
  }catch(e){
   console.error(e);
-  setMessage("Auto Match failed. Check Firebase Realtime Database rules and connection.");
+  setMessage("Auto Match error. Check Firebase rules.");
  }finally{
   btn.disabled=false;
  }
 }
 
 async function createPrivateRoom(){
- if(coins<100){alert("You need 100 virtual coins to create a room.");return}
- if(!(await ensureAuth())){setMessage("Sign-in in progress or blocked. Try again.");return}
+ if(coins<100){alert("Need 100 coins to create a room.");return}
+ if(!(await ensureAuth())){setMessage("Auth failed. Check Firebase.");return}
  stopRoomListener();
  const code=String(Math.floor(100000+Math.random()*900000)),initial=freshGame("online");
  initial.autoBots=false;initial.players={red:true,green:false,yellow:false,blue:false};initial.playerIds={red:clientId};
@@ -636,16 +866,17 @@ async function createPrivateRoom(){
   updateCoins(-100);roomCode=code;myColor="red";state=initial;
   startRoomListener(code);
   document.getElementById("roomInput").value=code;
-  setMessage(`Room ${code} created. Share this code with up to three friends.`);
+  setMessage(`Room ${code} created. Share code.`);
+  closeModal("modeModal");
   event("ludo_room_create",{room_code:code});
- }catch(e){console.error(e);setMessage("Room could not be created. Check Firebase database rules and connection.")}
+ }catch(e){console.error(e);setMessage("Could not create room.")}
 }
 
 async function joinOnlineRoom(){
  const code=document.getElementById("roomInput").value.trim();
  if(!/^\d{6}$/.test(code)){alert("Enter a valid 6-digit room code.");return}
- if(coins<100){alert("You need 100 virtual coins to join a room.");return}
- if(!(await ensureAuth())){setMessage("Sign-in in progress or blocked. Try again.");return}
+ if(coins<100){alert("Need 100 coins to join.");return}
+ if(!(await ensureAuth())){setMessage("Auth failed. Check Firebase.");return}
  stopRoomListener();
  try{
   const roomRef=ref(db,`ludoRooms/${code}`);let assignedSeat=null;
@@ -665,14 +896,15 @@ async function joinOnlineRoom(){
    current.updatedAt=Date.now();
    return current;
   });
-  if(!result.committed||!assignedSeat){alert("Room is unavailable, already finished, or full.");return}
+  if(!result.committed||!assignedSeat){alert("Room unavailable or full.");return}
   await remove(ref(db,"ludoQueue/waiting")).catch(()=>{});
   myColor=assignedSeat;updateCoins(-100);roomCode=code;
   state={...result.snapshot.val().game,mode:"online"};
   startRoomListener(code);
-  setMessage(`Joined room ${code} as ${LABELS[myColor]}. Waiting for your turn.`);
+  setMessage(`Joined ${code} as ${LABELS[myColor]}.`);
+  closeModal("modeModal");
   event("ludo_room_join",{room_code:code,player:myColor});
- }catch(e){console.error(e);setMessage("Could not join room. Check your connection and Firebase rules.")}
+ }catch(e){console.error(e);setMessage("Could not join room.")}
 }
 
 function startRoomListener(code){
@@ -683,24 +915,23 @@ function startRoomListener(code){
   state={...remote,mode:"online"};
   if(state.winner&&state.winner===myColor&&oldWinner!==state.winner){
    const rewardKey=`${code}-${state.winner}`;
-   if(lastRewardKey!==rewardKey){updateCoins(250);lastRewardKey=rewardKey;setMessage(`${LABELS[state.winner]} wins! +250 coins added.`)}
+   if(lastRewardKey!==rewardKey){updateCoins(250);lastRewardKey=rewardKey;setMessage(`${LABELS[state.winner]} wins! +250 coins.`)}
   }else if(state.winner){
-   setMessage(`${LABELS[state.winner]} wins the online match.`);
+   setMessage(`${LABELS[state.winner]} wins!`);
   }else if(state.turn!==myColor&&!isBotSeat(state.turn)){
-   setMessage(`${LABELS[state.turn]}'s turn. Waiting for the player.`);
+   setMessage(`${LABELS[state.turn]}'s turn…`);
   }
   render();
   scheduleBot();
- },err=>{console.error(err);setMessage("Room connection lost. Check your internet connection.")});
+ },err=>{console.error(err);setMessage("Connection lost.")});
 }
 
 window.setMode=setMode;window.handleRoll=handleRoll;window.autoMatch=autoMatch;window.createPrivateRoom=createPrivateRoom;window.joinOnlineRoom=joinOnlineRoom;window.resetCurrentGame=resetCurrentGame;
-window.toggleSound=()=>{soundOn=!soundOn;document.getElementById("soundLabel").textContent=soundOn?"Sound On":"Sound Off";document.getElementById("soundSetting").textContent=soundOn?"On":"Off";tone(620,.08)};
-window.claimBonus=()=>{updateCoins(100);tone(740,.12,"triangle");setMessage("100 bonus coins added.");event("ludo_bonus_claim")};
+window.toggleSound=()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";document.getElementById("soundSetting").textContent=soundOn?"On":"Off";tone(620,.08)};
+window.claimBonus=()=>{updateCoins(100);tone(740,.12,"triangle");setMessage("+100 bonus coins!");event("ludo_bonus_claim")};
 window.openModal=id=>document.getElementById(id).classList.add("open");
 window.closeModal=id=>document.getElementById(id).classList.remove("open");
 window.backdropClose=(e,id)=>{if(e.target.id===id)closeModal(id)};
-window.toggleFullscreen=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){setMessage("Fullscreen is not available in this browser.")}};
 updateCoins(0);document.getElementById("year").textContent=new Date().getFullYear();render();event("ludo_game_start",{mode:"bot"});
 </script>
 </body>
