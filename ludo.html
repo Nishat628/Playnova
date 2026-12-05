@@ -46,18 +46,131 @@ button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulati
 .board-shell{width:min(100%,620px);margin:0 auto;position:relative;padding:8px;border-radius:21px;background:linear-gradient(145deg,#d6a85c,#80501e 48%,#e0b66d);border:1px solid #f7d58d;box-shadow:0 18px 45px #0009,inset 0 2px 4px #fff8}
 .board{width:100%;aspect-ratio:1;position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));overflow:hidden;border-radius:13px;border:2px solid #49341d;background:#fff}
 .cell{min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;border:.5px solid #d5d0c8;background:#fff}
-.cell.track{background:#fffdf7}.cell.red{background:#ef4444}.cell.green{background:#22c55e}.cell.yellow{background:#facc15}.cell.blue{background:#3b82f6}
-.cell.home-red{background:#fecaca}.cell.home-green{background:#bbf7d0}.cell.home-yellow{background:#fef08a}.cell.home-blue{background:#bfdbfe}
-.cell.safe:after{content:"★";font-size:clamp(7px,1.9vw,14px);color:#927c54;opacity:.9}
-.yard{position:absolute;width:40%;height:40%;pointer-events:none;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12%;padding:6.8%;border-radius:8px;background:#fffdf5;border:1px solid #ffffffaa;box-shadow:inset 0 2px 8px #0002;z-index:2}
-.yard.green{left:0;top:0;background:#dcfce7}.yard.yellow{right:0;top:0;background:#fef9c3}.yard.red{left:0;bottom:0;background:#fee2e2}.yard.blue{right:0;bottom:0;background:#dbeafe}
-.yard-slot{border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--player) 55%,white);box-shadow:inset 0 3px 7px #0002,0 2px 4px #0002;display:grid;place-items:center}
-.yard-slot:after{content:"";width:42%;height:42%;border-radius:50%;background:var(--player);box-shadow:inset 0 2px 3px #ffffff77}
-.token{width:88%;height:88%;min-width:5px;min-height:5px;border-radius:50%;border:1.5px solid #fff9;box-shadow:0 2px 4px #0008,inset 0 2px 3px #ffffff77;z-index:5;position:relative;display:grid;place-items:center;color:white;font-size:clamp(6px,1.4vw,10px);font-weight:950;cursor:pointer}
-.token.red{background:radial-gradient(circle at 30% 25%,#ff9a9a,#e11d48 65%,#881337)}.token.green{background:radial-gradient(circle at 30% 25%,#a7f3d0,#16a34a 65%,#14532d)}
-.token.yellow{background:radial-gradient(circle at 30% 25%,#fff2a8,#eab308 65%,#854d0e);color:#422006}.token.blue{background:radial-gradient(circle at 30% 25%,#bfdbfe,#2563eb 65%,#1e3a8a)}
-.token.movable{outline:2px solid #fff;box-shadow:0 0 0 4px #facc1580,0 0 13px #fff;animation:bob .65s ease-in-out infinite alternate}
-@keyframes bob{to{transform:scale(1.13)}}.cell.center{background:conic-gradient(from 45deg,#22c55e 0 25%,#facc15 0 50%,#3b82f6 0 75%,#ef4444 0);color:white;font-weight:1000;font-size:clamp(10px,3vw,22px);text-shadow:0 2px 4px #0009}
+
+.cell.track{background:#fffdf7}
+.cell.red{background:#dc2626}
+.cell.green{background:#16a34a}
+.cell.yellow{background:#eab308}
+.cell.blue{background:#2563eb}
+
+.cell.home-red{background:#fca5a5}
+.cell.home-green{background:#86efac}
+.cell.home-yellow{background:#fde047}
+.cell.home-blue{background:#93c5fd}
+
+.cell.safe:after{
+ content:"★";
+ font-size:clamp(7px,1.9vw,14px);
+ color:#72551d;
+ opacity:1;
+ text-shadow:0 1px 2px #fff;
+}
+
+.yard{
+ position:absolute;
+ width:40%;
+ height:40%;
+ pointer-events:none;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ grid-template-rows:repeat(2,1fr);
+ gap:12%;
+ padding:6.8%;
+ border-radius:10px;
+ border:3px solid #ffffff;
+ box-shadow:inset 0 0 0 2px #ffffff66,0 3px 9px #0006;
+ z-index:2;
+}
+
+.yard.red{
+ left:0;top:0;
+ background:linear-gradient(145deg,#ef4444,#991b1b);
+}
+.yard.green{
+ right:0;top:0;
+ background:linear-gradient(145deg,#22c55e,#14532d);
+}
+.yard.yellow{
+ right:0;bottom:0;
+ background:linear-gradient(145deg,#facc15,#a16207);
+}
+.yard.blue{
+ left:0;bottom:0;
+ background:linear-gradient(145deg,#3b82f6,#1e3a8a);
+}
+
+.yard-slot{
+ border-radius:50%;
+ background:#fff;
+ border:3px solid var(--player);
+ box-shadow:inset 0 3px 8px #0003,0 2px 5px #0005;
+ display:grid;
+ place-items:center;
+}
+
+.yard-slot:after{
+ content:"";
+ width:55%;
+ height:55%;
+ border-radius:50%;
+ background:var(--player);
+ box-shadow:inset 0 2px 4px #ffffff66,0 2px 4px #0005;
+}
+
+.token{
+ width:88%;
+ height:88%;
+ min-width:5px;
+ min-height:5px;
+ border-radius:50%;
+ border:2px solid #ffffff;
+ box-shadow:0 3px 6px #000b,inset 0 2px 3px #ffffff55;
+ z-index:5;
+ position:relative;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:clamp(6px,1.4vw,10px);
+ font-weight:1000;
+ cursor:pointer;
+}
+
+.token.red{
+ background:radial-gradient(circle at 30% 25%,#f87171,#b91c1c 58%,#450a0a);
+}
+.token.green{
+ background:radial-gradient(circle at 30% 25%,#4ade80,#15803d 58%,#052e16);
+}
+.token.yellow{
+ background:radial-gradient(circle at 30% 25%,#fde047,#ca8a04 58%,#713f12);
+ color:#241500;
+}
+.token.blue{
+ background:radial-gradient(circle at 30% 25%,#60a5fa,#1d4ed8 58%,#172554);
+}
+
+.token.movable{
+ outline:2px solid #ffffff;
+ box-shadow:0 0 0 4px #facc15,0 0 15px #ffffff;
+ animation:bob .65s ease-in-out infinite alternate;
+}
+
+@keyframes bob{to{transform:scale(1.13)}}
+
+.cell.center{
+ background:conic-gradient(
+  from 45deg,
+  #16a34a 0 25%,
+  #eab308 0 50%,
+  #2563eb 0 75%,
+  #dc2626 0
+ );
+ color:white;
+ font-weight:1000;
+ font-size:clamp(10px,3vw,22px);
+ text-shadow:0 2px 4px #0009;
+}
+
 .controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px}.dice{width:54px;height:54px;border-radius:13px;background:linear-gradient(145deg,#fff,#d9dce5);color:#151323;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:8px;gap:2px;box-shadow:0 4px 0 #89909e,0 7px 12px #0005;transition:transform .2s}
 .dice.rolling{transform:rotate(16deg) scale(1.08)}.pip{width:7px;height:7px;border-radius:50%;background:transparent;align-self:center;justify-self:center}.pip.on{background:#191526}
 .message{font-size:12px;line-height:1.4;color:#e7ddf7;min-width:0}.roll-btn{min-width:105px}.tool-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tool-row button{flex:1;min-width:75px}
@@ -97,9 +210,21 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app
 import{getDatabase,ref,set,update,onValue,runTransaction}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 const firebaseConfig={apiKey:"AIzaSyCW5U5sbOVRqHfLZgS33G5wbzsxZLc-p8c",authDomain:"playnova-ludo-74537.firebaseapp.com",databaseURL:"https://playnova-ludo-74537-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"playnova-ludo-74537",storageBucket:"playnova-ludo-74537.firebasestorage.app",messagingSenderId:"479129896908",appId:"1:479129896908:web:5eb3e97bc0f1695cf43f69"};
 const app=initializeApp(firebaseConfig),db=getDatabase(app);
-const COLORS=["red","green","yellow","blue"],LABELS={red:"RED",green:"GREEN",yellow:"YELLOW",blue:"BLUE"},OFFSETS={red:0,green:13,yellow:26,blue:39};
-const YARDS={red:[[10,1],[10,4],[13,1],[13,4]],green:[[1,1],[1,4],[4,1],[4,4]],yellow:[[1,10],[1,13],[4,10],[4,13]],blue:[[10,10],[10,13],[13,10],[13,13]]};
-const HOME_LANES={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
+const COLORS=["red","green","yellow","blue"];
+const LABELS={red:"RED",green:"GREEN",yellow:"YELLOW",blue:"BLUE"};
+const OFFSETS={red:13,green:26,yellow:39,blue:0};
+const YARDS={
+ red:[[1,1],[1,4],[4,1],[4,4]],
+ green:[[1,10],[1,13],[4,10],[4,13]],
+ yellow:[[10,10],[10,13],[13,10],[13,13]],
+ blue:[[10,1],[10,4],[13,1],[13,4]]
+};
+const HOME_LANES={
+ red:[[1,7],[2,7],[3,7],[4,7],[5,7]],
+ green:[[7,13],[7,12],[7,11],[7,10],[7,9]],
+ yellow:[[13,7],[12,7],[11,7],[10,7],[9,7]],
+ blue:[[7,1],[7,2],[7,3],[7,4],[7,5]]
+};
 const TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const SAFE=new Set([0,8,13,21,26,34,39,47]),COIN_KEY="playnova_ludo_coins_v2";
 let coins=Number(localStorage.getItem(COIN_KEY));if(!Number.isFinite(coins)||coins<0)coins=1000;
@@ -123,7 +248,6 @@ function buildBoard(){
  board.innerHTML="";
  const cells={};
 
- // Create 15 x 15 board
  for(let r=0;r<15;r++){
   for(let c=0;c<15;c++){
    const el=document.createElement("div");
@@ -134,7 +258,6 @@ function buildBoard(){
   }
  }
 
- // Correct four coloured home areas
  const houses=[
   {color:"red",r:0,c:0},
   {color:"green",r:0,c:9},
@@ -150,32 +273,27 @@ function buildBoard(){
   }
  });
 
- // Main playing track
  TRACK.forEach(([r,c],i)=>{
   const el=cells[`${r},${c}`];
   el.classList.add("track");
   if(SAFE.has(i))el.classList.add("safe");
  });
 
- // Correct coloured home lanes
  Object.entries(HOME_LANES).forEach(([color,coords])=>{
   coords.forEach(([r,c])=>{
    cells[`${r},${c}`].classList.add("home-"+color);
   });
  });
 
- // Correct starting squares for all four players
  COLORS.forEach(color=>{
   const [r,c]=TRACK[OFFSETS[color]];
   cells[`${r},${c}`].classList.add(color,"safe");
  });
 
- // Centre finish area
  const center=cells["7,7"];
  center.classList.add("center");
  center.textContent="★";
 
- // Four matching home yards and token slots
  const yardPositions=[
   {color:"red",position:"left:0;top:0"},
   {color:"green",position:"right:0;top:0"},
@@ -211,9 +329,10 @@ function captureIfNeeded(color,step){if(step<1||step>51)return false;const idx=t
 function finishCheck(color){if(state.tokens[color].every(s=>s===57)){state.winner=color;state.rolled=false;busy=false;setMessage(`${LABELS[color]} wins the match!`);if(state.mode!=="online"||color===myColor){updateCoins(250);lastRewardKey=`${roomCode||"local"}-${color}`;setMessage(`${LABELS[color]} wins! +250 coins added.`)}tone(780,.3,"triangle");event("ludo_match_win",{winner:color,mode:state.mode});persistRoom();render();return true}return false}
 function nextTurn(){state.rolled=false;state.dice=null;state.turn=COLORS[(COLORS.indexOf(state.turn)+1)%4]}
 function moveToken(color,index){
- if(!sta.e(current,state.dice))return;
+ const current=state.tokens[color][index];
+ if(!canMove(current,state.dice))return;
  const rolled=state.dice,next=current===0?1:current+rolled;state.tokens[color][index]=next;tone(560,.08);const captured=captureIfNeeded(color,next),won=finishCheck(color);
- if(!won){if(rolled!==6&&!captured)nextTurn();else{state.rolled=false;state.dice=null;setMessage(captured?`${LABELS[color]} captured a token — roll again!`:`${LABELS[color]} rolled a six — roll again!`)}if(!state.winner)setMessage(`${LABELS[state.turn]}'s turn.`)}
+ if(!won){if(rolled!==6&&!captured)nextTurn();else{state.rolled=false;state.dice=null;setMessage(captured?`${LABELS[color]} captured a token — roll again!`:`${LABELS[color]} rolled a six — roll again!`)}if(!state.winner)setMessage(`${LABELS[color]}'s turn.`)}
  event("ludo_token_move",{player:color,steps:next,mode:state.mode});persistRoom();render();scheduleBot();
 }
 function handleRoll(){
