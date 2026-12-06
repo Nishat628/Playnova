@@ -830,29 +830,10 @@ document.getElementById("shuffleBtn").addEventListener("click",()=>{
   if(!busy && gameStarted) shuffleBoard();
 });
 
-document.getElementById("helpBtn").addEventListener("click",()=>{
-  document.getElementById("helpModal").classList.add("show");
-});
-
-document.getElementById("closeHelp").addEventListener("click",()=>{
-  document.getElementById("helpModal").classList.remove("show");
-});
-
-document.getElementById("soundBtn").addEventListener("click",()=>{
-  soundOn=!soundOn;
-  document.getElementById("soundBtn").textContent=
-    soundOn ? "🔊" : "🔇";
-  if(soundOn) playTone();
-});
-
-document.getElementById("playAgainBtn").addEventListener("click",()=>{
-  document.getElementById("endModal").classList.remove("show");
-  startGame();
-});
-
-// Initialize the preview board behind the start screen.
-createGrid();
-render();
+<script src="candy-engine.js"></script>
+<script src="candy-levels.js"></script>
+<script src="candy-effects.js"></script>
+<script src="candy-app.js"></script>
 
 </script>
 </body>
