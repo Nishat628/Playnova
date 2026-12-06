@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,7 +79,7 @@ button{font:inherit;touch-action:manipulation}
  width:100%;
  max-width:1150px;
  margin:auto;
- padding:14px;
+ padding:12px;
 }
 
 .top{
@@ -88,21 +87,21 @@ button{font:inherit;touch-action:manipulation}
  align-items:center;
  justify-content:space-between;
  gap:10px;
- margin-bottom:12px;
+ margin-bottom:10px;
 }
 
 .brand{
- font-size:clamp(21px,4vw,29px);
+ font-size:clamp(20px,4vw,27px);
  font-weight:950;
  letter-spacing:2px;
 }
 
 .brand span{color:var(--cyan)}
 
-.tag{
- color:var(--muted);
- font-size:11px;
- letter-spacing:1.5px;
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:8px;
 }
 
 .btn{
@@ -110,7 +109,7 @@ button{font:inherit;touch-action:manipulation}
  background:linear-gradient(135deg,#281642,#171027);
  color:white;
  border-radius:10px;
- padding:11px 12px;
+ padding:10px 12px;
  font-weight:750;
  cursor:pointer;
  font-size:13px;
@@ -146,7 +145,7 @@ button{font:inherit;touch-action:manipulation}
  background:var(--panel);
  border:1px solid var(--line);
  border-radius:12px;
- padding:9px;
+ padding:8px;
  text-align:center;
  min-width:0;
 }
@@ -161,13 +160,13 @@ button{font:inherit;touch-action:manipulation}
 
 .stat b{
  display:block;
- font-size:20px;
+ font-size:19px;
  font-variant-numeric:tabular-nums;
 }
 
 .layout{
  display:grid;
- grid-template-columns:minmax(0,1fr) 260px;
+ grid-template-columns:minmax(0,1fr) 255px;
  gap:12px;
 }
 
@@ -208,7 +207,7 @@ button{font:inherit;touch-action:manipulation}
  color:var(--muted);
  letter-spacing:1.5px;
  text-transform:uppercase;
- margin-bottom:7px;
+ margin-bottom:6px;
 }
 
 .tower-list{
@@ -218,8 +217,8 @@ button{font:inherit;touch-action:manipulation}
 }
 
 .tower-option{
- min-height:65px;
- padding:8px 4px;
+ min-height:60px;
+ padding:7px 4px;
 }
 
 .tower-option strong{
@@ -231,7 +230,7 @@ button{font:inherit;touch-action:manipulation}
  display:block;
  color:var(--muted);
  font-size:10px;
- margin-top:4px;
+ margin-top:3px;
 }
 
 .tower-option.active-build{
@@ -249,17 +248,15 @@ button{font:inherit;touch-action:manipulation}
  background:#0d0a19;
  border:1px solid #352750;
  border-radius:10px;
- padding:10px;
+ padding:9px 10px;
  font-size:12px;
  color:var(--muted);
- line-height:1.6;
- min-height:55px;
+ line-height:1.5;
+ min-height:48px;
 }
 
 .selected b{color:white}
-.message{font-size:12px;color:#c4b5fd;line-height:1.5;min-height:18px}
-.help{font-size:11px;line-height:1.6;color:var(--muted)}
-.footer{text-align:center;color:#716987;font-size:11px;padding:15px 0}
+.message{font-size:12px;color:#c4b5fd;line-height:1.4;min-height:16px}
 
 .overlay{
  position:absolute;
@@ -274,7 +271,7 @@ button{font:inherit;touch-action:manipulation}
 }
 
 .modal{
- max-width:390px;
+ max-width:340px;
  width:100%;
  text-align:center;
  background:#17112a;
@@ -286,16 +283,11 @@ button{font:inherit;touch-action:manipulation}
  overflow:auto;
 }
 
-.modal h1{margin:0 0 8px;font-size:clamp(25px,5vw,34px)}
-.modal p{color:#b9b2d2;font-size:13px;line-height:1.7}
-.modal .btn{width:100%;margin-top:8px}
+.modal h1{margin:0 0 10px;font-size:clamp(24px,5vw,32px)}
+.modal p{color:#b9b2d2;font-size:13px;line-height:1.6;margin:0 0 12px}
+.modal .btn{width:100%;margin-top:6px}
 
-.guide-main-btn{
- width:100%;
- background:linear-gradient(135deg,#30204d,#1b1230);
- border-color:#6942a0;
-}
-
+/* SETTINGS & GUIDE MODAL */
 .guide-overlay{
  position:fixed;
  inset:0;
@@ -377,10 +369,22 @@ button{font:inherit;touch-action:manipulation}
 }
 
 .guide-section h3{color:white;font-size:17px;margin:0 0 8px}
-.guide-section h4{color:#e9d5ff;font-size:14px;margin:18px 0 5px}
+.guide-section h4{color:#e9d5ff;font-size:14px;margin:16px 0 5px}
 .guide-section p,.guide-section li{font-size:13px}
 .guide-section ol,.guide-section ul{padding-left:21px}
 .guide-section li{margin:5px 0}
+
+.setting-box{
+ background:#0d0a19;
+ border:1px solid #352750;
+ border-radius:12px;
+ padding:12px;
+ margin-bottom:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
 
 .guide-section details{
  background:#0d0a19;
@@ -408,10 +412,7 @@ button{font:inherit;touch-action:manipulation}
  font-size:12px;
 }
 
-/* =========================================
-   FULLSCREEN FOUNDATION
-========================================= */
-
+/* FULLSCREEN */
 #gameStage:fullscreen,
 #gameStage.pseudo-fullscreen{
  position:fixed!important;
@@ -442,21 +443,13 @@ button{font:inherit;touch-action:manipulation}
 }
 
 #gameStage:fullscreen .top,
-#gameStage.pseudo-fullscreen .top{
- margin:0;
- min-height:35px;
-}
+#gameStage.pseudo-fullscreen .top{margin:0;min-height:35px}
 
 #gameStage:fullscreen .stats,
-#gameStage.pseudo-fullscreen .stats{
- margin:0;
- gap:5px;
-}
+#gameStage.pseudo-fullscreen .stats{margin:0;gap:5px}
 
 #gameStage:fullscreen .stat,
-#gameStage.pseudo-fullscreen .stat{
- padding:5px;
-}
+#gameStage.pseudo-fullscreen .stat{padding:5px}
 
 #gameStage:fullscreen .stat b,
 #gameStage.pseudo-fullscreen .stat b{font-size:17px}
@@ -499,16 +492,7 @@ button{font:inherit;touch-action:manipulation}
  gap:7px;
 }
 
-#gameStage:fullscreen .footer,
-#gameStage.pseudo-fullscreen .footer{display:none}
-
-/* =========================================
-   MOBILE PORTRAIT FULLSCREEN
-   Battlefield gets the largest available area
-========================================= */
-
 @media(max-width:760px){
-
  .wrap{padding:9px}
  .layout{grid-template-columns:1fr}
  .side{
@@ -519,7 +503,7 @@ button{font:inherit;touch-action:manipulation}
  .side .full{grid-column:1/-1}
  .tower-list{grid-column:1/-1}
  .stats{gap:5px}
- .stat{padding:8px 3px}
+ .stat{padding:7px 3px}
  .stat b{font-size:17px}
  .stat small{font-size:9px}
  .top{margin-bottom:8px}
@@ -571,9 +555,7 @@ button{font:inherit;touch-action:manipulation}
  }
 
  #gameStage:fullscreen .side .full,
- #gameStage.pseudo-fullscreen .side .full{
-  grid-column:1/-1;
- }
+ #gameStage.pseudo-fullscreen .side .full{grid-column:1/-1}
 
  #gameStage:fullscreen .tower-list,
  #gameStage.pseudo-fullscreen .tower-list{
@@ -583,10 +565,7 @@ button{font:inherit;touch-action:manipulation}
  }
 
  #gameStage:fullscreen .tower-option,
- #gameStage.pseudo-fullscreen .tower-option{
-  min-height:43px;
-  padding:5px 2px;
- }
+ #gameStage.pseudo-fullscreen .tower-option{min-height:43px;padding:5px 2px}
 
  #gameStage:fullscreen .tower-option strong,
  #gameStage.pseudo-fullscreen .tower-option strong{font-size:10px}
@@ -595,44 +574,21 @@ button{font:inherit;touch-action:manipulation}
  #gameStage.pseudo-fullscreen .tower-option small{font-size:8px}
 
  #gameStage:fullscreen .section-title,
- #gameStage.pseudo-fullscreen .section-title{
-  font-size:9px;
-  margin-bottom:3px;
- }
+ #gameStage.pseudo-fullscreen .section-title{font-size:9px;margin-bottom:3px}
 
  #gameStage:fullscreen .selected,
- #gameStage.pseudo-fullscreen .selected{
-  min-height:0;
-  padding:6px;
-  font-size:10px;
- }
+ #gameStage.pseudo-fullscreen .selected{min-height:0;padding:6px;font-size:10px}
 
  #gameStage:fullscreen .btn,
- #gameStage.pseudo-fullscreen .btn{
-  padding:8px 5px;
-  font-size:11px;
- }
-
- #gameStage:fullscreen .help,
- #gameStage.pseudo-fullscreen .help{display:none}
+ #gameStage.pseudo-fullscreen .btn{padding:8px 5px;font-size:11px}
 
  #gameStage:fullscreen .message,
- #gameStage.pseudo-fullscreen .message{
-  min-height:12px;
-  font-size:10px;
- }
+ #gameStage.pseudo-fullscreen .message{min-height:12px;font-size:10px}
 }
 
-/* =========================================
-   MOBILE LANDSCAPE FULLSCREEN
-========================================= */
-
 @media(max-width:900px) and (orientation:landscape) and (max-height:600px){
-
  #gameStage:fullscreen .wrap,
- #gameStage.pseudo-fullscreen .wrap{
-  grid-template-rows:auto minmax(0,1fr);
- }
+ #gameStage.pseudo-fullscreen .wrap{grid-template-rows:auto minmax(0,1fr)}
 
  #gameStage:fullscreen .stats,
  #gameStage.pseudo-fullscreen .stats{display:none}
@@ -644,21 +600,13 @@ button{font:inherit;touch-action:manipulation}
  }
 
  #gameStage:fullscreen .side,
- #gameStage.pseudo-fullscreen .side{
-  display:flex;
-  max-height:none;
-  overflow-y:auto;
- }
+ #gameStage.pseudo-fullscreen .side{display:flex;max-height:none;overflow-y:auto}
 
  #gameStage:fullscreen .tower-list,
- #gameStage.pseudo-fullscreen .tower-list{
-  grid-template-columns:1fr 1fr;
- }
+ #gameStage.pseudo-fullscreen .tower-list{grid-template-columns:1fr 1fr}
 
  #gameStage:fullscreen .tower-option,
- #gameStage.pseudo-fullscreen .tower-option{
-  min-height:42px;
- }
+ #gameStage.pseudo-fullscreen .tower-option{min-height:42px}
 }
 
 @media(max-width:420px){
@@ -677,11 +625,11 @@ button{font:inherit;touch-action:manipulation}
 <div class="wrap">
 
 <header class="top">
- <div>
-  <div class="brand">PLAY<span>NOVA</span></div>
-  <div class="tag">NEON TOWER DEFENSE</div>
+ <div class="brand">PLAY<span>NOVA</span></div>
+ <div class="top-actions">
+  <button class="btn" id="openGuide" type="button">⚙ Settings</button>
+  <button class="btn" id="fullscreen" type="button">⛶ Fullscreen</button>
  </div>
- <button class="btn" id="fullscreen">⛶ Fullscreen</button>
 </header>
 
 <div class="stats">
@@ -699,10 +647,7 @@ button{font:inherit;touch-action:manipulation}
  <div class="overlay" id="startOverlay">
   <div class="modal">
    <h1>NEON <span style="color:#22d3ee">DEFENSE</span></h1>
-   <p>Build powerful defense towers, destroy incoming enemies and protect your neon core through increasingly difficult waves.</p>
-   <p><b>Quick start:</b><br>Select a tower, tap an open location beside the road and let your defenses attack automatically.</p>
-   <button class="btn primary" id="startBtn">START DEFENDING</button>
-   <button class="btn" id="introGuide">HOW TO PLAY</button>
+   <button class="btn primary" id="startBtn" type="button">START DEFENDING</button>
   </div>
  </div>
 
@@ -710,8 +655,7 @@ button{font:inherit;touch-action:manipulation}
   <div class="modal">
    <h1 id="endTitle">CORE DESTROYED</h1>
    <p id="endText"></p>
-   <button class="btn primary" id="againBtn">PLAY AGAIN</button>
-   <button class="btn" id="endGuide">GAME GUIDE</button>
+   <button class="btn primary" id="againBtn" type="button">PLAY AGAIN</button>
   </div>
  </div>
 </div>
@@ -723,72 +667,79 @@ button{font:inherit;touch-action:manipulation}
  </div>
 
  <div class="tower-list">
-  <button class="btn tower-option" data-tower="pulse">
-   <strong>✦ Pulse</strong><small>60 Coins · Balanced</small>
+  <button class="btn tower-option" data-tower="pulse" type="button">
+   <strong>✦ Pulse</strong><small>60 Coins</small>
   </button>
-  <button class="btn tower-option" data-tower="rapid">
-   <strong>⚡ Rapid</strong><small>85 Coins · Fast Fire</small>
+  <button class="btn tower-option" data-tower="rapid" type="button">
+   <strong>⚡ Rapid</strong><small>85 Coins</small>
   </button>
-  <button class="btn tower-option" data-tower="sniper">
-   <strong>◎ Sniper</strong><small>110 Coins · Long Range</small>
+  <button class="btn tower-option" data-tower="sniper" type="button">
+   <strong>◎ Sniper</strong><small>110 Coins</small>
   </button>
-  <button class="btn tower-option" data-tower="splash">
-   <strong>✹ Nova</strong><small>125 Coins · Splash</small>
+  <button class="btn tower-option" data-tower="splash" type="button">
+   <strong>✹ Nova</strong><small>125 Coins</small>
   </button>
  </div>
 
  <div class="full">
   <div class="section-title">Selected Tower</div>
-  <div class="selected" id="selectedInfo">Choose a tower to build, or tap an existing tower to manage it.</div>
+  <div class="selected" id="selectedInfo">Select a tower or tap a built tower.</div>
  </div>
 
  <div class="actions full">
-  <button class="btn cyan" id="upgradeBtn" disabled>⬆ Upgrade</button>
-  <button class="btn" id="sellBtn" disabled>Sell Tower</button>
+  <button class="btn cyan" id="upgradeBtn" type="button" disabled>⬆ Upgrade</button>
+  <button class="btn" id="sellBtn" type="button" disabled>Sell</button>
  </div>
 
  <div class="actions full">
-  <button class="btn primary" id="waveBtn">Start Wave 1</button>
-  <button class="btn" id="pauseBtn">Ⅱ Pause</button>
+  <button class="btn primary" id="waveBtn" type="button">Start Wave 1</button>
+  <button class="btn" id="pauseBtn" type="button">Ⅱ Pause</button>
  </div>
 
- <div class="full">
-  <button class="btn guide-main-btn" id="openGuide">ⓘ How to Play & Game Guide</button>
- </div>
-
- <div class="message full" id="message">Prepare your defenses.</div>
-
- <div class="help full">
-  <b>Strategy Tip:</b> Place towers near road bends. Use Snipers for long-range attacks and Nova towers against groups.
- </div>
+ <div class="message full" id="message"></div>
 
 </aside>
 </div>
-
-<div class="footer">A PlayNova Original · Protect the Core. Survive the Waves.</div>
 </div>
 
-<!-- INTEGRATED GAME GUIDE -->
-
+<!-- SETTINGS & GAME GUIDE MODAL -->
 <div class="guide-overlay hidden" id="guideOverlay">
  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
 
   <div class="guide-header">
-   <h2 id="guideTitle">NEON TOWER DEFENSE GUIDE</h2>
-   <button class="guide-close" id="closeGuide" aria-label="Close guide">×</button>
+   <h2 id="guideTitle">SETTINGS &amp; GUIDE</h2>
+   <button class="guide-close" id="closeGuide" type="button" aria-label="Close">×</button>
   </div>
 
   <div class="guide-tabs">
-   <button class="guide-tab active" data-guide-tab="how">How to Play</button>
-   <button class="guide-tab" data-guide-tab="about">About</button>
-   <button class="guide-tab" data-guide-tab="tips">Strategy</button>
-   <button class="guide-tab" data-guide-tab="faqs">FAQs</button>
-   <button class="guide-tab" data-guide-tab="more">More Games</button>
+   <button class="guide-tab active" data-guide-tab="settings" type="button">Settings</button>
+   <button class="guide-tab" data-guide-tab="how" type="button">How to Play</button>
+   <button class="guide-tab" data-guide-tab="tips" type="button">Strategy</button>
+   <button class="guide-tab" data-guide-tab="faqs" type="button">FAQs</button>
+   <button class="guide-tab" data-guide-tab="more" type="button">More Games</button>
   </div>
 
   <div class="guide-content">
 
-   <section class="guide-section" data-guide-panel="how">
+   <section class="guide-section" data-guide-panel="settings">
+    <h3>Game Settings</h3>
+    <div class="setting-box">
+     <div>
+      <b>Restart Game</b><br>
+      <span style="font-size:12px;color:#aaa3c4">Reset coins, waves, and towers to start fresh.</span>
+     </div>
+     <button class="btn primary" id="restartFromSettings" type="button">Restart</button>
+    </div>
+    <p style="font-size:12px;color:#aaa3c4">A PlayNova Original · Neon Tower Defense</p>
+    <div class="more-games">
+     <a href="index.html">All Games</a>
+     <a href="about.html">About</a>
+     <a href="privacy-policy.html">Privacy</a>
+     <a href="contact.html">Contact</a>
+    </div>
+   </section>
+
+   <section class="guide-section hidden" data-guide-panel="how">
     <h3>How to Play Neon Tower Defense</h3>
     <p>Protect the neon core from enemy units travelling along the battlefield road. Build defensive towers and eliminate enemies before they reach the destination.</p>
 
@@ -798,9 +749,8 @@ button{font:inherit;touch-action:manipulation}
      <li>Choose a tower from the Build Towers menu.</li>
      <li>Tap or click an empty location beside the road.</li>
      <li>Your tower automatically targets enemies within its range.</li>
-     <li>Defeat enemies to earn coins.</li>
-     <li>Use coins to build and upgrade more towers.</li>
-     <li>Start the next wave after clearing the current wave.</li>
+     <li>Defeat enemies to earn coins and clear waves.</li>
+     <li>Upgrade towers up to Level 5 or sell them for coins.</li>
     </ol>
 
     <h4>Tower Types</h4>
@@ -814,25 +764,8 @@ button{font:inherit;touch-action:manipulation}
     <h4>Controls</h4>
     <p><b>Mobile:</b> Tap a tower button, then tap the battlefield to place it.</p>
     <p><b>Desktop:</b> Click tower buttons and battlefield locations.</p>
-    <p><b>Pause:</b> Press Pause to stop the action. Press Resume to continue.</p>
+    <p><b>Pause:</b> Press Pause or Spacebar to stop/resume action.</p>
     <p><b>Fullscreen:</b> Press Fullscreen to expand the game.</p>
-   </section>
-
-   <section class="guide-section hidden" data-guide-panel="about">
-    <h3>About Neon Tower Defense</h3>
-    <p>Neon Tower Defense is an original futuristic strategy game by PlayNova. Build a powerful defense system beside a winding neon route, destroy incoming enemy units and protect your energy core.</p>
-    <h4>Game Features</h4>
-    <ul>
-     <li>Four unique defensive tower types.</li>
-     <li>Automatic enemy targeting.</li>
-     <li>Increasingly challenging enemy waves.</li>
-     <li>Coins and rewards for defeating enemies.</li>
-     <li>Tower upgrades up to Level 5.</li>
-     <li>Sell towers and recover coins.</li>
-     <li>Pause and resume gameplay.</li>
-     <li>Mobile and desktop controls.</li>
-     <li>Fullscreen gameplay support.</li>
-    </ul>
    </section>
 
    <section class="guide-section hidden" data-guide-panel="tips">
@@ -853,15 +786,13 @@ button{font:inherit;touch-action:manipulation}
     <details><summary>How do I place a tower?</summary><p>Choose a tower and tap an empty location beside the road.</p></details>
     <details><summary>How do I earn coins?</summary><p>Defeat enemies and clear waves to earn coins.</p></details>
     <details><summary>How many tower levels are available?</summary><p>Each tower can be upgraded to Level 5.</p></details>
-    <details><summary>Can I sell my towers?</summary><p>Yes. Select a tower and press Sell Tower to recover part of its cost.</p></details>
+    <details><summary>Can I sell my towers?</summary><p>Yes. Select a tower and press Sell to recover part of its cost.</p></details>
     <details><summary>Can I play on mobile?</summary><p>Yes. The game supports touch controls on mobile devices.</p></details>
-    <details><summary>Does it support fullscreen?</summary><p>Yes. Use the Fullscreen button to expand the game to your screen.</p></details>
     <details><summary>What happens when all lives are lost?</summary><p>The game ends when your core loses all its lives. You can start again using Play Again.</p></details>
    </section>
 
    <section class="guide-section hidden" data-guide-panel="more">
     <h3>More Games by PlayNova</h3>
-    <p>Discover more free browser games from the PlayNova collection.</p>
     <nav class="more-games">
      <a href="index.html">PlayNova Home</a>
      <a href="nova-2048.html">Nova 2048</a>
@@ -876,13 +807,11 @@ button{font:inherit;touch-action:manipulation}
      <a href="lane-hopper.html">Lane Hopper</a>
      <a href="stack-tower.html">Stack Tower</a>
      <a href="swarm-surge.html">Swarm Surge</a>
-     <a href="neon-tower-defense.html">Neon Tower Defense</a>
     </nav>
    </section>
 
   </div>
  </div>
-</div>
 </div>
 
 <script>
@@ -956,7 +885,7 @@ function updateUI(){
  $('wave').textContent=wave;
  $('score').textContent=score;
 
- $('waveBtn').textContent=waveActive?'Wave in progress':`Start Wave ${wave+1}`;
+ $('waveBtn').textContent=waveActive?'Wave active':`Start Wave ${wave+1}`;
  $('waveBtn').disabled=waveActive||gameOver||!running;
  $('pauseBtn').disabled=!running||gameOver;
  $('pauseBtn').textContent=paused?'▶ Resume':'Ⅱ Pause';
@@ -972,13 +901,13 @@ function updateUI(){
  if(selected){
   const name=defs[selected.type].name;
   $('selectedInfo').innerHTML=
-   `<b>${name} Tower · Lv ${selected.level}</b><br>
-   Damage: ${Math.round(towerDamage(selected))} · Range: ${Math.round(towerRange(selected))}<br>
-   Upgrade: ${selected.level>=5?'MAX':upgradeCost(selected)+' coins'}`;
+   `<b>${name} · Lv ${selected.level}</b><br>
+   Dmg: ${Math.round(towerDamage(selected))} · Rng: ${Math.round(towerRange(selected))}<br>
+   Up: ${selected.level>=5?'MAX':upgradeCost(selected)+'c'}`;
  }else{
   $('selectedInfo').textContent=buildType
-   ?`Building: ${defs[buildType].name}. Tap an empty area beside the road.`
-   :'Choose a tower to build, or tap an existing tower to manage it.';
+   ?`Place ${defs[buildType].name} beside road.`
+   :'Select a tower or tap a built tower.';
  }
 }
 
@@ -988,7 +917,7 @@ function startWave(){
  waveActive=true;
  spawnLeft=7+wave*3;
  spawnTimer=.35;
- message(`Wave ${wave} incoming!`);
+ message(`Wave ${wave}`);
  updateUI();
 }
 
@@ -999,7 +928,7 @@ function reset(){
  running=true;paused=false;gameOver=false;waveActive=false;spawnLeft=0;
  $('startOverlay').classList.add('hidden');
  $('endOverlay').classList.add('hidden');
- message('Defenses activated. Prepare for incoming enemies.');
+ message('');
  updateUI();
  startWave();
 }
@@ -1007,7 +936,7 @@ function reset(){
 function endGame(){
  gameOver=true;running=false;paused=false;
  $('endTitle').textContent='CORE DESTROYED';
- $('endText').textContent=`You survived ${wave} waves and earned a score of ${score}. Rebuild your defense and try again.`;
+ $('endText').textContent=`Wave ${wave} · Score ${score}`;
  $('endOverlay').classList.remove('hidden');
  updateUI();
 }
@@ -1037,17 +966,17 @@ function placeTower(x,y){
  if(!buildType)return;
  const def=defs[buildType];
 
- if(coins<def.cost){message('Not enough coins for this tower.');return}
- if(x<28||x>W-28||y<28||y>H-28){message('Choose a location inside the battlefield.');return}
- if(pathDistance(x,y)<38){message('Towers cannot block the road.');return}
- if(towers.some(t=>Math.hypot(t.x-x,t.y-y)<36)){message('Leave some space between towers.');return}
+ if(coins<def.cost){message('Not enough coins.');return}
+ if(x<28||x>W-28||y<28||y>H-28){message('Stay inside arena.');return}
+ if(pathDistance(x,y)<38){message('Cannot block road.');return}
+ if(towers.some(t=>Math.hypot(t.x-x,t.y-y)<36)){message('Too close to tower.');return}
 
  coins-=def.cost;
  const t={x,y,type:buildType,level:1,cool:0,spent:def.cost,angle:0};
  towers.push(t);
  selected=t;
  buildType=null;
- message(`${def.name} tower deployed!`);
+ message(`${def.name} placed.`);
  updateUI();
 }
 
@@ -1056,12 +985,12 @@ function selectTower(t){selected=t;buildType=null;updateUI()}
 function upgrade(){
  if(!selected||selected.level>=5||paused)return;
  const cost=upgradeCost(selected);
- if(coins<cost){message('Not enough coins to upgrade.');return}
+ if(coins<cost){message('Not enough coins.');return}
  coins-=cost;
  selected.spent+=cost;
  selected.level++;
  burst(selected.x,selected.y,defs[selected.type].color,14);
- message(`${defs[selected.type].name} upgraded to Level ${selected.level}.`);
+ message(`Lv ${selected.level}`);
  updateUI();
 }
 
@@ -1073,7 +1002,7 @@ function sell(){
  towers=towers.filter(t=>t!==old);
  burst(old.x,old.y,'#a855f7',10);
  selected=null;
- message(`Tower sold for ${refund} coins.`);
+ message(`+${refund} coins`);
  updateUI();
 }
 
@@ -1130,7 +1059,7 @@ function update(dt){
    lives--;
    enemies=enemies.filter(x=>x!==e);
    burst(690,485,'#fb7185',14);
-   message('An enemy reached your core!');
+   message('-1 Life');
    if(lives<=0){endGame();return}
   }
  }
@@ -1190,7 +1119,7 @@ function update(dt){
   waveActive=false;
   const bonus=25+wave*5;
   coins+=bonus;
-  message(`Wave ${wave} cleared! Bonus: ${bonus} coins.`);
+  message(`Wave ${wave} clear (+${bonus}c)`);
  }
 
  updateUI();
@@ -1281,7 +1210,7 @@ function draw(){
 
  if(buildType){
   ctx.fillStyle='#c4b5fd';ctx.font='13px sans-serif';ctx.textAlign='left';
-  ctx.fillText('Place '+defs[buildType].name+' tower',16,24);
+  ctx.fillText('Place '+defs[buildType].name,16,24);
  }
 
  if(paused&&running){
@@ -1320,13 +1249,17 @@ document.querySelectorAll('[data-tower]').forEach(btn=>{
   if(!running||paused||gameOver)return;
   buildType=buildType===btn.dataset.tower?null:btn.dataset.tower;
   selected=null;
-  message(buildType?`Choose a location for ${defs[buildType].name}.`:'Build mode cancelled.');
+  message(buildType?defs[buildType].name:'');
   updateUI();
  });
 });
 
 $('startBtn').addEventListener('click',reset);
 $('againBtn').addEventListener('click',reset);
+$('restartFromSettings').addEventListener('click',()=>{
+ closeGuide();
+ reset();
+});
 $('waveBtn').addEventListener('click',startWave);
 $('upgradeBtn').addEventListener('click',upgrade);
 $('sellBtn').addEventListener('click',sell);
@@ -1334,11 +1267,11 @@ $('sellBtn').addEventListener('click',sell);
 $('pauseBtn').addEventListener('click',()=>{
  if(!running||gameOver)return;
  paused=!paused;
- message(paused?'Game paused.':'Defense resumed.');
+ message(paused?'Paused':'');
  updateUI();
 });
 
-// GUIDE
+// SETTINGS & GUIDE MODAL
 const guideOverlay=$('guideOverlay');
 let previousBodyOverflow='';
 
@@ -1354,8 +1287,6 @@ function closeGuide(){
 }
 
 $('openGuide').addEventListener('click',openGuide);
-$('introGuide').addEventListener('click',openGuide);
-$('endGuide').addEventListener('click',openGuide);
 $('closeGuide').addEventListener('click',closeGuide);
 
 guideOverlay.addEventListener('click',ev=>{
@@ -1388,7 +1319,7 @@ function pseudoFullscreen(){
 
 function syncFullscreen(){
  fullscreenBtn.textContent=nativeFullscreen()||pseudoFullscreen()
-  ?'✕ Exit Fullscreen':'⛶ Fullscreen';
+  ?'✕ Exit':'⛶ Fullscreen';
 }
 
 async function enterFullscreen(){
@@ -1416,8 +1347,6 @@ fullscreenBtn.addEventListener('click',async()=>{
  try{
   if(!nativeFullscreen()&&!pseudoFullscreen()){
    await enterFullscreen();
-
-   // Request portrait orientation where supported.
    if(screen.orientation&&screen.orientation.lock){
     try{await screen.orientation.lock('portrait')}catch(e){}
    }
@@ -1435,7 +1364,6 @@ fullscreenBtn.addEventListener('click',async()=>{
 
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('webkitfullscreenchange',syncFullscreen);
-
 window.addEventListener('resize',syncFullscreen);
 window.addEventListener('orientationchange',()=>{
  setTimeout(syncFullscreen,150);
@@ -1455,7 +1383,7 @@ window.addEventListener('keydown',ev=>{
  !['BUTTON','INPUT'].includes(document.activeElement.tagName)){
   ev.preventDefault();
   paused=!paused;
-  message(paused?'Game paused.':'Defense resumed.');
+  message(paused?'Paused':'');
   updateUI();
  }
 });
