@@ -1,3 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b27">
+
+<title>City Tycoon – Free 3D City Building Game | PlayNova</title>
+<meta name="description" content="Play City Tycoon free online on PlayNova. Build a 3D city, upgrade houses, shops, parks and towers, grow your population and earn income.">
+<link rel="canonical" href="https://playnovagames.online/city-tycoon.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="City Tycoon – Free 3D City Builder | PlayNova">
+<meta property="og:description" content="Build and upgrade your own 3D city in this free browser game by PlayNova.">
+<meta property="og:url" content="https://playnovagames.online/city-tycoon.html">
+<meta property="og:site_name" content="PlayNova">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="City Tycoon – Free 3D City Builder | PlayNova">
+<meta name="twitter:description" content="Build and upgrade your own 3D city in this free browser game by PlayNova.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-T97V3MGW7D');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"City Tycoon",
+  "url":"https://playnovagames.online/city-tycoon.html",
+  "description":"A free 3D browser city-building game. Build and upgrade houses, shops, parks and towers to grow your city, population and income.",
+  "genre":["Simulation","Strategy","City Building"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any"
+}
+</script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#10091f;
+  --pink:#ff4fbc;
+  --purple:#a855f7;
+  --cyan:#32e6ff;
+  --lime:#b8ff5c;
+  --gold:#ffd166;
+  --text:#fff;
+  --muted:#c0b3d8;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+html{
+  min-height:100%;
+  background:var(--bg);
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 0%,#45205e,transparent 35%),
+    radial-gradient(ellipse at 100% 15%,#142e5b,transparent 32%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:12px;
+  overflow-x:hidden;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+.app{
+  width:100%;
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.top-bar,.stats-grid,.progress-card,.tools,.scene-card,.actions{
+  background:linear-gradient(145deg,#211437,#171027);
+  border:1px solid #ffffff18;
+  border-radius:17px;
+  box-shadow:0 12px 35px #0002;
+}
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.badge{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ff63c3,#9c4dff 55%,#35dfff);
+  display:grid;
+  place-items:center;
+  font-weight:950;
+  box-shadow:0 7px 22px #bb42ff55;
+}
+.brand h1{font-size:1.08rem}
+.brand p{
+  font-size:.65rem;
+  letter-spacing:1.3px;
+  color:#d4c4f0;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.level-pill,.back-btn,.small-btn{
+  white-space:nowrap;
+  border-radius:10px;
+  padding:9px 10px;
+  font-size:.72rem;
+  font-weight:900;
+  text-decoration:none;
+}
+.level-pill{
+  background:#30204d;
+  border:1px solid #b779ff70;
+  color:#e7d5ff;
+}
+.back-btn,.small-btn{
+  color:white;
+  background:#302047;
+  border:1px solid #ffffff20;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  padding:9px;
+}
+.stat{
+  border-radius:12px;
+  background:linear-gradient(150deg,#302047,#201630);
+  border:1px solid #ffffff12;
+  padding:10px 5px;
+  text-align:center;
+  min-width:0;
+}
+.stat-label{
+  font-size:.65rem;
+  color:#c8b7e5;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.stat-value{
+  font-size:1.05rem;
+  font-weight:950;
+  margin-top:4px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.cash{color:var(--lime)}
+.income{color:var(--cyan)}
+.happy{color:var(--gold)}
+.progress-card{padding:12px 14px}
+.progress-head{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:.76rem;
+  font-weight:850;
+  margin-bottom:8px;
+}
+.progress-head span:last-child{color:#e0c8ff}
+.progress-track{
+  height:10px;
+  background:#0f0a1b;
+  border:1px solid #ffffff12;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+  border-radius:20px;
+  transition:width .25s;
+}
+.next-goal{
+  font-size:.7rem;
+  color:#c5b6dc;
+  margin-top:7px;
+  line-height:1.45;
+}
+.actions{
+  display:flex;
+  gap:8px;
+  padding:10px;
+}
+.btn{
+  flex:1;
+  border:0;
+  border-radius:12px;
+  padding:11px 8px;
+  font-size:.8rem;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg,#ff4fbc,#9c4dff);
+  box-shadow:0 7px 18px #9c4dff2e;
+}
+.btn.danger{
+  background:#401b35;
+  border:1px solid #ff637d66;
+  box-shadow:none;
+  color:#ffb0c0;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.section-title{
+  font-size:.76rem;
+  color:#d5c5ef;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:900;
+}
+.tool-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.tool-btn{
+  border:1px solid #ffffff19;
+  border-radius:13px;
+  padding:10px;
+  background:linear-gradient(145deg,#302044,#211632);
+  color:white;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.tool-btn.active{
+  border-color:#e879ff;
+  box-shadow:0 0 0 1px #e879ff,0 8px 20px #a855f733;
+  background:linear-gradient(145deg,#4a2868,#2c1b48);
+}
+.tool-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+  font-size:.8rem;
+  font-weight:900;
+}
+.tool-cost{
+  color:var(--lime);
+  white-space:nowrap;
+  font-size:.75rem;
+}
+.tool-meta{
+  font-size:.68rem;
+  color:#c6b8dd;
+  line-height:1.4;
+}
+.scene-card{
+  padding:10px;
+  position:relative;
+  overflow:hidden;
+}
+.scene-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:9px;
+}
+.scene-head h2{
+  font-size:.82rem;
+  letter-spacing:.7px;
+  color:#e6d4ff;
+  text-transform:uppercase;
+}
+.scene-head span{
+  color:#bca9d9;
+  font-size:.68rem;
+}
+#cityScene{
+  display:block;
+  width:100%;
+  height:440px;
+  border-radius:13px;
+  background:#10091f;
+  touch-action:none;
+  outline:none;
+}
+.scene-controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-top:9px;
+}
+.scene-controls button{
+  border:1px solid #ffffff20;
+  background:#302047;
+  color:white;
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:.72rem;
+  font-weight:850;
+}
+.scene-tip{
+  text-align:center;
+  font-size:.68rem;
+  color:#b9a9d4;
+  margin-top:8px;
+  line-height:1.5;
+}
+.status-msg{
+  min-height:24px;
+  font-size:.78rem;
+  color:#d1c1e9;
+  text-align:center;
+  line-height:1.5;
+  padding:0 5px;
+}
+.guide-btn{
+  width:100%;
+  border:1px solid #ba75ff80;
+  border-radius:13px;
+  padding:14px;
+  background:linear-gradient(110deg,#4a2371,#30205d 55%,#163c59);
+  color:white;
+  font-size:.84rem;
+  font-weight:950;
+  box-shadow:0 8px 24px #9c4dff25;
+}
+.guide-overlay{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:100;
+  background:#080510ef;
+  backdrop-filter:blur(10px);
+  padding:14px;
+  overflow:auto;
+}
+.guide-overlay.show{display:block}
+.guide-panel{
+  max-width:720px;
+  margin:16px auto;
+  background:linear-gradient(145deg,#211532,#151020);
+  border:1px solid #8f59c966;
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 24px 80px #0008;
+}
+.guide-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.guide-head h2{font-size:1.12rem}
+.close-guide{
+  background:#342342;
+  border:1px solid #ffffff20;
+  color:white;
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:.76rem;
+  font-weight:900;
+}
+.guide-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-bottom:16px;
+}
+.guide-tab{
+  border:1px solid #ffffff20;
+  background:#2a1d3e;
+  color:#d9c9ee;
+  border-radius:10px;
+  padding:10px 6px;
+  font-size:.76rem;
+  font-weight:900;
+}
+.guide-tab.active{
+  background:linear-gradient(135deg,#9e4de8,#ed4db4);
+  border-color:transparent;
+  color:white;
+}
+.guide-section{display:none}
+.guide-section.active{display:block}
+.guide-section h3{
+  font-size:.9rem;
+  color:#f0d6ff;
+  margin:16px 0 7px;
+}
+.guide-section p,.guide-section li{
+  font-size:.8rem;
+  color:#cdbfe0;
+  line-height:1.75;
+}
+.guide-section ul{padding-left:20px}
+.faq-item{
+  border:1px solid #ffffff17;
+  background:#281b3a;
+  border-radius:11px;
+  margin:8px 0;
+  overflow:hidden;
+}
+.faq-question{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#f6eaff;
+  text-align:left;
+  padding:12px;
+  font-size:.8rem;
+  font-weight:900;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.faq-answer{
+  display:none;
+  padding:0 12px 12px;
+  color:#cdbfe0;
+  font-size:.78rem;
+  line-height:1.7;
+}
+.faq-item.open .faq-answer{display:block}
+.game-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.game-links a{
+  padding:11px;
+  border:1px solid #ffffff18;
+  background:#2a1d3e;
+  border-radius:10px;
+  color:#f2e8ff;
+  text-decoration:none;
+  font-size:.78rem;
+  font-weight:850;
+}
+.game-links a:hover{
+  border-color:#b96cff;
+  background:#392650;
+}
+.guide-footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+  padding-top:13px;
+  border-top:1px solid #ffffff18;
+}
+.guide-footer-links a{
+  color:#d8b4fe;
+  text-decoration:none;
+  font-size:.76rem;
+  font-weight:800;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,18px);
+  background:linear-gradient(135deg,#a855f7,#e749a8);
+  color:white;
+  padding:11px 17px;
+  border-radius:30px;
+  font-size:.78rem;
+  font-weight:900;
+  opacity:0;
+  transition:.2s;
+  pointer-events:none;
+  z-index:150;
+  white-space:nowrap;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+footer{
+  text-align:center;
+  font-size:.68rem;
+  color:#a99abf;
+  margin:8px 0 0;
+  line-height:1.8;
+}
+footer a{
+  color:#d8b4fe;
+  text-decoration:none;
+  margin:0 6px;
+}
+
+html:fullscreen{
+  background:#10091f;
+  overflow:auto;
+}
+html:fullscreen body{
+  min-height:100%;
+  padding:12px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+html:fullscreen .app{
+  max-width:1200px;
+  min-height:100%;
+}
+html:fullscreen #cityScene{
+  height:min(52vh,600px);
+}
+html:fullscreen .scene-card{
+  overflow:visible;
+}
+html:fullscreen .guide-overlay{
+  position:fixed;
+}
+@media(max-width:600px){
+  body{padding:9px}
+  .top-bar{flex-wrap:wrap}
+  .top-actions{margin-left:auto}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cityScene{height:350px}
+  .scene-head h2{font-size:.74rem}
+  html:fullscreen body{padding:8px}
+  html:fullscreen #cityScene{height:42vh;min-height:250px}
+}
+@media(max-width:380px){
+  .level-pill{display:none}
+  .back-btn{padding:8px}
+  #cityScene{height:310px}
+  .guide-panel{padding:13px}
+  .guide-head h2{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<header class="top-bar">
+  <div class="brand">
+    <div class="badge" aria-hidden="true">CT</div>
+    <div>
+      <h1>City Tycoon</h1>
+      <p>PlayNova 3D City Builder</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="level-pill" id="levelPill">CITY LV. 1</div>
+    <a href="index.html" class="back-btn">← Games</a>
+  </div>
+</header>
+
+<section class="stats-grid" aria-label="City statistics">
+  <div class="stat">
+    <div class="stat-label">Cash</div>
+    <div id="cashEl" class="stat-value cash">$250</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Income / sec</div>
+    <div id="incomeEl" class="stat-value income">+$0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Population</div>
+    <div id="popEl" class="stat-value">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Happiness</div>
+    <div id="happyEl" class="stat-value happy">100%</div>
+  </div>
+</section>
+
+<section class="progress-card">
+  <div class="progress-head">
+    <span>CITY GROWTH</span>
+    <span id="progressText">0 / 3 XP</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="next-goal" id="nextGoal">
+    Build structures to earn city XP.
+  </div>
+</section>
+
+<div class="actions">
+  <button id="boostBtn" class="btn" type="button">⚡ City Grant +$50</button>
+  <button id="resetBtn" class="btn danger" type="button">Reset City</button>
+</div>
+
+<section class="tools">
+  <div class="section-title">Build Menu · Choose a structure</div>
+  <div id="toolList" class="tool-list"></div>
+</section>
+
+<section class="scene-card" aria-label="Interactive 3D city">
+  <div class="scene-head">
+    <h2>Your 3D City</h2>
+    <span>Build · Upgrade · Grow</span>
+  </div>
+
+  <canvas id="cityScene" aria-label="3D city building area"></canvas>
+
+  <div class="scene-controls">
+    <button id="rotateLeft" type="button">↶ Rotate</button>
+    <button id="zoomIn" type="button">＋ Zoom</button>
+    <button id="zoomOut" type="button">− Zoom</button>
+    <button id="resetView" type="button">Reset View</button>
+    <button id="fullscreenBtn" type="button">⛶ Full Page</button>
+  </div>
+
+  <p class="scene-tip">
+    Select a structure, then tap an empty plot to build.
+    Drag the city to rotate. Use pinch or buttons to zoom.
+  </p>
+</section>
+
+<div id="statusMsg" class="status-msg" role="status" aria-live="polite">
+  Choose a building, then tap an empty plot to start.
+</div>
+
+<button class="guide-btn" id="open-guide" type="button">
+  CITY GUIDE · FAQS · MORE GAMES ↗
+</button>
+
+<footer>
+  © 2026 PLAYNOVA ·
+  <a href="index.html">ALL GAMES</a> ·
+  <a href="privacy-policy.html">PRIVACY</a> ·
+  <a href="contact.html">CONTACT</a>
+</footer>
+</main>
+
+<div class="guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+<section class="guide-panel">
+
+  <div class="guide-head">
+    <h2 id="guideTitle">City Tycoon — Player Guide</h2>
+    <button class="close-guide" id="closeGuide" type="button">✕ CLOSE</button>
+  </div>
+
+  <div class="guide-tabs" role="tablist">
+    <button class="guide-tab active" data-tab="about" role="tab" aria-selected="true">About</button>
+    <button class="guide-tab" data-tab="faqs" role="tab" aria-selected="false">FAQs</button>
+    <button class="guide-tab" data-tab="games" role="tab" aria-selected="false">More Games</button>
+  </div>
+
+  <section class="guide-section active" id="section-about" role="tabpanel">
+    <h3>About City Tycoon</h3>
+    <p>
+      City Tycoon is a free 3D city-building and management game by PlayNova.
+      Start with a small budget and a 5×5 city map. Construct different
+      buildings, upgrade each plot, grow your population and earn money
+      every second. Develop a thriving city while maintaining citizen happiness.
+    </p>
+
+    <h3>How to Play</h3>
+    <ul>
+      <li>Select a building from the Build Menu.</li>
+      <li>Tap or click an empty plot to construct it.</li>
+      <li>Tap a built plot to upgrade it. Upgrade costs increase with level.</li>
+      <li>Earn city XP from building and upgrading.</li>
+      <li>Reach the XP target to level up and unlock structures.</li>
+      <li>Select Demolish to remove a building and receive a partial refund.</li>
+      <li>Collect the City Grant when its cooldown ends.</li>
+    </ul>
+
+    <h3>Building Roles</h3>
+    <p>
+      <b>House:</b> increases population.
+      <b>Nova Shop:</b> provides income.
+      <b>Neon Park:</b> improves happiness.
+      <b>Power Hub:</b> provides high income but can reduce happiness.
+      <b>Skyline Tower:</b> a high-level landmark with strong income and population.
+    </p>
+
+    <h3>City Strategy Tips</h3>
+    <ul>
+      <li>Build a balanced mix of homes, shops and parks.</li>
+      <li>Upgrade buildings when the cost fits your budget.</li>
+      <li>Use parks to support happiness and income.</li>
+      <li>Complete city milestones to unlock new structures.</li>
+    </ul>
+
+    <h3>Controls</h3>
+    <p>
+      Mobile: tap building cards and plots. Drag to rotate and use pinch
+      gestures or zoom buttons. Desktop: click cards and plots, then drag
+      the scene to rotate the city.
+    </p>
+  </section>
+
+  <section class="guide-section" id="section-faqs" role="tabpanel">
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Is City Tycoon free to play? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Yes. City Tycoon is free to play in your browser on PlayNova.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How do I build a structure? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Choose a building card, then tap or click an empty plot.
+        You need enough cash to pay its cost.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How do I upgrade a building? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Tap or click a plot with a building. If you have enough money,
+        it upgrades to the next level.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How do city levels work? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Building and upgrading earns city XP. Reach the next XP target
+        to level up, unlock structures and receive a cash reward.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How can I increase city income? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Build shops and power hubs, upgrade profitable structures
+        and maintain citizen happiness.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        What does a Neon Park do? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Neon Parks increase city happiness, which helps your city
+        earn more income overall.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Can I demolish a building? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Yes. Select Demolish and tap a built plot to receive a partial refund.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Does the game save my city? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Your city saves in local browser storage on this device.
+        Clearing browser data or changing browsers may remove or hide the save.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Can I play on mobile? <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        Yes. The 3D city and controls adapt to mobile screens.
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section" id="section-games" role="tabpanel">
+    <h3>Play More Free Games on PlayNova</h3>
+    <p>
+      Take a break from city management and explore puzzle, arcade,
+      racing and skill games.
+    </p>
+
+    <div class="game-links">
+      <a href="nova-2048.html">Nova 2048</a>
+      <a href="neon-dash.html">Neon Dash</a>
+      <a href="typing-challenge.html">Typing Challenge</a>
+      <a href="match-3.html">Match 3</a>
+      <a href="solitaire.html">Solitaire</a>
+      <a href="snake-dash.html">Snake Dash</a>
+      <a href="brick-breaker.html">Neon Brick Breaker</a>
+      <a href="color-reflex.html">Color Reflex Rush</a>
+      <a href="hexa-stack-vs.html">Hexa Stack VS</a>
+      <a href="block-blast.html">Block Blast</a>
+      <a href="neon-road-rush.html">Neon Road Rush</a>
+      <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+      <a href="bubble-shooter.html">Bubble Shooter</a>
+      <a href="neon-space-invaders.html">Neon Space Invaders</a>
+      <a href="lane-hopper.html">Nova Lane Hopper</a>
+      <a href="stack-tower.html">Stack Tower</a>
+      <a href="swarm-surge.html">Swarm Surge</a>
+      <a href="neon-space-shooter.html">Neon Space Shooter</a>
+      <a href="neon-tower-defense.html">Neon Tower Defense</a>
+      <a href="neon-drift-legends.html">Neon Drift Legends</a>
+      <a href="neon-moto-rush.html">Neon Moto Rush</a>
+      <a href="number-rush.html">Number Rush</a>
+      <a href="neon-connect.html">Neon Connect</a>
+      <a href="typing-rush.html">Typing Rush</a>
+      <a href="neon-highway.html">Neon Highway</a>
+      <a href="crystal-cave-escape.html">Crystal Cave Escape</a>
+      <a href="index.html">Browse All Games →</a>
+    </div>
+  </section>
+
+  <div class="guide-footer-links">
+    <a href="index.html">PlayNova Home</a>
+    <a href="About.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import * as THREE from
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+"use strict";
+
+const STORAGE_KEY="playnova_city_tycoon_3d_v1";
+const GRID_SIZE=25;
+const GRID_WIDTH=5;
+const TILE_SIZE=2.2;
+
+const BUILDINGS={
+  house:{
+    name:"House",icon:"🏠",cost:80,income:6,pop:10,
+    happy:1,desc:"+$6/s · +10 people",unlock:1,xp:1,
+    color:0x9b70e8
+  },
+  shop:{
+    name:"Nova Shop",icon:"🛍️",cost:160,income:18,pop:2,
+    happy:-2,desc:"+$18/s · +2 people",unlock:1,xp:2,
+    color:0xe85cae
+  },
+  park:{
+    name:"Neon Park",icon:"🌳",cost:120,income:4,pop:0,
+    happy:8,desc:"+$4/s · +8 happiness",unlock:1,xp:1,
+    color:0x3bd69c
+  },
+  tower:{
+    name:"Power Hub",icon:"⚡",cost:300,income:36,pop:5,
+    happy:-4,desc:"+$36/s · -4 happiness",unlock:2,xp:3,
+    color:0x39c7ed
+  },
+  landmark:{
+    name:"Skyline Tower",icon:"🏙️",cost:850,income:95,pop:25,
+    happy:5,desc:"+$95/s · +25 people",unlock:4,xp:5,
+    color:0xffb84d
+  },
+  bulldoze:{
+    name:"Demolish",icon:"🧹",cost:0,income:0,pop:0,
+    happy:0,desc:"Clear a plot · partial refund",
+    unlock:1,xp:0,color:0xffffff
+  }
+};
+
+let state={
+  cash:250,
+  selectedTool:"house",
+  grid:Array.from({length:GRID_SIZE},()=>null),
+  xp:0,
+  cityLevel:1,
+  bonusReadyAt:0
+};
+
+let toastTimer=null;
+let lastIncomeTime=Date.now();
+
+const $=id=>document.getElementById(id);
+
+function analytics(name,params={}){
+  if(typeof window.gtag==="function"){
+    window.gtag("event",name,params);
+  }
+}
+
+function statusMsg(msg){
+  $("statusMsg").textContent=msg;
+}
+
+function toast(msg){
+  const el=$("toast");
+  el.textContent=msg;
+  el.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
+}
+
+const LEVEL_XP=[0,3,9,18,32,50,75,105,145,195,260];
+
+function levelTarget(level){
+  return LEVEL_XP[level]??(
+    LEVEL_XP[LEVEL_XP.length-1]+
+    (level-LEVEL_XP.length+1)*75
+  );
+}
+
+function levelForXP(xp){
+  let level=1;
+  while(level<50&&xp>=levelTarget(level))level++;
+  return level;
+}
+
+function loadGame(){
+  try{
+    const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(!data||!Array.isArray(data.grid)||data.grid.length!==GRID_SIZE)return;
+
+    const valid=data.grid.every(cell=>
+      cell===null||
+      (cell&&BUILDINGS[cell.type]&&cell.type!=="bulldoze"&&
+      Number.isInteger(cell.level)&&cell.level>=1&&cell.level<=100)
+    );
+
+    if(!valid)return;
+
+    state.cash=Math.max(0,Number(data.cash)||0);
+    state.selectedTool=BUILDINGS[data.selectedTool]?data.selectedTool:"house";
+    state.grid=data.grid;
+    state.xp=Math.max(0,Number(data.xp)||0);
+    state.cityLevel=levelForXP(state.xp);
+    state.bonusReadyAt=Math.max(0,Number(data.bonusReadyAt)||0);
+  }catch(error){
+    console.warn("Could not load saved city:",error);
+  }
+}
+
+function saveGame(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }catch(error){
+    console.warn("Could not save city:",error);
+  }
+}
+
+function computeMetrics(){
+  let population=0;
+  let baseIncome=0;
+  let happiness=100;
+
+  for(const cell of state.grid){
+    if(!cell)continue;
+
+    const building=BUILDINGS[cell.type];
+    const level=cell.level;
+    const multiplier=1+(level-1)*.38;
+
+    population+=Math.round(
+      building.pop*(1+(level-1)*.25)
+    );
+
+    baseIncome+=building.income*multiplier;
+    happiness+=building.happy*(1+(level-1)*.15);
+  }
+
+  happiness=Math.max(25,Math.min(150,Math.round(happiness)));
+
+  return{
+    population,
+    baseIncome,
+    income:Math.floor(baseIncome*happiness/100),
+    happiness
+  };
+}
+
+function upgradeCost(cell){
+  return Math.round(
+    BUILDINGS[cell.type].cost*Math.pow(1.58,cell.level)
+  );
+}
+
+function unlocked(type){
+  return state.cityLevel>=BUILDINGS[type].unlock;
+}
+
+function addXP(amount){
+  if(!amount)return;
+
+  const oldLevel=state.cityLevel;
+  state.xp+=amount;
+  state.cityLevel=levelForXP(state.xp);
+
+  if(state.cityLevel>oldLevel){
+    const reward=100+(state.cityLevel-oldLevel)*75;
+    state.cash+=reward;
+
+    statusMsg(
+      `CITY LEVEL UP! City Level ${state.cityLevel} reached. Reward: $${reward}.`
+    );
+
+    analytics("city_level_up",{
+      game_name:"City Tycoon",
+      city_level:state.cityLevel
+    });
+
+    toast(`City Level ${state.cityLevel}! +$${reward}`);
+  }
+}
+
+/* THREE.JS CITY */
+
+const canvas=$("cityScene");
+
+const renderer=new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:false,
+  powerPreference:"high-performance"
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x10091f);
+scene.fog=new THREE.Fog(0x10091f,25,65);
+
+const camera=new THREE.PerspectiveCamera(
+  42,
+  canvas.clientWidth/canvas.clientHeight,
+  .1,
+  100
+);
+
+let cameraDistance=18;
+let cameraAngle=0;
+let cameraHeight=13;
+
+function updateCamera(){
+  camera.position.set(
+    Math.sin(cameraAngle)*cameraDistance,
+    cameraHeight,
+    Math.cos(cameraAngle)*cameraDistance
+  );
+  camera.lookAt(0,0,0);
+}
+
+updateCamera();
+
+const ambient=new THREE.HemisphereLight(0xdccaff,0x24132f,2.1);
+scene.add(ambient);
+
+const mainLight=new THREE.DirectionalLight(0xffffff,2.5);
+mainLight.position.set(-8,16,10);
+mainLight.castShadow=true;
+mainLight.shadow.mapSize.set(1024,1024);
+mainLight.shadow.camera.left=-18;
+mainLight.shadow.camera.right=18;
+mainLight.shadow.camera.top=18;
+mainLight.shadow.camera.bottom=-18;
+scene.add(mainLight);
+
+const purpleLight=new THREE.PointLight(0xa855f7,35,24);
+purpleLight.position.set(-8,4,-6);
+scene.add(purpleLight);
+
+const cyanLight=new THREE.PointLight(0x32e6ff,28,24);
+cyanLight.position.set(8,3,6);
+scene.add(cyanLight);
+
+const cityGroup=new THREE.Group();
+scene.add(cityGroup);
+
+const ground=new THREE.Mesh(
+  new THREE.PlaneGeometry(60,60),
+  new THREE.MeshStandardMaterial({
+    color:0x171127,
+    roughness:.88,
+    metalness:.12
+  })
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.18;
+ground.receiveShadow=true;
+cityGroup.add(ground);
+
+const road=new THREE.Mesh(
+  new THREE.PlaneGeometry(14,14),
+  new THREE.MeshStandardMaterial({
+    color:0x252039,
+    roughness:.8
+  })
+);
+road.rotation.x=-Math.PI/2;
+road.position.y=-.12;
+road.receiveShadow=true;
+cityGroup.add(road);
+
+const roadLineMaterial=new THREE.MeshBasicMaterial({
+  color:0x8e7bd2
+});
+
+for(let i=0;i<6;i++){
+  const line=new THREE.Mesh(
+    new THREE.PlaneGeometry(.08,14),
+    roadLineMaterial
+  );
+  line.rotation.x=-Math.PI/2;
+  line.position.set(-5.5+i*2.2,-.1,0);
+  cityGroup.add(line);
+}
+
+const plotMeshes=[];
+const buildingGroups=Array.from({length:GRID_SIZE},()=>null);
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+const tileGeometry=new THREE.BoxGeometry(
+  TILE_SIZE-.08,.12,TILE_SIZE-.08
+);
+
+const tileMaterials={
+  empty:new THREE.MeshStandardMaterial({
+    color:0x28203b,
+    roughness:.85,
+    metalness:.1
+  })
+};
+
+function plotPosition(index){
+  const row=Math.floor(index/GRID_WIDTH);
+  const col=index%GRID_WIDTH;
+
+  return{
+    x:(col-2)*TILE_SIZE,
+    z:(row-2)*TILE_SIZE
+  };
+}
+
+function createPlot(index){
+  const pos=plotPosition(index);
+
+  const tile=new THREE.Mesh(
+    tileGeometry,
+    tileMaterials.empty
+  );
+
+  tile.position.set(pos.x,-.02,pos.z);
+  tile.receiveShadow=true;
+  tile.userData.plotIndex=index;
+
+  cityGroup.add(tile);
+  plotMeshes.push(tile);
+
+  const border=new THREE.Mesh(
+    new THREE.BoxGeometry(TILE_SIZE-.04,.025,TILE_SIZE-.04),
+    new THREE.MeshBasicMaterial({
+      color:0x7d4caa,
+      transparent:true,
+      opacity:.4
+    })
+  );
+
+  border.position.set(pos.x,.055,pos.z);
+  cityGroup.add(border);
+}
+
+for(let i=0;i<GRID_SIZE;i++){
+  createPlot(i);
+}
+
+function material(color,roughness=.65,metalness=.15){
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness,
+    metalness
+  });
+}
+
+function addBox(group,w,h,d,color,y,roughness=.65){
+  const mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    material(color,roughness)
+  );
+
+  mesh.position.y=y+h/2;
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  group.add(mesh);
+  return mesh;
+}
+
+function addGlow(group,w,h,d,color,y,x=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent:true,
+      opacity:.8
+    })
+  );
+
+  mesh.position.set(x,y,z);
+  group.add(mesh);
+}
+
+function addCylinder(group,radius,height,color,y,x=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.CylinderGeometry(radius,radius,height,8),
+    material(color,.7,.2)
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  group.add(mesh);
+  return mesh;
+}
+
+function createHouse(group,level,color){
+  const height=1.05+level*.22;
+
+  addBox(group,1.12,height,.95,color,0,.7);
+  addBox(group,1.25,.18,1.08,0x35234f,height,.6);
+
+  const roof=new THREE.Mesh(
+    new THREE.ConeGeometry(.82,.65,4),
+    material(0xff7ccf,.55)
+  );
+
+  roof.position.y=height+.5;
+  roof.rotation.y=Math.PI/4;
+  roof.castShadow=true;
+  group.add(roof);
+
   addGlow(group,.17,.35,.05,0x32e6ff,height*.55,-.28,.49);
   addGlow(group,.17,.35,.05,0xffd166,height*.55,.28,.49);
 }
@@ -115,6 +1404,11 @@ function updateUI(){
   $("progressText").textContent=`${state.xp} / ${nextTarget} XP`;
   $("progressFill").style.width=`${pct}%`;
 
+  const remainingXP=Math.max(0,nextTarget-state.xp);
+  $("nextGoal").textContent=remainingXP>0
+    ?`Earn ${remainingXP} more XP to reach City Level ${state.cityLevel+1}.`
+    :`Max milestone reached for current tier!`;
+
   const now=Date.now();
   const boostBtn=$("boostBtn");
   if(now<state.bonusReadyAt){
@@ -141,6 +1435,7 @@ function handlePlotClick(index){
     state.grid[index]=null;
     saveGame();
     rebuildCity();
+    renderTools();
     updateUI();
     toast(`Demolished! +$${refund}`);
     statusMsg(`Cleared plot and refunded $${refund}.`);
@@ -163,6 +1458,7 @@ function handlePlotClick(index){
     addXP(b.xp);
     saveGame();
     rebuildCity();
+    renderTools();
     updateUI();
     toast(`Built ${b.name}!`);
     statusMsg(`Built ${b.name}. Tap it again to upgrade!`);
@@ -178,6 +1474,7 @@ function handlePlotClick(index){
     addXP(BUILDINGS[cell.type].xp);
     saveGame();
     rebuildCity();
+    renderTools();
     updateUI();
     toast(`${BUILDINGS[cell.type].name} Lv.${cell.level}!`);
     statusMsg(`Upgraded ${BUILDINGS[cell.type].name} to Level ${cell.level}.`);
