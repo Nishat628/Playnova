@@ -5,49 +5,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#041b2b">
-<meta name="description" content="Dive into Ocean Treasure 3D by PlayNova. Explore underwater worlds, collect pearls and treasure, avoid sharks and complete six exciting levels.">
+<meta name="description" content="Dive into Ocean Treasure 3D by PlayNova. Explore six unique underwater worlds, collect pearls and treasure, avoid sharks and survive the deep ocean.">
+<meta name="keywords" content="Ocean Treasure 3D, underwater adventure, 3D ocean game, PlayNova games">
 <title>Ocean Treasure 3D | PlayNova</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#041522;--panel:#08283a;--line:#15516a;--cyan:#65e8ef;--mint:#a6fff0;--gold:#ffd66b;--muted:#9bc2ce;--red:#ff7180}
+:root{
+--bg:#041522;
+--cyan:#65e8ef;
+--mint:#a6fff0;
+--gold:#ffd66b;
+--muted:#9bc2ce;
+--red:#ff7180;
+}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:#effcff;font-family:Inter,system-ui,sans-serif}
+html,body{
+margin:0;min-height:100%;
+background:var(--bg);color:#effcff;
+font-family:Inter,system-ui,sans-serif
+}
 body{overflow-x:hidden}
 .shell{width:min(1120px,100%);margin:auto;padding:12px 15px 26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 14px}
 .brand{font-size:13px;letter-spacing:3px;font-weight:900;color:var(--cyan)}
 .brand span{color:white}
 .links{display:flex;gap:8px}
-.pill{border:1px solid #246078;border-radius:999px;padding:9px 12px;color:#dffaff;background:#082538;text-decoration:none;font-size:11px;font-weight:800}
+.pill{
+border:1px solid #246078;border-radius:999px;padding:9px 12px;
+color:#dffaff;background:#082538;text-decoration:none;font-size:11px;font-weight:800
+}
 .heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
 .heading h1{font-size:clamp(23px,4vw,35px);letter-spacing:-1.3px;margin:0;font-weight:900}
 .heading p{font-size:12px;color:var(--muted);margin:5px 0 0}
 .tag{font-size:10px;letter-spacing:1.5px;font-weight:900;color:var(--cyan);white-space:nowrap}
-.gamebox{height:min(73vh,720px);min-height:490px;position:relative;border:1px solid #1d6276;border-radius:22px;overflow:hidden;background:linear-gradient(#0c5874,#06334c 55%,#031c2d);box-shadow:0 24px 70px #0008;touch-action:none}
+.gamebox{
+height:min(73vh,720px);min-height:490px;position:relative;
+border:1px solid #1d6276;border-radius:22px;overflow:hidden;
+background:#06334c;box-shadow:0 24px 70px #0008;touch-action:none
+}
 .gamebox canvas{width:100%;height:100%;display:block;touch-action:none}
-.hud{position:absolute;z-index:3;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:7px;pointer-events:none}
-.stat{min-width:75px;padding:8px 10px;border:1px solid #c2faff38;border-radius:12px;background:#031b2bd9;backdrop-filter:blur(8px)}
+.hud{
+position:absolute;z-index:3;top:12px;left:12px;right:12px;
+display:flex;justify-content:space-between;gap:7px;pointer-events:none
+}
+.stat{
+min-width:75px;padding:8px 10px;border:1px solid #c2faff38;
+border-radius:12px;background:#031b2bd9;backdrop-filter:blur(8px)
+}
 .stat small{display:block;font-size:8px;letter-spacing:1.2px;color:#a9dce5;font-weight:900}
 .stat b{display:block;font-size:17px;margin-top:2px}
 .stat.right{text-align:right}
-.meters{position:absolute;z-index:3;top:76px;left:13px;right:13px;display:flex;gap:9px;pointer-events:none}
+.meters{
+position:absolute;z-index:3;top:76px;left:13px;right:13px;
+display:flex;gap:9px;pointer-events:none
+}
 .meter{flex:1;background:#031b2bd9;border:1px solid #c2faff30;border-radius:99px;height:9px;overflow:hidden}
 .meter>i{display:block;height:100%;width:100%;border-radius:99px;transition:width .15s}
 .oxygen i{background:linear-gradient(90deg,#50e9f0,#9dfff1)}
 .health i{background:linear-gradient(90deg,#ff657b,#ffb16d)}
 .actions{position:absolute;z-index:4;top:105px;right:12px;display:flex;gap:6px}
-.iconbtn{width:35px;height:35px;border:1px solid #c2faff44;border-radius:10px;background:#031b2bd9;color:#eaffff;font-size:15px;cursor:pointer}
-.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(#02182755,#021827d9)}
-.modal{width:min(410px,100%);padding:25px 22px;text-align:center;border:1px solid #9bf7f45c;border-radius:22px;background:linear-gradient(145deg,#0b3a50f5,#041d2cf7);box-shadow:0 22px 70px #000b}
+.iconbtn{
+width:35px;height:35px;border:1px solid #c2faff44;border-radius:10px;
+background:#031b2bd9;color:#eaffff;font-size:15px;cursor:pointer
+}
+.overlay{
+position:absolute;inset:0;z-index:5;display:flex;align-items:center;
+justify-content:center;padding:16px;background:linear-gradient(#02182755,#021827d9)
+}
+.modal{
+width:min(410px,100%);padding:25px 22px;text-align:center;
+border:1px solid #9bf7f45c;border-radius:22px;
+background:linear-gradient(145deg,#0b3a50f5,#041d2cf7);box-shadow:0 22px 70px #000b
+}
 .eyebrow{font-size:9px;letter-spacing:2.4px;font-weight:900;color:var(--cyan)}
 .modal h2{font-size:clamp(25px,6vw,36px);line-height:1.05;margin:10px 0}
 .modal p{font-size:12px;line-height:1.7;color:#b6d9e1;margin:10px 0 18px}
-.primary{border:0;border-radius:12px;padding:14px 22px;background:linear-gradient(135deg,#a7fff0,#43d6e4);color:#03202a;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 25px #43d6e455}
+.primary{
+border:0;border-radius:12px;padding:14px 22px;
+background:linear-gradient(135deg,#a7fff0,#43d6e4);
+color:#03202a;font-size:12px;font-weight:900;letter-spacing:.5px;
+cursor:pointer;box-shadow:0 8px 25px #43d6e455
+}
 .secondary{display:inline-block;margin-top:12px;color:#c6edf3;font-size:11px;text-decoration:none}
 .hidden{display:none!important}
-.levelbar{position:absolute;z-index:3;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;color:#d8faff;font-size:10px;font-weight:800;text-shadow:0 2px 4px #001}
+.levelbar{
+position:absolute;z-index:3;bottom:12px;left:12px;right:12px;
+display:flex;justify-content:space-between;align-items:center;gap:10px;
+pointer-events:none;color:#d8faff;font-size:10px;font-weight:800;text-shadow:0 2px 4px #001
+}
 .levelbar span:last-child{color:#a9e9ed}
 .bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 0;color:#a8cbd3;font-size:10px}
 .tips{display:flex;gap:7px;flex-wrap:wrap}
@@ -68,8 +117,10 @@ body{overflow-x:hidden}
 }
 </style>
 </head>
+
 <body>
 <div class="shell">
+
 <header class="top">
 <div class="brand">PLAY<span>NOVA</span></div>
 <nav class="links">
@@ -87,6 +138,7 @@ body{overflow-x:hidden}
 </div>
 
 <main class="gamebox" id="gamebox">
+
 <div class="hud">
 <div class="stat"><small>PEARLS</small><b id="score">0</b></div>
 <div class="stat" style="text-align:center"><small>LEVEL</small><b id="level">1 / 6</b></div>
@@ -112,7 +164,7 @@ body{overflow-x:hidden}
 <div class="modal">
 <div class="eyebrow">A PLAYNOVA ORIGINAL</div>
 <h2>THE OCEAN<br><span style="color:var(--cyan)">AWAITS YOU</span></h2>
-<p>Become a deep-sea diver. Swim in every direction, collect pearls and treasure, avoid dangerous sea creatures and complete six underwater missions.</p>
+<p>Explore six unique underwater worlds. Swim in every direction, collect pearls and treasure, avoid dangerous sea creatures and complete your missions.</p>
 <button class="primary" id="startBtn">START DIVING</button>
 <br><a class="secondary" href="ocean-treasure-3d-guide.html">Read How to Play →</a>
 </div>
@@ -145,6 +197,7 @@ body{overflow-x:hidden}
 <br><a class="secondary" href="ocean-treasure-3d-guide.html">How to Play →</a>
 </div>
 </div>
+
 </main>
 
 <div class="bottom">
@@ -163,11 +216,52 @@ body{overflow-x:hidden}
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const $=id=>document.getElementById(id);
-const levelNames=['Coral Paradise','Sunken Ship','Shark Territory','Deep Sea Cave','Lost Atlantis','Legendary Treasure'];
+const levelNames=[
+'Tropical Coral Reef',
+'Kelp Forest',
+'Shark Canyon',
+'Deep Blue',
+'Lost Shipwreck',
+'Volcanic Trench'
+];
 const missions=[8,10,12,14,16,18];
 
+const worlds=[
+{
+bg:0x087d91,fog:0x07566d,floor:0xc4ad7a,rock:0x597d7c,
+coral:0xff718e,coral2:0xffc46b,plant:0x24b99a,
+light:0xbafaff,accent:0x36dce5
+},
+{
+bg:0x075d63,fog:0x164e50,floor:0x6f9871,rock:0x355c4e,
+coral:0x4c9b72,coral2:0xa1b96b,plant:0x287e58,
+light:0xc4f7ce,accent:0x5de6a5
+},
+{
+bg:0x16465d,fog:0x102f45,floor:0x52626c,rock:0x354d5d,
+coral:0xb36d79,coral2:0x9b8b78,plant:0x397e83,
+light:0xa5d9ed,accent:0x68bde8
+},
+{
+bg:0x071e43,fog:0x101b45,floor:0x253b58,rock:0x25345d,
+coral:0x7654b5,coral2:0x36c6d1,plant:0x326c9c,
+light:0x789dff,accent:0x9d8aff
+},
+{
+bg:0x07515d,fog:0x123a49,floor:0x9c8661,rock:0x475b60,
+coral:0xd18a62,coral2:0xd9bb70,plant:0x398d78,
+light:0xb9f2df,accent:0xffd66b
+},
+{
+bg:0x251d35,fog:0x291d35,floor:0x51404a,rock:0x493c4a,
+coral:0xb45b55,coral2:0xf08b48,plant:0x8b514c,
+light:0xffb18b,accent:0xff895e
+}
+];
+
 let scene,camera,renderer,clock,diver;
-let objects=[],corals=[],bubbles=[];
+let objects=[],scenery=[],bubbles=[],fish=[];
+let floorMesh,ambientLight,directionalLight;
 let running=false,paused=false,level=1,score=0;
 let best=+(localStorage.getItem('pn_ocean_best')||0);
 let pearls=0,oxygen=100,health=100,spawn=0,elapsed=0;
@@ -178,16 +272,30 @@ $('best').textContent=best;
 $('year').textContent=new Date().getFullYear();
 const box=$('gamebox');
 
-const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({
+color:c,roughness:r,metalness:m
+});
 
 const M={
-sand:mat(0xb59d6c),rock:mat(0x536d75),rock2:mat(0x294c5b),
-coral:mat(0xff7e91),coral2:mat(0xffc36d),leaf:mat(0x39b99b),
-blue:mat(0x2088a8),diver:mat(0xffa33c),suit:mat(0x174b72),
-glass:new THREE.MeshPhysicalMaterial({color:0x8deaff,metalness:.25,roughness:.08,transparent:true,opacity:.55}),
-pearl:new THREE.MeshStandardMaterial({color:0xdfffff,emissive:0x68dfff,emissiveIntensity:1.2,metalness:.5,roughness:.15}),
-gold:new THREE.MeshStandardMaterial({color:0xffd45d,emissive:0x98600c,emissiveIntensity:.7,metalness:.65,roughness:.2}),
-shark:mat(0x718e9c),dark:mat(0x102d3b)
+sand:mat(0xc4ad7a),
+rock:mat(0x536d75),
+rock2:mat(0x294c5b),
+coral:mat(0xff7e91),
+coral2:mat(0xffc36d),
+leaf:mat(0x39b99b),
+diver:mat(0xffa33c),
+suit:mat(0x174b72),
+glass:new THREE.MeshPhysicalMaterial({
+color:0x8deaff,metalness:.25,roughness:.08,transparent:true,opacity:.55
+}),
+pearl:new THREE.MeshStandardMaterial({
+color:0xdfffff,emissive:0x68dfff,emissiveIntensity:1.2,metalness:.5,roughness:.15
+}),
+gold:new THREE.MeshStandardMaterial({
+color:0xffd45d,emissive:0x98600c,emissiveIntensity:.7,metalness:.65,roughness:.2
+}),
+shark:mat(0x718e9c),
+dark:mat(0x102d3b)
 };
 
 function add(mesh,parent=scene){
@@ -200,23 +308,39 @@ return mesh;
 function makeDiver(){
 const g=new THREE.Group();
 
-let body=add(new THREE.Mesh(new THREE.CapsuleGeometry(.38,.7,5,10),M.suit),g);
+let body=add(new THREE.Mesh(
+new THREE.CapsuleGeometry(.38,.7,5,10),M.suit
+),g);
 body.rotation.x=Math.PI/2;
 body.position.z=-.05;
 
-let tank=add(new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,.85,12),M.gold),g);
+let tank=add(new THREE.Mesh(
+new THREE.CylinderGeometry(.18,.2,.85,12),M.gold
+),g);
 tank.position.set(0,.08,.38);
 tank.rotation.x=Math.PI/2;
 
-let head=add(new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),M.diver),g);
+let head=add(new THREE.Mesh(
+new THREE.SphereGeometry(.32,16,12),M.diver
+),g);
 head.position.set(0,.18,-.58);
 
-let mask=add(new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),M.glass),g);
+let mask=add(new THREE.Mesh(
+new THREE.SphereGeometry(.2,14,10),M.glass
+),g);
 mask.scale.set(1.2,.65,.45);
 mask.position.set(0,.2,-.83);
 
 for(const s of [-1,1]){
-let fin=add(new THREE.Mesh(new THREE.BoxGeometry(.16,.12,.55),M.diver),g);
+let arm=add(new THREE.Mesh(
+new THREE.CapsuleGeometry(.09,.42,4,8),M.suit
+),g);
+arm.position.set(s*.35,-.02,-.15);
+arm.rotation.z=s*.45;
+
+let fin=add(new THREE.Mesh(
+new THREE.BoxGeometry(.16,.12,.55),M.diver
+),g);
 fin.position.set(s*.25,-.2,.65);
 fin.rotation.x=-.25;
 }
@@ -226,73 +350,368 @@ scene.add(g);
 return g;
 }
 
-function makeCoral(x,z,scale=1){
-let g=new THREE.Group();
-for(let i=0;i<4;i++){
-let h=(.7+Math.random()*1.2)*scale;
-let stem=add(new THREE.Mesh(new THREE.CylinderGeometry(.09*scale,.16*scale,h,7),i%2?M.coral:M.coral2),g);
-stem.position.set((Math.random()-.5)*.7*scale,h/2,0);
-stem.rotation.z=(Math.random()-.5)*.45;
-}
-g.position.set(x,-1.1,z);
-scene.add(g);
-corals.push(g);
+/* Natural branching coral */
+
+function branch(parent,start,end,radius,material){
+const a=new THREE.Vector3(...start);
+const b=new THREE.Vector3(...end);
+const direction=new THREE.Vector3().subVectors(b,a);
+const mesh=new THREE.Mesh(
+new THREE.CylinderGeometry(radius*.65,radius,direction.length(),7),
+material
+);
+mesh.position.copy(a).add(b).multiplyScalar(.5);
+mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
+add(mesh,parent);
+return mesh;
 }
 
-function makeRock(x,z){
-let r=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.8+Math.random()*.7,1),Math.random()<.5?M.rock:M.rock2));
-r.position.set(x,-1.1,z);
-r.scale.y=.7;
-corals.push(r);
+function makeNaturalCoral(x,z,scale=1){
+const g=new THREE.Group();
+const colors=[M.coral,M.coral2,M.leaf];
+const baseHeight=1.1*scale;
+
+for(let i=0;i<3;i++){
+const angle=i*Math.PI*2/3;
+const sx=Math.cos(angle)*.12*scale;
+const sz=Math.sin(angle)*.12*scale;
+const height=baseHeight*(.8+Math.random()*.6);
+const top=[sx+Math.cos(angle)*.3*scale,height,sz+Math.sin(angle)*.3*scale];
+
+branch(g,[sx,0,sz],top,.12*scale,colors[i]);
+
+for(let j=0;j<2;j++){
+const side=j===0?-1:1;
+const end=[
+top[0]+side*.42*scale,
+top[1]+.35*scale,
+top[2]+side*.12*scale
+];
+branch(g,top,end,.065*scale,colors[i]);
 }
+}
+
+g.position.set(x,-2.15,z);
+scene.add(g);
+scenery.push({group:g,type:'plant',sway:.12+Math.random()*.12,phase:Math.random()*6});
+}
+
+function makeSeaweed(x,z,scale=1){
+const g=new THREE.Group();
+const color=M.leaf;
+const count=3+Math.floor(Math.random()*3);
+
+for(let i=0;i<count;i++){
+const curvePoints=[];
+const bend=(Math.random()-.5)*.7;
+const height=(1.4+Math.random()*1.8)*scale;
+for(let j=0;j<=8;j++){
+const t=j/8;
+curvePoints.push(new THREE.Vector3(
+Math.sin(t*2.2+bend)*.32*scale,
+height*t,
+(i-count/2)*.12*scale+Math.sin(t*2+bend)*.15
+));
+}
+const curve=new THREE.CatmullRomCurve3(curvePoints);
+const stem=new THREE.Mesh(
+new THREE.TubeGeometry(curve,12,.045*scale,5,false),
+color
+);
+add(stem,g);
+}
+g.position.set(x,-2.15,z);
+scene.add(g);
+scenery.push({group:g,type:'seaweed',sway:.15+Math.random()*.2,phase:Math.random()*6});
+}
+
+function makeRock(x,z,scale=1){
+const g=new THREE.Group();
+const rock=new THREE.Mesh(
+new THREE.DodecahedronGeometry(.8,1),
+M.rock
+);
+rock.scale.set(scale,scale*.65,scale*1.2);
+rock.rotation.set(Math.random(),Math.random(),Math.random());
+add(rock,g);
+
+if(Math.random()<.5){
+const smaller=new THREE.Mesh(
+new THREE.DodecahedronGeometry(.45,1),M.rock2
+);
+smaller.position.set(.55,.05,.15);
+add(smaller,g);
+}
+g.position.set(x,-2.35,z);
+scene.add(g);
+scenery.push({group:g,type:'rock'});
+return g;
+}
+
+/* Light beams */
+
+function makeLightBeam(x,z){
+const material=new THREE.MeshBasicMaterial({
+color:0xb4faff,
+transparent:true,
+opacity:.055,
+depthWrite:false,
+side:THREE.DoubleSide
+});
+const beam=new THREE.Mesh(
+new THREE.CylinderGeometry(.15,1.8,9,12,1,true),
+material
+);
+beam.position.set(x,2.8,z);
+beam.rotation.z=(Math.random()-.5)*.25;
+scene.add(beam);
+scenery.push({group:beam,type:'beam'});
+}
+
+/* Shipwreck props */
+
+function makeShipwreck(x,z){
+const g=new THREE.Group();
+const wood=mat(0x79543c);
+const darkWood=mat(0x4b352e);
+
+let hull=add(new THREE.Mesh(
+new THREE.BoxGeometry(3.5,1.2,1.3),wood
+),g);
+hull.position.y=.2;
+hull.rotation.z=-.08;
+
+for(let i=0;i<5;i++){
+const plank=add(new THREE.Mesh(
+new THREE.BoxGeometry(.22,1.8,.18),darkWood
+),g);
+plank.position.set(-1.5+i*.7,1.1,0);
+plank.rotation.z=(Math.random()-.5)*.3;
+}
+
+const mast=add(new THREE.Mesh(
+new THREE.CylinderGeometry(.09,.12,3,8),darkWood
+),g);
+mast.position.set(-.4,1.6,0);
+mast.rotation.z=.25;
+
+g.position.set(x,-1.6,z);
+g.rotation.y=.25;
+scene.add(g);
+scenery.push({group:g,type:'wreck'});
+}
+
+/* Volcanic vents */
+
+function makeVent(x,z){
+const g=new THREE.Group();
+const cone=add(new THREE.Mesh(
+new THREE.ConeGeometry(.9,1.6,8),
+M.rock2
+),g);
+cone.position.y=.25;
+
+const glowMat=new THREE.MeshBasicMaterial({
+color:0xff542e,
+transparent:true,
+opacity:.8
+});
+const glow=add(new THREE.Mesh(
+new THREE.TorusGeometry(.45,.09,8,20),
+glowMat
+),g);
+glow.rotation.x=Math.PI/2;
+glow.position.y=-.45;
+
+const smokeMat=new THREE.MeshBasicMaterial({
+color:0xff9a58,transparent:true,opacity:.22
+});
+const smoke=add(new THREE.Mesh(
+new THREE.SphereGeometry(.38,10,8),smokeMat
+),g);
+smoke.position.y=1.2;
+
+g.position.set(x,-2.2,z);
+scene.add(g);
+scenery.push({group:g,type:'vent',smoke});
+}
+
+/* Distant canyon walls */
+
+function makeWall(x,z,scale=1){
+const wall=add(new THREE.Mesh(
+new THREE.DodecahedronGeometry(2,1),M.rock
+));
+wall.scale.set(scale*1.2,scale*1.7,scale*2);
+wall.position.set(x,-.2,z);
+scenery.push({group:wall,type:'wall'});
+}
+
+/* Small fish schools */
+
+function makeFish(x,y,z){
+const g=new THREE.Group();
+const fishMat=new THREE.MeshStandardMaterial({
+color:0x9deaf0,roughness:.5,metalness:.1
+});
+const body=add(new THREE.Mesh(
+new THREE.SphereGeometry(.16,10,8),fishMat
+),g);
+body.scale.set(1.5,.65,.7);
+
+const tail=add(new THREE.Mesh(
+new THREE.ConeGeometry(.12,.28,4),fishMat
+),g);
+tail.position.x=-.27;
+tail.rotation.z=-Math.PI/2;
+
+g.position.set(x,y,z);
+scene.add(g);
+fish.push(g);
+scenery.push({group:g,type:'fish',speed:.7+Math.random()*.6});
+}
+
+/* Build a different world for every level */
+
+function buildWorld(){
+const world=worlds[level-1];
+
+scene.background=new THREE.Color(world.bg);
+scene.fog=new THREE.Fog(world.fog,13,62);
+
+M.sand.color.setHex(world.floor);
+M.rock.color.setHex(world.rock);
+M.coral.color.setHex(world.coral);
+M.coral2.color.setHex(world.coral2);
+M.leaf.color.setHex(world.plant);
+
+ambientLight.color.setHex(world.light);
+directionalLight.color.setHex(world.light);
+
+floorMesh.material.color.setHex(world.floor);
+
+for(let i=0;i<scenery.length;i++){
+scene.remove(scenery[i].group);
+}
+scenery=[];
+fish=[];
+
+for(let i=0;i<6;i++){
+makeLightBeam((Math.random()-.5)*9,-i*12-8);
+}
+
+for(let i=0;i<24;i++){
+const side=Math.random()<.5?-1:1;
+const x=side*(4.8+Math.random()*4);
+const z=-i*3.5-5;
+const scale=.55+Math.random()*.9;
+
+if(level===1){
+if(i%2===0)makeNaturalCoral(x,z,scale);
+else makeRock(x,z,scale);
+if(i%3===0)makeSeaweed(x*.83,z-1,.8);
+}
+else if(level===2){
+makeSeaweed(x,z,1.1+Math.random()*.6);
+if(i%3===0)makeRock(x*.85,z-1,scale);
+}
+else if(level===3){
+makeWall(x*.9,z,scale);
+if(i%3===0)makeNaturalCoral(x,z,.7);
+}
+else if(level===4){
+makeRock(x,z,scale);
+if(i%2===0)makeNaturalCoral(x,z,.55);
+}
+else if(level===5){
+makeRock(x,z,scale);
+if(i===3||i===12)makeShipwreck(side*4.2,z-4);
+if(i%3===0)makeNaturalCoral(x,z,.8);
+}
+else{
+makeRock(x,z,scale);
+if(i%3===0)makeVent(x,z-2);
+if(i%4===0)makeNaturalCoral(x,z,.65);
+}
+}
+
+for(let i=0;i<8;i++){
+makeFish(
+(Math.random()-.5)*11,
+Math.random()*3-.5,
+-8-Math.random()*55
+);
+}
+}
+
+/* Scene */
 
 function init(){
 scene=new THREE.Scene();
-scene.background=new THREE.Color(0x08718a);
-scene.fog=new THREE.Fog(0x07506a,15,65);
 
-camera=new THREE.PerspectiveCamera(58,box.clientWidth/box.clientHeight,.1,110);
+camera=new THREE.PerspectiveCamera(
+58,box.clientWidth/box.clientHeight,.1,120
+);
 camera.position.set(0,5.3,12);
 camera.lookAt(0,0,-7);
 
-renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+renderer=new THREE.WebGLRenderer({
+antialias:true,alpha:false
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(box.clientWidth,box.clientHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
 box.prepend(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xc7faff,0x16394a,2));
+ambientLight=new THREE.HemisphereLight(0xc7faff,0x16394a,2);
+scene.add(ambientLight);
 
-let sun=new THREE.DirectionalLight(0xc8f8ff,2.1);
-sun.position.set(-5,10,8);
-scene.add(sun);
+directionalLight=new THREE.DirectionalLight(0xc8f8ff,2.1);
+directionalLight.position.set(-5,10,8);
+scene.add(directionalLight);
 
-let floor=add(new THREE.Mesh(new THREE.PlaneGeometry(100,140),M.sand));
-floor.rotation.x=-Math.PI/2;
-floor.position.set(0,-2.6,-35);
-
-let seabed=add(new THREE.Mesh(new THREE.PlaneGeometry(100,140),mat(0x0b5367)));
-seabed.rotation.x=-Math.PI/2;
-seabed.position.set(0,-2.8,-35);
-
-for(let i=0;i<35;i++){
-makeCoral((Math.random()<.5?-1:1)*(5+Math.random()*5),-i*3-5,.6+Math.random());
-if(i%3===0)makeRock((Math.random()<.5?-1:1)*(4.5+Math.random()*4),-i*4-8);
-}
-
-for(let i=0;i<45;i++){
-let b=add(new THREE.Mesh(new THREE.SphereGeometry(.035+Math.random()*.055,8,7),new THREE.MeshBasicMaterial({color:0x9df8ff,transparent:true,opacity:.55})));
-b.position.set((Math.random()-.5)*15,(Math.random()-.5)*7,-Math.random()*65);
-bubbles.push(b);
-}
+floorMesh=new THREE.Mesh(
+new THREE.PlaneGeometry(100,140),
+new THREE.MeshStandardMaterial({
+color:0xc4ad7a,roughness:1
+})
+);
+floorMesh.rotation.x=-Math.PI/2;
+floorMesh.position.set(0,-2.75,-35);
+scene.add(floorMesh);
 
 diver=makeDiver();
+
+buildWorld();
+buildBubbles();
+
 clock=new THREE.Clock();
 window.addEventListener('resize',resize);
 renderer.domElement.addEventListener('pointerdown',onDown);
 renderer.domElement.addEventListener('pointerup',onUp);
 renderer.domElement.addEventListener('pointercancel',()=>pointer=null);
+
 animate();
+}
+
+function buildBubbles(){
+for(let i=0;i<55;i++){
+const b=new THREE.Mesh(
+new THREE.SphereGeometry(.025+Math.random()*.055,8,7),
+new THREE.MeshBasicMaterial({
+color:0xa5f8ff,transparent:true,opacity:.5
+})
+);
+b.position.set(
+(Math.random()-.5)*16,
+(Math.random()-.5)*7,
+-Math.random()*65
+);
+scene.add(b);
+bubbles.push(b);
+}
 }
 
 function resize(){
@@ -302,65 +721,108 @@ camera.updateProjectionMatrix();
 renderer.setSize(box.clientWidth,box.clientHeight);
 }
 
-function onDown(e){pointer={x:e.clientX,y:e.clientY}}
+function onDown(e){
+pointer={x:e.clientX,y:e.clientY};
+}
 
 function onUp(e){
 if(!pointer||!running||paused)return;
-let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+
+let dx=e.clientX-pointer.x;
+let dy=e.clientY-pointer.y;
+
 if(Math.abs(dx)+Math.abs(dy)>12){
-target.x=THREE.MathUtils.clamp(target.x+dx/box.clientWidth*11,-4.2,4.2);
-target.y=THREE.MathUtils.clamp(target.y-dy/box.clientHeight*8,-1.4,2.6);
+target.x=THREE.MathUtils.clamp(
+target.x+dx/box.clientWidth*11,-4.2,4.2
+);
+target.y=THREE.MathUtils.clamp(
+target.y-dy/box.clientHeight*8,-1.4,2.6
+);
 }
 pointer=null;
 }
 
 window.addEventListener('keydown',e=>{
 if(!running||paused)return;
-let k=e.key;
-if(k==='ArrowLeft'||k.toLowerCase()==='a')target.x-=1.25;
-if(k==='ArrowRight'||k.toLowerCase()==='d')target.x+=1.25;
-if(k==='ArrowUp'||k.toLowerCase()==='w')target.y+=.8;
-if(k==='ArrowDown'||k.toLowerCase()==='s')target.y-=.8;
-if(k===' '){e.preventDefault();togglePause()}
+
+let k=e.key.toLowerCase();
+
+if(k==='arrowleft'||k==='a')target.x-=1.25;
+if(k==='arrowright'||k==='d')target.x+=1.25;
+if(k==='arrowup'||k==='w')target.y+=.8;
+if(k==='arrowdown'||k==='s')target.y-=.8;
+
+if(k===' '){
+e.preventDefault();
+togglePause();
+}
+
 target.x=THREE.MathUtils.clamp(target.x,-4.2,4.2);
 target.y=THREE.MathUtils.clamp(target.y,-1.4,2.6);
 });
 
-function spawnItem(){
-let x=(Math.random()-.5)*8,z=-53;
-let r=Math.random(),o;
+/* Collectibles and hazards */
 
-if(r<.66){
-o=add(new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),M.pearl));
+function spawnItem(){
+let x=(Math.random()-.5)*8;
+let z=-53;
+let r=Math.random();
+let o;
+
+if(r<.65){
+o=add(new THREE.Mesh(
+new THREE.SphereGeometry(.28,16,12),M.pearl
+));
 o.userData={type:'pearl'};
-o.position.y=(Math.random()-.5)*3;
-}else if(r<.82){
+o.position.set(x,(Math.random()-.5)*3,z);
+}
+else if(r<.82){
 o=new THREE.Group();
-let base=add(new THREE.Mesh(new THREE.BoxGeometry(.95,.7,.7),M.gold),o);
-let lid=add(new THREE.Mesh(new THREE.BoxGeometry(1,.22,.76),M.gold),o);
+
+let base=add(new THREE.Mesh(
+new THREE.BoxGeometry(.95,.7,.7),M.gold
+),o);
+base.position.y=0;
+
+let lid=add(new THREE.Mesh(
+new THREE.BoxGeometry(1,.22,.76),M.gold
+),o);
 lid.position.y=.45;
-let gem=add(new THREE.Mesh(new THREE.OctahedronGeometry(.23),M.pearl),o);
+
+let gem=add(new THREE.Mesh(
+new THREE.OctahedronGeometry(.23),M.pearl
+),o);
 gem.position.y=.6;
+
 o.userData={type:'chest'};
 scene.add(o);
 o.position.set(x,(Math.random()-.5)*2,z);
-}else{
+}
+else{
 let g=new THREE.Group();
-let body=add(new THREE.Mesh(new THREE.CapsuleGeometry(.36,.9,5,8),M.shark),g);
+
+let body=add(new THREE.Mesh(
+new THREE.CapsuleGeometry(.36,.9,5,8),M.shark
+),g);
 body.rotation.z=Math.PI/2;
-let fin=add(new THREE.Mesh(new THREE.ConeGeometry(.32,.65,4),M.shark),g);
+
+let fin=add(new THREE.Mesh(
+new THREE.ConeGeometry(.32,.65,4),M.shark
+),g);
 fin.position.y=.42;
 fin.rotation.z=Math.PI;
-let tail=add(new THREE.Mesh(new THREE.ConeGeometry(.28,.6,4),M.shark),g);
+
+let tail=add(new THREE.Mesh(
+new THREE.ConeGeometry(.28,.6,4),M.shark
+),g);
 tail.position.x=-.8;
 tail.rotation.z=Math.PI/2;
+
 o=g;
 o.userData={type:'shark'};
 scene.add(o);
 o.position.set(x,(Math.random()-.5)*2,z);
 }
-
-if(o.userData.type==='pearl')o.position.set(x,(Math.random()-.5)*3,z);
 objects.push(o);
 }
 
@@ -368,7 +830,10 @@ function playTone(f=650,d=.1){
 if(!soundOn)return;
 try{
 audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-let o=audio.createOscillator(),g=audio.createGain();
+if(audio.state==='suspended')audio.resume();
+
+let o=audio.createOscillator();
+let g=audio.createGain();
 o.frequency.value=f;
 g.gain.setValueAtTime(.07,audio.currentTime);
 g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
@@ -389,8 +854,13 @@ $('mission').textContent='MISSION: '+levelNames[level-1].toUpperCase();
 }
 
 function clearObjects(){
-for(let o of objects)scene.remove(o);
+for(const o of objects)scene.remove(o);
 objects=[];
+}
+
+function hideAll(){
+['startOverlay','pauseOverlay','levelOverlay','overOverlay']
+.forEach(id=>$(id).classList.add('hidden'));
 }
 
 function start(){
@@ -404,16 +874,19 @@ move={x:0,y:0};
 elapsed=0;
 spawn=0;
 invulnerable=0;
+
 clearObjects();
+buildWorld();
+
+diver.position.set(0,0,3);
+diver.rotation.set(0,0,0);
+
 running=true;
 paused=false;
-hideAll();
 $('pauseBtn').textContent='Ⅱ';
-updateHUD();
-}
 
-function hideAll(){
-['startOverlay','pauseOverlay','levelOverlay','overOverlay'].forEach(id=>$(id).classList.add('hidden'));
+hideAll();
+updateHUD();
 }
 
 function pause(){
@@ -423,37 +896,52 @@ $('pauseOverlay').classList.toggle('hidden',!paused);
 $('pauseBtn').textContent=paused?'▶':'Ⅱ';
 }
 
-function togglePause(){if(running)pause()}
+function togglePause(){
+if(running)pause();
+}
 
 function fail(reason){
 running=false;
 $('overTitle').textContent=reason;
-$('finalText').textContent='You collected '+score+' pearls across your dive. Best score: '+best+'. Try the mission again!';
+$('finalText').textContent=
+'You collected '+score+' pearls across your dive. Best score: '+best+'. Try the mission again!';
 $('overOverlay').classList.remove('hidden');
 playTone(180,.3);
 }
 
 function completeLevel(){
 running=false;
-let unlocked=Math.max(+(localStorage.getItem('pn_ocean_unlocked')||1),Math.min(6,level+1));
+
+let unlocked=Math.max(
++(localStorage.getItem('pn_ocean_unlocked')||1),
+Math.min(6,level+1)
+);
 localStorage.setItem('pn_ocean_unlocked',unlocked);
 
 if(level===6){
 $('levelTitle').textContent='OCEAN LEGEND!';
-$('levelText').textContent='You conquered all six underwater worlds and discovered the legendary treasure. Total pearls: '+score+'.';
+$('levelText').textContent=
+'You conquered all six underwater worlds and discovered the legendary treasure. Total pearls: '+score+'.';
 $('nextBtn').textContent='PLAY AGAIN';
-$('nextBtn').onclick=start;
-}else{
-$('levelTitle').textContent='LEVEL '+level+' CLEARED!';
-$('levelText').textContent=levelNames[level-1]+' explored! You collected '+pearls+' mission pearls. Get ready for '+levelNames[level]+'.';
-$('nextBtn').textContent='NEXT LEVEL';
-$('nextBtn').onclick=nextLevel;
 }
+else{
+$('levelTitle').textContent='LEVEL '+level+' CLEARED!';
+$('levelText').textContent=
+levelNames[level-1]+' explored! You collected '+pearls+
+' mission pearls. Next destination: '+levelNames[level]+'.';
+$('nextBtn').textContent='NEXT LEVEL';
+}
+
 $('levelOverlay').classList.remove('hidden');
 playTone(920,.2);
 }
 
 function nextLevel(){
+if(level>=6){
+start();
+return;
+}
+
 level++;
 pearls=0;
 oxygen=100;
@@ -461,10 +949,17 @@ health=Math.min(100,health+20);
 elapsed=0;
 spawn=0;
 target={x:0,y:0};
+move={x:0,y:0};
+
 diver.position.set(0,0,3);
+diver.rotation.set(0,0,0);
+
 clearObjects();
+buildWorld();
 hideAll();
+
 running=true;
+paused=false;
 updateHUD();
 }
 
@@ -473,7 +968,8 @@ if(o.userData.type==='pearl'){
 score+=1;
 pearls++;
 playTone(800,.08);
-}else if(o.userData.type==='chest'){
+}
+else if(o.userData.type==='chest'){
 score+=5;
 pearls+=3;
 oxygen=Math.min(100,oxygen+10);
@@ -481,10 +977,13 @@ playTone(1040,.18);
 }
 }
 
+/* Main game update */
+
 function update(dt){
 if(!running||paused)return;
 
 elapsed+=dt;
+
 let difficulty=1+(level-1)*.18;
 oxygen-=dt*(1.25+(level-1)*.12);
 
@@ -496,6 +995,7 @@ return;
 }
 
 invulnerable=Math.max(0,invulnerable-dt);
+
 move.x+=(target.x-move.x)*Math.min(1,dt*5);
 move.y+=(target.y-move.y)*Math.min(1,dt*5);
 
@@ -506,6 +1006,7 @@ diver.rotation.x=(target.y-move.y)*.08;
 diver.rotation.y=Math.sin(elapsed*2)*.04;
 
 spawn+=dt;
+
 if(spawn>Math.max(.55,1.15-(level-1)*.09)){
 spawnItem();
 spawn=0;
@@ -517,7 +1018,14 @@ for(let i=objects.length-1;i>=0;i--){
 let o=objects[i];
 o.position.z+=speed*dt;
 
-if(o.userData.type==='pearl')o.rotation.y+=dt*2;
+if(o.userData.type==='pearl'){
+o.rotation.y+=dt*2;
+o.rotation.x+=dt*.7;
+}
+
+if(o.userData.type==='chest'){
+o.rotation.y+=dt*.55;
+}
 
 if(o.userData.type==='shark'){
 o.position.x+=Math.sin(elapsed*2+i)*dt*1.2;
@@ -527,18 +1035,24 @@ o.rotation.y=Math.PI/2+Math.sin(elapsed+i)*.12;
 let dx=o.position.x-diver.position.x;
 let dy=(o.position.y||0)-diver.position.y;
 
-if(o.position.z>1.5&&o.position.z<4.3&&Math.abs(dx)<.85&&Math.abs(dy)<.95){
+if(
+o.position.z>1.5&&o.position.z<4.3&&
+Math.abs(dx)<.85&&Math.abs(dy)<.95
+){
 if(o.userData.type==='pearl'||o.userData.type==='chest'){
 collect(o);
 scene.remove(o);
 objects.splice(i,1);
 continue;
-}else if(o.userData.type==='shark'&&invulnerable<=0){
+}
+else if(o.userData.type==='shark'&&invulnerable<=0){
 health-=28;
 invulnerable=1.4;
 playTone(140,.2);
+
 scene.remove(o);
 objects.splice(i,1);
+
 if(health<=0){
 health=0;
 updateHUD();
@@ -555,6 +1069,8 @@ objects.splice(i,1);
 }
 }
 
+/* Floating bubbles */
+
 for(let b of bubbles){
 b.position.y+=dt*(.4+level*.04);
 b.position.z+=dt*1.5;
@@ -562,12 +1078,42 @@ if(b.position.y>4)b.position.y=-2;
 if(b.position.z>10)b.position.z=-65;
 }
 
-for(let c of corals){
-c.position.z+=speed*dt*.55;
-if(c.position.z>12)c.position.z=-65;
+/* Move scenery and animate sea plants */
+
+for(const item of scenery){
+const g=item.group;
+
+if(item.type==='plant'||item.type==='seaweed'){
+g.position.z+=speed*dt*.55;
+g.rotation.z=Math.sin(elapsed*1.5+item.phase)*item.sway;
+}
+else if(item.type==='rock'||item.type==='wall'||item.type==='wreck'||item.type==='vent'){
+g.position.z+=speed*dt*.55;
+if(item.type==='vent'&&item.smoke){
+item.smoke.position.y=1.2+Math.sin(elapsed*3)*.15;
+}
+}
+else if(item.type==='beam'){
+g.position.z+=speed*dt*.3;
+}
+else if(item.type==='fish'){
+g.position.z+=speed*dt*.35;
+g.position.x+=Math.sin(elapsed*2+g.position.z)*dt*.3;
+g.position.y+=Math.sin(elapsed*2+g.position.x)*dt*.15;
+}
+if(g.position.z>13){
+g.position.z=-65-Math.random()*12;
+}
 }
 
+/* Level objective */
+
 if(pearls>=missions[level-1]){
+if(score>best){
+best=score;
+localStorage.setItem('pn_ocean_best',best);
+$('best').textContent=best;
+}
 updateHUD();
 completeLevel();
 return;
@@ -584,19 +1130,26 @@ updateHUD();
 
 function animate(){
 requestAnimationFrame(animate);
+
 let dt=Math.min(clock?clock.getDelta():.016,.04);
+
 update(dt);
+
 if(diver){
 camera.position.x+=(diver.position.x*.16-camera.position.x)*dt*1.5;
 camera.lookAt(diver.position.x*.12,diver.position.y*.15,-7);
 }
+
 renderer.render(scene,camera);
 }
+
+/* Buttons */
 
 $('startBtn').addEventListener('click',start);
 $('againBtn').addEventListener('click',start);
 $('pauseBtn').addEventListener('click',togglePause);
 $('resumeBtn').addEventListener('click',togglePause);
+$('nextBtn').addEventListener('click',nextLevel);
 
 $('soundBtn').addEventListener('click',()=>{
 soundOn=!soundOn;
