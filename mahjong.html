@@ -93,6 +93,30 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .game-links a{color:#e8d3a5;text-decoration:none;border:1px solid #d6ad6250;border-radius:9px;padding:9px 12px;font-size:12px}
 .footer{padding:20px 4px 32px;text-align:center;color:#93a69f;font-size:12px}
 @media(max-width:620px){.site{padding:10px}.topbar{align-items:flex-start}.top-links{max-width:190px;justify-content:flex-end}.top-links a{font-size:11px;padding:7px}.game-head{padding:12px}.stat{min-width:70px;padding:7px 9px}.stat b{font-size:15px}.board-wrap{padding:8px}.board{height:clamp(300px,100vw,460px)}.tile{border-radius:5px}.tile:after{inset:2px}.action{min-width:70px;padding:10px 11px;font-size:11px}.section{padding:17px}.guide-grid{grid-template-columns:1fr}}
+
+/* Clean, game-first presentation */
+.guide-panel{display:none}
+.guide-panel.guide-open{display:block;position:fixed;z-index:12000;inset:12px;max-width:900px;margin:auto;overflow:auto;box-shadow:0 20px 70px #000c}
+.guide-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-modal-head h2{margin:0}
+body.fullscreen-fallback{overflow:hidden}
+body.fullscreen-fallback .site{position:fixed;inset:0;z-index:11000;max-width:none;width:100%;height:100dvh;overflow:auto;padding:8px;background:#101c28}
+body.fullscreen-fallback .game-shell{min-height:calc(100dvh - 86px)}
+body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max-height:none}
+@media(max-width:620px){
+ .hero{padding:2px 0 10px}
+ .hero p{font-size:12px}
+ .topbar{padding-bottom:8px}
+ .game-head{padding:8px 10px}
+ .board-wrap{padding:6px}
+ .board{height:clamp(330px,calc(100dvh - 300px),520px)}
+ .toolbar{gap:6px;padding:9px 6px}
+ .action{min-width:62px;padding:9px 8px;font-size:10px}
+ .lower-tools{padding-bottom:9px}
+ body.fullscreen-fallback .topbar,body.fullscreen-fallback .hero{display:none}
+ body.fullscreen-fallback .board{height:calc(100dvh - 230px);min-height:220px}
+}
+
 </style>
 </head>
 <body>
@@ -145,6 +169,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
     <button class="action secondary" id="pauseBtn">PAUSE</button>
     <button class="action secondary" id="restartBtn">RESTART</button>
     <button class="action secondary" id="fullBtn">FULLSCREEN</button>
+    <button class="action secondary" id="guideBtn">HOW TO PLAY</button>
   </div>
   <div class="message" id="message" aria-live="polite">Choose Start Game to begin your first puzzle.</div>
   <div class="lower-tools">
@@ -153,8 +178,8 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
   </div>
 </section>
 
-<section class="section" id="how-to-play">
-  <h2>How to Play</h2>
+<section class="section guide-panel" id="how-to-play">
+  <div class="guide-modal-head"><h2>How to Play</h2><button class="action secondary" id="closeGuideBtn">CLOSE ✕</button></div>
   <p>Jade Harmony Mahjong is a solitaire matching puzzle. Your goal is to remove every tile from the table by selecting matching pairs that are free to play.</p>
   <div class="guide-grid">
     <div class="guide-card"><h3>1. Find a matching pair</h3><p>Select two tiles with the same face. A valid pair disappears from the board and earns points.</p></div>
@@ -170,7 +195,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
   <ul><li><b>Jade Garden:</b> A compact introduction to matching and open sides.</li><li><b>Moon Palace:</b> A wider arrangement that asks you to plan your pairs.</li><li><b>Celestial Realm:</b> A larger challenge with more tiles and a deeper sequence.</li></ul>
 </section>
 
-<section class="section" id="game-details">
+<section class="section guide-panel" id="game-details">
   <h2>About Jade Harmony Mahjong</h2>
   <p>Jade Harmony Mahjong is an original PlayNova browser puzzle built around the familiar Mahjong Solitaire idea: uncover the board by pairing available tiles. Its jade table, warm ivory pieces and gold accents create a calm setting for short breaks or longer puzzle sessions.</p>
   <p>Play at your own pace, use a hint when you need a nudge, and try to improve your completion time. The game is designed for desktop and mobile browsers and does not require an account.</p>
@@ -178,7 +203,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
   <ul><li>Look at the upper layers before removing an easy pair.</li><li>When possible, choose a move that opens more than one covered position.</li><li>Do not leave a long row blocked on both sides.</li><li>Use hints when you are stuck, not automatically after every move.</li><li>Undo is useful for learning how a choice changes the board.</li></ul>
 </section>
 
-<section class="section faq" id="faqs">
+<section class="section guide-panel faq" id="faqs">
   <h2>Frequently Asked Questions</h2>
   <details><summary>What is Jade Harmony Mahjong?</summary><p>It is a free Mahjong Solitaire-style puzzle from PlayNova. Match available tile pairs until the board is clear.</p></details>
   <details><summary>How do I match Mahjong tiles?</summary><p>Select two matching free tiles. If both can be played, they are removed from the board.</p></details>
@@ -192,7 +217,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
   <details><summary>Does the game save my progress?</summary><p>Your best scores and unlocked level are saved locally in your browser on this device. Clearing browser site data may erase that information.</p></details>
 </section>
 
-<section class="section" id="more-games">
+<section class="section guide-panel" id="more-games">
   <h2>Explore More PlayNova Games</h2>
   <p>Continue your next adventure with more free browser games.</p>
   <div class="game-links">
@@ -297,10 +322,10 @@ function validPairs(){
 }
 function draw(){
  board.querySelectorAll(".tile").forEach(n=>n.remove());
- const L=levels[level],cw=100/L.cols,ch=100/L.rows;
+ const L=levels[level];
  tiles.filter(t=>!t.removed).sort((a,b)=>a.layer-b.layer||a.r-b.r||a.c-b.c).forEach(t=>{
    const el=document.createElement("button");el.className="tile";el.type="button";el.dataset.uid=t.uid;el.setAttribute("aria-label","Tile "+t.face.glyph+(isFree(t)?" free":" blocked"));
-   const w=Math.min(8.5,88/L.cols),h=Math.min(16,84/L.rows);
+   const w=92/L.cols,h=84/L.rows;
    el.style.setProperty("--tw",w+"%");el.style.setProperty("--th",h+"%");
    el.style.left=(t.x)+"%";el.style.top=(t.y)+"%";el.style.zIndex=String(2+t.layer*20);
    el.style.transform=`translate(${t.layer*2}px,${t.layer*-2}px)`;
@@ -361,12 +386,34 @@ function pause(){if(!started)return;paused=true;$("pauseOverlay").classList.remo
 function resume(){paused=false;$("pauseOverlay").classList.add("hidden");startMusic();say("Back to the table.");}
 function restart(){generate();begin()}
 function next(){if(level<2){level++;generate();begin()}else{level=0;generate();begin()}}
-function fullscreen(){const target=$(".game-shell");if(!document.fullscreenElement){target.requestFullscreen?.()}else{document.exitFullscreen?.()}}
-$("startBtn").onclick=begin;$("quickGuideBtn").onclick=()=>{location.hash="how-to-play"};
+async function fullscreen(){
+ const target=$(".game-shell");
+ try{
+   if(document.fullscreenElement){await document.exitFullscreen();}
+   else if(target.requestFullscreen){await target.requestFullscreen();}
+   else {document.body.classList.add("fullscreen-fallback");}
+ }catch(err){
+   // Some mobile browsers block the Fullscreen API; use a fixed-screen fallback.
+   document.body.classList.toggle("fullscreen-fallback");
+ }
+}
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement)document.body.classList.remove("fullscreen-fallback");
+});
+function openGuide(){ $("how-to-play").classList.add("guide-open"); }
+function closeGuide(){ $("how-to-play").classList.remove("guide-open"); }
+$("startBtn").onclick=begin;$("quickGuideBtn").onclick=openGuide;
+$("guideBtn").onclick=openGuide;$("closeGuideBtn").onclick=closeGuide;
 $("hintBtn").onclick=hint;$("undoBtn").onclick=undo;$("shuffleBtn").onclick=shuffle;$("pauseBtn").onclick=pause;$("resumeBtn").onclick=resume;
 $("restartBtn").onclick=restart;$("replayBtn").onclick=restart;$("nextBtn").onclick=next;$("fullBtn").onclick=fullscreen;
 $("musicToggle").addEventListener("change",()=>{if($("musicToggle").checked&&started&&!paused)startMusic();else stopMusic()});
 $("soundToggle").addEventListener("change",()=>{if($("soundToggle").checked)tone(520)});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+   closeGuide();
+   if(document.body.classList.contains("fullscreen-fallback"))document.body.classList.remove("fullscreen-fallback");
+ }
+});
 $("year").textContent=new Date().getFullYear();
 generate();
 })();
