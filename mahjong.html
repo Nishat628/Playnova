@@ -98,6 +98,16 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .guide-panel{display:none}
 .guide-panel.guide-open{display:block;position:fixed;z-index:12000;inset:12px;max-width:900px;margin:auto;overflow:auto;box-shadow:0 20px 70px #000c}
 .guide-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.guide-subsection{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.guide-subsection h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 12px;font-size:24px}
+.guide-subsection h3{color:#ead6a7;font-size:16px;margin:18px 0 7px}
+.guide-subsection p,.guide-subsection li{color:#c4d0ca;font-size:14px;line-height:1.75}
+.guide-subsection ul{padding-left:20px}
+.guide-subsection.faq details{border-bottom:1px solid #ffffff18;padding:13px 0}
+.guide-subsection.faq summary{cursor:pointer;color:#f0dfb8;font-weight:750;font-size:14px}
+.guide-subsection.faq details p{margin:8px 0 2px}
+
 .guide-modal-head h2{margin:0}
 body.fullscreen-fallback{overflow:hidden}
 body.fullscreen-fallback .site{position:fixed;inset:0;z-index:11000;max-width:none;width:100%;height:100dvh;overflow:auto;padding:8px;background:#101c28}
@@ -123,7 +133,7 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
 <div class="site">
 <header class="topbar">
   <a class="brand" href="index.html" style="text-decoration:none">PLAYNOVA<small>A NEW WORLD OF PLAY</small></a>
-  <nav class="top-links"><a href="index.html">Home</a><a href="#how-to-play">How to Play</a><a href="#faqs">FAQs</a><a href="#more-games">More Games</a></nav>
+  <nav class="top-links"><a href="index.html">Home</a></nav>
 </header>
 
 <section class="hero">
@@ -193,18 +203,18 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
   <ul><li><b>Tap / Click:</b> Select a tile.</li><li><b>Hint:</b> Briefly highlight a valid pair.</li><li><b>Undo:</b> Restore the previous move.</li><li><b>Shuffle:</b> Rearrange the remaining faces while keeping the current board positions.</li><li><b>Pause:</b> Stop the timer and pause play.</li><li><b>Restart:</b> Start the current level again.</li></ul>
   <h3>Level journey</h3>
   <ul><li><b>Jade Garden:</b> A compact introduction to matching and open sides.</li><li><b>Moon Palace:</b> A wider arrangement that asks you to plan your pairs.</li><li><b>Celestial Realm:</b> A larger challenge with more tiles and a deeper sequence.</li></ul>
-</section>
 
-<section class="section guide-panel" id="game-details">
-  <h2>About Jade Harmony Mahjong</h2>
+
+<div class="guide-subsection" id="game-details">
+<h2>About Jade Harmony Mahjong</h2>
   <p>Jade Harmony Mahjong is an original PlayNova browser puzzle built around the familiar Mahjong Solitaire idea: uncover the board by pairing available tiles. Its jade table, warm ivory pieces and gold accents create a calm setting for short breaks or longer puzzle sessions.</p>
   <p>Play at your own pace, use a hint when you need a nudge, and try to improve your completion time. The game is designed for desktop and mobile browsers and does not require an account.</p>
   <h3>Tips for better play</h3>
   <ul><li>Look at the upper layers before removing an easy pair.</li><li>When possible, choose a move that opens more than one covered position.</li><li>Do not leave a long row blocked on both sides.</li><li>Use hints when you are stuck, not automatically after every move.</li><li>Undo is useful for learning how a choice changes the board.</li></ul>
-</section>
+</div>
 
-<section class="section guide-panel faq" id="faqs">
-  <h2>Frequently Asked Questions</h2>
+<div class="guide-subsection" id="faqs">
+<h2>Frequently Asked Questions</h2>
   <details><summary>What is Jade Harmony Mahjong?</summary><p>It is a free Mahjong Solitaire-style puzzle from PlayNova. Match available tile pairs until the board is clear.</p></details>
   <details><summary>How do I match Mahjong tiles?</summary><p>Select two matching free tiles. If both can be played, they are removed from the board.</p></details>
   <details><summary>What makes a tile free?</summary><p>A tile must not have another tile covering it, and at least one horizontal side must be open.</p></details>
@@ -215,10 +225,10 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
   <details><summary>Can I play on a mobile phone?</summary><p>Yes. The board and controls adapt to smaller screens, and tiles can be selected with touch.</p></details>
   <details><summary>Is Jade Harmony Mahjong free?</summary><p>Yes. You can play this browser game for free on PlayNova.</p></details>
   <details><summary>Does the game save my progress?</summary><p>Your best scores and unlocked level are saved locally in your browser on this device. Clearing browser site data may erase that information.</p></details>
-</section>
+</div>
 
-<section class="section guide-panel" id="more-games">
-  <h2>Explore More PlayNova Games</h2>
+<div class="guide-subsection" id="more-games">
+<h2>Explore More PlayNova Games</h2>
   <p>Continue your next adventure with more free browser games.</p>
   <div class="game-links">
     <a href="index.html">All Games</a>
@@ -229,7 +239,14 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
     <a href="candy-pop-mania.html">Candy Pop Mania</a>
     <a href="typing-rush.html">Typing Rush</a>
   </div>
+</div>
 </section>
+
+
+
+
+
+
 </main>
 <footer class="footer">© <span id="year"></span> PlayNova · A New World of Play · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></footer>
 </div>
@@ -260,11 +277,11 @@ function tone(freq=520,dur=.07,type="sine"){if(!$("soundToggle").checked)return;
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(musicOsc){try{musicOsc.stop()}catch(e){}musicOsc=null}}
 function startMusic(){stopMusic();if(!$("musicToggle").checked)return;const c=audio();if(!c)return;let i=0;const notes=[392,494,587,494,440,523,659,523];musicTimer=setInterval(()=>{if(paused||!started)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.value=.012;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.22)},520)}
 function positionsFor(lv){
- const L=levels[lv],out=[],cellW=100/L.cols,cellH=100/L.rows;
+ const L=levels[lv],out=[],cellW=92/L.cols,cellH=84/L.rows;
  // Base grid is arranged as removable pairs from both ends of each row.
- for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++)out.push({r,c,layer:0,x:4+c*cellW,y:5+r*cellH});
+ for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++)out.push({r,c,layer:0,x:4+c*cellW,y:8+r*cellH});
  // Upper layer positions are deliberately centred and removed before lower tiles.
- L.upper.forEach(([r,c])=>out.push({r,c,layer:1,x:4+c*cellW+cellW*.18,y:5+r*cellH+cellH*.18}));
+ L.upper.forEach(([r,c])=>out.push({r,c,layer:1,x:4+c*cellW+cellW*.18,y:8+r*cellH+cellH*.18}));
  return out;
 }
 function assignSolvableFaces(positions){
