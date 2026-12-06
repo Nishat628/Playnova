@@ -3,223 +3,202 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#170b35">
-<meta name="description" content="Play Candy Pop Mania by PlayNova, a colorful free match-3 puzzle game. Swap candies, create combos, earn points and complete exciting levels.">
-<meta name="keywords" content="Candy Pop Mania, free candy game, match 3 game, online puzzle game, PlayNova games">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#100824">
+<meta name="description" content="Play Candy Pop Mania by PlayNova. Swap colorful candies, create combos and complete exciting match-3 puzzle levels.">
 <meta property="og:title" content="Candy Pop Mania | PlayNova">
-<meta property="og:description" content="Match colorful candies, create combos and complete exciting puzzle levels in Candy Pop Mania.">
+<meta property="og:description" content="Match candies, create combos and complete exciting levels in Candy Pop Mania.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://playnovagames.online/candy-pop-mania.html">
-<title>Candy Pop Mania - Free Match 3 Puzzle Game | PlayNova</title>
+<title>Candy Pop Mania | PlayNova</title>
 
 <style>
 :root{
- --bg:#090817;
- --panel:#1c1236;
- --purple:#9b55e8;
- --pink:#ff65bd;
- --gold:#ffd66a;
+ --bg:#100824;
+ --panel:#241344;
+ --purple:#a855f7;
+ --pink:#ff62c0;
+ --gold:#ffd76a;
  --text:#fff;
- --muted:#cbbbe2;
+ --muted:#d2c0eb;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
+html,body{
  margin:0;
- min-height:100vh;
+ width:100%;
+ min-height:100%;
  font-family:Arial,Helvetica,sans-serif;
  color:var(--text);
  background:
- radial-gradient(ellipse at 50% -10%,#6534a0 0%,transparent 48%),
- linear-gradient(180deg,#160d2c,#090817 65%);
+ radial-gradient(ellipse at 50% 0%,#54258a 0%,transparent 50%),
+ linear-gradient(180deg,#170d2d,#090614);
+}
+body{
+ min-height:100dvh;
+ overflow-x:hidden;
 }
 button{font:inherit;cursor:pointer}
-a{color:inherit;text-decoration:none}
-.site-header{
- position:sticky;
- top:0;
- z-index:20;
- background:#100a20ed;
- border-bottom:1px solid #ffffff18;
- backdrop-filter:blur(14px);
+button:focus-visible{
+ outline:3px solid #fff;
+ outline-offset:3px;
 }
-.nav{
- max-width:1120px;
- margin:auto;
- min-height:66px;
- padding:10px 18px;
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.header{
+ height:55px;
  display:flex;
- align-items:center;
  justify-content:space-between;
- gap:15px;
+ align-items:center;
+ padding:0 15px;
+ background:#10091fed;
+ border-bottom:1px solid #ffffff20;
 }
 .logo{
- font-size:22px;
- font-weight:900;
- letter-spacing:1px;
- color:#ffd6ff;
- text-shadow:0 0 14px #e879f9;
+ font-size:19px;
+ font-weight:1000;
+ letter-spacing:1.5px;
+ color:#ffd7ff;
+ text-shadow:0 0 12px #db69ff;
 }
 .logo small{
  display:block;
- margin-top:3px;
- color:#c9a8ff;
- font-size:8px;
+ font-size:7px;
  letter-spacing:3px;
+ color:#c8a4ff;
+ margin-top:2px;
 }
-.nav-links{
+.header-link{
+ font-size:12px;
+ color:#e8d6ff;
+ background:#ffffff12;
+ border:1px solid #ffffff25;
+ border-radius:9px;
+ padding:9px 12px;
+}
+
+/* GAME AREA */
+.main{
+ width:100%;
+ min-height:calc(100dvh - 55px);
  display:flex;
  align-items:center;
- gap:20px;
- font-size:13px;
- color:#e4d6f7;
-}
-.nav-links a:hover{color:#ff9de0}
-.nav-cta{
- background:linear-gradient(90deg,#ff65bd,#a94cf0);
- border-radius:30px;
- padding:10px 17px;
- font-weight:bold;
- color:white;
- font-size:12px;
-}
-.container{
- width:min(1120px,100%);
- margin:auto;
- padding:0 17px;
-}
-.hero{
- text-align:center;
- padding:43px 10px 27px;
-}
-.eyebrow{
- color:#e0a7ff;
- font-size:11px;
- font-weight:bold;
- letter-spacing:3px;
- text-transform:uppercase;
-}
-.hero h1{
- margin:12px 0 9px;
- font-size:clamp(31px,6vw,53px);
- line-height:1.1;
- color:#ffe1fa;
- text-shadow:0 4px 0 #8b2b9c,0 0 22px #f0abfc;
-}
-.hero p{
- max-width:650px;
- margin:0 auto;
- color:#d9c7f8;
- font-size:15px;
- line-height:1.7;
-}
-.hero-actions{
- display:flex;
  justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- margin-top:21px;
-}
-.primary,.secondary{
- border:0;
- border-radius:12px;
- padding:13px 21px;
- font-weight:900;
- font-size:13px;
-}
-.primary{
- color:white;
- background:linear-gradient(90deg,#ff65bd,#b64dff);
- box-shadow:0 5px 18px #bd4cff45;
-}
-.secondary{
- color:white;
- background:#ffffff13;
- border:1px solid #ffffff35;
-}
-.game-section{
- max-width:690px;
- margin:0 auto 45px;
+ padding:9px 10px 14px;
 }
 .game-shell{
- background:linear-gradient(145deg,#2b1850,#160e2d);
- border:1px solid #ffffff25;
- border-radius:23px;
- padding:15px;
- box-shadow:0 18px 45px #0007,inset 0 1px 0 #ffffff20;
+ width:min(100%,510px);
+ padding:12px;
+ border-radius:22px;
+ border:1px solid #ffffff30;
+ background:linear-gradient(145deg,#32195a,#170d30);
+ box-shadow:0 15px 45px #0008,inset 0 1px 0 #ffffff20;
 }
 .game-topline{
  display:flex;
- justify-content:space-between;
  align-items:center;
- gap:10px;
- margin-bottom:13px;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:10px;
 }
-.game-label{
- font-size:11px;
- letter-spacing:2px;
- color:#d8b9ff;
- font-weight:bold;
+.game-title{
+ color:#f4d7ff;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1.1px;
+}
+.top-actions{
+ display:flex;
+ gap:6px;
 }
 .iconbtn{
  border:1px solid #ffffff30;
- background:#ffffff16;
+ background:#ffffff15;
  color:white;
- border-radius:10px;
- padding:9px 12px;
+ border-radius:9px;
+ min-width:37px;
+ min-height:35px;
+ padding:6px 9px;
  font-size:16px;
 }
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
- margin-bottom:12px;
+.iconbtn:active{transform:scale(.94)}
+
+/* LEVEL BAR */
+.level-line{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin:0 2px 7px;
 }
-.stat{
- text-align:center;
- background:linear-gradient(145deg,#713db3,#351b69);
- border:1px solid #ffffff30;
- border-radius:14px;
- padding:11px 5px;
- box-shadow:0 5px 12px #0005,inset 0 1px 0 #ffffff35;
+.level-name{
+ color:#ffdbfa;
+ font-size:12px;
+ font-weight:900;
 }
-.stat small{
- display:block;
- color:#e8caff;
- font-size:10px;
- letter-spacing:1px;
- margin-bottom:5px;
+.level-tag{
+ color:#ffe18a;
+ font-size:11px;
+ font-weight:bold;
 }
-.stat strong{font-size:22px}
-.progress-wrap{
- background:#ffffff20;
- height:9px;
+.level-progress{
+ height:6px;
  border-radius:20px;
+ background:#ffffff20;
  overflow:hidden;
  margin-bottom:10px;
 }
-.progress{
+.level-progress-fill{
  height:100%;
  width:0%;
- background:linear-gradient(90deg,#ff65c5,#ffd65a);
- border-radius:20px;
+ background:linear-gradient(90deg,#ff62c0,#ffd76a);
  transition:width .3s;
 }
-.message{
- min-height:27px;
- text-align:center;
- color:#ffe7a8;
- font-weight:bold;
- font-size:13px;
- margin-bottom:9px;
+
+/* STATS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-bottom:10px;
 }
+.stat{
+ text-align:center;
+ border-radius:12px;
+ padding:9px 4px;
+ background:linear-gradient(145deg,#7941b9,#3c206e);
+ border:1px solid #ffffff30;
+ box-shadow:inset 0 1px 0 #ffffff30,0 4px 9px #0004;
+}
+.stat small{
+ display:block;
+ color:#e8d0ff;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:1px;
+ margin-bottom:4px;
+}
+.stat strong{
+ font-size:20px;
+ font-weight:900;
+}
+.message{
+ min-height:24px;
+ text-align:center;
+ color:#ffe69b;
+ font-weight:bold;
+ font-size:12px;
+ margin:0 0 7px;
+}
+
+/* BOARD */
 .board-frame{
- background:linear-gradient(145deg,#b66bff,#52228e 45%,#28104c);
+ width:100%;
+ background:linear-gradient(145deg,#bd76ff,#592590 50%,#2b104d);
  border:3px solid #dcaaff;
- border-radius:17px;
- padding:8px;
- box-shadow:0 12px 30px #0008,inset 0 2px 5px #fff7;
+ border-radius:16px;
+ padding:7px;
+ box-shadow:0 10px 25px #0008,inset 0 2px 5px #fff8;
 }
 .board{
  display:grid;
@@ -232,213 +211,70 @@ a{color:inherit;text-decoration:none}
 .candy{
  min-width:0;
  min-height:0;
+ padding:0;
  border:1px solid #ffffff50;
- border-radius:10px;
+ border-radius:9px;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:clamp(19px,5.8vw,34px);
- background:linear-gradient(145deg,#ffffff55,#ffffff05 55%,#0002);
- box-shadow:inset 0 3px 4px #fff8,inset 0 -4px 5px #0002,0 3px 4px #0004;
+ font-size:clamp(17px,5.4vw,31px);
+ background:linear-gradient(145deg,#ffffff65,#ffffff08 55%,#0003);
+ box-shadow:
+ inset 0 3px 4px #fff8,
+ inset 0 -4px 5px #0002,
+ 0 3px 4px #0004;
  text-shadow:0 3px 3px #0005;
- transition:transform .13s,filter .13s;
  user-select:none;
  -webkit-tap-highlight-color:transparent;
- padding:0;
 }
 .candy:active{transform:scale(.88)}
 .candy.selected{
- transform:scale(1.12);
- outline:3px solid #fff;
+ transform:scale(1.08);
+ outline:3px solid white;
  z-index:2;
  filter:brightness(1.25);
 }
-.candy.pop{animation:pop .25s ease}
+.candy.pop{animation:pop .24s ease}
 @keyframes pop{
  0%{transform:scale(1);opacity:1}
  60%{transform:scale(1.3);opacity:.7}
  100%{transform:scale(0);opacity:0}
 }
+
+/* GAME BUTTONS */
 .controls{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:13px;
+ gap:8px;
+ margin-top:10px;
 }
 .control{
  border:1px solid #ffffff35;
- border-radius:12px;
- padding:12px 8px;
+ border-radius:11px;
+ padding:11px 7px;
  color:white;
- font-weight:bold;
- background:linear-gradient(145deg,#7438b5,#462078);
+ font-size:12px;
+ font-weight:900;
+ background:linear-gradient(145deg,#803fbd,#49217b);
  box-shadow:0 4px 9px #0005;
 }
 .control:active{transform:scale(.97)}
-.game-note{
- color:#cbb7e9;
- font-size:11px;
- text-align:center;
- line-height:1.6;
- margin:12px 5px 2px;
-}
-.content-section{
- margin:0 auto 35px;
- max-width:900px;
-}
-.section-heading{
- text-align:center;
- margin-bottom:20px;
-}
-.section-heading .eyebrow{font-size:10px}
-.section-heading h2{
- margin:8px 0;
- font-size:clamp(23px,4vw,31px);
- color:#ffe0ff;
-}
-.section-heading p{
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
- max-width:650px;
- margin:0 auto;
-}
-.info-card{
- background:linear-gradient(145deg,#21143d,#160f2b);
- border:1px solid #ffffff1e;
- border-radius:17px;
- padding:21px;
- box-shadow:0 8px 22px #0003;
-}
-.info-card h3{
- color:#f5caff;
- margin:0 0 10px;
- font-size:17px;
-}
-.info-card p,.info-card li{
- color:#d5c7e8;
- font-size:13px;
- line-height:1.8;
-}
-.info-card p:last-child{margin-bottom:0}
-.steps-grid,.features-grid,.tips-grid,.games-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
-.step-number{
- display:inline-flex;
- width:30px;
- height:30px;
- align-items:center;
- justify-content:center;
- border-radius:50%;
- background:linear-gradient(135deg,#ff65bd,#9b55e8);
- font-weight:900;
- margin-bottom:10px;
-}
-.feature-icon{
- font-size:27px;
- margin-bottom:8px;
-}
-.feature-card h3,.step-card h3,.tip-card h3{
- margin:0 0 7px;
- color:#f4d4ff;
- font-size:15px;
-}
-.feature-card p,.step-card p,.tip-card p{
- margin:0;
- color:#cbbbe2;
- font-size:12px;
- line-height:1.7;
-}
-.faq-list{
- display:grid;
- gap:10px;
-}
-.faq-list details{
- border:1px solid #ffffff20;
- border-radius:13px;
- background:#21143d;
- padding:15px 17px;
-}
-.faq-list summary{
- cursor:pointer;
- color:#f5d7ff;
- font-size:14px;
- font-weight:bold;
-}
-.faq-list details p{
- color:#d0c1e4;
- font-size:13px;
- line-height:1.7;
- margin:12px 0 0;
-}
-.game-card{
- overflow:hidden;
- border-radius:16px;
- background:#21143d;
- border:1px solid #ffffff22;
- transition:transform .2s,border-color .2s;
-}
-.game-card:hover{
- transform:translateY(-4px);
- border-color:#d58bff;
-}
-.game-art{
- min-height:110px;
+.bottom-actions{
  display:flex;
  justify-content:center;
- align-items:center;
- font-size:49px;
- background:radial-gradient(circle at center,#7841ad,#291447);
+ gap:16px;
+ margin-top:10px;
 }
-.game-card-body{padding:13px}
-.game-card h3{
- margin:0 0 6px;
- color:#f7ddff;
- font-size:14px;
-}
-.game-card p{
- margin:0 0 11px;
- color:#cbbbe2;
- font-size:11px;
- line-height:1.5;
-}
-.game-link{
- display:inline-block;
- color:#ffb5e7;
- font-size:11px;
- font-weight:bold;
-}
-.site-footer{
- margin-top:45px;
- border-top:1px solid #ffffff1c;
- background:#0d081b;
- padding:28px 15px;
- text-align:center;
-}
-.footer-logo{
- color:#ffd6ff;
- font-weight:900;
- letter-spacing:2px;
- font-size:18px;
-}
-.footer-links{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:18px;
- margin:17px 0;
- font-size:12px;
- color:#d5c4e9;
-}
-.footer-links a:hover{color:#ff9de0}
-.copyright{
- color:#9c8bb3;
+.text-action{
+ border:0;
+ padding:5px;
+ color:#e4c8ff;
+ background:transparent;
  font-size:10px;
- line-height:1.7;
+ font-weight:bold;
 }
+
+/* MODALS */
 .modal{
  position:fixed;
  inset:0;
@@ -446,8 +282,8 @@ a{color:inherit;text-decoration:none}
  display:none;
  align-items:center;
  justify-content:center;
- padding:20px;
- background:#090516df;
+ padding:18px;
+ background:#080414eF;
  backdrop-filter:blur(8px);
 }
 .modal.show{display:flex}
@@ -455,343 +291,224 @@ a{color:inherit;text-decoration:none}
  width:100%;
  max-width:370px;
  text-align:center;
- padding:28px 20px;
- border-radius:23px;
+ padding:25px 20px;
+ border-radius:22px;
  border:2px solid #d89aff;
- background:linear-gradient(150deg,#55258b,#241044);
+ background:linear-gradient(150deg,#59288f,#241044);
  box-shadow:0 15px 50px #000b,0 0 25px #b34aff55;
 }
 .modal-box h2{
  color:#ffe0ff;
- font-size:27px;
- margin:8px 0 12px;
+ font-size:25px;
+ margin:9px 0;
 }
 .modal-box p{
  color:#e5d2fa;
  line-height:1.6;
+ font-size:13px;
+}
+.big-candy{font-size:48px}
+.primary{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:13px;
+ color:white;
+ font-size:13px;
+ font-weight:900;
+ background:linear-gradient(90deg,#ff65bd,#a94cf0);
+ box-shadow:0 5px 18px #bd4cff45;
+ margin-top:12px;
+}
+.secondary{
+ width:100%;
+ border:1px solid #ffffff35;
+ border-radius:12px;
+ padding:11px;
+ color:white;
+ background:#ffffff15;
+ font-weight:bold;
+ margin-top:8px;
+}
+
+/* HELP PANEL */
+.help-box{
+ max-width:430px;
+ max-height:80dvh;
+ overflow:auto;
+ text-align:left;
+}
+.help-box h2{text-align:center}
+.help-box p{
+ font-size:13px;
+ line-height:1.7;
+ color:#e2d2f6;
+}
+.help-box h3{
+ color:#ffd5fa;
  font-size:14px;
+ margin:15px 0 5px;
 }
-.big-candy{font-size:54px}
-.modal .primary{width:100%;margin-top:15px}
+
+/* FULLSCREEN */
+.game-shell:fullscreen{
+ width:100%;
+ height:100%;
+ max-width:none;
+ border:0;
+ border-radius:0;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ background:radial-gradient(ellipse at top,#54258a,#100824 70%);
+ overflow:auto;
+}
+.game-shell:fullscreen .board-frame{
+ width:min(78vh, min(94vw,650px));
+ max-width:100%;
+ margin:0 auto;
+}
+.game-shell:fullscreen .board{
+ gap:5px;
+}
+.game-shell:fullscreen .candy{
+ font-size:clamp(20px,5vh,42px);
+}
+.game-shell:fullscreen .game-topline,
+.game-shell:fullscreen .level-line,
+.game-shell:fullscreen .level-progress,
+.game-shell:fullscreen .stats,
+.game-shell:fullscreen .message,
+.game-shell:fullscreen .controls,
+.game-shell:fullscreen .bottom-actions{
+ width:min(100%,650px);
+ margin-left:auto;
+ margin-right:auto;
+}
+.game-shell:fullscreen .game-title{font-size:15px}
+.game-shell:fullscreen .stat strong{font-size:25px}
+
+/* MOBILE */
 @media(max-width:600px){
- .nav{padding:10px 13px}
- .nav-links{gap:11px;font-size:11px}
- .nav-cta{padding:9px 11px;font-size:10px}
- .hero{padding-top:32px}
- .game-shell{padding:10px;border-radius:18px}
+ .header{height:49px;padding:0 12px}
+ .logo{font-size:17px}
+ .main{
+  min-height:calc(100dvh - 49px);
+  padding:7px 8px 10px;
+  align-items:center;
+ }
+ .game-shell{
+  padding:9px;
+  border-radius:17px;
+ }
+ .game-topline{margin-bottom:8px}
+ .board-frame{padding:5px;border-radius:13px}
  .board{gap:3px}
- .board-frame{padding:6px}
  .candy{border-radius:7px}
- .steps-grid,.features-grid,.tips-grid,.games-grid{grid-template-columns:1fr 1fr}
+ .stat{padding:8px 3px}
+ .stat strong{font-size:18px}
+ .control{padding:10px 5px;font-size:11px}
+ .bottom-actions{margin-top:7px}
 }
-@media(max-width:380px){
- .nav-links{gap:8px}
- .nav-links a:nth-child(3){display:none}
- .stats{gap:6px}
- .stat strong{font-size:19px}
- .steps-grid,.features-grid,.tips-grid,.games-grid{grid-template-columns:1fr}
+@media(max-height:720px){
+ .main{padding-top:4px;padding-bottom:4px}
+ .game-shell{padding:8px}
+ .game-topline{margin-bottom:6px}
+ .stats{margin-bottom:7px}
+ .board-frame{padding:5px}
+ .board{gap:3px}
+ .message{margin-bottom:4px;min-height:19px}
+ .controls{margin-top:7px}
+ .control{padding:9px 5px}
+}
+@media(max-width:360px){
+ .game-title{font-size:10px}
+ .iconbtn{min-width:33px;padding:5px}
+ .board{gap:2px}
+ .candy{border-radius:5px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
- <nav class="nav">
-  <a class="logo" href="/" aria-label="PlayNova Home">
-   PLAYNOVA
-   <small>A NEW WORLD OF PLAY</small>
-  </a>
-  <div class="nav-links">
-   <a href="/">Home</a>
-   <a href="/#games">All Games</a>
-   <a href="#how-to-play">How to Play</a>
-   <a class="nav-cta" href="#play-game">PLAY NOW</a>
-  </div>
- </nav>
+<header class="header">
+ <a class="logo" href="/">
+  PLAYNOVA
+  <small>A NEW WORLD OF PLAY</small>
+ </a>
+ <a class="header-link" href="/#games">← All Games</a>
 </header>
 
-<main class="container">
+<main class="main">
+ <section class="game-shell" id="gameShell">
 
- <section class="hero">
-  <div class="eyebrow">PLAYNOVA ORIGINAL PUZZLE GAME</div>
-  <h1>🍭 Candy Pop Mania</h1>
-  <p>
-   Enter a colorful candy adventure! Swap delicious candies,
-   create satisfying matches, trigger chain reactions and
-   reach your target score in this fun match-3 puzzle game.
-  </p>
-  <div class="hero-actions">
-   <a class="primary" href="#play-game">▶ PLAY THE GAME</a>
-   <a class="secondary" href="#how-to-play">HOW TO PLAY</a>
-  </div>
- </section>
-
- <section class="game-section" id="play-game">
-  <div class="game-shell">
-
-   <div class="game-topline">
-    <span class="game-label">🍬 CANDY POP MANIA · LEVEL <span id="levelDisplay">1</span></span>
-    <div>
-     <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
-     <button class="iconbtn" id="fullscreenBtn" aria-label="Fullscreen game">⛶</button>
-    </div>
+  <div class="game-topline">
+   <span class="game-title">🍬 CANDY POP MANIA</span>
+   <div class="top-actions">
+    <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    <button class="iconbtn" id="helpBtn" aria-label="How to play">?</button>
+    <button class="iconbtn" id="fullscreenBtn" aria-label="Expand game">⛶</button>
    </div>
+  </div>
 
-   <section class="stats">
-    <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-    <div class="stat"><small>TARGET</small><strong id="target">1000</strong></div>
-    <div class="stat"><small>MOVES</small><strong id="moves">25</strong></div>
-   </section>
+  <div class="level-line">
+   <span class="level-name">LEVEL <span id="levelDisplay">1</span></span>
+   <span class="level-tag">🏆 <span id="levelTarget">1,000</span> POINTS</span>
+  </div>
 
-   <div class="progress-wrap">
-    <div class="progress" id="progress"></div>
+  <div class="level-progress">
+   <div class="level-progress-fill" id="progress"></div>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <small>SCORE</small>
+    <strong id="score">0</strong>
    </div>
-
-   <div class="message" id="message" aria-live="polite">Match 3 or more candies!</div>
-
-   <div class="board-frame" id="boardFrame">
-    <div class="board" id="board" aria-label="Candy game board"></div>
+   <div class="stat">
+    <small>TARGET</small>
+    <strong id="target">1000</strong>
    </div>
-
-   <div class="controls">
-    <button class="control" id="restartBtn">↻ RESTART</button>
-    <button class="control" id="shuffleBtn">🔀 SHUFFLE</button>
+   <div class="stat">
+    <small>MOVES</small>
+    <strong id="moves">25</strong>
    </div>
-
-   <p class="game-note">
-    Tap one candy, then tap an adjacent candy to swap them.
-    Match 3 or more candies of the same color!
-   </p>
   </div>
+
+  <div class="message" id="message" aria-live="polite">
+   Match 3 or more candies!
+  </div>
+
+  <div class="board-frame" id="boardFrame">
+   <div class="board" id="board" aria-label="Candy game board"></div>
+  </div>
+
+  <div class="controls">
+   <button class="control" id="restartBtn">↻ RESTART</button>
+   <button class="control" id="shuffleBtn">🔀 SHUFFLE</button>
+  </div>
+
+  <div class="bottom-actions">
+   <button class="text-action" id="howBtn">HOW TO PLAY</button>
+   <button class="text-action" id="aboutBtn">GAME INFO</button>
+  </div>
+
  </section>
-
- <section class="content-section" id="about">
-  <div class="section-heading">
-   <div class="eyebrow">ABOUT THE GAME</div>
-   <h2>Welcome to Candy Pop Mania</h2>
-   <p>Discover a colorful world of matching puzzles, sweet combinations and exciting challenges.</p>
-  </div>
-  <div class="info-card">
-   <h3>What is Candy Pop Mania?</h3>
-   <p>
-    Candy Pop Mania is a free browser-based match-3 puzzle game
-    from PlayNova. Your goal is to swap neighboring candies and
-    create lines of three or more matching pieces. Every successful
-    match earns points and makes room for new candies to fall into
-    the board.
-   </p>
-   <p>
-    Plan your moves, look for larger matches and take advantage
-    of chain reactions to reach each level's target score before
-    you run out of moves. The game is designed for quick sessions
-    on desktop computers, tablets and mobile phones.
-   </p>
-  </div>
- </section>
-
- <section class="content-section" id="how-to-play">
-  <div class="section-heading">
-   <div class="eyebrow">GAME GUIDE</div>
-   <h2>How to Play</h2>
-   <p>Learn the basics and start matching candies in a few simple steps.</p>
-  </div>
-
-  <div class="steps-grid">
-   <article class="info-card step-card">
-    <div class="step-number">1</div>
-    <h3>Choose a Candy</h3>
-    <p>Tap or click a candy on the board to select it.</p>
-   </article>
-   <article class="info-card step-card">
-    <div class="step-number">2</div>
-    <h3>Swap Nearby Candies</h3>
-    <p>Select an adjacent candy to swap positions. Only horizontal and vertical swaps are allowed.</p>
-   </article>
-   <article class="info-card step-card">
-    <div class="step-number">3</div>
-    <h3>Make a Match</h3>
-    <p>Line up at least three candies of the same color to clear them and earn points.</p>
-   </article>
-   <article class="info-card step-card">
-    <div class="step-number">4</div>
-    <h3>Reach the Target</h3>
-    <p>Earn enough points before your moves run out to complete the level.</p>
-   </article>
-  </div>
- </section>
-
- <section class="content-section" id="features">
-  <div class="section-heading">
-   <div class="eyebrow">WHY PLAY</div>
-   <h2>Game Features</h2>
-   <p>Enjoy an easy-to-learn puzzle experience with colorful visuals and satisfying matches.</p>
-  </div>
-  <div class="features-grid">
-   <article class="info-card feature-card">
-    <div class="feature-icon">🍭</div>
-    <h3>Colorful Candy Board</h3>
-    <p>Match six different candy types on an 8×8 puzzle board.</p>
-   </article>
-   <article class="info-card feature-card">
-    <div class="feature-icon">💥</div>
-    <h3>Chain Reactions</h3>
-    <p>New candies can create additional matches and combo scoring.</p>
-   </article>
-   <article class="info-card feature-card">
-    <div class="feature-icon">🏆</div>
-    <h3>Level Progression</h3>
-    <p>Reach increasingly challenging score targets as you advance.</p>
-   </article>
-   <article class="info-card feature-card">
-    <div class="feature-icon">📱</div>
-    <h3>Mobile Friendly</h3>
-    <p>Play directly in your browser on supported phones, tablets and computers.</p>
-   </article>
-  </div>
- </section>
-
- <section class="content-section" id="tips">
-  <div class="section-heading">
-   <div class="eyebrow">PLAY SMARTER</div>
-   <h2>Tips & Strategies</h2>
-   <p>A few simple ideas can help you make better moves and earn more points.</p>
-  </div>
-  <div class="tips-grid">
-   <article class="info-card tip-card">
-    <h3>Look for Larger Matches</h3>
-    <p>Whenever possible, create matches of four or more candies to clear more pieces in one move.</p>
-   </article>
-   <article class="info-card tip-card">
-    <h3>Watch the Whole Board</h3>
-    <p>Check both horizontal and vertical lines before making a swap.</p>
-   </article>
-   <article class="info-card tip-card">
-    <h3>Plan Your Moves</h3>
-    <p>Every successful swap uses a move, so look for combinations that can create follow-up matches.</p>
-   </article>
-   <article class="info-card tip-card">
-    <h3>Use Shuffle When Needed</h3>
-    <p>If you want a different arrangement, use the shuffle button to rearrange the board.</p>
-   </article>
-  </div>
- </section>
-
- <section class="content-section" id="faqs">
-  <div class="section-heading">
-   <div class="eyebrow">NEED HELP?</div>
-   <h2>Frequently Asked Questions</h2>
-   <p>Quick answers about playing Candy Pop Mania.</p>
-  </div>
-  <div class="faq-list">
-   <details>
-    <summary>Is Candy Pop Mania free to play?</summary>
-    <p>Yes. Candy Pop Mania is a free browser game on PlayNova. Open the game page and press the Play button to begin.</p>
-   </details>
-   <details>
-    <summary>How do I match candies?</summary>
-    <p>Select a candy and then select a neighboring candy horizontally or vertically. A valid swap must create a line of at least three matching candies.</p>
-   </details>
-   <details>
-    <summary>How do I complete a level?</summary>
-    <p>Reach the score target shown above the board before you run out of moves.</p>
-   </details>
-   <details>
-    <summary>Can I play on my mobile phone?</summary>
-    <p>Yes. The game page is responsive and supports touch controls on compatible mobile browsers.</p>
-   </details>
-   <details>
-    <summary>What happens if I run out of moves?</summary>
-    <p>The current round ends. You can choose Try Again to restart the level.</p>
-   </details>
-   <details>
-    <summary>Can I mute the game sounds?</summary>
-    <p>Yes. Use the speaker button above the game board to turn sound on or off.</p>
-   </details>
-   <details>
-    <summary>Does Candy Pop Mania save my progress?</summary>
-    <p>This version tracks your level during the current game session. Progress may reset if you reload the page.</p>
-   </details>
-   <details>
-    <summary>Do I need to download anything?</summary>
-    <p>No download is required. Play directly in a supported web browser.</p>
-   </details>
-  </div>
- </section>
-
- <section class="content-section" id="more-games">
-  <div class="section-heading">
-   <div class="eyebrow">KEEP PLAYING</div>
-   <h2>More Games by PlayNova</h2>
-   <p>Explore more free games from the PlayNova arcade.</p>
-  </div>
-
-  <div class="games-grid">
-   <article class="game-card">
-    <div class="game-art">🌊</div>
-    <div class="game-card-body">
-     <h3>Ocean Treasure 3D</h3>
-     <p>Dive into an underwater adventure and discover hidden treasures.</p>
-     <a class="game-link" href="/ocean-treasure-3d.html">PLAY GAME →</a>
-    </div>
-   </article>
-
-   <article class="game-card">
-    <div class="game-art">🧩</div>
-    <div class="game-card-body">
-     <h3>Nova 2048</h3>
-     <p>Combine matching number tiles and challenge your high score.</p>
-     <a class="game-link" href="/nova-2048.html">PLAY GAME →</a>
-    </div>
-   </article>
-
-   <article class="game-card">
-    <div class="game-art">🌴</div>
-    <div class="game-card-body">
-     <h3>Jungle Escape 3D</h3>
-     <p>Run through the jungle, avoid obstacles and collect gems.</p>
-     <a class="game-link" href="/jungle-escape-3d.html">PLAY GAME →</a>
-    </div>
-   </article>
-
-   <article class="game-card">
-    <div class="game-art">⚡</div>
-    <div class="game-card-body">
-     <h3>Neon Dash</h3>
-     <p>Test your reflexes in a fast-paced neon arcade challenge.</p>
-     <a class="game-link" href="/neon-dash.html">PLAY GAME →</a>
-    </div>
-   </article>
-  </div>
- </section>
-
 </main>
 
-<footer class="site-footer">
- <div class="footer-logo">PLAYNOVA</div>
- <div class="footer-links">
-  <a href="/">Home</a>
-  <a href="/#games">All Games</a>
-  <a href="/about.html">About</a>
-  <a href="/contact.html">Contact</a>
-  <a href="/privacy-policy.html">Privacy Policy</a>
-  <a href="/terms.html">Terms</a>
- </div>
- <div class="copyright">
-  © <span id="year"></span> PlayNova. All rights reserved.<br>
-  Candy Pop Mania is part of the PlayNova gaming collection.
- </div>
-</footer>
-
+<!-- START -->
 <div class="modal show" id="startModal">
  <div class="modal-box">
   <div class="big-candy">🍬🍭🍬</div>
   <h2>CANDY POP MANIA</h2>
-  <p>Welcome to a colorful candy adventure!<br>Match candies, earn points and complete levels.</p>
+  <p>Welcome to the candy world!<br>Match candies, earn points and complete levels.</p>
   <button class="primary" id="startBtn">LET'S PLAY!</button>
  </div>
 </div>
 
+<!-- LEVEL RESULT -->
 <div class="modal" id="endModal">
  <div class="modal-box">
   <div class="big-candy" id="endIcon">🏆</div>
@@ -801,12 +518,45 @@ a{color:inherit;text-decoration:none}
  </div>
 </div>
 
+<!-- HOW TO PLAY -->
+<div class="modal" id="helpModal">
+ <div class="modal-box help-box">
+  <h2>🍭 HOW TO PLAY</h2>
+  <h3>1. Select a Candy</h3>
+  <p>Tap any candy on the board.</p>
+  <h3>2. Swap Candies</h3>
+  <p>Tap a neighboring candy to swap. Only horizontal and vertical swaps are allowed.</p>
+  <h3>3. Match Three</h3>
+  <p>Match three or more candies of the same color to earn points.</p>
+  <h3>4. Complete Levels</h3>
+  <p>Reach the target score before your moves run out to unlock the next level.</p>
+  <button class="primary" id="closeHelpBtn">GOT IT!</button>
+ </div>
+</div>
+
+<!-- GAME INFO -->
+<div class="modal" id="aboutModal">
+ <div class="modal-box help-box">
+  <h2>🍬 ABOUT THE GAME</h2>
+  <p>Candy Pop Mania is an original PlayNova match-3 puzzle game. Swap neighboring candies, create matches, trigger cascading reactions and reach your target score.</p>
+  <h3>GAME FEATURES</h3>
+  <p>• 8 × 8 candy puzzle board<br>
+  • Six colorful candy types<br>
+  • Combo and chain reactions<br>
+  • Progressive difficulty levels<br>
+  • Sound controls<br>
+  • Mobile and desktop support</p>
+  <button class="primary" id="closeAboutBtn">BACK TO GAME</button>
+ </div>
+</div>
+
 <script>
 "use strict";
 
 (() => {
 
 const SIZE=8;
+
 const COLORS=[
  {name:"Red",emoji:"🍓"},
  {name:"Orange",emoji:"🍊"},
@@ -834,25 +584,27 @@ function randomColor(){
  return Math.floor(Math.random()*COLORS.length);
 }
 
-function createCandy(){
- return randomColor();
-}
+function createPlayableBoard(){
+ let attempts=0;
 
-function createBoard(){
- grid=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+ do{
+  grid=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
 
- for(let r=0;r<SIZE;r++){
-  for(let c=0;c<SIZE;c++){
-   let candy;
-   do{
-    candy=createCandy();
-   }while(
-    (c>=2&&grid[r][c-1]===candy&&grid[r][c-2]===candy)||
-    (r>=2&&grid[r-1][c]===candy&&grid[r-2][c]===candy)
-   );
-   grid[r][c]=candy;
+  for(let r=0;r<SIZE;r++){
+   for(let c=0;c<SIZE;c++){
+    let candy;
+    do{
+     candy=randomColor();
+    }while(
+     (c>=2&&grid[r][c-1]===candy&&grid[r][c-2]===candy)||
+     (r>=2&&grid[r-1][c]===candy&&grid[r-2][c]===candy)
+    );
+    grid[r][c]=candy;
+   }
   }
- }
+
+  attempts++;
+ }while((findMatches().length||!hasPossibleMove())&&attempts<500);
 }
 
 function render(){
@@ -882,6 +634,7 @@ function render(){
 function updateHUD(){
  $("score").textContent=score.toLocaleString();
  $("target").textContent=target.toLocaleString();
+ $("levelTarget").textContent=target.toLocaleString();
  $("moves").textContent=moves;
  $("levelDisplay").textContent=level;
  $("progress").style.width=Math.min(100,score/target*100)+"%";
@@ -962,10 +715,11 @@ async function handleTap(r,c){
  const first=selected;
  selected=null;
  busy=true;
+
  swapCells(first,position);
  render();
  playTone(520,.07);
- await sleep(140);
+ await sleep(130);
 
  const matches=findMatches();
 
@@ -1003,7 +757,7 @@ async function resolveBoard(matches){
 
   playTone(650+combo*90,.12);
   updateHUD();
-  await sleep(240);
+  await sleep(230);
 
   for(const [r,c] of matches){
    grid[r][c]=null;
@@ -1011,20 +765,22 @@ async function resolveBoard(matches){
 
   for(let c=0;c<SIZE;c++){
    let write=SIZE-1;
+
    for(let r=SIZE-1;r>=0;r--){
     if(grid[r][c]!==null){
      grid[write][c]=grid[r][c];
      write--;
     }
    }
+
    while(write>=0){
-    grid[write][c]=createCandy();
+    grid[write][c]=randomColor();
     write--;
    }
   }
 
   render();
-  await sleep(180);
+  await sleep(160);
   matches=findMatches();
  }
  say("Great! Keep popping candies!");
@@ -1055,9 +811,11 @@ function hasPossibleMove(){
    for(const [dr,dc] of [[0,1],[1,0]]){
     const nr=r+dr,nc=c+dc;
     if(nr>=SIZE||nc>=SIZE)continue;
+
     swapCells({r,c},{r:nr,c:nc});
     const found=findMatches().length>0;
     swapCells({r,c},{r:nr,c:nc});
+
     if(found)return true;
    }
   }
@@ -1066,35 +824,24 @@ function hasPossibleMove(){
 }
 
 function shuffle(){
- const candies=grid.flat();
-
- for(let i=candies.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [candies[i],candies[j]]=[candies[j],candies[i]];
- }
-
- grid=Array.from({length:SIZE},(_,r)=>
-  candies.slice(r*SIZE,(r+1)*SIZE)
- );
-
- let attempts=0;
- while((findMatches().length||!hasPossibleMove())&&attempts<100){
-  grid=Array.from({length:SIZE},()=>Array.from({length:SIZE},createCandy));
-  attempts++;
- }
-
+ createPlayableBoard();
+ selected=null;
  render();
 }
 
 function showEnd(won){
  started=false;
+
  $("endIcon").textContent=won?"🏆":"💔";
  $("endTitle").textContent=won?"LEVEL COMPLETE!":"GAME OVER";
+
  $("endText").textContent=won
-  ?"Amazing! You completed Level "+level+" with "+score+" points!"
-  :"You ran out of moves. Try again!";
- $("nextBtn").textContent=won?"NEXT LEVEL":"TRY AGAIN";
+  ?"Amazing! You completed Level "+level+". Ready for the next challenge?"
+  :"You ran out of moves. Try again to complete Level "+level+"!";
+
+ $("nextBtn").textContent=won?"UNLOCK NEXT LEVEL":"RETRY LEVEL";
  $("endModal").classList.add("show");
+
  playTone(won?950:180,.25);
 }
 
@@ -1107,6 +854,7 @@ function nextLevel(){
 
  startLevel();
  started=true;
+ say("Level "+level+" — Let's play!");
 }
 
 function startLevel(){
@@ -1115,13 +863,17 @@ function startLevel(){
  target=1000+(level-1)*400;
  selected=null;
  busy=false;
- createBoard();
+
+ createPlayableBoard();
  render();
+
  say("Level "+level+" — Reach "+target+" points!");
 }
 
 function restart(){
  if(busy)return;
+
+ $("endModal").classList.remove("show");
  startLevel();
  started=true;
  say("Level restarted!");
@@ -1133,6 +885,7 @@ function playTone(frequency,duration){
  try{
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass)return;
+
   if(!audio)audio=new AudioContextClass();
   if(audio.state==="suspended")audio.resume();
 
@@ -1141,22 +894,30 @@ function playTone(frequency,duration){
 
   oscillator.type="sine";
   oscillator.frequency.value=frequency;
+
   gain.gain.setValueAtTime(.07,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
 
   oscillator.connect(gain);
   gain.connect(audio.destination);
+
   oscillator.start();
   oscillator.stop(audio.currentTime+duration);
  }catch(e){}
 }
 
+/* BOARD EVENTS */
 board.addEventListener("click",event=>{
  const candy=event.target.closest(".candy");
  if(!candy)return;
- handleTap(Number(candy.dataset.row),Number(candy.dataset.col));
+
+ handleTap(
+  Number(candy.dataset.row),
+  Number(candy.dataset.col)
+ );
 });
 
+/* START */
 $("startBtn").addEventListener("click",()=>{
  $("startModal").classList.remove("show");
  started=true;
@@ -1164,21 +925,36 @@ $("startBtn").addEventListener("click",()=>{
  playTone(600,.1);
 });
 
+/* RESTART */
 $("restartBtn").addEventListener("click",restart);
 
+/* SHUFFLE */
 $("shuffleBtn").addEventListener("click",()=>{
  if(!started||busy)return;
+
  shuffle();
  say("Board shuffled!");
  playTone(480,.1);
 });
 
-$("nextBtn").addEventListener("click",nextLevel);
+/* LEVELS */
+$("nextBtn").addEventListener("click",()=>{
+ if($("nextBtn").textContent==="RETRY LEVEL"){
+  restart();
+ }else{
+  nextLevel();
+ }
+});
 
+/* SOUND */
 $("soundBtn").addEventListener("click",()=>{
  soundEnabled=!soundEnabled;
+
  $("soundBtn").textContent=soundEnabled?"🔊":"🔇";
- $("soundBtn").setAttribute("aria-label",soundEnabled?"Mute sound":"Enable sound");
+ $("soundBtn").setAttribute(
+  "aria-label",
+  soundEnabled?"Mute sound":"Enable sound"
+ );
 
  if(audio){
   if(soundEnabled)audio.resume();
@@ -1186,25 +962,56 @@ $("soundBtn").addEventListener("click",()=>{
  }
 });
 
+/* FULLSCREEN GAME PANEL */
 $("fullscreenBtn").addEventListener("click",async()=>{
- const targetElement=$("boardFrame");
+ const game=$("gameShell");
 
  try{
   if(!document.fullscreenElement){
-   if(targetElement.requestFullscreen){
-    await targetElement.requestFullscreen();
-   }else if(targetElement.webkitRequestFullscreen){
-    targetElement.webkitRequestFullscreen();
+   if(game.requestFullscreen){
+    await game.requestFullscreen();
+   }else if(game.webkitRequestFullscreen){
+    game.webkitRequestFullscreen();
+   }else{
+    say("Fullscreen is not supported by this browser.");
    }
   }else{
-   if(document.exitFullscreen)await document.exitFullscreen();
+   if(document.exitFullscreen){
+    await document.exitFullscreen();
+   }
   }
  }catch(error){
-  say("Fullscreen is not available in this browser.");
+  say("Fullscreen could not be opened.");
  }
 });
 
-$("year").textContent=new Date().getFullYear();
+document.addEventListener("fullscreenchange",()=>{
+ $("fullscreenBtn").textContent=
+  document.fullscreenElement?"⤢":"⛶";
+});
+
+/* HELP */
+function openModal(id){
+ $(id).classList.add("show");
+}
+function closeModal(id){
+ $(id).classList.remove("show");
+}
+
+$("helpBtn").addEventListener("click",()=>openModal("helpModal"));
+$("howBtn").addEventListener("click",()=>openModal("helpModal"));
+$("closeHelpBtn").addEventListener("click",()=>closeModal("helpModal"));
+
+$("aboutBtn").addEventListener("click",()=>openModal("aboutModal"));
+$("closeAboutBtn").addEventListener("click",()=>closeModal("aboutModal"));
+
+/* ESCAPE */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeModal("helpModal");
+  closeModal("aboutModal");
+ }
+});
 
 startLevel();
 
