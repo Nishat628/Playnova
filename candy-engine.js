@@ -1,3 +1,4 @@
+JavaScript
 
 /* =========================================================
    PLAYNOVA - CANDY POP MANIA
@@ -15,6 +16,7 @@ class CandyEngine {
     this.types = options.types || 6;
 
     this.grid = [];
+
     this.score = 0;
     this.moves = 25;
     this.target = 1000;
@@ -24,7 +26,16 @@ class CandyEngine {
     this.level = 1;
 
     this.combo = 0;
+    this.bestCombo = 0;
     this.matchCount = 0;
+
+    this.stats = {
+      chocolateCleared: 0,
+      jellyCollected: 0,
+      combosCreated: 0,
+      bestCombo: 0,
+      totalCandiesCleared: 0
+    };
 
     this.specialTypes = {
       NORMAL: "normal",
@@ -68,7 +79,6 @@ class CandyEngine {
   /* CANDY CREATION */
 
   randomType() {
-
     return Math.floor(Math.random() * this.types);
   }
 
@@ -97,20 +107,20 @@ class CandyEngine {
         let candy;
 
         do {
-
           candy = this.createCandy();
-
-        } while (this.wouldCreateMatch(row, col, candy.type));
+        } while (
+          this.wouldCreateMatch(row, col, candy.type)
+        );
 
         this.grid[row][col] = candy;
       }
     }
 
-    this.ensurePlayableBoard();
-
     this.emit("boardCreated", {
       grid: this.grid
     });
+
+    this.ensurePlayableBoard();
 
     return this.grid;
   }
@@ -169,6 +179,8 @@ class CandyEngine {
 
     if (this.busy) return false;
 
+    if (!a || !b) return false;
+
     if (!this.isInside(a.row, a.col)) return false;
     if (!this.isInside(b.row, b.col)) return false;
 
@@ -190,15 +202,13 @@ class CandyEngine {
       b
     });
 
-    const specialMatch =
-      first.special === this.specialTypes.RAINBOW ||
-      second.special === this.specialTypes.RAINBOW ||
+    let matches = this.findMatches();
+
+    const specialSwap =
       first.special !== this.specialTypes.NORMAL ||
       second.special !== this.specialTypes.NORMAL;
 
-    let matches = this.findMatches();
-
-    if (specialMatch) {
+    if (specialSwap) {
 
       matches = this.resolveSpecialSwap(
         a,
@@ -226,34 +236,31 @@ class CandyEngine {
       moves: this.moves
     });
 
-    await this.resolveMatches(matches);
+    try {
 
-    this.ensurePlayableBoard();
+      await this.resolveMatches(
+        matches,
+        specialSwap ? null : (matches.length >= 4 ? b : null)
+      );
 
-    this.busy = false;
+      this.ensurePlayableBoard();
 
-    this.emit("turnComplete", {
-      score: this.score,
-      moves: this.moves,
-      level: this.level
-    });
-
-    if (this.score >= this.target) {
-
-      this.emit("levelComplete", {
+      this.emit("turnComplete", {
         score: this.score,
-        level: this.level
+        moves: this.moves,
+        level: this.level,
+        stats: {...this.stats}
       });
 
-    } else if (this.moves <= 0) {
+      this.checkGameStatus();
 
-      this.emit("gameOver", {
-        score: this.score,
-        level: this.level
-      });
+      return true;
+
+    } finally {
+
+      this.busy = false;
+
     }
-
-    return true;
   }
 
   exchange(a, b) {
@@ -277,10 +284,7 @@ class CandyEngine {
       const key = row + "," + col;
 
       if (!matches.has(key)) {
-        matches.set(key, {
-          row,
-          col
-        });
+        matches.set(key, {row, col});
       }
     };
 
@@ -363,43 +367,51 @@ class CandyEngine {
 
     const special = this.specialTypes;
 
-    const rainbowCandy =
-      first.special === special.RAINBOW ? first :
-      second.special === special.RAINBOW ? second :
-      null;
-
-    if (rainbowCandy) {
-
-      const other = rainbowCandy === first ? second : first;
-
-      return this.activateRainbow(other.type);
-    }
-
     const result = new Map();
 
-    matches.forEach(cell => {
-      result.set(cell.row + "," + cell.col, cell);
-    });
-
-    [first, second].forEach((candy, index) => {
-
-      if (candy.special === special.NORMAL) return;
-
-      const pos = index === 0 ? a : b;
-
-      this.getSpecialArea(
-        pos.row,
-        pos.col,
-        candy.special
-      ).forEach(cell => {
-
+    const add = (cells) => {
+      cells.forEach(cell => {
         result.set(
           cell.row + "," + cell.col,
           cell
         );
-
       });
-    });
+    };
+
+    const rainbow =
+      first.special === special.RAINBOW ? first :
+      second.special === special.RAINBOW ? second :
+      null;
+
+    if (rainbow) {
+
+      const other = rainbow === first ? second : first;
+
+      if (other.special === special.RAINBOW) {
+
+        for (let row = 0; row < this.size; row++) {
+          for (let col = 0; col < this.size; col++) {
+            result.set(row + "," + col, {row, col});
+          }
+        }
+
+      } else {
+
+        add(this.activateRainbow(other.type));
+      }
+
+    } else {
+
+      add(matches);
+
+      if (first.special !== special.NORMAL) {
+        add(this.getSpecialArea(a.row, a.col, first.special));
+      }
+
+      if (second.special !== special.NORMAL) {
+        add(this.getSpecialArea(b.row, b.col, second.special));
+      }
+    }
 
     return [...result.values()];
   }
@@ -473,85 +485,116 @@ class CandyEngine {
     return this.specialTypes.NORMAL;
   }
 
+  detectMatchShape(matches) {
+
+    const rows = new Set(matches.map(cell => cell.row));
+    const cols = new Set(matches.map(cell => cell.col));
+
+    if (rows.size === 1) return "horizontal";
+    if (cols.size === 1) return "vertical";
+
+    return "mixed";
+  }
+
   /* MATCH RESOLUTION */
 
-  async resolveMatches(matches) {
+  async resolveMatches(matches, preferredPosition = null) {
 
     this.combo = 0;
 
-    while (matches.length > 0) {
+    let pending = matches;
+
+    while (pending.length > 0) {
 
       this.combo++;
 
-      this.matchCount += matches.length;
-
-      const special = this.chooseSpecial(
-        matches.length,
-        "horizontal"
+      this.bestCombo = Math.max(
+        this.bestCombo,
+        this.combo
       );
 
-      let specialCreated = false;
+      this.stats.bestCombo = this.bestCombo;
+      this.stats.combosCreated++;
 
-      // Create a special candy on larger matches.
+      this.matchCount += pending.length;
+
+      const shape = this.detectMatchShape(pending);
+
+      const special = this.chooseSpecial(
+        pending.length,
+        shape === "vertical" ? "vertical" : "horizontal"
+      );
+
+      let specialPosition = null;
+
       if (
         special !== this.specialTypes.NORMAL &&
-        matches.length >= 4
+        pending.length >= 4
       ) {
 
-        const center = matches[
-          Math.floor(matches.length / 2)
-        ];
+        specialPosition =
+          this.findSpecialPosition(pending, preferredPosition);
 
         const candy = this.getCandy(
-          center.row,
-          center.col
+          specialPosition.row,
+          specialPosition.col
         );
 
         if (candy) {
 
           candy.special = special;
-          specialCreated = true;
 
           this.emit("specialCreated", {
             candy,
-            position:center,
+            position: specialPosition,
             special
           });
         }
       }
 
-      const points = matches.length * 60 * this.combo;
+      const points = pending.length * 60 * this.combo;
 
       this.score += points;
 
       this.emit("match", {
-        matches,
+        matches: pending,
         points,
-        combo:this.combo,
-        score:this.score
+        combo: this.combo,
+        score: this.score,
+        stats: {...this.stats}
       });
 
-      const removal = matches.filter(cell => {
+      // Include any special candies hit by this match.
+      const expanded = this.expandSpecialMatches(pending);
 
-        const candy = this.getCandy(
-          cell.row,
-          cell.col
-        );
+      const removal = expanded.filter(cell => {
 
-        return candy &&
-          !(specialCreated &&
-            candy.special !== this.specialTypes.NORMAL);
+        if (
+          specialPosition &&
+          cell.row === specialPosition.row &&
+          cell.col === specialPosition.col
+        ) {
+          return false;
+        }
+
+        return !!this.getCandy(cell.row, cell.col);
       });
 
       removal.forEach(cell => {
-
         this.grid[cell.row][cell.col] = null;
-
       });
 
+      this.stats.totalCandiesCleared += removal.length;
+
       this.emit("candiesRemoved", {
-        cells:removal,
-        score:this.score
+        cells: removal,
+        score: this.score,
+        stats: {...this.stats}
+      });
+
+      this.emit("objectiveProgress", {
+        stats: {...this.stats},
+        score: this.score
       });
 
       await this.wait(180);
@@ -559,7 +602,7 @@ class CandyEngine {
       this.applyGravity();
 
       this.emit("gravity", {
-        grid:this.grid
+        grid: this.grid
       });
 
       await this.wait(150);
@@ -567,14 +610,82 @@ class CandyEngine {
       this.refillBoard();
 
       this.emit("refilled", {
-        grid:this.grid
+        grid: this.grid
       });
 
       await this.wait(180);
 
-      matches = this.findMatches();
+      pending = this.findMatches();
 
+      preferredPosition = null;
     }
+  }
+
+  findSpecialPosition(matches, preferredPosition) {
+
+    if (
+      preferredPosition &&
+      matches.some(cell =>
+        cell.row === preferredPosition.row &&
+        cell.col === preferredPosition.col
+      )
+    ) {
+      return preferredPosition;
+    }
+
+    return matches[Math.floor(matches.length / 2)];
+  }
+
+  expandSpecialMatches(matches) {
+
+    const result = new Map();
+
+    const queue = [...matches];
+
+    const add = (cell) => {
+      if (!this.isInside(cell.row, cell.col)) return;
+
+      const key = cell.row + "," + cell.col;
+
+      if (!result.has(key)) {
+        result.set(key, cell);
+      }
+    };
+
+    while (queue.length > 0) {
+
+      const cell = queue.shift();
+
+      const key = cell.row + "," + cell.col;
+
+      if (result.has(key)) continue;
+
+      add(cell);
+
+      const candy = this.getCandy(cell.row, cell.col);
+
+      if (!candy || candy.special === this.specialTypes.NORMAL) {
+        continue;
+      }
+
+      const area = candy.special === this.specialTypes.RAINBOW
+        ? this.activateRainbow(candy.type)
+        : this.getSpecialArea(
+            cell.row,
+            cell.col,
+            candy.special
+          );
+
+      area.forEach(next => {
+        const nextKey = next.row + "," + next.col;
+
+        if (!result.has(nextKey)) {
+          queue.push(next);
+        }
+      });
+    }
+
+    return [...result.values()];
   }
 
   /* GRAVITY */
@@ -616,15 +727,13 @@ class CandyEngine {
       for (let col = 0; col < this.size; col++) {
 
         if (this.grid[row][col] === null) {
-
           this.grid[row][col] = this.createCandy();
-
         }
       }
     }
   }
 
-  /* PLAYABLE BOARD */
+  /* POSSIBLE MOVES */
 
   hasPossibleMoves() {
 
@@ -644,7 +753,10 @@ class CandyEngine {
             {row:nr, col:nc}
           );
 
-          const valid = this.findMatches().length > 0;
+          const valid =
+            this.findMatches().length > 0 ||
+            this.grid[row][col]?.special !== this.specialTypes.NORMAL ||
+            this.grid[nr][nc]?.special !== this.specialTypes.NORMAL;
 
           this.exchange(
             {row, col},
@@ -658,6 +770,8 @@ class CandyEngine {
 
     return false;
   }
+
+  /* PLAYABLE BOARD */
 
   ensurePlayableBoard() {
 
@@ -687,15 +801,34 @@ class CandyEngine {
       attempts++;
     }
 
+    // Safe fallback: create a fresh board without recursion.
     if (
       this.findMatches().length > 0 ||
       !this.hasPossibleMoves()
     ) {
-      this.createBoard();
+      this.grid = [];
+
+      for (let row = 0; row < this.size; row++) {
+
+        this.grid[row] = [];
+
+        for (let col = 0; col < this.size; col++) {
+
+          let candy;
+
+          do {
+            candy = this.createCandy();
+          } while (
+            this.wouldCreateMatch(row, col, candy.type)
+          );
+
+          this.grid[row][col] = candy;
+        }
+      }
     }
 
     this.emit("boardReady", {
-      grid:this.grid
+      grid: this.grid
     });
   }
 
@@ -711,12 +844,20 @@ class CandyEngine {
 
     do {
 
-      candies.sort(() => Math.random() - 0.5);
+      const shuffled = [...candies];
+
+      for (let i = shuffled.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] =
+          [shuffled[j], shuffled[i]];
+      }
 
       this.grid = Array.from(
         {length:this.size},
         (_, row) =>
-          candies.slice(
+          shuffled.slice(
             row * this.size,
             (row + 1) * this.size
           )
@@ -732,8 +873,15 @@ class CandyEngine {
       attempts < 100
     );
 
+    if (
+      this.findMatches().length > 0 ||
+      !this.hasPossibleMoves()
+    ) {
+      this.createBoard();
+    }
+
     this.emit("shuffled", {
-      grid:this.grid
+      grid: this.grid
     });
 
     return true;
@@ -741,35 +889,102 @@ class CandyEngine {
 
   /* LEVEL SYSTEM */
 
-  loadLevel(level) {
+  loadLevel(level, config = {}) {
 
-    this.level = Math.max(1, level);
+    this.level = Math.max(1, Number(level) || 1);
 
     this.score = 0;
 
-    this.moves = Math.max(
+    this.moves = config.moves || Math.max(
       15,
       25 - Math.floor((this.level - 1) / 5)
     );
 
-    this.target = 1000 + (this.level - 1) * 400;
+    this.target = config.target || (
+      1000 + (this.level - 1) * 400
+    );
 
     this.combo = 0;
+    this.bestCombo = 0;
     this.matchCount = 0;
+
+    this.stats = {
+      chocolateCleared: 0,
+      jellyCollected: 0,
+      combosCreated: 0,
+      bestCombo: 0,
+      totalCandiesCleared: 0
+    };
 
     this.createBoard();
 
     this.emit("levelLoaded", {
-      level:this.level,
-      score:this.score,
-      moves:this.moves,
-      target:this.target
+      level: this.level,
+      score: this.score,
+      moves: this.moves,
+      target: this.target,
+      config,
+      stats: {...this.stats}
     });
   }
 
   nextLevel() {
-
     this.loadLevel(this.level + 1);
+  }
+
+  /* OBJECTIVE PROGRESS */
+
+  recordChocolateCleared(amount = 1) {
+
+    this.stats.chocolateCleared += Math.max(
+      0,
+      Number(amount) || 0
+    );
+
+    this.emit("objectiveProgress", {
+      stats: {...this.stats},
+      score: this.score
+    });
+  }
+
+  recordJellyCollected(amount = 1) {
+
+    this.stats.jellyCollected += Math.max(
+      0,
+      Number(amount) || 0
+    );
+
+    this.emit("objectiveProgress", {
+      stats: {...this.stats},
+      score: this.score
+    });
+  }
+
+  checkGameStatus() {
+
+    this.emit("turnComplete", {
+      score: this.score,
+      moves: this.moves,
+      level: this.level,
+      stats: {...this.stats}
+    });
+
+    if (this.score >= this.target) {
+
+      this.emit("levelComplete", {
+        score: this.score,
+        level: this.level,
+        stats: {...this.stats}
+      });
+
+    } else if (this.moves <= 0) {
+
+      this.emit("gameOver", {
+        score: this.score,
+        level: this.level,
+        stats: {...this.stats}
+      });
+    }
   }
 
   /* UTILITIES */
@@ -784,13 +999,16 @@ class CandyEngine {
   getState() {
 
     return {
-      grid:this.grid,
-      score:this.score,
-      moves:this.moves,
-      target:this.target,
-      level:this.level,
-      busy:this.busy,
-      combo:this.combo
+      grid: this.grid,
+      score: this.score,
+      moves: this.moves,
+      target: this.target,
+      level: this.level,
+      busy: this.busy,
+      combo: this.combo,
+      bestCombo: this.bestCombo,
+      matchCount: this.matchCount,
+      stats: {...this.stats}
     };
   }
 
@@ -799,9 +1017,18 @@ class CandyEngine {
     this.score = 0;
     this.moves = 25;
     this.combo = 0;
+    this.bestCombo = 0;
     this.matchCount = 0;
     this.selected = null;
     this.busy = false;
+
+    this.stats = {
+      chocolateCleared: 0,
+      jellyCollected: 0,
+      combosCreated: 0,
+      bestCombo: 0,
+      totalCandiesCleared: 0
+    };
 
     this.createBoard();
 
@@ -813,7 +1040,5 @@ class CandyEngine {
 /* EXPORT ENGINE */
 
 if (typeof window !== "undefined") {
-
   window.CandyEngine = CandyEngine;
-
 }
