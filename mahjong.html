@@ -390,11 +390,27 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
 (()=>{
 const $=id=>document.getElementById(id);
 const board=$("board");
-const levels=[
- {name:"JADE GARDEN",sub:"A gentle first arrangement",rows:6,cols:6,upper:[],pairs:18},
- {name:"MOON PALACE",sub:"A wider puzzle with layered choices",rows:8,cols:6,upper:[[2,2],[2,3],[3,2],[3,3]],pairs:26},
- {name:"CELESTIAL REALM",sub:"A deeper challenge for careful planners",rows:8,cols:8,upper:[[2,2],[2,3],[3,2],[3,3],[4,2],[4,3],[3,4],[4,4]],pairs:36}
-];
+const levels=Array.from({length:50},(_,idx)=>{
+ const tier=idx<10?0:idx<20?1:idx<30?2:idx<40?3:4;
+ const names=["JADE GARDEN","MOON PALACE","CELESTIAL REALM","DRAGON TEMPLE","ETERNAL JADE"];
+ const subs=[
+  "Beginner puzzle in the Jade Garden",
+  "Layered challenge in the Moon Palace",
+  "Medium puzzle across the Celestial Realm",
+  "Hard layout inside the Dragon Temple",
+  "Expert mastery in the Eternal Jade"
+ ];
+ const rows=idx<10?6:8;
+ const cols=idx<5?6:idx<20?6:8;
+ const upperCount=Math.min(rows*cols-4,Math.max(0,tier*4+(idx%5)*2));
+ const upper=[];
+ for(let k=0;k<upperCount;k++){
+  const r=1+(k%(Math.max(1,rows-2)));
+  const c=1+((k*2)%(Math.max(1,cols-2)));
+  upper.push([r,c]);
+ }
+ return {name:names[tier],sub:subs[tier],rows,cols,upper};
+});
 const faces=[
  ["●","jade"],["◆","gold"],["✿","flower"],["❖","ruby"],["♣","bamboo"],["☯","wind"],
  ["龍","dragon"],["☀","sun"],["☾","moon"],["✦","star"],["♠","leaf"],["❋","season"],
@@ -439,8 +455,7 @@ function assignSolvableFaces(positions){
 }
 function shuffled(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function generate(){
- const L=levels[level],pos=positionsFor(level),base=pos.filter(p=>p.layer===0),upper=pos.filter(p=>p.layer===1);
- const count=base.length+upper.length;
+ const L=levels[level],pos=positionsFor(level);
  const faceMap=assignSolvableFaces(pos);
  tiles=pos.map((p,i)=>({...p,uid:i,face:faceMap.get(`${p.layer}:${p.r}:${p.c}`),removed:false}));
  history=[];selected=null;score=0;seconds=0;started=false;paused=false;
