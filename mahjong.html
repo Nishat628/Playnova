@@ -341,7 +341,8 @@ function draw(){
  board.querySelectorAll(".tile").forEach(n=>n.remove());
  const L=levels[level];
  tiles.filter(t=>!t.removed).sort((a,b)=>a.layer-b.layer||a.r-b.r||a.c-b.c).forEach(t=>{
-   const el=document.createElement("button");el.className="tile";el.type="button";el.dataset.uid=t.uid;el.setAttribute("aria-label","Tile "+t.face.glyph+(isFree(t)?" free":" blocked"));
+   const el=document.createElement("button");
+el.className="tile tile-"+t.face.group;el.type="button";el.dataset.uid=t.uid;el.setAttribute("aria-label","Tile "+t.face.glyph+(isFree(t)?" free":" blocked"));
    const w=92/L.cols,h=84/L.rows;
    el.style.setProperty("--tw",w+"%");el.style.setProperty("--th",h+"%");
    el.style.left=(t.x)+"%";el.style.top=(t.y)+"%";el.style.zIndex=String(2+t.layer*20);
