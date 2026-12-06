@@ -501,7 +501,11 @@ function win(){
  $("endText").textContent=`You cleared ${levels[level].name} in ${fmt(seconds)} and earned ${score.toLocaleString()} points.`;
  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
  const key=bestKey+"_level_"+level;const old=Number(localStorage.getItem(key)||0);if(score>old)localStorage.setItem(key,String(score));
- unlocked=Math.max(unlocked,Math.min(3,level+2));localStorage.setItem("pn_jade_unlocked",String(unlocked));
+ unlocked = Math.max(
+  unlocked,
+  Math.min(50, level + 2)
+);
+localStorage.setItem("pn_jade_unlocked", String(unlocked));localStorage.setItem("pn_jade_unlocked",String(unlocked));
  $("nextBtn").classList.toggle("hidden",level>=2);$("endOverlay").classList.remove("hidden");tone(880,.25);
  say("Level completed. Well played!");
 }
