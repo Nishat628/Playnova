@@ -374,8 +374,11 @@ canvas{
 
 .guide-page{
   display:none;
+  flex-direction:column;
   gap:13px;
 }
+
+.guide-page.show{display:flex}
 
 .guide-header{
   background:linear-gradient(130deg,#14243b,#1d1740);
@@ -633,3 +636,577 @@ canvas{
 }
 
 @media(max-width:390px){
+  body{padding:9px}
+  .stat-value{font-size:17px}
+  .dpad{width:172px;gap:6px}
+  .dpad button{height:43px;font-size:17px}
+  .guide-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app" id="gamePage">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🐍</div>
+      <div>
+        <h1>Nova Snake Dash</h1>
+        <p>PLAYNOVA ARCADE</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="small-btn" id="soundToggle" aria-label="Toggle sound">🔊 Sound</button>
+      <a href="index.html" class="back-btn">← Games</a>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Game stats">
+    <div class="stat">
+      <div class="stat-label">Score</div>
+      <div class="stat-value score-color" id="scoreVal">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Best</div>
+      <div class="stat-value best-color" id="bestVal">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Length</div>
+      <div class="stat-value length-color" id="lenVal">3</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Level</div>
+      <div class="stat-value level-color" id="lvlVal">1</div>
+    </div>
+  </section>
+
+  <section class="game-shell" aria-label="Snake game board">
+    <div class="game-inner">
+      <canvas id="snakeCanvas" width="480" height="480"></canvas>
+
+      <div class="overlay show" id="overlay">
+        <div class="overlay-icon" id="overlayIcon">🐍</div>
+        <h2 id="overlayTitle">Nova Snake Dash</h2>
+        <p id="overlayDesc">Collect glowing energy orbs and bonus gems to grow longer and reach higher levels.</p>
+        <div class="overlay-score" id="overlayScore" hidden></div>
+        <button type="button" class="primary-btn" id="startBtn">▶ Start Game</button>
+        <button type="button" class="overlay-guide" id="openGuideOverlay">How to Play &amp; Guide →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-actions" aria-label="Game controls">
+    <button type="button" class="action-btn" id="pauseBtn"><span>⏸</span>Pause</button>
+    <button type="button" class="action-btn" id="restartBtn"><span>↻</span>Restart</button>
+    <button type="button" class="action-btn" id="fsBtn"><span>⛶</span>Fullscreen</button>
+    <button type="button" class="action-btn guide" id="openGuideBtn"><span>📖</span>Guide</button>
+  </section>
+
+  <section class="controls-panel" aria-label="Direction pad">
+    <div class="controls-heading">
+      <strong>Touch Controls</strong>
+      <small>Swipe arena or tap D-Pad</small>
+    </div>
+    <div class="dpad">
+      <div class="empty"></div>
+      <button type="button" data-dir="up" aria-label="Move up">▲</button>
+      <div class="empty"></div>
+      <button type="button" data-dir="left" aria-label="Move left">◀</button>
+      <button type="button" data-dir="down" aria-label="Move down">▼</button>
+      <button type="button" data-dir="right" aria-label="Move right">▶</button>
+    </div>
+    <p class="control-hint">Desktop: Arrow keys or WASD · P to Pause · R to Restart</p>
+  </section>
+
+  <footer class="footer">
+    © 2026 PlayNova ·
+    <a href="index.html">Games</a> ·
+    <a href="about.html">About</a> ·
+    <a href="privacy-policy.html">Privacy</a> ·
+    <a href="contact.html">Contact</a>
+  </footer>
+</div>
+
+<div class="app guide-page" id="guidePage">
+  <div class="guide-header">
+    <div class="eyebrow">NOVA SNAKE DASH GUIDE</div>
+    <h2>How to Play &amp; Pro Tips</h2>
+    <p>Guide your neon snake through the grid, collect energy orbs for +10 points, grab bonus gems for +25 points, and survive faster waves.</p>
+    <button type="button" class="primary-btn" id="backToGameBtn">← Back to Game</button>
+  </div>
+
+  <div class="guide-card">
+    <h3>Controls</h3>
+    <ul>
+      <li><strong>Mobile:</strong> Swipe anywhere inside the game arena or tap the D-Pad buttons.</li>
+      <li><strong>Keyboard:</strong> Use <span class="key">↑</span> <span class="key">↓</span> <span class="key">←</span> <span class="key">→</span> or <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span>.</li>
+      <li><strong>Shortcuts:</strong> Press <span class="key">P</span> to pause/resume and <span class="key">R</span> to restart.</li>
+    </ul>
+  </div>
+
+  <div class="guide-card">
+    <h3>Orbs, Gems &amp; Levels</h3>
+    <div class="guide-grid">
+      <div class="guide-mini">
+        <strong>🟢 Energy Orb (+10)</strong>
+        <span>Grows your snake by 1 segment and builds progress toward the next speed level.</span>
+      </div>
+      <div class="guide-mini">
+        <strong>💎 Bonus Gem (+25)</strong>
+        <span>Timed golden/cyan bonus gem that boosts score fast when collected in time.</span>
+      </div>
+      <div class="guide-mini">
+        <strong>⚡ Speed Levels</strong>
+        <span>Every 60 points increases your level and movement speed slightly.</span>
+      </div>
+      <div class="guide-mini">
+        <strong>💥 Collision Rules</strong>
+        <span>Hitting the outer walls or your own tail ends the current run.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <h3>More PlayNova Games</h3>
+    <div class="guide-links">
+      <a href="index.html">All Games</a>
+      <a href="swarm-surge.html">Swarm Surge</a>
+      <a href="city-tycoon.html">City Tycoon</a>
+      <a href="nova-2048.html">Nova 2048</a>
+      <a href="match-3.html">Match 3</a>
+      <a href="stack-tower.html">Stack Tower</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const BEST_KEY = "playnova_snake_dash_best_v1";
+  const GRID_COUNT = 20;
+  const canvas = document.getElementById("snakeCanvas");
+  const ctx = canvas.getContext("2d");
+  const gamePage = document.getElementById("gamePage");
+  const guidePage = document.getElementById("guidePage");
+
+  const scoreEl = document.getElementById("scoreVal");
+  const bestEl = document.getElementById("bestVal");
+  const lenEl = document.getElementById("lenVal");
+  const lvlEl = document.getElementById("lvlVal");
+
+  const overlay = document.getElementById("overlay");
+  const overlayIcon = document.getElementById("overlayIcon");
+  const overlayTitle = document.getElementById("overlayTitle");
+  const overlayDesc = document.getElementById("overlayDesc");
+  const overlayScore = document.getElementById("overlayScore");
+  const startBtn = document.getElementById("startBtn");
+
+  const pauseBtn = document.getElementById("pauseBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const fsBtn = document.getElementById("fsBtn");
+  const soundToggle = document.getElementById("soundToggle");
+
+  let snake = [];
+  let dir = { x: 1, y: 0 };
+  let dirQueue = [];
+  let orb = { x: 14, y: 10 };
+  let gem = null;
+  let gemTimer = 0;
+
+  let score = 0;
+  let best = 0;
+  let level = 1;
+  let running = false;
+  let paused = false;
+  let soundOn = true;
+  let audioCtx = null;
+  let moveAccumulator = 0;
+  let lastFrame = 0;
+  let rafId = null;
+
+  function loadBest() {
+    try {
+      best = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0);
+    } catch (e) {
+      best = 0;
+    }
+    bestEl.textContent = String(best);
+  }
+
+  function saveBest() {
+    if (score > best) {
+      best = score;
+      bestEl.textContent = String(best);
+      try {
+        localStorage.setItem(BEST_KEY, String(best));
+      } catch (e) {}
+    }
+  }
+
+  function playTone(freq, dur, type) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (e) {}
+  }
+
+  function updateStats() {
+    scoreEl.textContent = String(score);
+    lenEl.textContent = String(snake.length);
+    level = 1 + Math.floor(score / 60);
+    lvlEl.textContent = String(level);
+  }
+
+  function isOccupied(x, y) {
+    if (orb && orb.x === x && orb.y === y) return true;
+    if (gem && gem.x === x && gem.y === y) return true;
+    return snake.some((seg) => seg.x === x && seg.y === y);
+  }
+
+  function randomFreeCell() {
+    const free = [];
+    for (let y = 0; y < GRID_COUNT; y++) {
+      for (let x = 0; x < GRID_COUNT; x++) {
+        if (!isOccupied(x, y)) free.push({ x, y });
+      }
+    }
+    if (!free.length) return null;
+    return free[Math.floor(Math.random() * free.length)];
+  }
+
+  function spawnOrb() {
+    const cell = randomFreeCell();
+    if (cell) orb = cell;
+  }
+
+  function maybeSpawnGem() {
+    if (gem) return;
+    if (Math.random() < 0.28) {
+      const cell = randomFreeCell();
+      if (cell) {
+        gem = { x: cell.x, y: cell.y };
+        gemTimer = 8.5;
+      }
+    }
+  }
+
+  function resetState() {
+    snake = [
+      { x: 7, y: 10 },
+      { x: 6, y: 10 },
+      { x: 5, y: 10 }
+    ];
+    dir = { x: 1, y: 0 };
+    dirQueue = [];
+    score = 0;
+    level = 1;
+    paused = false;
+    gem = null;
+    gemTimer = 0;
+    moveAccumulator = 0;
+    pauseBtn.innerHTML = "<span>⏸</span>Pause";
+    spawnOrb();
+    updateStats();
+    draw();
+  }
+
+  function showOverlay(icon, title, desc, scoreText, btnText) {
+    overlayIcon.textContent = icon;
+    overlayTitle.textContent = title;
+    overlayDesc.textContent = desc;
+    if (scoreText) {
+      overlayScore.textContent = scoreText;
+      overlayScore.hidden = false;
+    } else {
+      overlayScore.hidden = true;
+    }
+    startBtn.textContent = btnText;
+    overlay.classList.add("show");
+  }
+
+  function startGame() {
+    resetState();
+    overlay.classList.remove("show");
+    running = true;
+    paused = false;
+    lastFrame = performance.now();
+    playTone(520, 0.07, "triangle");
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function togglePause() {
+    if (!running) return;
+    paused = !paused;
+    if (paused) {
+      pauseBtn.innerHTML = "<span>▶</span>Resume";
+      showOverlay("⏸", "Game Paused", "Take a quick breather and resume whenever you are ready.", "", "▶ Resume");
+    } else {
+      pauseBtn.innerHTML = "<span>⏸</span>Pause";
+      overlay.classList.remove("show");
+      lastFrame = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function endGame() {
+    running = false;
+    paused = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    saveBest();
+    playTone(160, 0.25, "sawtooth");
+    showOverlay(
+      "💥",
+      "Game Over",
+      "Watch out for the arena walls and your own glowing tail!",
+      "Final Score: " + score + " · Best: " + best + " · Level " + level,
+      "↻ Play Again"
+    );
+  }
+
+  function queueDirection(next) {
+    const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+    if (next.x === -last.x && next.y === -last.y) return;
+    if (next.x === last.x && next.y === last.y) return;
+    if (dirQueue.length < 2) dirQueue.push(next);
+  }
+
+  function stepSnake() {
+    if (dirQueue.length) {
+      dir = dirQueue.shift();
+    }
+
+    const head = snake[0];
+    const nextX = head.x + dir.x;
+    const nextY = head.y + dir.y;
+
+    if (nextX < 0 || nextX >= GRID_COUNT || nextY < 0 || nextY >= GRID_COUNT) {
+      endGame();
+      return;
+    }
+
+    const willEatOrb = nextX === orb.x && nextY === orb.y;
+    const willEatGem = gem && nextX === gem.x && nextY === gem.y;
+    const bodyToCheck = willEatOrb || willEatGem ? snake : snake.slice(0, -1);
+
+    if (bodyToCheck.some((seg) => seg.x === nextX && seg.y === nextY)) {
+      endGame();
+      return;
+    }
+
+    snake.unshift({ x: nextX, y: nextY });
+
+    if (willEatOrb) {
+      score += 10;
+      playTone(680, 0.08, "sine");
+      spawnOrb();
+      maybeSpawnGem();
+      saveBest();
+      updateStats();
+    } else if (willEatGem) {
+      score += 25;
+      gem = null;
+      gemTimer = 0;
+      playTone(880, 0.11, "triangle");
+      saveBest();
+      updateStats();
+    } else {
+      snake.pop();
+    }
+  }
+
+  function update(dt) {
+    if (!running || paused) return;
+
+    if (gem) {
+      gemTimer -= dt;
+      if (gemTimer <= 0) {
+        gem = null;
+        gemTimer = 0;
+      }
+    }
+
+    const stepInterval = Math.max(0.068, 0.165 - (level - 1) * 0.011);
+    moveAccumulator += dt;
+    while (moveAccumulator >= stepInterval && running && !paused) {
+      moveAccumulator -= stepInterval;
+      stepSnake();
+    }
+  }
+
+  function draw() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const cell = w / GRID_COUNT;
+
+    ctx.fillStyle = "#080e1b";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(148,163,184,0.06)";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < GRID_COUNT; i++) {
+      const p = i * cell;
+      ctx.beginPath();
+      ctx.moveTo(p, 0);
+      ctx.lineTo(p, h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, p);
+      ctx.lineTo(w, p);
+      ctx.stroke();
+    }
+
+    // Energy orb
+    const ox = (orb.x + 0.5) * cell;
+    const oy = (orb.y + 0.5) * cell;
+    ctx.beginPath();
+    ctx.arc(ox, oy, cell * 0.36, 0, Math.PI * 2);
+    ctx.fillStyle = "#42f5a7";
+    ctx.fill();
+
+    // Bonus gem
+    if (gem) {
+      const gx = (gem.x + 0.5) * cell;
+      const gy = (gem.y + 0.5) * cell;
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(-cell * 0.32, -cell * 0.32, cell * 0.64, cell * 0.64);
+      ctx.restore();
+    }
+
+    // Snake segments
+    for (let i = snake.length - 1; i >= 0; i--) {
+      const seg = snake[i];
+      const pad = i === 0 ? 1.5 : 2.5;
+      ctx.fillStyle = i === 0 ? "#36e5ff" : i % 2 === 0 ? "#22d3ee" : "#818cf8";
+      ctx.beginPath();
+      ctx.roundRect(seg.x * cell + pad, seg.y * cell + pad, cell - pad * 2, cell - pad * 2, 5);
+      ctx.fill();
+    }
+  }
+
+  function loop(now) {
+    if (!running || paused) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+    update(dt);
+    draw();
+    if (running && !paused) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  // Controls
+  startBtn.addEventListener("click", () => {
+    if (paused && running) {
+      togglePause();
+    } else {
+      startGame();
+    }
+  });
+
+  pauseBtn.addEventListener("click", togglePause);
+  restartBtn.addEventListener("click", startGame);
+
+  soundToggle.addEventListener("click", () => {
+    soundOn = !soundOn;
+    soundToggle.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
+  });
+
+  fsBtn.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        if (gamePage.requestFullscreen) await gamePage.requestFullscreen();
+        else if (gamePage.webkitRequestFullscreen) gamePage.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    } catch (e) {}
+  });
+
+  document.querySelectorAll(".dpad button[data-dir]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const d = btn.getAttribute("data-dir");
+      if (d === "up") queueDirection({ x: 0, y: -1 });
+      else if (d === "down") queueDirection({ x: 0, y: 1 });
+      else if (d === "left") queueDirection({ x: -1, y: 0 });
+      else if (d === "right") queueDirection({ x: 1, y: 0 });
+    });
+  });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  canvas.addEventListener("touchstart", (e) => {
+    if (!e.touches.length) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  canvas.addEventListener("touchend", (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      queueDirection({ x: dx > 0 ? 1 : -1, y: 0 });
+    } else {
+      queueDirection({ x: 0, y: dy > 0 ? 1 : -1 });
+    }
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    const k = e.key;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(k)) {
+      e.preventDefault();
+    }
+    if (k === "ArrowUp" || k === "w" || k === "W") queueDirection({ x: 0, y: -1 });
+    else if (k === "ArrowDown" || k === "s" || k === "S") queueDirection({ x: 0, y: 1 });
+    else if (k === "ArrowLeft" || k === "a" || k === "A") queueDirection({ x: -1, y: 0 });
+    else if (k === "ArrowRight" || k === "d" || k === "D") queueDirection({ x: 1, y: 0 });
+    else if (k === "p" || k === "P") togglePause();
+    else if (k === "r" || k === "R") startGame();
+  });
+
+  function openGuide() {
+    if (running && !paused) togglePause();
+    gamePage.style.display = "none";
+    guidePage.classList.add("show");
+  }
+
+  function closeGuide() {
+    guidePage.classList.remove("show");
+    gamePage.style.display = "flex";
+  }
+
+  document.getElementById("openGuideBtn").addEventListener("click", openGuide);
+  document.getElementById("openGuideOverlay").addEventListener("click", openGuide);
+  document.getElementById("backToGameBtn").addEventListener("click", closeGuide);
+
+  loadBest();
+  resetState();
+})();
+</script>
+</body>
+</html>
