@@ -1692,6 +1692,31 @@ function initialize() {
 
 initialize();
 
+/* START BUTTON FIX */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const startButton = document.getElementById("messageAction");
+
+  if (!startButton) return;
+
+  startButton.addEventListener("click", function () {
+
+    if (!started) {
+      startGame();
+      return;
+    }
+
+    if (paused) {
+      paused = false;
+      $("message").classList.remove("show");
+      $("pauseBtn").textContent = "Ⅱ Pause";
+    }
+
+  });
+
+});
+
 </script>
 
 </body>
