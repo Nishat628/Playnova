@@ -368,7 +368,7 @@ button{font:inherit;touch-action:manipulation}
  line-height:1.7;
 }
 
-.guide-section h3{color:white;font-size:17px;margin:0 0 8px}
+.guide-section h3{color:white;font-size:17px;margin:0 0 10px}
 .guide-section h4{color:#e9d5ff;font-size:14px;margin:16px 0 5px}
 .guide-section p,.guide-section li{font-size:13px}
 .guide-section ol,.guide-section ul{padding-left:21px}
@@ -723,6 +723,15 @@ button{font:inherit;touch-action:manipulation}
 
    <section class="guide-section" data-guide-panel="settings">
     <h3>Game Settings</h3>
+
+    <div class="setting-box">
+     <div>
+      <b>Sound Effects</b><br>
+      <span style="font-size:12px;color:#aaa3c4">Toggle game audio and alerts.</span>
+     </div>
+     <button class="btn cyan" id="soundToggleBtn" type="button">🔊 Sound On</button>
+    </div>
+
     <div class="setting-box">
      <div>
       <b>Restart Game</b><br>
@@ -730,6 +739,7 @@ button{font:inherit;touch-action:manipulation}
      </div>
      <button class="btn primary" id="restartFromSettings" type="button">Restart</button>
     </div>
+
     <p style="font-size:12px;color:#aaa3c4">A PlayNova Original · Neon Tower Defense</p>
     <div class="more-games">
      <a href="index.html">All Games</a>
@@ -842,6 +852,36 @@ let selected=null,buildType=null;
 let running=false,paused=false,gameOver=false;
 let spawnLeft=0,spawnTimer=0,waveActive=false,last=0;
 
+let soundOn=true;
+let audioCtx=null;
+let lastShotSound=0;
+
+function playTone(freq,dur,type='sine',vol=0.04){
+ if(!soundOn)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.exponentialRampToValueAtTime(vol,now+0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0008,now+dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now+dur+0.02);
+ }catch(e){}
+}
+
+function syncSoundBtn(){
+ $('soundToggleBtn').textContent=soundOn?'🔊 Sound On':'🔇 Muted';
+}
+
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 
 const totalPath=path.slice(1).reduce((sum,p,i)=>{
@@ -917,6 +957,7 @@ function startWave(){
  waveActive=true;
  spawnLeft=7+wave*3;
  spawnTimer=.35;
+ playTone(520,0.08,'triangle',0.05);
  message(`Wave ${wave}`);
  updateUI();
 }
@@ -929,12 +970,14 @@ function reset(){
  $('startOverlay').classList.add('hidden');
  $('endOverlay').classList.add('hidden');
  message('');
+ playTone(600,0.07,'sine',0.05);
  updateUI();
  startWave();
 }
 
 function endGame(){
  gameOver=true;running=false;paused=false;
+ playTone(165,0.24,'sawtooth',0.06);
  $('endTitle').textContent='CORE DESTROYED';
  $('endText').textContent=`Wave ${wave} · Score ${score}`;
  $('endOverlay').classList.remove('hidden');
@@ -976,6 +1019,7 @@ function placeTower(x,y){
  towers.push(t);
  selected=t;
  buildType=null;
+ playTone(680,0.07,'triangle',0.05);
  message(`${def.name} placed.`);
  updateUI();
 }
@@ -990,6 +1034,7 @@ function upgrade(){
  selected.spent+=cost;
  selected.level++;
  burst(selected.x,selected.y,defs[selected.type].color,14);
+ playTone(820,0.09,'sine',0.05);
  message(`Lv ${selected.level}`);
  updateUI();
 }
@@ -1002,6 +1047,7 @@ function sell(){
  towers=towers.filter(t=>t!==old);
  burst(old.x,old.y,'#a855f7',10);
  selected=null;
+ playTone(380,0.07,'triangle',0.045);
  message(`+${refund} coins`);
  updateUI();
 }
@@ -1059,6 +1105,7 @@ function update(dt){
    lives--;
    enemies=enemies.filter(x=>x!==e);
    burst(690,485,'#fb7185',14);
+   playTone(210,0.14,'sawtooth',0.05);
    message('-1 Life');
    if(lives<=0){endGame();return}
   }
@@ -1085,6 +1132,12 @@ function update(dt){
 
    beams.push({x1:sx,y1:sy,x2:p.x,y2:p.y,color:def.color,life:.12});
    t.cool=Math.max(.1,def.rate*(1-(t.level-1)*.07));
+
+   const now=performance.now();
+   if(now-lastShotSound>90){
+    lastShotSound=now;
+    playTone(t.type==='sniper'?300:t.type==='rapid'?760:520,0.035,'square',0.018);
+   }
   }
  }
 
@@ -1119,6 +1172,7 @@ function update(dt){
   waveActive=false;
   const bonus=25+wave*5;
   coins+=bonus;
+  playTone(760,0.12,'triangle',0.05);
   message(`Wave ${wave} clear (+${bonus}c)`);
  }
 
@@ -1260,6 +1314,13 @@ $('restartFromSettings').addEventListener('click',()=>{
  closeGuide();
  reset();
 });
+
+$('soundToggleBtn').addEventListener('click',()=>{
+ soundOn=!soundOn;
+ syncSoundBtn();
+ if(soundOn)playTone(640,0.06,'sine',0.05);
+});
+
 $('waveBtn').addEventListener('click',startWave);
 $('upgradeBtn').addEventListener('click',upgrade);
 $('sellBtn').addEventListener('click',sell);
@@ -1388,6 +1449,7 @@ window.addEventListener('keydown',ev=>{
  }
 });
 
+syncSoundBtn();
 updateUI();
 requestAnimationFrame(loop);
 
