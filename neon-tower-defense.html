@@ -1,41 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="Play Neon Tower Defense, a free futuristic strategy game by PlayNova. Build defense towers, stop enemy waves and protect your neon core.">
-<meta name="keywords" content="Neon Tower Defense, tower defense game, free strategy game, neon defense, online game, PlayNova">
+
+<title>Neon Tower Defense - Free Strategy Game | PlayNova</title>
+<meta name="description" content="Play Neon Tower Defense by PlayNova. Build powerful neon towers, defeat enemy waves, upgrade your defenses and protect your core in this free strategy game.">
+<meta name="keywords" content="Neon Tower Defense, free tower defense game, online strategy game, neon games, PlayNova">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://playnovagames.online/neon-tower-defense.html">
 
 <meta property="og:title" content="Neon Tower Defense | PlayNova">
-<meta property="og:description" content="Build defense towers, stop enemy waves and protect your neon core in this free strategy game.">
+<meta property="og:description" content="Build powerful towers, defeat enemy waves and protect your neon core. Play free on PlayNova.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/neon-tower-defense.html">
 <meta property="og:site_name" content="PlayNova">
-
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Tower Defense | PlayNova">
-<meta name="twitter:description" content="Build defense towers, stop enemy waves and protect your neon core.">
+<meta name="twitter:description" content="Defend your neon core in this free futuristic tower defense game.">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "Neon Tower Defense",
-  "description": "A free futuristic tower defense strategy game by PlayNova. Build defense towers, stop enemy waves and protect your neon core.",
-  "genre": ["Strategy", "Tower Defense"],
-  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
-  "applicationCategory": "Game",
-  "operatingSystem": "Any",
-  "url": "https://playnovagames.online/neon-tower-defense.html",
-  "publisher": {
-    "@type": "Organization",
-    "name": "PlayNova",
-    "url": "https://playnovagames.online/"
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Neon Tower Defense",
+  "description":"Build defensive towers, defeat enemy waves and protect your neon core in this original PlayNova strategy game.",
+  "genre":["Strategy","Tower Defense"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://playnovagames.online/neon-tower-defense.html",
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayNova",
+    "url":"https://playnovagames.online/"
   },
-  "isAccessibleForFree": true
+  "isAccessibleForFree":true
 }
 </script>
 
@@ -47,699 +49,580 @@ gtag('js',new Date());
 gtag('config','G-T97V3MGW7D');
 </script>
 
-<title>Neon Tower Defense | PlayNova</title>
-
 <style>
 :root{
-  --bg:#090711;
-  --panel:#151126;
-  --line:#332653;
-  --purple:#a855f7;
-  --cyan:#22d3ee;
-  --text:#f5f3ff;
-  --muted:#aaa3c4;
+ --bg:#090711;
+ --panel:#151126;
+ --line:#332653;
+ --purple:#a855f7;
+ --cyan:#22d3ee;
+ --text:#f5f3ff;
+ --muted:#aaa3c4;
 }
 
 *{box-sizing:border-box}
 
 html,body{
-  margin:0;
-  min-height:100%;
-  background:var(--bg);
+ margin:0;
+ min-height:100%;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
 }
 
 body{
-  background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
-  min-height:100vh;
+ background:radial-gradient(ellipse at top,#1a1032,#090711 65%);
 }
 
-button{font-family:inherit}
+button{font-family:inherit;touch-action:manipulation}
 
-#gameStage{
-  min-height:100vh;
-}
+.hidden{display:none!important}
 
 .wrap{
-  max-width:1100px;
-  margin:auto;
-  padding:14px;
+ width:100%;
+ max-width:1100px;
+ margin:auto;
+ padding:14px;
 }
 
 .top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:12px;
 }
 
 .brand{
-  font-weight:900;
-  letter-spacing:2px;
-  font-size:clamp(20px,4vw,30px);
+ font-size:clamp(21px,4vw,30px);
+ font-weight:900;
+ letter-spacing:2px;
 }
 
 .brand span{color:var(--cyan)}
 
 .tag{
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:1px;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-bottom:10px;
-}
-
-.stat{
-  background:#151126;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px;
-  text-align:center;
-}
-
-.stat small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-
-.stat b{
-  font-size:20px;
-  color:#fff;
-}
-
-.layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 260px;
-  gap:10px;
-  min-width:0;
-}
-
-.arena{
-  position:relative;
-  min-width:0;
-  background:#070a17;
-  border:1px solid #3b2861;
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:0 0 30px #7c3aed20;
-}
-
-.arena canvas{
-  display:block;
-  width:100%;
-  height:auto;
-  touch-action:none;
-}
-
-.side{
-  background:#151126;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:12px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  min-width:0;
-}
-
-.section-title{
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  margin:2px 0;
+ color:var(--muted);
+ font-size:12px;
+ letter-spacing:1px;
 }
 
 .btn{
-  border:1px solid #513578;
-  background:linear-gradient(135deg,#281642,#171027);
-  color:white;
-  border-radius:10px;
-  padding:11px 12px;
-  font-weight:700;
-  cursor:pointer;
-  font-size:13px;
-  transition:.15s;
-  -webkit-tap-highlight-color:transparent;
+ border:1px solid #513578;
+ background:linear-gradient(135deg,#281642,#171027);
+ color:white;
+ border-radius:10px;
+ padding:11px 12px;
+ font-weight:700;
+ cursor:pointer;
+ font-size:13px;
+ transition:.15s;
 }
 
 .btn:hover{
-  border-color:var(--cyan);
-  transform:translateY(-1px);
+ border-color:var(--cyan);
 }
 
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 
 .btn.primary{
-  background:linear-gradient(135deg,#7c3aed,#4c1d95);
-  border-color:#a855f7;
+ background:linear-gradient(135deg,#7c3aed,#4c1d95);
+ border-color:#a855f7;
 }
 
 .btn.cyan{
-  border-color:#0891b2;
-  background:linear-gradient(135deg,#164e63,#13213c);
+ background:linear-gradient(135deg,#164e63,#13213c);
+ border-color:#0891b2;
 }
 
 .btn:disabled{
-  opacity:.38;
-  cursor:not-allowed;
-  transform:none;
+ opacity:.38;
+ cursor:not-allowed;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin-bottom:10px;
+}
+
+.stat{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:10px;
+ text-align:center;
+}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+.stat b{
+ font-size:20px;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 260px;
+ gap:10px;
+}
+
+.arena{
+ position:relative;
+ min-width:0;
+ background:#070a17;
+ border:1px solid #3b2861;
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:0 0 30px #7c3aed20;
+}
+
+#game{
+ display:block;
+ width:100%;
+ height:auto;
+ touch-action:none;
+}
+
+.side{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ min-width:0;
+}
+
+.section-title{
+ font-size:12px;
+ color:var(--muted);
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ margin:2px 0 7px;
 }
 
 .tower-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
 }
 
 .tower-option{
-  padding:10px 6px;
-  min-height:68px;
-}
-
-.tower-option.active-build{
-  border-color:var(--cyan);
-  box-shadow:0 0 14px #22d3ee44;
+ min-height:68px;
+ padding:9px 5px;
 }
 
 .tower-option strong{
-  display:block;
-  font-size:13px;
+ display:block;
+ font-size:13px;
 }
 
 .tower-option small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:4px;
+}
+
+.tower-option.active-build{
+ border-color:var(--cyan);
+ box-shadow:0 0 14px #22d3ee44;
 }
 
 .actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
 }
 
 .selected{
-  background:#0d0a19;
-  border:1px solid #352750;
-  border-radius:10px;
-  padding:10px;
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-  min-height:58px;
+ background:#0d0a19;
+ border:1px solid #352750;
+ border-radius:10px;
+ padding:10px;
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.6;
+ min-height:58px;
 }
 
 .selected b{color:white}
 
 .message{
-  font-size:12px;
-  color:#c4b5fd;
-  min-height:18px;
+ font-size:12px;
+ color:#c4b5fd;
+ min-height:18px;
+ line-height:1.5;
 }
 
 .help{
-  font-size:11px;
-  line-height:1.55;
-  color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ color:var(--muted);
 }
 
 .footer{
-  text-align:center;
-  color:#716987;
-  font-size:11px;
-  padding:15px 0;
+ text-align:center;
+ color:#716987;
+ font-size:11px;
+ padding:15px 0;
 }
 
 .overlay{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#080611d9;
-  backdrop-filter:blur(5px);
-  padding:12px;
-  z-index:5;
-  overflow:auto;
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#080611df;
+ backdrop-filter:blur(5px);
+ padding:12px;
+ z-index:5;
 }
 
 .modal{
-  max-width:390px;
-  width:100%;
-  text-align:center;
-  background:#17112a;
-  border:1px solid #5b3a88;
-  border-radius:18px;
-  padding:clamp(14px,3vw,24px);
-  box-shadow:0 0 45px #a855f733;
-  max-height:100%;
-  overflow:auto;
+ max-width:390px;
+ width:100%;
+ text-align:center;
+ background:#17112a;
+ border:1px solid #5b3a88;
+ border-radius:18px;
+ padding:clamp(16px,3vw,24px);
+ box-shadow:0 0 45px #a855f733;
+ max-height:95%;
+ overflow:auto;
 }
 
 .modal h1{
-  margin:0 0 8px;
-  font-size:clamp(24px,5vw,34px);
+ margin:0 0 8px;
+ font-size:clamp(25px,5vw,34px);
 }
 
 .modal p{
-  color:#b9b2d2;
-  font-size:13px;
-  line-height:1.6;
+ color:#b9b2d2;
+ font-size:13px;
+ line-height:1.7;
 }
 
 .modal .btn{
-  width:100%;
-  margin-top:8px;
+ width:100%;
+ margin-top:8px;
 }
 
-.hidden{display:none!important}
-
-/* How to Play button */
 .guide-main-btn{
-  width:100%;
-  border-color:#6942a0;
-  background:linear-gradient(135deg,#30204d,#1b1230);
+ width:100%;
+ background:linear-gradient(135deg,#30204d,#1b1230);
+ border-color:#6942a0;
 }
 
-/* Guide popup */
 .guide-overlay{
-  position:fixed;
-  inset:0;
-  z-index:100000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:14px;
-  background:#05030deF;
-  backdrop-filter:blur(9px);
+ position:fixed;
+ inset:0;
+ z-index:100000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+ background:#05030def;
+ backdrop-filter:blur(9px);
 }
 
 .guide-modal{
-  width:min(680px,100%);
-  max-height:min(88vh,760px);
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  background:#151126;
-  border:1px solid #60408c;
-  border-radius:18px;
-  box-shadow:0 0 50px #a855f733;
+ width:min(680px,100%);
+ max-height:90dvh;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ background:#151126;
+ border:1px solid #60408c;
+ border-radius:18px;
+ box-shadow:0 0 50px #a855f733;
 }
 
 .guide-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:16px 18px;
-  border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:15px;
+ border-bottom:1px solid var(--line);
 }
 
 .guide-header h2{
-  margin:0;
-  font-size:19px;
+ margin:0;
+ font-size:17px;
 }
 
 .guide-close{
-  width:36px;
-  height:36px;
-  flex:0 0 36px;
-  border:1px solid #513578;
-  background:#211733;
-  color:white;
-  border-radius:10px;
-  font-size:21px;
-  cursor:pointer;
+ width:36px;
+ height:36px;
+ border:1px solid #513578;
+ background:#211733;
+ color:white;
+ border-radius:10px;
+ font-size:22px;
+ cursor:pointer;
 }
 
 .guide-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  padding:10px 12px;
-  background:#110d20;
-  border-bottom:1px solid var(--line);
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ padding:10px;
+ background:#110d20;
+ border-bottom:1px solid var(--line);
 }
 
 .guide-tab{
-  flex:1 1 auto;
-  text-align:center;
-  border:1px solid #493263;
-  background:#1b1530;
-  color:#c5badc;
-  border-radius:9px;
-  padding:8px 10px;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-  white-space:nowrap;
+ flex:1 1 auto;
+ border:1px solid #493263;
+ background:#1b1530;
+ color:#c5badc;
+ border-radius:9px;
+ padding:8px;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
 }
 
 .guide-tab.active{
-  color:#fff;
-  background:linear-gradient(135deg,#7136bd,#44206d);
-  border-color:#a855f7;
+ color:white;
+ background:linear-gradient(135deg,#7136bd,#44206d);
+ border-color:var(--purple);
 }
 
 .guide-content{
-  padding:18px;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  color:#d8d2ec;
-  line-height:1.7;
+ padding:17px;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ color:#d8d2ec;
+ line-height:1.7;
 }
 
 .guide-section h3{
-  color:#fff;
-  font-size:17px;
-  margin:0 0 8px;
+ color:white;
+ font-size:17px;
+ margin:0 0 8px;
 }
 
 .guide-section h4{
-  color:#e9d5ff;
-  font-size:14px;
-  margin:18px 0 5px;
+ color:#e9d5ff;
+ font-size:14px;
+ margin:18px 0 5px;
 }
 
 .guide-section p,
 .guide-section li{
-  font-size:13px;
+ font-size:13px;
 }
 
 .guide-section ol,
 .guide-section ul{
-  padding-left:21px;
+ padding-left:21px;
 }
 
 .guide-section li{margin:5px 0}
 
 .guide-section details{
-  background:#0d0a19;
-  border:1px solid #352750;
-  border-radius:10px;
-  padding:11px 13px;
-  margin:8px 0;
+ background:#0d0a19;
+ border:1px solid #352750;
+ border-radius:10px;
+ padding:11px;
+ margin:8px 0;
 }
 
 .guide-section summary{
-  cursor:pointer;
-  color:#e9d5ff;
-  font-weight:700;
-  font-size:13px;
+ cursor:pointer;
+ color:#e9d5ff;
+ font-weight:700;
+ font-size:13px;
 }
 
-.guide-section details p{margin-bottom:0}
-
 .more-games{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:10px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:10px;
 }
 
 .more-games a{
-  color:#c4b5fd;
-  background:#0d0a19;
-  border:1px solid #352750;
-  border-radius:9px;
-  padding:8px 11px;
-  text-decoration:none;
-  font-size:12px;
+ color:#c4b5fd;
+ background:#0d0a19;
+ border:1px solid #352750;
+ border-radius:9px;
+ padding:8px 11px;
+ text-decoration:none;
+ font-size:12px;
 }
 
 .more-games a:hover{
-  border-color:#22d3ee;
-  color:#fff;
+ border-color:var(--cyan);
+ color:white;
 }
 
-/* Fullscreen: make the complete game stage use the screen */
+/* Fullscreen */
+
 #gameStage:fullscreen,
 #gameStage.pseudo-fullscreen{
-  position:fixed!important;
-  inset:0!important;
-  z-index:99999!important;
-  width:100vw!important;
-  height:100vh!important;
-  height:100dvh!important;
-  max-width:none!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  background:radial-gradient(ellipse at top,#1a1032 0%,#090711 65%)!important;
+ position:fixed!important;
+ inset:0!important;
+ z-index:99999!important;
+ width:100vw!important;
+ height:100dvh!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ background:#090711!important;
 }
 
 #gameStage:fullscreen .wrap,
 #gameStage.pseudo-fullscreen .wrap{
-  width:100%!important;
-  max-width:none!important;
-  height:100%!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:8px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  overflow:hidden!important;
-}
-
-#gameStage:fullscreen .top,
-#gameStage.pseudo-fullscreen .top{
-  flex:0 0 auto;
-  margin-bottom:6px;
-}
-
-#gameStage:fullscreen .stats,
-#gameStage.pseudo-fullscreen .stats{
-  flex:0 0 auto;
-  margin-bottom:7px;
-  gap:5px;
-}
-
-#gameStage:fullscreen .stat,
-#gameStage.pseudo-fullscreen .stat{
-  padding:6px 4px;
-}
-
-#gameStage:fullscreen .stat b,
-#gameStage.pseudo-fullscreen .stat b{
-  font-size:16px;
+ width:100%;
+ max-width:none;
+ height:100%;
+ padding:8px;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
 }
 
 #gameStage:fullscreen .layout,
 #gameStage.pseudo-fullscreen .layout{
-  flex:1 1 0;
-  min-height:0;
-  grid-template-columns:minmax(0,1fr) 245px;
-  overflow:hidden;
+ flex:1;
+ min-height:0;
+ grid-template-columns:minmax(0,1fr) 245px;
+ overflow:hidden;
 }
 
 #gameStage:fullscreen .arena,
 #gameStage.pseudo-fullscreen .arena{
-  min-height:0;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+ min-height:0;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
-#gameStage:fullscreen .arena canvas,
-#gameStage.pseudo-fullscreen .arena canvas{
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  margin:auto;
+#gameStage:fullscreen #game,
+#gameStage.pseudo-fullscreen #game{
+ width:100%;
+ height:100%;
+ object-fit:contain;
 }
 
 #gameStage:fullscreen .side,
 #gameStage.pseudo-fullscreen .side{
-  min-height:0;
-  overflow-y:auto;
-  padding:8px;
-  gap:7px;
-}
-
-#gameStage:fullscreen .tower-option,
-#gameStage.pseudo-fullscreen .tower-option{
-  min-height:50px;
-  padding:6px;
-}
-
-#gameStage:fullscreen .btn,
-#gameStage.pseudo-fullscreen .btn{
-  padding:8px 9px;
-  font-size:12px;
-}
-
-#gameStage:fullscreen .help,
-#gameStage.pseudo-fullscreen .help{
-  display:none;
+ min-height:0;
+ overflow-y:auto;
 }
 
 #gameStage:fullscreen .footer,
 #gameStage.pseudo-fullscreen .footer{
-  display:none;
+ display:none;
 }
 
-/* Mobile fullscreen portrait */
 @media(max-width:760px){
-  .wrap{padding:9px}
-  .layout{grid-template-columns:1fr}
-  .side{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-  }
-  .side .full{grid-column:1/-1}
-  .tower-list{grid-column:1/-1}
-  .stats{gap:5px}
-  .stat{padding:8px 3px}
-  .stat b{font-size:17px}
-  .stat small{font-size:9px}
-  .top{margin-bottom:8px}
-  .help{font-size:10px}
+ .wrap{padding:9px}
+ .layout{grid-template-columns:1fr}
+ .side{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+ }
+ .side .full{grid-column:1/-1}
+ .tower-list{grid-column:1/-1}
+ .stats{gap:5px}
+ .stat{padding:8px 3px}
+ .stat b{font-size:17px}
+ .stat small{font-size:9px}
+ .top{margin-bottom:8px}
 
-  #gameStage:fullscreen .layout,
-  #gameStage.pseudo-fullscreen .layout{
-    grid-template-columns:1fr;
-    grid-template-rows:minmax(0,1fr) auto;
-    gap:6px;
-  }
+ #gameStage:fullscreen .layout,
+ #gameStage.pseudo-fullscreen .layout{
+  grid-template-columns:1fr;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:6px;
+ }
 
-  #gameStage:fullscreen .arena,
-  #gameStage.pseudo-fullscreen .arena{
-    min-height:0;
-    width:100%;
-  }
+ #gameStage:fullscreen .side,
+ #gameStage.pseudo-fullscreen .side{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  max-height:35dvh;
+  overflow-y:auto;
+  gap:5px;
+  padding:6px;
+ }
 
-  #gameStage:fullscreen .side,
-  #gameStage.pseudo-fullscreen .side{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    grid-template-rows:auto auto auto;
-    max-height:34vh;
-    overflow-y:auto;
-    gap:5px;
-    padding:6px;
-  }
+ #gameStage:fullscreen .side .full,
+ #gameStage.pseudo-fullscreen .side .full{
+  grid-column:1/-1;
+ }
 
-  #gameStage:fullscreen .side .full,
-  #gameStage.pseudo-fullscreen .side .full{
-    grid-column:1/-1;
-  }
+ #gameStage:fullscreen .tower-list,
+ #gameStage.pseudo-fullscreen .tower-list{
+  grid-column:1/-1;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+ }
 
-  #gameStage:fullscreen .tower-list,
-  #gameStage.pseudo-fullscreen .tower-list{
-    grid-column:1/-1;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
+ #gameStage:fullscreen .tower-option,
+ #gameStage.pseudo-fullscreen .tower-option{
+  min-height:42px;
+  padding:5px 3px;
+ }
 
-  #gameStage:fullscreen .tower-option,
-  #gameStage.pseudo-fullscreen .tower-option{
-    min-height:43px;
-    padding:5px 3px;
-  }
+ #gameStage:fullscreen .tower-option strong,
+ #gameStage.pseudo-fullscreen .tower-option strong{
+  font-size:10px;
+ }
 
-  #gameStage:fullscreen .tower-option strong,
-  #gameStage.pseudo-fullscreen .tower-option strong{
-    font-size:11px;
-  }
+ #gameStage:fullscreen .tower-option small,
+ #gameStage.pseudo-fullscreen .tower-option small{
+  font-size:9px;
+ }
 
-  #gameStage:fullscreen .tower-option small,
-  #gameStage.pseudo-fullscreen .tower-option small{
-    font-size:9px;
-  }
-
-  #gameStage:fullscreen .selected,
-  #gameStage.pseudo-fullscreen .selected{
-    min-height:40px;
-    padding:6px;
-    font-size:10px;
-  }
-
-  #gameStage:fullscreen .message,
-  #gameStage.pseudo-fullscreen .message{
-    font-size:10px;
-    min-height:12px;
-  }
+ #gameStage:fullscreen .help,
+ #gameStage.pseudo-fullscreen .help{
+  display:none;
+ }
 }
 
-/* Mobile landscape fullscreen: controls on the right */
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){
-  #gameStage:fullscreen .wrap,
-  #gameStage.pseudo-fullscreen .wrap{
-    padding:5px!important;
-  }
+ #gameStage:fullscreen .layout,
+ #gameStage.pseudo-fullscreen .layout{
+  grid-template-columns:minmax(0,1fr) 215px;
+  grid-template-rows:minmax(0,1fr);
+ }
 
-  #gameStage:fullscreen .top,
-  #gameStage.pseudo-fullscreen .top{
-    margin-bottom:4px;
-  }
+ #gameStage:fullscreen .side,
+ #gameStage.pseudo-fullscreen .side{
+  display:flex;
+  max-height:none;
+ }
 
-  #gameStage:fullscreen .brand,
-  #gameStage.pseudo-fullscreen .brand{
-    font-size:17px;
-  }
-
-  #gameStage:fullscreen .tag,
-  #gameStage.pseudo-fullscreen .tag{
-    font-size:9px;
-  }
-
-  #gameStage:fullscreen .stats,
-  #gameStage.pseudo-fullscreen .stats{
-    margin-bottom:4px;
-  }
-
-  #gameStage:fullscreen .layout,
-  #gameStage.pseudo-fullscreen .layout{
-    grid-template-columns:minmax(0,1fr) 215px;
-    grid-template-rows:minmax(0,1fr);
-  }
-
-  #gameStage:fullscreen .side,
-  #gameStage.pseudo-fullscreen .side{
-    display:flex;
-    max-height:none;
-    overflow-y:auto;
-  }
-
-  #gameStage:fullscreen .tower-list,
-  #gameStage.pseudo-fullscreen .tower-list{
-    grid-template-columns:1fr 1fr;
-  }
-
-  #gameStage:fullscreen .tower-option,
-  #gameStage.pseudo-fullscreen .tower-option{
-    min-height:40px;
-  }
+ #gameStage:fullscreen .tower-list,
+ #gameStage.pseudo-fullscreen .tower-list{
+  grid-template-columns:1fr 1fr;
+ }
 }
 
 @media(max-width:420px){
-  .modal p{font-size:12px}
-  .modal h1{font-size:25px}
-  .modal .btn{padding:10px}
-  .guide-overlay{padding:8px}
-  .guide-modal{max-height:94vh}
-  .guide-header{padding:12px}
-  .guide-tabs{padding:8px 10px;gap:5px}
-  .guide-tab{padding:7px 8px;font-size:11px}
-  .guide-content{padding:13px}
+ .guide-overlay{padding:7px}
+ .guide-modal{max-height:95dvh}
+ .guide-content{padding:12px}
+ .guide-tabs{gap:5px;padding:8px}
+ .guide-tab{padding:7px 5px;font-size:10px}
 }
 </style>
 </head>
@@ -750,1088 +633,1028 @@ button{font-family:inherit}
 <div class="wrap">
 
 <header class="top">
-  <div>
-    <div class="brand">PLAY<span>NOVA</span></div>
-    <div class="tag">NEON TOWER DEFENSE</div>
-  </div>
-  <button class="btn" id="fullscreen">⛶ Fullscreen</button>
+ <div>
+  <div class="brand">PLAY<span>NOVA</span></div>
+  <div class="tag">NEON TOWER DEFENSE</div>
+ </div>
+ <button class="btn" id="fullscreen">⛶ Fullscreen</button>
 </header>
 
 <div class="stats">
-  <div class="stat"><small>Coins</small><b id="coins">180</b></div>
-  <div class="stat"><small>Lives</small><b id="lives">20</b></div>
-  <div class="stat"><small>Wave</small><b id="wave">0</b></div>
-  <div class="stat"><small>Score</small><b id="score">0</b></div>
+ <div class="stat"><small>Coins</small><b id="coins">180</b></div>
+ <div class="stat"><small>Lives</small><b id="lives">20</b></div>
+ <div class="stat"><small>Wave</small><b id="wave">0</b></div>
+ <div class="stat"><small>Score</small><b id="score">0</b></div>
 </div>
 
 <div class="layout">
 
-  <div class="arena">
-    <canvas id="game" width="800" height="560" aria-label="Neon Tower Defense game board"></canvas>
+<div class="arena">
+ <canvas id="game" width="800" height="560" aria-label="Neon Tower Defense battlefield"></canvas>
 
-    <div class="overlay" id="startOverlay">
-      <div class="modal">
-        <h1>NEON <span style="color:#22d3ee">DEFENSE</span></h1>
-        <p>Build towers beside the neon route and stop enemy waves before they reach your core. Press Start Defending to begin Wave 1.</p>
-        <p><b>Quick start:</b><br>Choose a tower, then tap an open spot off the road. Select a placed tower to upgrade or sell it.</p>
-        <button class="btn primary" id="startBtn">START DEFENDING</button>
-      </div>
-    </div>
-
-    <div class="overlay hidden" id="endOverlay">
-      <div class="modal">
-        <h1 id="endTitle">CORE DESTROYED</h1>
-        <p id="endText">Your defense has ended.</p>
-        <button class="btn primary" id="againBtn">PLAY AGAIN</button>
-      </div>
-    </div>
+ <div class="overlay" id="startOverlay">
+  <div class="modal">
+   <h1>NEON <span style="color:#22d3ee">DEFENSE</span></h1>
+   <p>Build powerful defense towers, destroy incoming enemies and protect your neon core through increasingly difficult waves.</p>
+   <p><b>Quick start:</b><br>
+   Select a tower, tap an open location beside the road and let your defenses attack automatically.</p>
+   <button class="btn primary" id="startBtn">START DEFENDING</button>
+   <button class="btn" id="introGuide">HOW TO PLAY</button>
   </div>
+ </div>
 
-  <aside class="side">
-
-    <div class="full">
-      <div class="section-title">Build towers</div>
-    </div>
-
-    <div class="tower-list">
-      <button class="btn tower-option" data-tower="pulse">
-        <strong>✦ Pulse</strong><small>Cost: 60 · Balanced</small>
-      </button>
-      <button class="btn tower-option" data-tower="rapid">
-        <strong>⚡ Rapid</strong><small>Cost: 85 · Fast fire</small>
-      </button>
-      <button class="btn tower-option" data-tower="sniper">
-        <strong>◎ Sniper</strong><small>Cost: 110 · Long range</small>
-      </button>
-      <button class="btn tower-option" data-tower="splash">
-        <strong>✹ Nova</strong><small>Cost: 125 · Splash</small>
-      </button>
-    </div>
-
-    <div class="full">
-      <div class="section-title">Selected tower</div>
-      <div class="selected" id="selectedInfo">Choose a tower to build, or tap a placed tower to manage it.</div>
-    </div>
-
-    <div class="actions full">
-      <button class="btn cyan" id="upgradeBtn" disabled>⬆ Upgrade</button>
-      <button class="btn" id="sellBtn" disabled>Sell tower</button>
-    </div>
-
-    <div class="actions full">
-      <button class="btn primary" id="waveBtn">Start Wave 1</button>
-      <button class="btn" id="pauseBtn">Ⅱ Pause</button>
-    </div>
-
-    <div class="full">
-      <button class="btn guide-main-btn" id="openGuide">ⓘ How to Play & Game Guide</button>
-    </div>
-
-    <div class="message full" id="message">Prepare your defenses.</div>
-
-    <div class="help full">
-      Tip: Place towers where their range covers the road. Snipers reach farther; Nova towers damage groups. Upgrade towers for stronger attacks.
-    </div>
-
-  </aside>
+ <div class="overlay hidden" id="endOverlay">
+  <div class="modal">
+   <h1 id="endTitle">CORE DESTROYED</h1>
+   <p id="endText"></p>
+   <button class="btn primary" id="againBtn">PLAY AGAIN</button>
+   <button class="btn" id="endGuide">GAME GUIDE</button>
+  </div>
+ </div>
 </div>
 
-<div class="footer">A PlayNova original · Protect the core. Survive the waves.</div>
+<aside class="side">
 
+ <div class="full">
+  <div class="section-title">Build Towers</div>
+ </div>
+
+ <div class="tower-list">
+  <button class="btn tower-option" data-tower="pulse">
+   <strong>✦ Pulse</strong><small>60 Coins · Balanced</small>
+  </button>
+  <button class="btn tower-option" data-tower="rapid">
+   <strong>⚡ Rapid</strong><small>85 Coins · Fast Fire</small>
+  </button>
+  <button class="btn tower-option" data-tower="sniper">
+   <strong>◎ Sniper</strong><small>110 Coins · Long Range</small>
+  </button>
+  <button class="btn tower-option" data-tower="splash">
+   <strong>✹ Nova</strong><small>125 Coins · Splash</small>
+  </button>
+ </div>
+
+ <div class="full">
+  <div class="section-title">Selected Tower</div>
+  <div class="selected" id="selectedInfo">
+   Choose a tower to build, or tap an existing tower to manage it.
+  </div>
+ </div>
+
+ <div class="actions full">
+  <button class="btn cyan" id="upgradeBtn" disabled>⬆ Upgrade</button>
+  <button class="btn" id="sellBtn" disabled>Sell Tower</button>
+ </div>
+
+ <div class="actions full">
+  <button class="btn primary" id="waveBtn">Start Wave 1</button>
+  <button class="btn" id="pauseBtn">Ⅱ Pause</button>
+ </div>
+
+ <div class="full">
+  <button class="btn guide-main-btn" id="openGuide">ⓘ How to Play & Game Guide</button>
+ </div>
+
+ <div class="message full" id="message">Prepare your defenses.</div>
+
+ <div class="help full">
+  <b>Strategy Tip:</b> Place towers near road bends. Use Snipers for long-range attacks and Nova towers against groups of enemies.
+ </div>
+
+</aside>
 </div>
 
-<!-- HOW TO PLAY POPUP -->
+<div class="footer">A PlayNova Original · Protect the Core. Survive the Waves.</div>
+</div>
+
+<!-- INTEGRATED GAME GUIDE -->
+
 <div class="guide-overlay hidden" id="guideOverlay">
-  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
 
-    <div class="guide-header">
-      <h2 id="guideTitle">NEON TOWER DEFENSE GUIDE</h2>
-      <button class="guide-close" id="closeGuide" aria-label="Close guide">×</button>
-    </div>
-
-    <div class="guide-tabs">
-      <button class="guide-tab active" data-guide-tab="how">How to Play</button>
-      <button class="guide-tab" data-guide-tab="about">About Game</button>
-      <button class="guide-tab" data-guide-tab="tips">Tips & Strategy</button>
-      <button class="guide-tab" data-guide-tab="faqs">FAQs</button>
-      <button class="guide-tab" data-guide-tab="more">More Games</button>
-    </div>
-
-    <div class="guide-content">
-
-      <section class="guide-section" data-guide-panel="how">
-        <h3>How to Play Neon Tower Defense</h3>
-        <p>Protect your neon core by building defensive towers along the enemy route. Stop enemies before they reach the end of the road.</p>
-
-        <h4>Getting Started</h4>
-        <ol>
-          <li>Press <b>Start Defending</b> to begin your first wave.</li>
-          <li>Choose a tower type from the Build Towers menu.</li>
-          <li>Tap or click an empty location beside the road to place your tower.</li>
-          <li>Your tower automatically targets enemies within its range.</li>
-          <li>Defeat enemies to earn coins and build a stronger defense.</li>
-          <li>When a wave is cleared, start the next wave using the Start Wave button.</li>
-        </ol>
-
-        <h4>How to Upgrade or Sell a Tower</h4>
-        <ol>
-          <li>Tap or click a tower that you have already placed.</li>
-          <li>Its attack range and level will appear in the Selected Tower panel.</li>
-          <li>Press Upgrade to increase its damage and range.</li>
-          <li>Press Sell Tower if you want to remove it and recover some coins.</li>
-        </ol>
-
-        <h4>Tower Types</h4>
-        <ul>
-          <li><b>Pulse:</b> A balanced tower with reliable damage and range.</li>
-          <li><b>Rapid:</b> Fires quickly and is useful against moving enemies.</li>
-          <li><b>Sniper:</b> Has long range and deals heavy damage.</li>
-          <li><b>Nova:</b> Deals splash damage that can hit nearby enemies.</li>
-        </ul>
-
-        <h4>Controls</h4>
-        <p><b>Mobile:</b> Tap tower buttons to select a tower. Tap the battlefield to place it. Tap an existing tower to manage it.</p>
-        <p><b>Desktop:</b> Click tower buttons and click an open battlefield location to place a tower. Click a placed tower to select it.</p>
-        <p><b>Pause:</b> Use the Pause button to pause the action and Resume to continue.</p>
-      </section>
-
-      <section class="guide-section hidden" data-guide-panel="about">
-        <h3>About Neon Tower Defense</h3>
-        <p>Neon Tower Defense is a free futuristic strategy game by PlayNova. Build defensive towers beside a winding neon route, defeat incoming enemies, earn coins and upgrade your defenses to survive increasingly challenging waves.</p>
-
-        <h4>Your Mission</h4>
-        <p>Prevent enemy units from reaching your glowing core. Every enemy that escapes costs one life. Protect your remaining lives and keep your defense strong.</p>
-
-        <h4>Game Features</h4>
-        <ul>
-          <li>Four different tower types with unique attack styles.</li>
-          <li>Automatic enemy targeting and tower firing.</li>
-          <li>Multiple enemy waves with increasing difficulty.</li>
-          <li>Earn coins by defeating enemies and clearing waves.</li>
-          <li>Upgrade towers up to level five.</li>
-          <li>Sell towers and recover part of their cost.</li>
-          <li>Pause and resume gameplay whenever needed.</li>
-          <li>Touch-friendly controls for mobile devices.</li>
-        </ul>
-        <p>Neon Tower Defense can be played directly in your browser without installing an app.</p>
-      </section>
-
-      <section class="guide-section hidden" data-guide-panel="tips">
-        <h3>Tips & Strategy</h3>
-        <ul>
-          <li><b>Use road bends:</b> Place towers near corners so enemies remain within their attack range for longer.</li>
-          <li><b>Mix tower types:</b> Combine Rapid, Sniper, Pulse and Nova towers to handle different situations.</li>
-          <li><b>Use Snipers wisely:</b> Their longer range helps cover more of the route.</li>
-          <li><b>Handle groups:</b> Nova towers can damage multiple nearby enemies with splash attacks.</li>
-          <li><b>Upgrade carefully:</b> Strengthen useful tower positions instead of spending all your coins immediately.</li>
-          <li><b>Watch your lives:</b> Every enemy that reaches the core reduces your remaining lives.</li>
-          <li><b>Plan ahead:</b> Save some coins when possible so you can respond to stronger upcoming waves.</li>
-        </ul>
-
-        <h4>Important Building Rules</h4>
-        <ul>
-          <li>Towers cannot be placed directly on the road.</li>
-          <li>Leave enough space between towers.</li>
-          <li>Place towers inside the battlefield boundaries.</li>
-          <li>Select an existing tower to view its attack range.</li>
-        </ul>
-      </section>
-
-      <section class="guide-section hidden" data-guide-panel="faqs">
-        <h3>Frequently Asked Questions</h3>
-
-        <details>
-          <summary>Is Neon Tower Defense free to play?</summary>
-          <p>Yes. Neon Tower Defense is free to play in your browser on PlayNova.</p>
-        </details>
-
-        <details>
-          <summary>How do I place a tower?</summary>
-          <p>Select a tower type from the Build Towers menu, then tap or click an open spot beside the road.</p>
-        </details>
-
-        <details>
-          <summary>Why can't I place a tower?</summary>
-          <p>Towers cannot be placed on the road, too close to another tower, or outside the battlefield.</p>
-        </details>
-
-        <details>
-          <summary>How do I earn coins?</summary>
-          <p>Defeat enemies to earn coins. You also receive a bonus after clearing a wave.</p>
-        </details>
-
-        <details>
-          <summary>How can I upgrade a tower?</summary>
-          <p>Select a placed tower and press the Upgrade button. You need enough coins to pay the upgrade cost.</p>
-        </details>
-
-        <details>
-          <summary>Can I sell a tower?</summary>
-          <p>Yes. Select the tower you want to remove and press Sell Tower. You will receive part of the coins spent on it.</p>
-        </details>
-
-        <details>
-          <summary>Can I pause the game?</summary>
-          <p>Yes. Use the Pause button to stop gameplay temporarily. Press Resume to continue.</p>
-        </details>
-
-        <details>
-          <summary>Can I play on mobile?</summary>
-          <p>Yes. The game supports touch controls on mobile devices and mouse controls on desktop.</p>
-        </details>
-
-        <details>
-          <summary>Does the game have fullscreen mode?</summary>
-          <p>Yes. Press the Fullscreen button to expand the game stage to your screen. Press Exit Fullscreen to return to the normal view.</p>
-        </details>
-      </section>
-
-      <section class="guide-section hidden" data-guide-panel="more">
-        <h3>More Games by PlayNova</h3>
-        <p>Explore more free browser games from the PlayNova arcade collection.</p>
-
-        <nav class="more-games">
-          <a href="index.html">PlayNova Home</a>
-          <a href="nova-2048.html">Nova 2048</a>
-          <a href="match-3.html">Match 3</a>
-          <a href="city-tycoon.html">City Tycoon</a>
-          <a href="typing-challenge.html">Typing Challenge</a>
-          <a href="solitaire.html">Solitaire</a>
-          <a href="snake-dash.html">Snake Dash</a>
-          <a href="neon-dash.html">Neon Dash</a>
-          <a href="neon-road-rush.html">Neon Road Rush</a>
-          <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
-          <a href="bubble-shooter.html">Bubble Shooter</a>
-          <a href="neon-space-invaders.html">Neon Space Invaders</a>
-          <a href="brick-breaker.html">Brick Breaker</a>
-          <a href="color-reflex.html">Color Reflex</a>
-          <a href="lane-hopper.html">Lane Hopper</a>
-          <a href="stack-tower.html">Stack Tower</a>
-          <a href="swarm-surge.html">Swarm Surge</a>
-          <a href="neon-tower-defense.html">Neon Tower Defense</a>
-        </nav>
-      </section>
-
-    </div>
+  <div class="guide-header">
+   <h2 id="guideTitle">NEON TOWER DEFENSE GUIDE</h2>
+   <button class="guide-close" id="closeGuide" aria-label="Close guide">×</button>
   </div>
-</div>
 
+  <div class="guide-tabs">
+   <button class="guide-tab active" data-guide-tab="how">How to Play</button>
+   <button class="guide-tab" data-guide-tab="about">About</button>
+   <button class="guide-tab" data-guide-tab="tips">Strategy</button>
+   <button class="guide-tab" data-guide-tab="faqs">FAQs</button>
+   <button class="guide-tab" data-guide-tab="more">More Games</button>
+  </div>
+
+  <div class="guide-content">
+
+   <section class="guide-section" data-guide-panel="how">
+    <h3>How to Play Neon Tower Defense</h3>
+    <p>Your mission is to protect the neon core from enemy units travelling along the battlefield road. Build defensive towers and eliminate enemies before they reach the destination.</p>
+
+    <h4>Getting Started</h4>
+    <ol>
+     <li>Press Start Defending to begin Wave 1.</li>
+     <li>Choose a tower from the Build Towers menu.</li>
+     <li>Tap or click an empty location beside the road.</li>
+     <li>Your tower automatically targets enemies within its range.</li>
+     <li>Defeat enemies to earn coins.</li>
+     <li>Use your coins to build and upgrade more towers.</li>
+     <li>Start the next wave after clearing the current wave.</li>
+    </ol>
+
+    <h4>Upgrade and Sell Towers</h4>
+    <ol>
+     <li>Select an existing tower on the battlefield.</li>
+     <li>Check its level, damage and range.</li>
+     <li>Press Upgrade to increase its attack power.</li>
+     <li>Press Sell Tower to remove it and recover some coins.</li>
+    </ol>
+
+    <h4>Tower Types</h4>
+    <ul>
+     <li><b>Pulse:</b> Balanced attack power and range.</li>
+     <li><b>Rapid:</b> Fast firing speed for continuous attacks.</li>
+     <li><b>Sniper:</b> Long-range attacks with heavy damage.</li>
+     <li><b>Nova:</b> Splash damage that can hit nearby enemies.</li>
+    </ul>
+
+    <h4>Controls</h4>
+    <p><b>Mobile:</b> Tap a tower button, then tap the battlefield to place it. Tap an existing tower to select it.</p>
+    <p><b>Desktop:</b> Click tower buttons and battlefield locations using your mouse.</p>
+    <p><b>Pause:</b> Press Pause to stop the action. Press Resume to continue.</p>
+    <p><b>Fullscreen:</b> Press Fullscreen to expand the game.</p>
+   </section>
+
+   <section class="guide-section hidden" data-guide-panel="about">
+    <h3>About Neon Tower Defense</h3>
+    <p>Neon Tower Defense is an original futuristic strategy game by PlayNova. Build a powerful defense system beside a winding neon route, destroy incoming enemy units and protect your energy core.</p>
+
+    <h4>Your Mission</h4>
+    <p>Stop enemies before they reach the end of the road. Every enemy that escapes costs one life. Protect your remaining lives and survive as many waves as possible.</p>
+
+    <h4>Game Features</h4>
+    <ul>
+     <li>Four unique defensive tower types.</li>
+     <li>Automatic enemy targeting.</li>
+     <li>Increasingly challenging enemy waves.</li>
+     <li>Coins and rewards for defeating enemies.</li>
+     <li>Tower upgrades up to Level 5.</li>
+     <li>Sell towers and recover coins.</li>
+     <li>Pause and resume gameplay.</li>
+     <li>Mobile touch and desktop mouse controls.</li>
+     <li>Fullscreen gameplay support.</li>
+    </ul>
+    <p>Play directly in your browser without downloading or installing an application.</p>
+   </section>
+
+   <section class="guide-section hidden" data-guide-panel="tips">
+    <h3>Tips and Winning Strategies</h3>
+    <ul>
+     <li><b>Defend road bends:</b> Place towers near corners to increase their attack opportunities.</li>
+     <li><b>Combine tower types:</b> A balanced defense is stronger than relying on one tower.</li>
+     <li><b>Use Snipers:</b> Their extended range covers larger battlefield areas.</li>
+     <li><b>Use Nova against groups:</b> Splash damage can hit multiple nearby enemies.</li>
+     <li><b>Upgrade strategically:</b> Strengthen useful tower positions before spending coins on unnecessary towers.</li>
+     <li><b>Protect your lives:</b> Every enemy reaching the core reduces your remaining lives.</li>
+     <li><b>Save coins:</b> Keep some coins available for upcoming waves.</li>
+    </ul>
+
+    <h4>Building Rules</h4>
+    <ul>
+     <li>Towers cannot be placed on the road.</li>
+     <li>Keep enough distance between towers.</li>
+     <li>Place towers inside battlefield boundaries.</li>
+     <li>Select a tower to view its attack range.</li>
+    </ul>
+   </section>
+
+   <section class="guide-section hidden" data-guide-panel="faqs">
+    <h3>Frequently Asked Questions</h3>
+
+    <details>
+     <summary>Is Neon Tower Defense free?</summary>
+     <p>Yes. You can play Neon Tower Defense for free on PlayNova.</p>
+    </details>
+
+    <details>
+     <summary>How do I place a tower?</summary>
+     <p>Choose a tower from the Build Towers menu and tap or click an empty location beside the road.</p>
+    </details>
+
+    <details>
+     <summary>Why can't I place my tower?</summary>
+     <p>You cannot build on the road, outside the battlefield or too close to another tower. You also need enough coins.</p>
+    </details>
+
+    <details>
+     <summary>How do I earn coins?</summary>
+     <p>Defeat enemies to earn coins. You also receive a bonus after clearing each wave.</p>
+    </details>
+
+    <details>
+     <summary>How many tower levels are available?</summary>
+     <p>Each tower can be upgraded to a maximum of Level 5.</p>
+    </details>
+
+    <details>
+     <summary>Can I sell my towers?</summary>
+     <p>Yes. Select a tower and press Sell Tower to recover part of its total purchase and upgrade cost.</p>
+    </details>
+
+    <details>
+     <summary>Can I pause the game?</summary>
+     <p>Yes. Press Pause to stop gameplay and Resume to continue.</p>
+    </details>
+
+    <details>
+     <summary>Can I play on my mobile?</summary>
+     <p>Yes. The game supports touch controls on mobile devices and mouse controls on desktop.</p>
+    </details>
+
+    <details>
+     <summary>Does it support fullscreen?</summary>
+     <p>Yes. Use the Fullscreen button to expand the game. You can exit fullscreen to return to the normal page.</p>
+    </details>
+
+    <details>
+     <summary>What happens when all lives are lost?</summary>
+     <p>The game ends when your core loses all its lives. You can start a new game using Play Again.</p>
+    </details>
+   </section>
+
+   <section class="guide-section hidden" data-guide-panel="more">
+    <h3>More Games by PlayNova</h3>
+    <p>Discover more free browser games from the PlayNova gaming collection.</p>
+
+    <nav class="more-games">
+     <a href="index.html">PlayNova Home</a>
+     <a href="nova-2048.html">Nova 2048</a>
+     <a href="match-3.html">Match 3</a>
+     <a href="city-tycoon.html">City Tycoon</a>
+     <a href="typing-challenge.html">Typing Challenge</a>
+     <a href="solitaire.html">Solitaire</a>
+     <a href="snake-dash.html">Snake Dash</a>
+     <a href="neon-dash.html">Neon Dash</a>
+     <a href="neon-road-rush.html">Neon Road Rush</a>
+     <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+     <a href="bubble-shooter.html">Bubble Shooter</a>
+     <a href="neon-space-invaders.html">Neon Space Invaders</a>
+     <a href="brick-breaker.html">Brick Breaker</a>
+     <a href="color-reflex.html">Color Reflex</a>
+     <a href="lane-hopper.html">Lane Hopper</a>
+     <a href="stack-tower.html">Stack Tower</a>
+     <a href="swarm-surge.html">Swarm Surge</a>
+     <a href="neon-tower-defense.html">Neon Tower Defense</a>
+    </nav>
+   </section>
+
+  </div>
+ </div>
+</div>
 </div>
 
 <script>
-(() => {
+(()=>{
 'use strict';
 
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-const $ = id => document.getElementById(id);
-const W = 800, H = 560;
+const $=id=>document.getElementById(id);
+const canvas=$('game');
+const ctx=canvas.getContext('2d');
 
-const path = [
-  [-30,105],
-  [150,105],
-  [150,235],
-  [355,235],
-  [355,90],
-  [570,90],
-  [570,370],
-  [690,370],
-  [690,485],
-  [830,485]
+const W=800,H=560;
+
+const path=[
+ [-30,105],
+ [150,105],
+ [150,235],
+ [355,235],
+ [355,90],
+ [570,90],
+ [570,370],
+ [690,370],
+ [690,485],
+ [830,485]
 ];
 
-const defs = {
-  pulse:{
-    name:'Pulse',
-    cost:60,
-    range:175,
-    damage:22,
-    rate:0.55,
-    color:'#a855f7',
-    bullet:'#f3e8ff',
-    speed:520
-  },
-  rapid:{
-    name:'Rapid',
-    cost:85,
-    range:155,
-    damage:11,
-    rate:0.18,
-    color:'#22d3ee',
-    bullet:'#a5f3fc',
-    speed:580
-  },
-  sniper:{
-    name:'Sniper',
-    cost:110,
-    range:290,
-    damage:65,
-    rate:1.20,
-    color:'#facc15',
-    bullet:'#fef08a',
-    speed:720
-  },
-  splash:{
-    name:'Nova',
-    cost:125,
-    range:165,
-    damage:30,
-    rate:0.95,
-    color:'#fb7185',
-    bullet:'#fecdd3',
-    speed:490,
-    splash:72
-  }
+const defs={
+ pulse:{
+  name:'Pulse',cost:60,range:175,damage:22,
+  rate:.55,color:'#a855f7',
+  bullet:'#f3e8ff',speed:520
+ },
+ rapid:{
+  name:'Rapid',cost:85,range:155,damage:11,
+  rate:.18,color:'#22d3ee',
+  bullet:'#a5f3fc',speed:580
+ },
+ sniper:{
+  name:'Sniper',cost:110,range:290,damage:65,
+  rate:1.2,color:'#facc15',
+  bullet:'#fef08a',speed:720
+ },
+ splash:{
+  name:'Nova',cost:125,range:165,damage:30,
+  rate:.95,color:'#fb7185',
+  bullet:'#fecdd3',speed:490,splash:72
+ }
 };
 
-let coins=180, lives=20, wave=0, score=0;
-let towers=[], enemies=[], bullets=[], beams=[], particles=[];
-let selected=null, buildType=null;
-let running=false, paused=false, gameOver=false;
-let spawnLeft=0, spawnTimer=0, waveActive=false, last=0;
+let coins=180,lives=20,wave=0,score=0;
+let towers=[],enemies=[],bullets=[],beams=[],particles=[];
+let selected=null,buildType=null;
+let running=false,paused=false,gameOver=false;
+let spawnLeft=0,spawnTimer=0,waveActive=false;
+let last=0;
 
-function dist(a,b){
-  return Math.hypot(a.x-b.x,a.y-b.y);
+function distance(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
 }
 
 function pathLength(){
-  let n=0;
-  for(let i=1;i<path.length;i++){
-    n+=Math.hypot(
-      path[i][0]-path[i-1][0],
-      path[i][1]-path[i-1][1]
-    );
-  }
-  return n;
+ let total=0;
+ for(let i=1;i<path.length;i++){
+  total+=Math.hypot(
+   path[i][0]-path[i-1][0],
+   path[i][1]-path[i-1][1]
+  );
+ }
+ return total;
 }
 
 const totalPath=pathLength();
 
 function pointAt(d){
-  for(let i=1;i<path.length;i++){
-    let a=path[i-1], b=path[i];
-    let len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ for(let i=1;i<path.length;i++){
+  const a=path[i-1],b=path[i];
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
 
-    if(len>0 && d<=len){
-      let t=Math.max(0,d/len);
-      return {
-        x:a[0]+(b[0]-a[0])*t,
-        y:a[1]+(b[1]-a[1])*t
-      };
-    }
-    d-=len;
+  if(d<=len){
+   const t=Math.max(0,d/len);
+   return {
+    x:a[0]+(b[0]-a[0])*t,
+    y:a[1]+(b[1]-a[1])*t
+   };
   }
+  d-=len;
+ }
 
-  return {
-    x:path[path.length-1][0],
-    y:path[path.length-1][1]
-  };
+ return {
+  x:path[path.length-1][0],
+  y:path[path.length-1][1]
+ };
 }
 
 function pathDistance(x,y){
-  let best=1e9;
+ let best=Infinity;
 
-  for(let i=1;i<path.length;i++){
-    let a=path[i-1], b=path[i];
-    let dx=b[0]-a[0], dy=b[1]-a[1];
-    let lenSq=dx*dx+dy*dy||1;
+ for(let i=1;i<path.length;i++){
+  const a=path[i-1],b=path[i];
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  const lenSq=dx*dx+dy*dy||1;
 
-    let t=Math.max(
-      0,
-      Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/lenSq)
-    );
+  const t=Math.max(0,Math.min(1,
+   ((x-a[0])*dx+(y-a[1])*dy)/lenSq
+  ));
 
-    let px=a[0]+dx*t;
-    let py=a[1]+dy*t;
+  const px=a[0]+dx*t;
+  const py=a[1]+dy*t;
 
-    best=Math.min(best,Math.hypot(x-px,y-py));
-  }
+  best=Math.min(best,Math.hypot(x-px,y-py));
+ }
 
-  return best;
+ return best;
 }
 
-function setMsg(t){
-  $('message').textContent=t;
+function message(text){
+ $('message').textContent=text;
 }
 
 function upgradeCost(t){
-  return Math.round(defs[t.type].cost*(0.65+t.level*0.65));
+ return Math.round(defs[t.type].cost*(.65+t.level*.65));
 }
 
 function towerDamage(t){
-  return defs[t.type].damage*(1+(t.level-1)*0.58);
+ return defs[t.type].damage*(1+(t.level-1)*.58);
 }
 
 function towerRange(t){
-  return defs[t.type].range+(t.level-1)*12;
+ return defs[t.type].range+(t.level-1)*12;
 }
 
 function updateUI(){
-  $('coins').textContent=coins;
-  $('lives').textContent=lives;
-  $('wave').textContent=wave;
-  $('score').textContent=score;
+ $('coins').textContent=coins;
+ $('lives').textContent=lives;
+ $('wave').textContent=wave;
+ $('score').textContent=score;
 
-  $('waveBtn').textContent=waveActive
-    ? 'Wave in progress'
-    : `Start Wave ${wave+1}`;
+ $('waveBtn').textContent=waveActive
+  ?'Wave in progress'
+  :`Start Wave ${wave+1}`;
 
-  $('waveBtn').disabled=waveActive||gameOver;
-  $('pauseBtn').textContent=paused?'▶ Resume':'Ⅱ Pause';
+ $('waveBtn').disabled=waveActive||gameOver||!running;
+ $('pauseBtn').disabled=!running||gameOver;
+ $('pauseBtn').textContent=paused?'▶ Resume':'Ⅱ Pause';
 
-  document.querySelectorAll('[data-tower]').forEach(btn=>{
-    btn.classList.toggle(
-      'active-build',
-      btn.dataset.tower===buildType
-    );
-  });
+ document.querySelectorAll('[data-tower]').forEach(btn=>{
+  btn.classList.toggle(
+   'active-build',
+   btn.dataset.tower===buildType
+  );
+  btn.disabled=gameOver||!running||paused;
+ });
 
-  const s=selected;
+ $('upgradeBtn').disabled=
+  !selected||coins<upgradeCost(selected)||
+  selected.level>=5||gameOver||paused;
 
-  $('upgradeBtn').disabled=
-    !s ||
-    coins<upgradeCost(s) ||
-    s.level>=5 ||
-    gameOver;
+ $('sellBtn').disabled=!selected||gameOver||paused;
 
-  $('sellBtn').disabled=!s||gameOver;
-
-  if(s){
-    $('selectedInfo').innerHTML=
-      `<b>${defs[s.type].name} Tower · Lv ${s.level}</b><br>
-      Damage: ${Math.round(towerDamage(s))} ·
-      Range: ${Math.round(towerRange(s))}<br>
-      Upgrade: ${s.level>=5?'MAX':upgradeCost(s)+' coins'}`;
-  }else{
-    $('selectedInfo').textContent=buildType
-      ? `Building: ${defs[buildType].name}. Tap an empty area beside the road.`
-      : 'Choose a tower to build, or tap a placed tower to manage it.';
-  }
+ if(selected){
+  $('selectedInfo').innerHTML=
+   `<b>${defs[selected.type].name} Tower · Lv ${selected.level}</b><br>
+   Damage: ${Math.round(towerDamage(selected))} ·
+   Range: ${Math.round(towerRange(selected))}<br>
+   Upgrade: ${selected.level>=5?'MAX':upgradeCost(selected)+' coins'}`;
+ }else{
+  $('selectedInfo').textContent=buildType
+   ?`Building: ${defs[buildType].name}. Tap an empty area beside the road.`
+   :'Choose a tower to build, or tap an existing tower to manage it.';
+ }
 }
 
 function startWave(){
-  if(waveActive||gameOver)return;
+ if(!running||paused||waveActive||gameOver)return;
 
-  wave++;
-  waveActive=true;
-  spawnLeft=7+wave*3;
-  spawnTimer=0.35;
+ wave++;
+ waveActive=true;
+ spawnLeft=7+wave*3;
+ spawnTimer=.35;
 
-  setMsg(`Wave ${wave} incoming!`);
-  updateUI();
+ message(`Wave ${wave} incoming!`);
+ updateUI();
 }
 
 function reset(){
-  coins=180;
-  lives=20;
-  wave=0;
-  score=0;
+ coins=180;
+ lives=20;
+ wave=0;
+ score=0;
 
-  towers=[];
-  enemies=[];
-  bullets=[];
-  beams=[];
-  particles=[];
+ towers=[];
+ enemies=[];
+ bullets=[];
+ beams=[];
+ particles=[];
 
-  selected=null;
-  buildType=null;
+ selected=null;
+ buildType=null;
 
-  running=true;
-  paused=false;
-  gameOver=false;
-  waveActive=false;
-  spawnLeft=0;
+ running=true;
+ paused=false;
+ gameOver=false;
+ waveActive=false;
+ spawnLeft=0;
 
-  $('startOverlay').classList.add('hidden');
-  $('endOverlay').classList.add('hidden');
+ $('startOverlay').classList.add('hidden');
+ $('endOverlay').classList.add('hidden');
 
-  updateUI();
-  startWave();
+ message('Defenses activated. Prepare for incoming enemies.');
+ updateUI();
+ startWave();
 }
 
 function endGame(){
-  gameOver=true;
-  running=false;
+ gameOver=true;
+ running=false;
+ paused=false;
 
-  $('endTitle').textContent='CORE DESTROYED';
-  $('endText').textContent=
-    `You reached wave ${wave} and scored ${score}. Rebuild your defense and try again.`;
+ $('endTitle').textContent='CORE DESTROYED';
+ $('endText').textContent=
+  `You survived ${wave} waves and earned a score of ${score}. Rebuild your defense and try again.`;
 
-  $('endOverlay').classList.remove('hidden');
-  updateUI();
+ $('endOverlay').classList.remove('hidden');
+ updateUI();
 }
 
-function makeEnemy(){
-  const hp=38+wave*16;
+function createEnemy(){
+ const hp=38+wave*16;
 
-  enemies.push({
-    d:0,
-    hp,
-    max:hp,
-    speed:32+Math.min(wave*2.2,42),
-    radius:wave>4?13:11,
-    reward:12+Math.floor(wave*1.5),
-    color:wave%4===0
-      ? '#fb7185'
-      : wave%3===0
-        ? '#facc15'
-        : '#22d3ee'
+ enemies.push({
+  d:0,
+  hp,
+  max:hp,
+  speed:32+Math.min(wave*2.2,42),
+  radius:wave>4?13:11,
+  reward:12+Math.floor(wave*1.5),
+  color:wave%4===0?'#fb7185':
+        wave%3===0?'#facc15':'#22d3ee'
+ });
+}
+
+function burst(x,y,color,count=8){
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2;
+  const v=35+Math.random()*120;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(a)*v,
+   vy:Math.sin(a)*v,
+   life:.35+Math.random()*.35,
+   color
   });
-}
-
-function addBurst(x,y,color,count=8){
-  for(let i=0;i<count;i++){
-    let a=Math.random()*Math.PI*2;
-    let v=35+Math.random()*120;
-
-    particles.push({
-      x,
-      y,
-      vx:Math.cos(a)*v,
-      vy:Math.sin(a)*v,
-      life:0.35+Math.random()*0.35,
-      color
-    });
-  }
+ }
 }
 
 function placeTower(x,y){
-  if(!buildType)return;
+ if(!buildType)return;
 
-  const def=defs[buildType];
+ const def=defs[buildType];
 
-  if(coins<def.cost){
-    setMsg('Not enough coins for this tower.');
-    return;
-  }
+ if(coins<def.cost){
+  message('Not enough coins for this tower.');
+  return;
+ }
 
-  if(x<28||x>W-28||y<28||y>H-28){
-    setMsg('Choose a spot inside the battlefield.');
-    return;
-  }
+ if(x<28||x>W-28||y<28||y>H-28){
+  message('Choose a location inside the battlefield.');
+  return;
+ }
 
-  if(pathDistance(x,y)<38){
-    setMsg('Towers cannot block the road.');
-    return;
-  }
+ if(pathDistance(x,y)<38){
+  message('Towers cannot block the road.');
+  return;
+ }
 
-  if(towers.some(t=>Math.hypot(t.x-x,t.y-y)<36)){
-    setMsg('Leave some space between towers.');
-    return;
-  }
+ if(towers.some(t=>Math.hypot(t.x-x,t.y-y)<36)){
+  message('Leave some space between towers.');
+  return;
+ }
 
-  coins-=def.cost;
+ coins-=def.cost;
 
-  const t={
-    x,
-    y,
-    type:buildType,
-    level:1,
-    cool:0,
-    spent:def.cost,
-    angle:0
-  };
+ const t={
+  x,y,
+  type:buildType,
+  level:1,
+  cool:0,
+  spent:def.cost,
+  angle:0
+ };
 
-  towers.push(t);
-  selected=t;
-  buildType=null;
+ towers.push(t);
+ selected=t;
+ buildType=null;
 
-  setMsg(`${def.name} tower deployed & firing!`);
-  updateUI();
+ message(`${def.name} tower deployed!`);
+ updateUI();
 }
 
 function selectTower(t){
-  selected=t;
-  buildType=null;
-  updateUI();
+ selected=t;
+ buildType=null;
+ updateUI();
 }
 
 function upgrade(){
-  if(!selected||selected.level>=5)return;
+ if(!selected||selected.level>=5||paused)return;
 
-  let cost=upgradeCost(selected);
+ const cost=upgradeCost(selected);
 
-  if(coins<cost){
-    setMsg('Not enough coins to upgrade.');
-    return;
-  }
+ if(coins<cost){
+  message('Not enough coins to upgrade.');
+  return;
+ }
 
-  coins-=cost;
-  selected.spent+=cost;
-  selected.level++;
+ coins-=cost;
+ selected.spent+=cost;
+ selected.level++;
 
-  addBurst(
-    selected.x,
-    selected.y,
-    defs[selected.type].color,
-    12
-  );
+ burst(selected.x,selected.y,defs[selected.type].color,14);
 
-  setMsg(`${defs[selected.type].name} upgraded to level ${selected.level}.`);
-  updateUI();
+ message(`${defs[selected.type].name} upgraded to Level ${selected.level}.`);
+ updateUI();
 }
 
 function sell(){
-  if(!selected)return;
+ if(!selected||paused)return;
 
-  let refund=Math.floor(selected.spent*0.65);
+ const refund=Math.floor(selected.spent*.65);
+ const old=selected;
 
-  coins+=refund;
-  towers=towers.filter(t=>t!==selected);
+ coins+=refund;
+ towers=towers.filter(t=>t!==old);
 
-  addBurst(selected.x,selected.y,'#a855f7',8);
+ burst(old.x,old.y,'#a855f7',10);
+ selected=null;
 
-  selected=null;
-
-  setMsg(`Tower sold for ${refund} coins.`);
-  updateUI();
+ message(`Tower sold for ${refund} coins.`);
+ updateUI();
 }
 
 function nearestEnemy(t){
-  let best=null;
-  let bestD=-1;
-  const r=towerRange(t);
+ let best=null;
+ let bestD=-1;
+ const range=towerRange(t);
 
-  for(let e of enemies){
-    let p=pointAt(e.d);
-    let d=dist(t,p);
-
-    if(d<=r&&e.d>bestD){
-      best=e;
-      bestD=e.d;
-    }
+ for(const e of enemies){
+  const p=pointAt(e.d);
+  if(distance(t,p)<=range&&e.d>bestD){
+   best=e;
+   bestD=e.d;
   }
+ }
 
-  return best;
+ return best;
 }
 
-function damageEnemy(e,damage,towerType){
-  if(!enemies.includes(e))return;
+function damageEnemy(e,damage,type){
+ if(!enemies.includes(e))return;
 
-  e.hp-=damage;
+ e.hp-=damage;
 
-  let p=pointAt(e.d);
-  addBurst(p.x,p.y,defs[towerType].bullet,4);
+ const p=pointAt(e.d);
+ burst(p.x,p.y,defs[type].bullet,3);
 
-  if(e.hp<=0){
-    coins+=e.reward;
-    score+=e.reward*10;
+ if(e.hp<=0){
+  coins+=e.reward;
+  score+=e.reward*10;
 
-    addBurst(p.x,p.y,e.color,12);
-
-    enemies=enemies.filter(x=>x!==e);
-    updateUI();
-  }
+  burst(p.x,p.y,e.color,12);
+  enemies=enemies.filter(x=>x!==e);
+ }
 }
 
-function triggerHit(b,hitPos){
-  if(b.target&&enemies.includes(b.target)){
-    damageEnemy(b.target,b.damage,b.towerType);
+function hitBullet(b,pos){
+ if(b.target&&enemies.includes(b.target)){
+  damageEnemy(b.target,b.damage,b.towerType);
+ }
+
+ if(b.splash>0){
+  burst(pos.x,pos.y,b.color,10);
+
+  for(const e of [...enemies]){
+   const p=pointAt(e.d);
+
+   if(e!==b.target&&
+    Math.hypot(p.x-pos.x,p.y-pos.y)<=b.splash){
+    damageEnemy(e,b.damage*.65,b.towerType);
+   }
   }
-
-  if(b.splash>0){
-    addBurst(hitPos.x,hitPos.y,b.color,10);
-
-    for(let e of [...enemies]){
-      let ep=pointAt(e.d);
-
-      if(
-        Math.hypot(ep.x-hitPos.x,ep.y-hitPos.y)<=b.splash &&
-        e!==b.target
-      ){
-        damageEnemy(e,b.damage*0.65,b.towerType);
-      }
-    }
-  }
+ }
 }
 
 function update(dt){
-  if(!running||paused||gameOver)return;
+ if(!running||paused||gameOver)return;
 
-  if(waveActive&&spawnLeft>0){
-    spawnTimer-=dt;
+ if(waveActive&&spawnLeft>0){
+  spawnTimer-=dt;
 
-    if(spawnTimer<=0){
-      makeEnemy();
-      spawnLeft--;
-      spawnTimer=Math.max(0.32,0.95-wave*0.025);
-    }
+  if(spawnTimer<=0){
+   createEnemy();
+   spawnLeft--;
+   spawnTimer=Math.max(.32,.95-wave*.025);
+  }
+ }
+
+ for(const e of [...enemies]){
+  e.d+=e.speed*dt;
+
+  if(e.d>=totalPath){
+   lives--;
+   enemies=enemies.filter(x=>x!==e);
+
+   burst(690,485,'#fb7185',14);
+   message('An enemy reached your core!');
+
+   if(lives<=0){
+    endGame();
+    return;
+   }
+  }
+ }
+
+ for(const t of towers){
+  t.cool-=dt;
+  const target=nearestEnemy(t);
+
+  if(!target)continue;
+
+  const p=pointAt(target.d);
+  t.angle=Math.atan2(p.y-t.y,p.x-t.x);
+
+  if(t.cool<=0){
+   const def=defs[t.type];
+   const sx=t.x+Math.cos(t.angle)*15;
+   const sy=t.y+Math.sin(t.angle)*15;
+
+   bullets.push({
+    x:sx,y:sy,
+    tx:p.x,ty:p.y,
+    target,
+    damage:towerDamage(t),
+    speed:def.speed,
+    color:def.bullet,
+    towerType:t.type,
+    splash:def.splash||0
+   });
+
+   beams.push({
+    x1:sx,y1:sy,x2:p.x,y2:p.y,
+    color:def.color,
+    life:.12
+   });
+
+   t.cool=Math.max(.1,def.rate*(1-(t.level-1)*.07));
+  }
+ }
+
+ for(const b of bullets){
+  let gx=b.tx,gy=b.ty;
+
+  if(b.target&&enemies.includes(b.target)){
+   const p=pointAt(b.target.d);
+   gx=b.tx=p.x;
+   gy=b.ty=p.y;
   }
 
-  for(let e of [...enemies]){
-    e.d+=e.speed*dt;
+  const dx=gx-b.x,dy=gy-b.y;
+  const d=Math.hypot(dx,dy);
+  const step=b.speed*dt;
 
-    if(e.d>=totalPath){
-      lives--;
-      enemies=enemies.filter(x=>x!==e);
-
-      addBurst(W-35,485,'#fb7185',14);
-      setMsg('An enemy reached your core!');
-
-      if(lives<=0){
-        endGame();
-        return;
-      }
-
-      updateUI();
-    }
+  if(d<=step+8||d===0){
+   hitBullet(b,{x:gx,y:gy});
+   b.dead=true;
+  }else{
+   b.x+=(dx/d)*step;
+   b.y+=(dy/d)*step;
   }
+ }
 
-  for(let t of towers){
-    t.cool-=dt;
+ bullets=bullets.filter(b=>!b.dead);
 
-    let target=nearestEnemy(t);
+ for(const b of beams)b.life-=dt;
+ beams=beams.filter(b=>b.life>0);
 
-    if(target){
-      let p=pointAt(target.d);
+ for(const p of particles){
+  p.x+=p.vx*dt;
+  p.y+=p.vy*dt;
+  p.life-=dt;
+  p.vx*=.96;
+  p.vy*=.96;
+ }
 
-      t.angle=Math.atan2(p.y-t.y,p.x-t.x);
+ particles=particles.filter(p=>p.life>0);
 
-      if(t.cool<=0){
-        const def=defs[t.type];
+ if(waveActive&&spawnLeft===0&&enemies.length===0){
+  waveActive=false;
 
-        const sx=t.x+Math.cos(t.angle)*15;
-        const sy=t.y+Math.sin(t.angle)*15;
+  const bonus=25+wave*5;
+  coins+=bonus;
 
-        bullets.push({
-          x:sx,
-          y:sy,
-          tx:p.x,
-          ty:p.y,
-          target,
-          damage:towerDamage(t),
-          speed:def.speed,
-          color:def.bullet,
-          towerType:t.type,
-          splash:def.splash||0
-        });
+  message(`Wave ${wave} cleared! Bonus: ${bonus} coins.`);
+ }
 
-        beams.push({
-          x1:sx,
-          y1:sy,
-          x2:p.x,
-          y2:p.y,
-          color:def.color,
-          life:0.12
-        });
-
-        t.cool=Math.max(
-          0.10,
-          def.rate*(1-(t.level-1)*0.07)
-        );
-      }
-    }
-  }
-
-  for(let b of bullets){
-    let goalX=b.tx;
-    let goalY=b.ty;
-
-    if(b.target&&enemies.includes(b.target)){
-      let p=pointAt(b.target.d);
-      goalX=b.tx=p.x;
-      goalY=b.ty=p.y;
-    }
-
-    let dx=goalX-b.x;
-    let dy=goalY-b.y;
-    let d=Math.hypot(dx,dy);
-    let step=b.speed*dt;
-
-    if(d<=step+8||d===0){
-      triggerHit(b,{x:goalX,y:goalY});
-      b.dead=true;
-    }else{
-      b.x+=(dx/d)*step;
-      b.y+=(dy/d)*step;
-    }
-  }
-
-  bullets=bullets.filter(b=>!b.dead);
-
-  for(let bm of beams)bm.life-=dt;
-  beams=beams.filter(bm=>bm.life>0);
-
-  for(let p of particles){
-    p.x+=p.vx*dt;
-    p.y+=p.vy*dt;
-    p.life-=dt;
-    p.vx*=0.96;
-    p.vy*=0.96;
-  }
-
-  particles=particles.filter(p=>p.life>0);
-
-  if(waveActive&&spawnLeft===0&&enemies.length===0){
-    waveActive=false;
-
-    let bonus=25+wave*5;
-    coins+=bonus;
-
-    setMsg(`Wave ${wave} cleared! Bonus: ${bonus} coins.`);
-    updateUI();
-  }
+ updateUI();
 }
 
 function draw(){
-  ctx.clearRect(0,0,W,H);
+ ctx.clearRect(0,0,W,H);
 
-  ctx.fillStyle='#080b18';
-  ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#080b18';
+ ctx.fillRect(0,0,W,H);
 
-  // Subtle grid
-  ctx.strokeStyle='#17213a';
-  ctx.lineWidth=1;
+ // Background grid
+ ctx.strokeStyle='#17213a';
+ ctx.lineWidth=1;
 
-  for(let x=0;x<W;x+=40){
-    ctx.beginPath();
-    ctx.moveTo(x,0);
-    ctx.lineTo(x,H);
-    ctx.stroke();
-  }
-
-  for(let y=0;y<H;y+=40){
-    ctx.beginPath();
-    ctx.moveTo(0,y);
-    ctx.lineTo(W,y);
-    ctx.stroke();
-  }
-
-  // Road
-  ctx.lineCap='round';
-  ctx.lineJoin='round';
-  ctx.strokeStyle='#29233e';
-  ctx.lineWidth=58;
-
+ for(let x=0;x<W;x+=40){
   ctx.beginPath();
-  ctx.moveTo(...path[0]);
-
-  for(let p of path.slice(1)){
-    ctx.lineTo(...p);
-  }
-
+  ctx.moveTo(x,0);
+  ctx.lineTo(x,H);
   ctx.stroke();
+ }
 
-  ctx.strokeStyle='#51406c';
-  ctx.lineWidth=3;
-  ctx.setLineDash([12,12]);
-
+ for(let y=0;y<H;y+=40){
   ctx.beginPath();
-  ctx.moveTo(...path[0]);
-
-  for(let p of path.slice(1)){
-    ctx.lineTo(...p);
-  }
-
+  ctx.moveTo(0,y);
+  ctx.lineTo(W,y);
   ctx.stroke();
-  ctx.setLineDash([]);
+ }
 
-  // Core
-  let end=path[path.length-1];
+ // Road
+ ctx.lineCap='round';
+ ctx.lineJoin='round';
+ ctx.strokeStyle='#29233e';
+ ctx.lineWidth=58;
+
+ ctx.beginPath();
+ ctx.moveTo(...path[0]);
+ for(const p of path.slice(1))ctx.lineTo(...p);
+ ctx.stroke();
+
+ ctx.strokeStyle='#51406c';
+ ctx.lineWidth=3;
+ ctx.setLineDash([12,12]);
+
+ ctx.beginPath();
+ ctx.moveTo(...path[0]);
+ for(const p of path.slice(1))ctx.lineTo(...p);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ // Core
+ const end=path[path.length-1];
+
+ ctx.save();
+ ctx.shadowBlur=24;
+ ctx.shadowColor='#22d3ee';
+ ctx.fillStyle='#22d3ee';
+ ctx.beginPath();
+ ctx.arc(end[0]-25,end[1],20,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle='#090711';
+ ctx.beginPath();
+ ctx.arc(end[0]-25,end[1],9,0,Math.PI*2);
+ ctx.fill();
+ ctx.restore();
+
+ // Shooting beams
+ for(const b of beams){
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,b.life/.12);
+  ctx.strokeStyle=b.color;
+  ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(b.x1,b.y1);
+  ctx.lineTo(b.x2,b.y2);
+  ctx.stroke();
+  ctx.restore();
+ }
+
+ // Towers
+ for(const t of towers){
+  const d=defs[t.type];
+
+  if(t===selected){
+   ctx.strokeStyle='#e9d5ff';
+   ctx.lineWidth=2;
+   ctx.beginPath();
+   ctx.arc(t.x,t.y,towerRange(t),0,Math.PI*2);
+   ctx.stroke();
+  }
 
   ctx.save();
-  ctx.shadowBlur=24;
-  ctx.shadowColor='#22d3ee';
-  ctx.fillStyle='#22d3ee';
+  ctx.translate(t.x,t.y);
+  ctx.rotate(t.angle||0);
+  ctx.fillStyle=d.bullet;
+  ctx.fillRect(4,-4,18,8);
+  ctx.restore();
 
+  ctx.save();
+  ctx.shadowBlur=16;
+  ctx.shadowColor=d.color;
+  ctx.fillStyle='#101327';
+  ctx.strokeStyle=d.color;
+  ctx.lineWidth=3;
   ctx.beginPath();
-  ctx.arc(end[0]-25,end[1],20,0,Math.PI*2);
+  ctx.arc(t.x,t.y,17,0,Math.PI*2);
   ctx.fill();
+  ctx.stroke();
 
-  ctx.fillStyle='#090711';
+  ctx.fillStyle=d.color;
   ctx.beginPath();
-  ctx.arc(end[0]-25,end[1],9,0,Math.PI*2);
+  ctx.arc(t.x,t.y,6+t.level*.8,0,Math.PI*2);
   ctx.fill();
   ctx.restore();
 
-  // Shot beams
-  for(let bm of beams){
-    ctx.save();
+  ctx.fillStyle='#fff';
+  ctx.font='bold 10px sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('L'+t.level,t.x,t.y+3.5);
+ }
 
-    ctx.globalAlpha=Math.max(0,bm.life/0.12);
-    ctx.strokeStyle=bm.color;
-    ctx.lineWidth=2.5;
+ // Enemies
+ for(const e of enemies){
+  const p=pointAt(e.d);
 
-    ctx.beginPath();
-    ctx.moveTo(bm.x1,bm.y1);
-    ctx.lineTo(bm.x2,bm.y2);
-    ctx.stroke();
+  ctx.save();
+  ctx.shadowBlur=15;
+  ctx.shadowColor=e.color;
+  ctx.fillStyle=e.color;
 
-    ctx.restore();
-  }
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,e.radius,0,Math.PI*2);
+  ctx.fill();
 
-  // Towers and shooter barrels
-  for(let t of towers){
-    let d=defs[t.type];
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#160d24';
+  ctx.fillRect(p.x-14,p.y-e.radius-9,28,4);
 
-    if(t===selected){
-      ctx.strokeStyle='#e9d5ff';
-      ctx.lineWidth=2;
+  ctx.fillStyle='#fb7185';
+  ctx.fillRect(p.x-14,p.y-e.radius-9,
+   28*Math.max(0,e.hp/e.max),4);
+  ctx.restore();
+ }
 
-      ctx.beginPath();
-      ctx.arc(t.x,t.y,towerRange(t),0,Math.PI*2);
-      ctx.stroke();
-    }
+ // Projectiles
+ for(const b of bullets){
+  ctx.save();
+  ctx.shadowBlur=14;
+  ctx.shadowColor=b.color;
+  ctx.fillStyle=b.color;
+  ctx.beginPath();
+  ctx.arc(b.x,b.y,b.splash?7:5.5,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+ }
 
-    ctx.save();
-    ctx.translate(t.x,t.y);
-    ctx.rotate(t.angle||0);
+ // Particles
+ for(const p of particles){
+  ctx.globalAlpha=Math.max(0,p.life*2);
+  ctx.fillStyle=p.color;
+  ctx.fillRect(p.x,p.y,4,4);
+ }
 
-    ctx.fillStyle=d.bullet;
-    ctx.fillRect(4,-4,18,8);
-    ctx.restore();
+ ctx.globalAlpha=1;
 
-    ctx.save();
+ if(buildType){
+  ctx.fillStyle='#c4b5fd';
+  ctx.font='13px sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('Place '+defs[buildType].name+' tower',16,24);
+ }
 
-    ctx.shadowBlur=16;
-    ctx.shadowColor=d.color;
-    ctx.fillStyle='#101327';
-    ctx.strokeStyle=d.color;
-    ctx.lineWidth=3;
-
-    ctx.beginPath();
-    ctx.arc(t.x,t.y,17,0,Math.PI*2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle=d.color;
-    ctx.beginPath();
-    ctx.arc(t.x,t.y,6+t.level*0.8,0,Math.PI*2);
-    ctx.fill();
-
-    ctx.restore();
-
-    ctx.fillStyle='#fff';
-    ctx.font='bold 10px sans-serif';
-    ctx.textAlign='center';
-    ctx.fillText('L'+t.level,t.x,t.y+3.5);
-  }
-
-  // Enemies
-  for(let e of enemies){
-    let p=pointAt(e.d);
-
-    ctx.save();
-
-    ctx.shadowBlur=15;
-    ctx.shadowColor=e.color;
-    ctx.fillStyle=e.color;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,e.radius,0,Math.PI*2);
-    ctx.fill();
-
-    ctx.shadowBlur=0;
-    ctx.fillStyle='#160d24';
-    ctx.fillRect(p.x-14,p.y-e.radius-9,28,4);
-
-    ctx.fillStyle='#fb7185';
-    ctx.fillRect(
-      p.x-14,
-      p.y-e.radius-9,
-      28*Math.max(0,e.hp/e.max),
-      4
-    );
-
-    ctx.restore();
-  }
-
-  // Projectiles
-  for(let b of bullets){
-    ctx.save();
-
-    ctx.shadowBlur=14;
-    ctx.shadowColor=b.color;
-    ctx.fillStyle=b.color;
-
-    ctx.beginPath();
-    ctx.arc(b.x,b.y,b.splash?7:5.5,0,Math.PI*2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  // Particles
-  for(let p of particles){
-    ctx.globalAlpha=Math.max(0,p.life*2);
-    ctx.fillStyle=p.color;
-    ctx.fillRect(p.x,p.y,4,4);
-  }
-
-  ctx.globalAlpha=1;
-
-  if(buildType){
-    ctx.fillStyle='#c4b5fd';
-    ctx.font='13px sans-serif';
-    ctx.textAlign='left';
-    ctx.fillText(
-      'Select an open area to place '+defs[buildType].name,
-      16,
-      24
-    );
-  }
+ if(paused&&running){
+  ctx.fillStyle='#080611aa';
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff';
+  ctx.font='bold 36px sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('PAUSED',W/2,H/2);
+ }
 }
 
 function loop(ts){
-  let dt=Math.min(0.035,(ts-last)/1000||0);
-  last=ts;
-
-  update(dt);
-  draw();
-
-  requestAnimationFrame(loop);
+ const dt=Math.min(.035,(ts-last)/1000||0);
+ last=ts;
+ update(dt);
+ draw();
+ requestAnimationFrame(loop);
 }
 
-function canvasPos(ev){
-  let r=canvas.getBoundingClientRect();
+function canvasPosition(ev){
+ const r=canvas.getBoundingClientRect();
 
-  return {
-    x:(ev.clientX-r.left)*W/r.width,
-    y:(ev.clientY-r.top)*H/r.height
-  };
+ return {
+  x:(ev.clientX-r.left)*W/r.width,
+  y:(ev.clientY-r.top)*H/r.height
+ };
 }
 
 canvas.addEventListener('pointerdown',ev=>{
-  if(!running||paused||gameOver)return;
+ if(!running||paused||gameOver)return;
 
-  let p=canvasPos(ev);
+ ev.preventDefault();
 
-  if(buildType){
-    placeTower(p.x,p.y);
-    return;
-  }
+ const p=canvasPosition(ev);
 
-  let t=[...towers].reverse().find(
-    t=>Math.hypot(t.x-p.x,t.y-p.y)<28
-  );
+ if(buildType){
+  placeTower(p.x,p.y);
+  return;
+ }
 
-  if(t){
-    selectTower(t);
-  }else{
-    selected=null;
-    updateUI();
-  }
+ const t=[...towers].reverse().find(
+  t=>Math.hypot(t.x-p.x,t.y-p.y)<28
+ );
+
+ if(t){
+  selectTower(t);
+ }else{
+  selected=null;
+  updateUI();
+ }
 });
 
 document.querySelectorAll('[data-tower]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    buildType=
-      buildType===btn.dataset.tower
-        ? null
-        : btn.dataset.tower;
+ btn.addEventListener('click',()=>{
+  if(!running||paused||gameOver)return;
 
-    selected=null;
+  buildType=buildType===btn.dataset.tower
+   ?null:btn.dataset.tower;
 
-    setMsg(
-      buildType
-        ? `Choose a location for ${defs[buildType].name}.`
-        : 'Build mode cancelled.'
-    );
+  selected=null;
 
-    updateUI();
-  });
+  message(buildType
+   ?`Choose a location for ${defs[buildType].name}.`
+   :'Build mode cancelled.');
+
+  updateUI();
+ });
 });
 
+// Game controls
 $('startBtn').addEventListener('click',reset);
 $('againBtn').addEventListener('click',reset);
 $('waveBtn').addEventListener('click',startWave);
@@ -1839,139 +1662,134 @@ $('upgradeBtn').addEventListener('click',upgrade);
 $('sellBtn').addEventListener('click',sell);
 
 $('pauseBtn').addEventListener('click',()=>{
-  if(!running||gameOver)return;
+ if(!running||gameOver)return;
 
-  paused=!paused;
-
-  setMsg(paused?'Game paused.':'Defense resumed.');
-  updateUI();
+ paused=!paused;
+ message(paused?'Game paused.':'Defense resumed.');
+ updateUI();
 });
 
-/* HOW TO PLAY POPUP */
+// Guide controls
 const guideOverlay=$('guideOverlay');
 
 function openGuide(){
-  guideOverlay.classList.remove('hidden');
-  document.body.style.overflow='hidden';
+ guideOverlay.classList.remove('hidden');
+ document.body.style.overflow='hidden';
 }
 
 function closeGuide(){
-  guideOverlay.classList.add('hidden');
-  document.body.style.overflow='';
+ guideOverlay.classList.add('hidden');
+ document.body.style.overflow='';
 }
 
 $('openGuide').addEventListener('click',openGuide);
+$('introGuide').addEventListener('click',openGuide);
+$('endGuide').addEventListener('click',openGuide);
 $('closeGuide').addEventListener('click',closeGuide);
 
 guideOverlay.addEventListener('click',ev=>{
-  if(ev.target===guideOverlay){
-    closeGuide();
-  }
+ if(ev.target===guideOverlay)closeGuide();
 });
 
 document.querySelectorAll('[data-guide-tab]').forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    const target=tab.dataset.guideTab;
+ tab.addEventListener('click',()=>{
+  const target=tab.dataset.guideTab;
 
-    document.querySelectorAll('[data-guide-tab]').forEach(btn=>{
-      btn.classList.toggle('active',btn===tab);
-    });
-
-    document.querySelectorAll('[data-guide-panel]').forEach(panel=>{
-      panel.classList.toggle(
-        'hidden',
-        panel.dataset.guidePanel!==target
-      );
-    });
+  document.querySelectorAll('[data-guide-tab]').forEach(btn=>{
+   btn.classList.toggle('active',btn===tab);
   });
+
+  document.querySelectorAll('[data-guide-panel]').forEach(panel=>{
+   panel.classList.toggle(
+    'hidden',
+    panel.dataset.guidePanel!==target
+   );
+  });
+ });
 });
 
-/* FULLSCREEN */
+// Fullscreen
 const stage=$('gameStage');
 const fullscreenBtn=$('fullscreen');
 
-function isNativeFullscreen(){
-  return Boolean(
-    document.fullscreenElement ||
-    document.webkitFullscreenElement
-  );
+function nativeFullscreen(){
+ return Boolean(
+  document.fullscreenElement||
+  document.webkitFullscreenElement
+ );
 }
 
-function isPseudoFullscreen(){
-  return stage.classList.contains('pseudo-fullscreen');
+function pseudoFullscreen(){
+ return stage.classList.contains('pseudo-fullscreen');
 }
 
-function syncFullscreenBtn(){
-  const active=isNativeFullscreen()||isPseudoFullscreen();
-
-  fullscreenBtn.textContent=active
-    ? '✕ Exit Fullscreen'
-    : '⛶ Fullscreen';
+function syncFullscreen(){
+ fullscreenBtn.textContent=
+  nativeFullscreen()||pseudoFullscreen()
+   ?'✕ Exit Fullscreen'
+   :'⛶ Fullscreen';
 }
 
 async function enterFullscreen(){
-  if(stage.requestFullscreen){
-    await stage.requestFullscreen();
-    return;
-  }
-
-  if(stage.webkitRequestFullscreen){
-    stage.webkitRequestFullscreen();
-    return;
-  }
-
+ if(stage.requestFullscreen){
+  await stage.requestFullscreen();
+ }else if(stage.webkitRequestFullscreen){
+  stage.webkitRequestFullscreen();
+ }else{
   stage.classList.add('pseudo-fullscreen');
+ }
 }
 
 async function exitFullscreen(){
-  if(document.exitFullscreen&&isNativeFullscreen()){
-    await document.exitFullscreen();
-  }else if(document.webkitExitFullscreen&&isNativeFullscreen()){
-    await document.webkitExitFullscreen();
-  }
+ if(document.exitFullscreen&&nativeFullscreen()){
+  await document.exitFullscreen();
+ }else if(document.webkitExitFullscreen&&nativeFullscreen()){
+  document.webkitExitFullscreen();
+ }
 
-  stage.classList.remove('pseudo-fullscreen');
+ stage.classList.remove('pseudo-fullscreen');
 }
 
 fullscreenBtn.addEventListener('click',async()=>{
-  try{
-    if(!isNativeFullscreen()&&!isPseudoFullscreen()){
-      await enterFullscreen();
-    }else{
-      await exitFullscreen();
-    }
-  }catch(error){
-    if(!isPseudoFullscreen()){
-      stage.classList.add('pseudo-fullscreen');
-    }else{
-      stage.classList.remove('pseudo-fullscreen');
-    }
+ try{
+  if(!nativeFullscreen()&&!pseudoFullscreen()){
+   await enterFullscreen();
+  }else{
+   await exitFullscreen();
   }
+ }catch(error){
+  stage.classList.toggle('pseudo-fullscreen');
+ }
 
-  syncFullscreenBtn();
+ syncFullscreen();
 });
 
-document.addEventListener('fullscreenchange',syncFullscreenBtn);
-document.addEventListener('webkitfullscreenchange',syncFullscreenBtn);
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('webkitfullscreenchange',syncFullscreen);
 
-window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-    if(isPseudoFullscreen()){
-      stage.classList.remove('pseudo-fullscreen');
-      syncFullscreenBtn();
-    }
-
-    if(paused){
-      paused=false;
-      updateUI();
-    }
-
-    if(!guideOverlay.classList.contains('hidden')){
-      closeGuide();
-    }
+window.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'){
+  if(!guideOverlay.classList.contains('hidden')){
+   closeGuide();
   }
+
+  if(pseudoFullscreen()){
+   stage.classList.remove('pseudo-fullscreen');
+   syncFullscreen();
+  }
+ }
+
+ if(ev.key===' '&&running&&!gameOver&&
+  guideOverlay.classList.contains('hidden')&&
+  !['BUTTON','INPUT'].includes(document.activeElement.tagName)){
+  ev.preventDefault();
+  paused=!paused;
+  message(paused?'Game paused.':'Defense resumed.');
+  updateUI();
+ }
 });
 
+// Initial state
 updateUI();
 requestAnimationFrame(loop);
 
