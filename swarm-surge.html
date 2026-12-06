@@ -785,4 +785,38 @@
         pointerActive = false;
         for (const key in keys) keys[key] = false;
         guideModal.hidden = false;
-        guideModal.setAttribute("aria-hidden",
+        guideModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeGuideModal() {
+        guideModal.hidden = true;
+        guideModal.setAttribute("aria-hidden", "true");
+      }
+
+      guideBtn.addEventListener("click", openGuideModal);
+      closeGuide.addEventListener("click", closeGuideModal);
+
+      guideModal.addEventListener("click", function (e) {
+        if (e.target === guideModal) closeGuideModal();
+      });
+
+      guideTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const targetId = "tab-" + tab.getAttribute("data-tab");
+          guideTabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          guideSections.forEach(function (sec) {
+            sec.hidden = sec.id !== targetId;
+          });
+        });
+      });
+
+      loadBest();
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>
