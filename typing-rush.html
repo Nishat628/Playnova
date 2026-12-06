@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080914">
 
 <title>Typing Rush - Free Online Typing Game | PlayNova</title>
@@ -56,21 +56,28 @@
  --line:#303451;
 }
 *{box-sizing:border-box}
-body{
+html,body{
  margin:0;
- padding:15px 10px 30px;
+ padding:0;
+ width:100%;
+ min-height:100%;
+ overflow-x:hidden;
+ overscroll-behavior:none;
  background:radial-gradient(ellipse at top,#27204e,#0c0d1d 48%,#070811);
  color:var(--text);
  font-family:Arial,system-ui,sans-serif;
 }
-button,select{font:inherit}
+body{
+ padding:12px 10px 20px;
+}
+button,select{font:inherit;touch-action:manipulation}
 button{cursor:pointer}
-.wrap{max-width:950px;margin:auto}
+.wrap{max-width:950px;margin:auto;width:100%}
 .top{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:15px;
+ margin-bottom:12px;
 }
 .brand{font-size:19px;font-weight:900;letter-spacing:3px}
 .brand span{color:var(--purple)}
@@ -79,11 +86,12 @@ button{cursor:pointer}
  background:linear-gradient(145deg,#17172d,#0d1020);
  border:1px solid #393454;
  border-radius:22px;
- padding:20px;
+ padding:18px;
  box-shadow:0 20px 60px #0009;
+ width:100%;
 }
 
-/* Fullscreen fix so scrolling & mobile keyboard never hide typing area */
+/* Fullscreen locked cleanly without extra scroll or keyboard area */
 .game:fullscreen,
 .game:-webkit-full-screen{
  width:100vw;
@@ -91,9 +99,11 @@ button{cursor:pointer}
  max-width:none;
  border-radius:0;
  border:none;
- overflow-y:auto;
- -webkit-overflow-scrolling:touch;
- padding-bottom:140px;
+ overflow:hidden;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
 }
 
 .heading{
@@ -101,11 +111,11 @@ button{cursor:pointer}
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:18px;
+ margin-bottom:14px;
 }
-h1{font-size:30px;margin:0}
+h1{font-size:28px;margin:0}
 .heading h1 span{color:var(--cyan)}
-.heading p{color:var(--muted);font-size:13px}
+.heading p{color:var(--muted);font-size:13px;margin:4px 0 0}
 .badge{
  background:#a855f71a;
  border:1px solid #654b8d;
@@ -114,27 +124,29 @@ h1{font-size:30px;margin:0}
  border-radius:30px;
  font-size:10px;
  font-weight:bold;
+ flex-shrink:0;
 }
 .stats{
  display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:9px;
- margin-bottom:15px;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:8px;
+ margin-bottom:12px;
 }
 .stat{
  background:#191c35;
  border:1px solid var(--line);
  border-radius:13px;
- padding:12px;
+ padding:10px 12px;
+ min-width:0;
 }
 .stat small{
  display:block;
  color:var(--muted);
  font-size:10px;
  letter-spacing:1px;
- margin-bottom:6px;
+ margin-bottom:4px;
 }
-.stat strong{font-size:25px}
+.stat strong{font-size:23px}
 .stat em{
  font-style:normal;
  color:var(--cyan);
@@ -143,17 +155,18 @@ h1{font-size:30px;margin:0}
 .controls{
  display:flex;
  flex-wrap:wrap;
- gap:9px;
- margin-bottom:14px;
+ gap:8px;
+ margin-bottom:12px;
 }
 .control{
  background:#0d1020;
  border:1px solid var(--line);
  border-radius:10px;
- padding:8px;
+ padding:7px 8px;
  display:flex;
  align-items:center;
  gap:7px;
+ min-width:0;
 }
 .control label{font-size:11px;color:var(--muted)}
 select{
@@ -161,8 +174,9 @@ select{
  color:white;
  border:1px solid #393d5d;
  border-radius:7px;
- padding:7px;
+ padding:6px 8px;
  font-size:12px;
+ max-width:100%;
 }
 .btn{
  background:#1a1c34;
@@ -184,14 +198,15 @@ select{
  background:radial-gradient(ellipse at top,#20234a,#101426 65%,#0b0e1c);
  border:1px solid #343958;
  border-radius:17px;
- padding:20px;
- min-height:200px;
+ padding:18px;
+ min-height:185px;
+ width:100%;
 }
 .statusline{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:14px;
+ margin-bottom:12px;
  gap:10px;
 }
 .status{
@@ -201,11 +216,12 @@ select{
  letter-spacing:1.5px;
 }
 .progress{
- width:160px;
+ width:150px;
  height:5px;
  background:#292d49;
  border-radius:20px;
  overflow:hidden;
+ flex-shrink:0;
 }
 .progress div{
  height:100%;
@@ -214,10 +230,10 @@ select{
 }
 .prompt{
  font-size:clamp(19px,3.5vw,26px);
- line-height:1.85;
+ line-height:1.8;
  font-weight:bold;
  overflow-wrap:anywhere;
- min-height:85px;
+ min-height:78px;
  user-select:none;
 }
 .prompt span{color:#858cae}
@@ -261,41 +277,10 @@ select{
  margin-top:14px;
 }
 .action-group{display:flex;flex-wrap:wrap;gap:8px}
-.keyboard{
- margin-top:16px;
- padding:13px;
- background:#0c0f1e;
- border:1px solid #282d48;
- border-radius:14px;
-}
-.keyboard-title{
- color:var(--muted);
- font-size:10px;
- letter-spacing:1px;
- margin-bottom:10px;
-}
-.keyrows{display:flex;flex-direction:column;gap:5px}
-.keyrow{display:flex;justify-content:center;gap:4px}
-.key{
- flex:1;
- max-width:42px;
- height:28px;
- display:grid;
- place-items:center;
- background:#20243d;
- border:1px solid #343956;
- border-bottom-width:3px;
- border-radius:5px;
- color:#aab1d0;
- font-size:9px;
-}
-.key.space{max-width:240px;flex:5}
-.key.active{background:var(--cyan);color:#06131b}
-.key.bad{background:var(--red);color:white}
 .results{
  display:none;
- margin-top:15px;
- padding:20px;
+ margin-top:14px;
+ padding:18px;
  border:1px solid #654b8d;
  border-radius:16px;
  background:linear-gradient(140deg,#201a3c,#10152b);
@@ -303,7 +288,7 @@ select{
 .results h2{margin:0 0 8px}
 .result-grid{
  display:grid;
- grid-template-columns:repeat(4,1fr);
+ grid-template-columns:repeat(4,minmax(0,1fr));
  gap:8px;
 }
 .result-box{
@@ -338,7 +323,6 @@ select{
  line-height:1.8;
 }
 
-/* PlayNova related games */
 .related-games{
  margin-top:25px;
  padding:18px;
@@ -398,22 +382,22 @@ footer{
  text-align:center;
  color:#777f9f;
  font-size:11px;
- margin-top:16px;
+ margin-top:14px;
 }
 
 @media(max-width:600px){
- body{padding:9px 7px 25px}
- .game{padding:13px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .heading h1{font-size:24px}
+ body{padding:8px 6px 16px}
+ .game{padding:12px;border-radius:18px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .stat{padding:9px 10px}
+ .stat strong{font-size:21px}
+ .heading h1{font-size:23px}
  .heading p{font-size:11px}
- .badge{font-size:8px;padding:7px}
- .arena{padding:14px;min-height:170px}
- .prompt{font-size:19px;line-height:1.75}
- .result-grid{grid-template-columns:repeat(2,1fr)}
- .control{flex:1;justify-content:space-between}
- .key{height:24px;font-size:8px}
- .keyboard{padding:9px 5px}
+ .badge{font-size:8px;padding:6px 9px}
+ .arena{padding:13px;min-height:165px}
+ .prompt{font-size:18px;line-height:1.7;min-height:68px}
+ .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .control{flex:1 1 calc(50% - 4px);justify-content:space-between}
  .guide{padding:16px}
  .game-links{grid-template-columns:1fr}
 }
@@ -529,11 +513,6 @@ footer{
   <button class="btn" id="fullscreen">Fullscreen</button>
  </div>
 </div>
-
-<section class="keyboard">
- <div class="keyboard-title">LIVE KEYBOARD FEEDBACK</div>
- <div class="keyrows" id="keys"></div>
-</section>
 
 <section class="results" id="results">
  <h2 id="resultTitle">Race Complete!</h2>
@@ -791,38 +770,11 @@ let best=Number(localStorage.getItem("pnTypingRushBest")||0);
 function focusTypingInput(){
  const input=$("typingInput");
  input.value="";
- input.focus();
-}
-
-function buildKeyboard(){
- const root=$("keys");
- root.innerHTML="";
-
- ["1234567890","qwertyuiop","asdfghjkl","zxcvbnm"].forEach(row=>{
-  const line=document.createElement("div");
-  line.className="keyrow";
-
-  [...row].forEach(ch=>{
-   const key=document.createElement("div");
-   key.className="key";
-   key.dataset.key=ch;
-   key.textContent=ch;
-   line.appendChild(key);
-  });
-
-  root.appendChild(line);
- });
-
- const line=document.createElement("div");
- line.className="keyrow";
-
- const space=document.createElement("div");
- space.className="key space";
- space.dataset.key=" ";
- space.textContent="SPACE";
-
- line.appendChild(space);
- root.appendChild(line);
+ try{
+  input.focus({preventScroll:true});
+ }catch(e){
+  input.focus();
+ }
 }
 
 function beep(freq=600,ms=50){
@@ -1061,23 +1013,6 @@ function finish(){
  beep(750,180);
 }
 
-function keyFeedback(ch,ok){
- document.querySelectorAll(".key").forEach(k=>{
-  k.classList.remove("active","bad");
- });
-
- const key=[...document.querySelectorAll(".key")]
-  .find(k=>k.dataset.key===ch.toLowerCase());
-
- if(key){
-  key.classList.add(ok?"active":"bad");
-
-  setTimeout(()=>{
-   key.classList.remove("active","bad");
-  },130);
- }
-}
-
 function isCharMatch(typed,expected){
  if($("caseMode").value==="strict"){
   return typed===expected;
@@ -1099,14 +1034,12 @@ function processChar(ch){
   errorAtCurrent=false;
 
   beep(500+Math.min(combo,12)*20,35);
-  keyFeedback(ch,true);
  }else{
   mistakes++;
   combo=0;
   errorAtCurrent=true;
 
   beep(170,70);
-  keyFeedback(ch,false);
  }
 
  if(position>=target.length){
@@ -1139,7 +1072,7 @@ function showGuide(show){
 
  window.scrollTo({
   top:0,
-  behavior:"smooth"
+  behavior:"auto"
  });
 }
 
@@ -1258,8 +1191,6 @@ document.addEventListener("visibilitychange",()=>{
   $("pause").click();
  }
 });
-
-buildKeyboard();
 
 $("year").textContent=new Date().getFullYear();
 
