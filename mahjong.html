@@ -336,8 +336,14 @@ body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max
   <p>Most tiles match their exact symbol. The four seasonal emblems match one another as a group, and the four flower emblems match one another as a group.</p>
   <h3>Game controls</h3>
   <ul><li><b>Tap / Click:</b> Select a tile.</li><li><b>Hint:</b> Briefly highlight a valid pair.</li><li><b>Undo:</b> Restore the previous move.</li><li><b>Shuffle:</b> Rearrange the remaining faces while keeping the current board positions.</li><li><b>Pause:</b> Stop the timer and pause play.</li><li><b>Restart:</b> Start the current level again.</li></ul>
-  <h3>Level journey</h3>
-  <ul><li><b>Jade Garden:</b> A compact introduction to matching and open sides.</li><li><b>Moon Palace:</b> A wider arrangement that asks you to plan your pairs.</li><li><b>Celestial Realm:</b> A larger challenge with more tiles and a deeper sequence.</li></ul>
+  <h3>50-Level Journey</h3>
+  <ul>
+    <li><b>Levels 1-10:</b> Jade Garden – Beginner puzzles.</li>
+    <li><b>Levels 11-20:</b> Moon Palace – Layered challenges.</li>
+    <li><b>Levels 21-30:</b> Celestial Realm – Medium difficulty.</li>
+    <li><b>Levels 31-40:</b> Dragon Temple – Hard puzzles.</li>
+    <li><b>Levels 41-50:</b> Eternal Jade – Expert challenges.</li>
+  </ul>
 
 <div class="guide-subsection" id="game-details">
 <h2>About Jade Harmony Mahjong</h2>
@@ -501,12 +507,9 @@ function win(){
  $("endText").textContent=`You cleared ${levels[level].name} in ${fmt(seconds)} and earned ${score.toLocaleString()} points.`;
  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
  const key=bestKey+"_level_"+level;const old=Number(localStorage.getItem(key)||0);if(score>old)localStorage.setItem(key,String(score));
- unlocked = Math.max(
-  unlocked,
-  Math.min(50, level + 2)
-);
-localStorage.setItem("pn_jade_unlocked", String(unlocked));localStorage.setItem("pn_jade_unlocked",String(unlocked));
- $("nextBtn").classList.toggle("hidden",level>=2);$("endOverlay").classList.remove("hidden");tone(880,.25);
+ unlocked=Math.max(unlocked,Math.min(50,level+2));
+ localStorage.setItem("pn_jade_unlocked",String(unlocked));
+ $("nextBtn").classList.toggle("hidden",level>=49);$("endOverlay").classList.remove("hidden");tone(880,.25);
  say("Level completed. Well played!");
 }
 function snapshot(){return tiles.map(t=>({uid:t.uid,removed:t.removed,face:{...t.face}}))}
@@ -528,7 +531,7 @@ function shuffle(){
 function pause(){if(!started)return;paused=true;$("pauseOverlay").classList.remove("hidden");stopMusic();say("Game paused.");}
 function resume(){paused=false;$("pauseOverlay").classList.add("hidden");startMusic();say("Back to the table.");}
 function restart(){generate();begin()}
-  function next() {
+function next() {
   if (level < 49) {
     level++;
     generate();
@@ -550,7 +553,6 @@ function restart(){generate();begin()}
     say("You are a Mahjong master!");
   }
 }
-
 async function fullscreen(){
  const target=$(".game-shell");
  try{
