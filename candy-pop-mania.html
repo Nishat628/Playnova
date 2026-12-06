@@ -3,449 +3,679 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#351052">
-<meta name="description" content="Play Candy Pop Mania by PlayNova, a colorful 3D match-3 puzzle game. Match sweet candies, score points and complete exciting challenges.">
-<meta name="keywords" content="Candy Pop Mania, PlayNova, match 3 puzzle, candy puzzle game, free online puzzle game">
-<meta property="og:title" content="Candy Pop Mania - PlayNova">
-<meta property="og:description" content="Match colorful candies and enjoy a sweet puzzle adventure!">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://playnovagames.online/candy-pop-mania.html">
-<link rel="canonical" href="https://playnovagames.online/candy-pop-mania.html">
-<title>Candy Pop Mania - PlayNova | Free 3D Match 3 Puzzle Game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#170b35">
+<meta name="description" content="Play Candy Pop Mania by PlayNova. Match colorful candies, create combos and complete exciting puzzle levels.">
+<title>Candy Pop Mania | PlayNova</title>
 
 <style>
-:root {
-  --bg:#1c092c;
-  --panel:#35134d;
-  --pink:#ff5bba;
-  --gold:#ffd66b;
-  --white:#fff8ff;
-  --muted:#d9bce8;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:radial-gradient(circle at top,#51258c,#1b103c 48%,#090817);
+ display:flex;
+ justify-content:center;
+ padding:15px 10px 35px;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  -webkit-tap-highlight-color:transparent;
+button{font-family:inherit;cursor:pointer}
+.game{
+ width:100%;
+ max-width:510px;
 }
-
-body {
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%,#71318d 0%,transparent 55%),
-    linear-gradient(145deg,#170723,#35104c 55%,#170724);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:16px;
 }
-
-button {font:inherit;cursor:pointer}
-
-.page {
-  width:100%;
-  max-width:900px;
-  margin:auto;
-  padding:14px 15px 30px;
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:#ffd6ff;
+ text-shadow:0 0 15px #e879f9;
 }
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:16px;
+.brand{font-size:10px;color:#c9a8ff;letter-spacing:3px}
+.iconbtn{
+ border:1px solid #ffffff30;
+ background:#ffffff16;
+ color:white;
+ border-radius:12px;
+ padding:10px 13px;
+ font-size:18px;
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:9px;
+.hero{
+ text-align:center;
+ margin:10px 0 17px;
 }
-
-.brand-icon {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  font-size:26px;
-  border-radius:14px;
-  background:linear-gradient(145deg,#ff8acb,#b8329e);
-  box-shadow:0 5px 0 #79236d,0 8px 20px #0005;
+.hero h1{
+ margin:0;
+ font-size:clamp(27px,7vw,39px);
+ color:#ffe1fa;
+ text-shadow:0 4px 0 #8b2b9c,0 0 20px #f0abfc;
 }
-
-.brand-name {
-  font-size:17px;
-  font-weight:1000;
-  letter-spacing:1px;
+.hero p{margin:7px 0;color:#d9c7f8;font-size:13px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-bottom:12px;
 }
-
-.brand-name span {color:#ff9bd8}
-
-.brand-sub {
-  font-size:9px;
-  color:#e5c4f0;
-  letter-spacing:2px;
-  margin-top:3px;
+.stat{
+ text-align:center;
+ background:linear-gradient(145deg,#713db3,#351b69);
+ border:1px solid #ffffff30;
+ border-radius:15px;
+ padding:11px 5px;
+ box-shadow:0 5px 12px #0005,inset 0 1px 0 #ffffff35;
 }
-
-.header-actions {display:flex;gap:8px}
-
-.icon-btn {
-  border:1px solid #ffffff30;
-  background:#ffffff14;
-  color:white;
-  width:39px;
-  height:39px;
-  border-radius:12px;
-  font-size:18px;
+.stat small{
+ display:block;
+ color:#e8caff;
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:5px;
 }
-
-.hero {
-  text-align:center;
-  margin:13px 0 17px;
+.stat strong{font-size:22px}
+.progress-wrap{
+ background:#ffffff20;
+ height:10px;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:10px;
 }
-
-.hero h1 {
-  font-size:clamp(27px,6vw,43px);
-  font-weight:1000;
-  letter-spacing:1px;
-  color:#fff1a8;
-  text-shadow:0 3px 0 #c65b39,0 6px 15px #0008;
+.progress{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#ff65c5,#ffd65a);
+ border-radius:20px;
+ transition:width .3s;
 }
-
-.hero p {
-  font-size:12px;
-  color:#efd7f5;
-  margin-top:7px;
+.message{
+ min-height:27px;
+ text-align:center;
+ color:#ffe7a8;
+ font-weight:bold;
+ font-size:14px;
+ margin-bottom:9px;
 }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin-bottom:13px;
+.board-frame{
+ background:linear-gradient(145deg,#b66bff,#52228e 45%,#28104c);
+ border:3px solid #dcaaff;
+ border-radius:19px;
+ padding:8px;
+ box-shadow:0 12px 30px #0008,inset 0 2px 5px #fff7;
 }
-
-.stat {
-  background:linear-gradient(145deg,#55216f,#351044);
-  border:1px solid #ffffff24;
-  border-radius:14px;
-  padding:10px 5px;
-  text-align:center;
-  box-shadow:0 4px 0 #21092f;
+.board{
+ display:grid;
+ grid-template-columns:repeat(8,minmax(0,1fr));
+ gap:4px;
+ width:100%;
+ aspect-ratio:1;
+ touch-action:manipulation;
 }
-
-.stat-label {
-  color:#e4c2ed;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
+.candy{
+ min-width:0;
+ min-height:0;
+ border:1px solid #ffffff50;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:clamp(20px,6vw,34px);
+ background:linear-gradient(145deg,#ffffff55,#ffffff05 55%,#0002);
+ box-shadow:inset 0 3px 4px #fff8,inset 0 -4px 5px #0002,0 3px 4px #0004;
+ text-shadow:0 3px 3px #0005;
+ transition:transform .13s,filter .13s;
+ user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ padding:0;
 }
-
-.stat-value {
-  font-size:22px;
-  font-weight:1000;
-  margin-top:4px;
-  color:#fff;
+.candy:active{transform:scale(.88)}
+.candy.selected{
+ transform:scale(1.12);
+ outline:3px solid #fff;
+ z-index:2;
+ filter:brightness(1.25);
 }
-
-.stat-value.gold {color:#ffe17a}
-
-.progress-wrap {
-  background:#200b30;
-  border:1px solid #ffffff20;
-  height:12px;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:15px;
+.candy.empty{visibility:hidden}
+.candy.pop{animation:pop .25s ease}
+@keyframes pop{
+ 0%{transform:scale(1);opacity:1}
+ 60%{transform:scale(1.3);opacity:.7}
+ 100%{transform:scale(0);opacity:0}
 }
-
-.progress {
-  width:0%;
-  height:100%;
-  background:linear-gradient(90deg,#ff65bd,#ffe078);
-  border-radius:20px;
-  transition:width .3s;
+.controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:15px;
 }
-
-.board-shell {
-  position:relative;
-  width:min(100%,570px);
-  margin:0 auto;
-  padding:10px;
-  border-radius:23px;
-  background:linear-gradient(145deg,#f7b3e8,#9a4cb7 45%,#54216f);
-  box-shadow:
-    0 7px 0 #38104e,
-    0 14px 30px #0007,
-    inset 0 2px 4px #fff9;
+.control{
+ border:1px solid #ffffff35;
+ border-radius:13px;
+ padding:13px 8px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(145deg,#7438b5,#462078);
+ box-shadow:0 4px 9px #0005;
 }
-
-.board {
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  gap:4px;
-  background:#28103c;
-  padding:5px;
-  border-radius:15px;
-  touch-action:pan-y;
+.control:active{transform:scale(.97)}
+.tip{
+ text-align:center;
+ color:#cbb7e9;
+ font-size:12px;
+ line-height:1.6;
+ margin:16px 8px;
 }
-
-.candy {
-  position:relative;
-  aspect-ratio:1;
-  border:1px solid #ffffff25;
-  border-radius:10px;
-  background:linear-gradient(145deg,#5a2c75,#321044);
-  display:grid;
-  place-items:center;
-  font-size:clamp(19px,5.3vw,39px);
-  line-height:1;
-  box-shadow:inset 0 2px 3px #ffffff15;
-  user-select:none;
-  transition:transform .12s,filter .12s;
-  padding:0;
+.footer{
+ text-align:center;
+ color:#a88bc9;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:20px;
 }
-
-.candy:active {transform:scale(.88)}
-
-.candy.selected {
-  outline:3px solid #fff38a;
-  outline-offset:-2px;
-  transform:scale(.91);
-  filter:brightness(1.3);
-  z-index:2;
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#090516df;
+ backdrop-filter:blur(8px);
 }
-
-.candy.empty {visibility:hidden}
-
-.candy.pop {
-  animation:pop .23s ease forwards;
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:370px;
+ text-align:center;
+ padding:28px 20px;
+ border-radius:23px;
+ border:2px solid #d89aff;
+ background:linear-gradient(150deg,#55258b,#241044);
+ box-shadow:0 15px 50px #000b,0 0 25px #b34aff55;
 }
-
-@keyframes pop {
-  0% {transform:scale(1);opacity:1}
-  55% {transform:scale(1.35);opacity:.8}
-  100% {transform:scale(.1);opacity:0}
+.modal-box h2{
+ color:#ffe0ff;
+ font-size:29px;
+ margin:8px 0 12px;
 }
-
-.controls {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  margin:17px auto 12px;
-  flex-wrap:wrap;
+.modal-box p{
+ color:#e5d2fa;
+ line-height:1.6;
+ font-size:14px;
 }
-
-.action-btn {
-  border:0;
-  border-radius:13px;
-  padding:12px 19px;
-  color:white;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.5px;
-  background:linear-gradient(180deg,#ff7bc6,#d9369b);
-  box-shadow:0 4px 0 #8d236c;
+.big-candy{font-size:57px}
+.primary{
+ width:100%;
+ margin-top:15px;
+ padding:15px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(90deg,#ff65bd,#b64dff);
+ color:white;
+ font-weight:900;
+ font-size:16px;
+ box-shadow:0 5px 15px #0005;
 }
-
-.action-btn.secondary {
-  background:linear-gradient(180deg,#7e58a7,#563174);
-  box-shadow:0 4px 0 #321748;
-}
-
-.action-btn:active {
-  transform:translateY(3px);
-  box-shadow:none;
-}
-
-.message {
-  text-align:center;
-  color:#f8dffb;
-  font-size:12px;
-  min-height:20px;
-  margin:8px 0 12px;
-}
-
-.tip {
-  text-align:center;
-  color:#d8b9e7;
-  font-size:11px;
-  line-height:1.7;
-  margin:14px 0;
-}
-
-footer {
-  text-align:center;
-  color:#b998cb;
-  font-size:11px;
-  margin-top:25px;
-}
-
-footer a {color:#ff9bd8;text-decoration:none}
-
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#10051bdc;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-
-.modal.show {display:flex}
-
-.modal-box {
-  width:min(100%,380px);
-  padding:26px 22px;
-  text-align:center;
-  border:1px solid #ffffff35;
-  border-radius:24px;
-  background:linear-gradient(145deg,#693181,#321044);
-  box-shadow:0 15px 50px #0009;
-}
-
-.modal-box h2 {
-  font-size:26px;
-  color:#ffe18a;
-  margin-bottom:12px;
-}
-
-.modal-box p {
-  font-size:13px;
-  line-height:1.8;
-  color:#f4defa;
-  margin-bottom:19px;
-}
-
-.modal-box .action-btn {min-width:130px}
-
-@media(min-width:650px) {
-  .page {padding-top:22px}
-  .hero {margin:22px 0}
-  .candy {border-radius:12px}
-}
-
-@media(max-width:370px) {
-  .page {padding:10px}
-  .board-shell {padding:7px}
-  .board {gap:3px;padding:4px}
-  .candy {border-radius:7px}
-  .stat-value {font-size:19px}
+@media(max-width:360px){
+ .board{gap:3px}
+ .board-frame{padding:6px}
+ .candy{border-radius:7px}
 }
 </style>
 </head>
 
 <body>
-<div class="page">
+<main class="game">
 
-<header>
-  <div class="brand">
-    <div class="brand-icon">🍭</div>
-    <div>
-      <div class="brand-name">PLAY<span>NOVA</span></div>
-      <div class="brand-sub">A NEW WORLD OF PLAY</div>
-    </div>
+ <header class="top">
+  <div>
+   <div class="logo">PLAYNOVA</div>
+   <div class="brand">A NEW WORLD OF PLAY</div>
   </div>
+  <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+ </header>
 
-  <div class="header-actions">
-    <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
-    <button class="icon-btn" id="helpBtn" aria-label="How to play">❔</button>
-  </div>
-</header>
+ <section class="hero">
+  <h1>🍭 CANDY POP MANIA</h1>
+  <p>Match • Pop • Create Combos!</p>
+ </section>
 
-<section class="hero">
-  <h1>🍬 CANDY POP MANIA 🍬</h1>
-  <p>Match the sweetness. Create magical combos!</p>
-</section>
+ <section class="stats">
+  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+  <div class="stat"><small>TARGET</small><strong id="target">1000</strong></div>
+  <div class="stat"><small>MOVES</small><strong id="moves">25</strong></div>
+ </section>
 
-<section class="stats">
-  <div class="stat">
-    <div class="stat-label">SCORE</div>
-    <div class="stat-value gold" id="score">0</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">TARGET</div>
-    <div class="stat-value" id="target">1000</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">MOVES</div>
-    <div class="stat-value" id="moves">25</div>
-  </div>
-</section>
-
-<div class="progress-wrap">
+ <div class="progress-wrap">
   <div class="progress" id="progress"></div>
-</div>
+ </div>
 
-<main>
-  <div class="board-shell">
-    <div class="board" id="board" aria-label="Candy puzzle board"></div>
-  </div>
+ <div class="message" id="message">Match 3 or more candies!</div>
+
+ <div class="board-frame">
+  <div class="board" id="board" aria-label="Candy game board"></div>
+ </div>
+
+ <div class="controls">
+  <button class="control" id="restartBtn">↻ RESTART</button>
+  <button class="control" id="shuffleBtn">🔀 SHUFFLE</button>
+ </div>
+
+ <p class="tip">
+  Tap one candy, then tap an adjacent candy to swap them.
+  Match 3 or more candies of the same color!
+ </p>
+
+ <footer class="footer">POWERED BY PLAYNOVA</footer>
 </main>
 
-<div class="message" id="message" aria-live="polite">
-  Select a candy and swap it with a neighbour!
-</div>
-
-<div class="controls">
-  <button class="action-btn" id="restartBtn">↻ RESTART</button>
-  <button class="action-btn secondary" id="shuffleBtn">✦ SHUFFLE</button>
-</div>
-
-<div class="tip">
-  Match 3 or more candies of the same type.<br>
-  Make bigger matches to score more points!
-</div>
-
-<footer>
-  <p>© 2026 <a href="https://playnovagames.online/">PlayNova</a> · Candy Pop Mania</p>
-  <p style="margin-top:7px">Made for puzzle lovers 🍬</p>
-</footer>
-
-</div>
-
 <div class="modal show" id="startModal">
-  <div class="modal-box">
-    <div style="font-size:55px;margin-bottom:10px">🍬</div>
-    <h2>Candy Pop Mania</h2>
-    <p>Welcome to the sweetest puzzle adventure! Match colorful candies, earn points and complete your target before you run out of moves.</p>
-    <button class="action-btn" id="startBtn">LET'S PLAY!</button>
-  </div>
-</div>
-
-<div class="modal" id="helpModal">
-  <div class="modal-box">
-    <h2>How to Play</h2>
-    <p>
-      🍬 Select any candy.<br>
-      ↔ Swap it with an adjacent candy.<br>
-      ⭐ Match at least 3 identical candies.<br>
-      💥 Matching candies disappear and new ones fall.<br>
-      🏆 Reach the target score before your moves run out.
-    </p>
-    <button class="action-btn" id="closeHelp">GOT IT!</button>
-  </div>
+ <div class="modal-box">
+  <div class="big-candy">🍬🍭🍬</div>
+  <h2>CANDY POP MANIA</h2>
+  <p>Welcome to a colorful candy adventure!<br>Match candies, earn points and complete levels.</p>
+  <button class="primary" id="startBtn">LET'S PLAY!</button>
+ </div>
 </div>
 
 <div class="modal" id="endModal">
-  <div class="modal-box">
-    <div style="font-size:48px" id="endIcon">🏆</div>
-    <h2 id="endTitle">Level Complete!</h2>
-    <p id="endText">Amazing work!</p>
-    <button class="action-btn" id="playAgainBtn">PLAY AGAIN</button>
-  </div>
+ <div class="modal-box">
+  <div class="big-candy" id="endIcon">🏆</div>
+  <h2 id="endTitle">LEVEL COMPLETE!</h2>
+  <p id="endText">Great job!</p>
+  <button class="primary" id="nextBtn">NEXT LEVEL</button>
+ </div>
 </div>
 
-<!-- Game modules: load in this exact order -->
-<script src="candy-engine.js"></script>
-<script src="candy-levels.js"></script>
-<script src="candy-effects.js"></script>
-<script src="candy-app.js"></script>
+<script>
+"use strict";
 
+(() => {
+
+const SIZE=8;
+const COLORS=[
+ {name:"Red",emoji:"🍓"},
+ {name:"Orange",emoji:"🍊"},
+ {name:"Yellow",emoji:"🍋"},
+ {name:"Green",emoji:"🍏"},
+ {name:"Blue",emoji:"🫐"},
+ {name:"Purple",emoji:"🍇"}
+];
+
+let grid=[];
+let score=0;
+let moves=25;
+let level=1;
+let target=1000;
+let selected=null;
+let busy=false;
+let started=false;
+let soundEnabled=true;
+let audio=null;
+
+const $=id=>document.getElementById(id);
+const board=$("board");
+
+function randomColor(){
+ return Math.floor(Math.random()*COLORS.length);
+}
+
+function createCandy(){
+ return randomColor();
+}
+
+function createBoard(){
+ grid=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   let candy;
+   do{
+    candy=createCandy();
+   }while(
+    (c>=2&&grid[r][c-1]===candy&&grid[r][c-2]===candy)||
+    (r>=2&&grid[r-1][c]===candy&&grid[r-2][c]===candy)
+   );
+   grid[r][c]=candy;
+  }
+ }
+}
+
+function render(){
+ board.innerHTML="";
+
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   const btn=document.createElement("button");
+   btn.type="button";
+   btn.className="candy";
+   btn.textContent=COLORS[grid[r][c]].emoji;
+   btn.dataset.row=r;
+   btn.dataset.col=c;
+   btn.setAttribute("aria-label",COLORS[grid[r][c]].name+" candy");
+
+   if(selected&&selected.r===r&&selected.c===c){
+    btn.classList.add("selected");
+   }
+
+   board.appendChild(btn);
+  }
+ }
+
+ updateHUD();
+}
+
+function updateHUD(){
+ $("score").textContent=score.toLocaleString();
+ $("target").textContent=target.toLocaleString();
+ $("moves").textContent=moves;
+ $("progress").style.width=Math.min(100,score/target*100)+"%";
+}
+
+function say(message){
+ $("message").textContent=message;
+}
+
+function findMatches(){
+ const matched=new Set();
+
+ for(let r=0;r<SIZE;r++){
+  let start=0;
+  while(start<SIZE){
+   let end=start+1;
+   while(end<SIZE&&grid[r][end]===grid[r][start])end++;
+   if(end-start>=3){
+    for(let c=start;c<end;c++)matched.add(r+","+c);
+   }
+   start=end;
+  }
+ }
+
+ for(let c=0;c<SIZE;c++){
+  let start=0;
+  while(start<SIZE){
+   let end=start+1;
+   while(end<SIZE&&grid[end][c]===grid[start][c])end++;
+   if(end-start>=3){
+    for(let r=start;r<end;r++)matched.add(r+","+c);
+   }
+   start=end;
+  }
+ }
+
+ return [...matched].map(key=>key.split(",").map(Number));
+}
+
+function swapCells(a,b){
+ const temp=grid[a.r][a.c];
+ grid[a.r][a.c]=grid[b.r][b.c];
+ grid[b.r][b.c]=temp;
+}
+
+function adjacent(a,b){
+ return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1;
+}
+
+function sleep(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function handleTap(r,c){
+ if(!started||busy)return;
+
+ const position={r,c};
+
+ if(!selected){
+  selected=position;
+  render();
+  playTone(420,.05);
+  return;
+ }
+
+ if(selected.r===r&&selected.c===c){
+  selected=null;
+  render();
+  return;
+ }
+
+ if(!adjacent(selected,position)){
+  selected=position;
+  render();
+  return;
+ }
+
+ const first=selected;
+ selected=null;
+ busy=true;
+ swapCells(first,position);
+ render();
+ playTone(520,.07);
+ await sleep(140);
+
+ let matches=findMatches();
+
+ if(!matches.length){
+  swapCells(first,position);
+  render();
+  say("No match! Try another move.");
+  playTone(160,.1);
+  busy=false;
+  return;
+ }
+
+ moves--;
+ await resolveBoard(matches);
+ busy=false;
+ checkGame();
+}
+
+async function resolveBoard(matches){
+ let combo=0;
+
+ while(matches.length){
+  combo++;
+  const count=matches.length;
+  score+=count*60*combo;
+
+  say(combo>1?combo+"x COMBO!":"Sweet match!");
+
+  for(const [r,c] of matches){
+   const cell=board.querySelector(
+    '.candy[data-row="'+r+'"][data-col="'+c+'"]'
+   );
+   if(cell)cell.classList.add("pop");
+  }
+
+  playTone(650+combo*90,.12);
+  updateHUD();
+  await sleep(240);
+
+  for(const [r,c] of matches){
+   grid[r][c]=null;
+  }
+
+  for(let c=0;c<SIZE;c++){
+   let write=SIZE-1;
+   for(let r=SIZE-1;r>=0;r--){
+    if(grid[r][c]!==null){
+     grid[write][c]=grid[r][c];
+     write--;
+    }
+   }
+   while(write>=0){
+    grid[write][c]=createCandy();
+    write--;
+   }
+  }
+
+  render();
+  await sleep(180);
+  matches=findMatches();
+ }
+
+ say("Great! Keep popping candies!");
+}
+
+function checkGame(){
+ updateHUD();
+
+ if(score>=target){
+  showEnd(true);
+  return;
+ }
+
+ if(moves<=0){
+  showEnd(false);
+  return;
+ }
+
+ if(!hasPossibleMove()){
+  shuffle();
+  say("New board! Keep playing!");
+ }
+}
+
+function hasPossibleMove(){
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   for(const [dr,dc] of [[0,1],[1,0]]){
+    const nr=r+dr,nc=c+dc;
+    if(nr>=SIZE||nc>=SIZE)continue;
+    swapCells({r,c},{r:nr,c:nc});
+    const found=findMatches().length>0;
+    swapCells({r,c},{r:nr,c:nc});
+    if(found)return true;
+   }
+  }
+ }
+ return false;
+}
+
+function shuffle(){
+ const candies=grid.flat();
+ for(let i=candies.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [candies[i],candies[j]]=[candies[j],candies[i]];
+ }
+
+ grid=Array.from({length:SIZE},(_,r)=>
+  candies.slice(r*SIZE,(r+1)*SIZE)
+ );
+
+ let attempts=0;
+ while((findMatches().length||!hasPossibleMove())&&attempts<100){
+  grid=Array.from({length:SIZE},()=>Array.from({length:SIZE},createCandy));
+  attempts++;
+ }
+
+ render();
+}
+
+function showEnd(won){
+ started=false;
+ $("endIcon").textContent=won?"🏆":"💔";
+ $("endTitle").textContent=won?"LEVEL COMPLETE!":"GAME OVER";
+ $("endText").textContent=won
+  ?"Amazing! You completed Level "+level+" with "+score+" points!"
+  :"You ran out of moves. Try again!";
+ $("nextBtn").textContent=won?"NEXT LEVEL":"TRY AGAIN";
+ $("endModal").classList.add("show");
+ playTone(won?950:180,.25);
+}
+
+function nextLevel(){
+ $("endModal").classList.remove("show");
+
+ if(score>=target){
+  level++;
+ }
+
+ startLevel();
+ started=true;
+}
+
+function startLevel(){
+ score=0;
+ moves=Math.max(15,25-Math.floor((level-1)/5));
+ target=1000+(level-1)*400;
+ selected=null;
+ busy=false;
+ createBoard();
+ render();
+ say("Level "+level+" — Reach "+target+" points!");
+}
+
+function restart(){
+ if(busy)return;
+ startLevel();
+ started=true;
+ say("Level restarted!");
+}
+
+function playTone(frequency,duration){
+ if(!soundEnabled)return;
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!audio)audio=new AudioContextClass();
+  if(audio.state==="suspended")audio.resume();
+
+  const oscillator=audio.createOscillator();
+  const gain=audio.createGain();
+  oscillator.type="sine";
+  oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(.07,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+  oscillator.start();
+  oscillator.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+
+board.addEventListener("click",event=>{
+ const candy=event.target.closest(".candy");
+ if(!candy)return;
+ handleTap(Number(candy.dataset.row),Number(candy.dataset.col));
+});
+
+$("startBtn").addEventListener("click",()=>{
+ $("startModal").classList.remove("show");
+ started=true;
+ say("Let's pop some candy!");
+ playTone(600,.1);
+});
+
+$("restartBtn").addEventListener("click",restart);
+
+$("shuffleBtn").addEventListener("click",()=>{
+ if(!started||busy)return;
+ shuffle();
+ say("Board shuffled!");
+ playTone(480,.1);
+});
+
+$("nextBtn").addEventListener("click",nextLevel);
+
+$("soundBtn").addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ $("soundBtn").textContent=soundEnabled?"🔊":"🔇";
+ if(audio){
+  if(soundEnabled)audio.resume();
+  else audio.suspend();
+ }
+});
+
+startLevel();
+
+})();
+</script>
 </body>
 </html>
