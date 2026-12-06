@@ -528,7 +528,29 @@ function shuffle(){
 function pause(){if(!started)return;paused=true;$("pauseOverlay").classList.remove("hidden");stopMusic();say("Game paused.");}
 function resume(){paused=false;$("pauseOverlay").classList.add("hidden");startMusic();say("Back to the table.");}
 function restart(){generate();begin()}
-function next(){if(level<2){level++;generate();begin()}else{level=0;generate();begin()}}
+  function next() {
+  if (level < 49) {
+    level++;
+    generate();
+    begin();
+  } else {
+    clearInterval(timer);
+    timer = null;
+    started = false;
+    stopMusic();
+
+    $("endTitle").textContent = "50 LEVELS COMPLETED!";
+    $("endText").textContent =
+      "Congratulations! You have mastered all 50 Jade Harmony Mahjong levels.";
+
+    $("stars").textContent = "★★★";
+    $("nextBtn").classList.add("hidden");
+    $("endOverlay").classList.remove("hidden");
+
+    say("You are a Mahjong master!");
+  }
+}
+
 async function fullscreen(){
  const target=$(".game-shell");
  try{
