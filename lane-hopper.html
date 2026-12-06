@@ -596,3 +596,305 @@ const gameBox=document.getElementById("gameBox");
 const fullscreenBtn=document.getElementById("fullscreenBtn");
 
 let playerLane=1;
+let playerX=(playerLane+0.5)*laneWidth;
+let obstacles=[];
+let orbs=[];
+let score=0;
+let best=0;
+let speedMult=1.0;
+let running=false;
+let soundOn=true;
+let audioCtx=null;
+let spawnTimer=0;
+let lastTime=0;
+let rafId=null;
+
+function loadBest(){
+  try{best=Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);}
+  catch(e){best=0;}
+  bestEl.textContent=String(best);
+}
+
+function saveBest(){
+  if(score>best){
+    best=score;
+    bestEl.textContent=String(best);
+    try{localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+}
+
+function playTone(freq,dur,type){
+  if(!soundOn)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const now=audioCtx.currentTime;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type=type||"sine";
+    osc.frequency.setValueAtTime(freq,now);
+    gain.gain.setValueAtTime(0.001,now);
+    gain.gain.exponentialRampToValueAtTime(0.06,now+0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0008,now+dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now+dur+0.02);
+  }catch(e){}
+}
+
+function updateHud(){
+  scoreEl.textContent=String(score);
+  speedEl.textContent=speedMult.toFixed(1)+"x";
+}
+
+function moveLane(delta){
+  if(!running)return;
+  const next=Math.max(0,Math.min(LANES-1,playerLane+delta));
+  if(next!==playerLane){
+    playerLane=next;
+    playTone(460,0.045,"triangle");
+  }
+}
+
+function spawnWave(){
+  const blockedLane=Math.floor(Math.random()*LANES);
+  const secondBlocked=Math.random()<0.38?Math.floor(Math.random()*LANES):blockedLane;
+  const lanesToBlock=blockedLane===secondBlocked?[blockedLane]:[blockedLane,secondBlocked];
+
+  for(const l of lanesToBlock){
+    obstacles.push({
+      lane:l,
+      x:l*laneWidth+14,
+      y:-26,
+      w:laneWidth-28,
+      h:18,
+      passed:false
+    });
+  }
+
+  const openLanes=[0,1,2].filter((l)=>!lanesToBlock.includes(l));
+  if(openLanes.length && Math.random()<0.65){
+    const orbLane=openLanes[Math.floor(Math.random()*openLanes.length)];
+    orbs.push({
+      lane:orbLane,
+      x:(orbLane+0.5)*laneWidth,
+      y:-62,
+      r:9,
+      collected:false
+    });
+  }
+}
+
+function resetGame(){
+  playerLane=1;
+  playerX=(playerLane+0.5)*laneWidth;
+  obstacles=[];
+  orbs=[];
+  score=0;
+  speedMult=1.0;
+  spawnTimer=0.2;
+  updateHud();
+  draw();
+}
+
+function startGame(){
+  resetGame();
+  overlay.classList.remove("show");
+  running=true;
+  lastTime=performance.now();
+  playTone(560,0.07,"triangle");
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+
+function gameOver(){
+  running=false;
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+  saveBest();
+  playTone(165,0.24,"sawtooth");
+  overlayTitle.textContent="Game Over";
+  overlayDesc.textContent="Score: "+score+" · Best: "+best+" · Speed "+speedMult.toFixed(1)+"x";
+  startBtn.textContent="↻ Play Again";
+  overlay.classList.add("show");
+}
+
+function update(dt){
+  if(!running)return;
+
+  speedMult=Math.min(2.8,1.0+score/350);
+  updateHud();
+
+  const targetX=(playerLane+0.5)*laneWidth;
+  playerX+=(targetX-playerX)*Math.min(1,dt*20);
+
+  spawnTimer-=dt;
+  if(spawnTimer<=0){
+    spawnWave();
+    spawnTimer=Math.max(0.52,1.08/speedMult);
+  }
+
+  const fallSpeed=210*speedMult;
+  const playerR=14;
+
+  for(let i=obstacles.length-1;i>=0;i--){
+    const ob=obstacles[i];
+    ob.y+=fallSpeed*dt;
+
+    if(!ob.passed && ob.y>playerY+playerR){
+      ob.passed=true;
+      score+=5;
+      saveBest();
+    }
+
+    const hitX=playerX+playerR-3>ob.x && playerX-playerR+3<ob.x+ob.w;
+    const hitY=playerY+playerR-3>ob.y && playerY-playerR+3<ob.y+ob.h;
+    if(hitX && hitY){
+      gameOver();
+      return;
+    }
+
+    if(ob.y>canvas.height+30)obstacles.splice(i,1);
+  }
+
+  for(let i=orbs.length-1;i>=0;i--){
+    const o=orbs[i];
+    o.y+=fallSpeed*dt;
+
+    const dist=Math.hypot(playerX-o.x,playerY-o.y);
+    if(!o.collected && dist<playerR+o.r+2){
+      o.collected=true;
+      score+=25;
+      saveBest();
+      playTone(820,0.09,"sine");
+      orbs.splice(i,1);
+      continue;
+    }
+
+    if(o.y>canvas.height+30)orbs.splice(i,1);
+  }
+}
+
+function draw(){
+  const w=canvas.width;
+  const h=canvas.height;
+
+  ctx.fillStyle="#080512";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle="rgba(255,255,255,0.12)";
+  ctx.lineWidth=1;
+  ctx.setLineDash([7,7]);
+  for(let l=1;l<LANES;l++){
+    const lx=l*laneWidth;
+    ctx.beginPath();
+    ctx.moveTo(lx,0);
+    ctx.lineTo(lx,h);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  for(const ob of obstacles){
+    ctx.fillStyle="#fb7185";
+    ctx.beginPath();
+    ctx.roundRect(ob.x,ob.y,ob.w,ob.h,6);
+    ctx.fill();
+  }
+
+  for(const o of orbs){
+    ctx.fillStyle="#fbbf24";
+    ctx.beginPath();
+    ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle="#38bdf8";
+  ctx.beginPath();
+  ctx.arc(playerX,playerY,14,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#ffffff";
+  ctx.lineWidth=2;
+  ctx.stroke();
+}
+
+function loop(now){
+  if(!running)return;
+  const dt=Math.min(0.05,Math.max(0.001,(now-lastTime)/1000));
+  lastTime=now;
+  update(dt);
+  draw();
+  if(running)rafId=requestAnimationFrame(loop);
+}
+
+startBtn.addEventListener("click",startGame);
+leftBtn.addEventListener("click",()=>moveLane(-1));
+rightBtn.addEventListener("click",()=>moveLane(1));
+
+soundBtn.addEventListener("click",()=>{
+  soundOn=!soundOn;
+  soundBtn.textContent=soundOn?"🔊":"🔇";
+});
+
+fullscreenBtn.addEventListener("click",async()=>{
+  try{
+    if(!document.fullscreenElement){
+      if(gameBox.requestFullscreen)await gameBox.requestFullscreen();
+      else if(gameBox.webkitRequestFullscreen)gameBox.webkitRequestFullscreen();
+    }else{
+      if(document.exitFullscreen)await document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    }
+  }catch(e){}
+});
+
+let swipeStartX=0;
+canvas.addEventListener("touchstart",(e)=>{
+  if(!e.touches.length)return;
+  swipeStartX=e.touches[0].clientX;
+},{passive:true});
+
+canvas.addEventListener("touchend",(e)=>{
+  if(!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-swipeStartX;
+  if(Math.abs(dx)>18){
+    moveLane(dx<0?-1:1);
+  }else if(running){
+    const rect=canvas.getBoundingClientRect();
+    const relX=e.changedTouches[0].clientX-rect.left;
+    const tappedLane=Math.max(0,Math.min(LANES-1,Math.floor((relX/rect.width)*LANES)));
+    if(tappedLane<playerLane)moveLane(-1);
+    else if(tappedLane>playerLane)moveLane(1);
+  }
+},{passive:true});
+
+window.addEventListener("keydown",(e)=>{
+  if(["ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();
+  if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")moveLane(-1);
+  if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")moveLane(1);
+});
+
+const guideModal=document.getElementById("guideModal");
+document.getElementById("howToBtn").addEventListener("click",()=>guideModal.classList.remove("hidden"));
+document.getElementById("guideClose").addEventListener("click",()=>guideModal.classList.add("hidden"));
+document.getElementById("guideDone").addEventListener("click",()=>guideModal.classList.add("hidden"));
+guideModal.addEventListener("click",(e)=>{
+  if(e.target===guideModal)guideModal.classList.add("hidden");
+});
+
+document.querySelectorAll(".guide-tab").forEach((tab)=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".guide-tab").forEach((t)=>t.classList.remove("active"));
+    document.querySelectorAll(".guide-panel").forEach((p)=>p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("tab-"+tab.dataset.tab).classList.add("active");
+  });
+});
+
+loadBest();
+resetGame();
+})();
+</script>
+</body>
+</html>
