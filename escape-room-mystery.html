@@ -3,1268 +3,1379 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b16">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08111d">
 
-<title>Escape Room Mystery - 50 Free Online Escape Puzzle Levels | PlayNova</title>
-<meta name="description" content="Play Escape Room Mystery by PlayNova for free! Explore 50 mysterious escape rooms, discover hidden keys, solve unique logic puzzles, unlock doors and complete an exciting puzzle adventure.">
-<meta name="keywords" content="escape room game, 50 escape room levels, free escape puzzle game, mystery adventure, hidden objects, online puzzle game, PlayNova">
-<meta name="author" content="PlayNova">
-<link rel="canonical" href="https://playnovagames.online/escape-room-mystery.html">
-<meta property="og:title" content="Escape Room Mystery - 50 Levels | PlayNova">
-<meta property="og:description" content="Explore 50 mysterious rooms, discover hidden clues, solve unique puzzles and escape. Play free online!">
+<title>MetroLine Coach: City &amp; Highway - Free Bus Driving Game | PlayNova</title>
+<meta name="description" content="Play MetroLine Coach by PlayNova. Choose your bus, drive through the city and highway, collect passengers, avoid traffic and complete your route in this free online bus driving simulator.">
+<meta name="keywords" content="bus driving game, free bus simulator, online driving game, coach simulator, PlayNova games">
+<link rel="canonical" href="https://playnovagames.online/metroline-coach.html">
+
+<meta property="og:title" content="MetroLine Coach: City &amp; Highway | PlayNova">
+<meta property="og:description" content="Choose your coach, collect passengers and drive through the city and highway.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://playnovagames.online/escape-room-mystery.html">
-<meta property="og:site_name" content="PlayNova">
+<meta property="og:url" content="https://playnovagames.online/metroline-coach.html">
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Escape Room Mystery",
- "description":"Explore 50 mysterious escape rooms, discover hidden clues, collect keys, solve different logic puzzles and escape in this original free online puzzle adventure.",
- "genre":["Puzzle","Adventure","Escape Room"],
- "gamePlatform":"Web Browser",
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "playMode":"SinglePlayer",
- "url":"https://playnovagames.online/escape-room-mystery.html",
- "author":{"@type":"Organization","name":"PlayNova"},
- "publisher":{"@type":"Organization","name":"PlayNova"},
- "numberOfPlayers":"1",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"MetroLine Coach: City & Highway",
+  "genre":["Driving","Simulation","Arcade"],
+  "gamePlatform":"Web browser",
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://playnovagames.online/metroline-coach.html",
+  "author":{"@type":"Organization","name":"PlayNova"},
+  "description":"Drive a coach, collect passengers, avoid traffic and complete a city and highway route."
 }
 </script>
 
 <style>
 :root{
- --bg:#090b16;--panel:#141a2b;--panel2:#1d263a;
- --gold:#f6c76b;--purple:#a78bfa;--text:#f5f3ff;
- --muted:#a5aec4;--green:#4ade80;--red:#fb7185;
+  --bg:#08111d;
+  --panel:#101e2e;
+  --cyan:#45d9f4;
+  --gold:#ffd36a;
+  --white:#f3f8ff;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
- min-height:60px;padding:10px 18px;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid #ffffff12;background:#0d1020;
- position:sticky;top:0;z-index:20
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
 }
-.logo{font-size:21px;font-weight:900;color:white;letter-spacing:1px}
-.logo span{color:var(--purple)}
-.nav-btn,.small-btn{
- border:1px solid #ffffff20;background:#242d45;color:white;
- padding:9px 12px;border-radius:9px;font-size:12px
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,system-ui,sans-serif;
+  touch-action:none;
 }
-.container{max-width:1100px;margin:auto;padding:18px}
-.intro{text-align:center;margin:12px 0 20px}
-.intro h1{font-size:clamp(25px,5vw,39px);margin:8px 0;letter-spacing:-1px}
-.intro h1 span{color:var(--gold)}
-.intro p{color:var(--muted);font-size:13px;line-height:1.6}
-.game-shell{
- position:relative;background:var(--panel);
- border:1px solid #ffffff16;border-radius:17px;
- overflow:hidden;box-shadow:0 20px 60px #0006
+#game{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
 }
-.game-shell:fullscreen{border-radius:0;overflow-y:auto;background:var(--panel)}
 .hud{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;padding:12px 15px;background:#111729;
- border-bottom:1px solid #ffffff12;flex-wrap:wrap
+  position:fixed;
+  z-index:5;
+  top:max(9px,env(safe-area-inset-top));
+  left:9px;
+  right:9px;
+  display:flex;
+  gap:6px;
+  justify-content:space-between;
+  pointer-events:none;
 }
-.stat{font-size:11px;color:var(--muted)}
-.stat strong{display:block;color:white;font-size:17px;margin-top:3px}
-.hud-controls{display:flex;gap:7px;flex-wrap:wrap}
-.small-btn:active,.action:active{transform:scale(.96)}
-.room-area{position:relative;min-height:440px;overflow:hidden;background:#151b2c}
-.room-art{
- position:absolute;inset:0;
- background:
- radial-gradient(ellipse at 50% 38%,#b77c4b22,transparent 50%),
- linear-gradient(90deg,#080d19aa,transparent 20%,transparent 80%,#080d19aa),
- linear-gradient(180deg,#18233b 0%,#293249 67%,#171b2b 68%,#101523 100%);
- transition:filter .4s
+.pill{
+  background:#091522e8;
+  border:1px solid #ffffff25;
+  border-radius:11px;
+  padding:7px 9px;
+  font-size:10px;
+  min-width:0;
 }
-.wall{
- position:absolute;left:6%;right:6%;top:7%;height:63%;
- border:5px solid #594632;
- background:
- linear-gradient(90deg,transparent 49.5%,#ffffff0b 50%,transparent 50.5%),
- repeating-linear-gradient(0deg,transparent 0 94px,#ffffff08 95px 97px),
- linear-gradient(135deg,#394257,#202a40);
- box-shadow:inset 0 0 35px #0009,0 10px 20px #0005
+.pill b{
+  display:block;
+  font-size:14px;
+  color:var(--gold);
+  margin-top:3px;
+  white-space:nowrap;
 }
-.floor{
- position:absolute;left:0;right:0;bottom:0;height:30%;
- background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px),
- linear-gradient(180deg,#40352f,#171c2a);
- transform:perspective(250px) rotateX(5deg);transform-origin:top
+.brand{
+  font-weight:900;
+  letter-spacing:1px;
+  color:#fff;
 }
-.room-title{
- position:absolute;top:13px;left:50%;transform:translateX(-50%);
- color:#f6d89d;font-size:12px;font-weight:900;letter-spacing:2px;
- text-shadow:0 2px 8px black;white-space:nowrap;max-width:90%;
- overflow:hidden;text-overflow:ellipsis
+.actions{
+  position:fixed;
+  right:10px;
+  top:75px;
+  z-index:6;
+  display:flex;
+  gap:6px;
 }
-.object{
- position:absolute;display:flex;align-items:center;justify-content:center;
- flex-direction:column;border:1px solid #f6c76b55;
- background:linear-gradient(145deg,#ffffff1b,#0007);
- box-shadow:0 8px 20px #0006,inset 0 0 15px #ffffff0c;
- border-radius:12px;color:white;font-size:32px;
- width:88px;min-height:84px;padding:6px 4px;
- cursor:pointer;transition:.2s;user-select:none;text-align:center
+button{
+  border:1px solid #ffffff28;
+  background:#101f30;
+  color:white;
+  border-radius:11px;
+  padding:10px 12px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  font-size:12px;
 }
-.object:hover{transform:translateY(-4px);border-color:var(--gold);filter:brightness(1.2)}
-.object small{
- display:block;width:100%;font-size:8.5px;line-height:1.25;
- color:#e8d4a7;margin-top:4px;letter-spacing:.3px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
-.object.done{opacity:.48;border-color:var(--green)}
-.object.done:after{
- content:"✓";position:absolute;top:-8px;right:-7px;
- background:#15803d;border-radius:50%;padding:2px 6px;font-size:11px
-}
-#obj1{left:10%;top:31%}
-#obj2{left:50%;top:28%;transform:translateX(-50%)}
-#obj2:hover{transform:translateX(-50%) translateY(-4px)}
-#obj3{right:10%;top:32%}
-#obj4{left:22%;top:65%;width:102px;min-height:70px}
-#obj5{right:22%;top:65%;width:102px;min-height:70px}
-#obj6{right:4%;top:11%;width:82px;min-height:72px}
-#obj7{left:4%;top:11%;width:82px;min-height:72px}
-.room-message{
- position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
- background:#080b16e8;border:1px solid #ffffff20;padding:9px 15px;
- border-radius:9px;font-size:12px;text-align:center;
- width:max-content;max-width:90%;color:#f8e8c5
-}
-.progress-area{padding:13px 16px;background:#111729}
-.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
-.progress-track{height:7px;background:#30394e;border-radius:10px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#f6c76b);width:0%;transition:.3s}
-.inventory{display:flex;gap:9px;align-items:center;padding:13px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
-.inventory-title{font-size:11px;color:var(--muted);font-weight:bold}
-.item-slot{
- min-width:43px;height:42px;border:1px dashed #ffffff30;
- border-radius:9px;display:flex;align-items:center;justify-content:center;
- font-size:22px;background:#ffffff06
-}
-.actions{display:flex;gap:8px;padding:12px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
-.action{
- flex:1;min-width:100px;border:0;border-radius:9px;
- padding:12px 10px;font-weight:800;font-size:12px;
- background:#8b5cf6;color:white
-}
-.action.gold{background:#c38b35;color:#17100a}
-.action.dark{background:#29344d;color:white;border:1px solid #ffffff20}
-.guide-button-wrap{display:flex;justify-content:center;margin:18px 0 10px}
-.guide-toggle{
- width:100%;max-width:340px;padding:14px 18px;
- display:flex;justify-content:space-between;align-items:center;
- background:linear-gradient(110deg,#8b5cf6,#6d28d9);
- border:1px solid #c4b5fd;border-radius:12px;color:#fff;
- font-size:13px;font-weight:900;letter-spacing:.5px;
- box-shadow:0 8px 25px #6d28d933
-}
-.guide{display:none;margin-top:12px;background:#141a2b;border:1px solid #ffffff15;border-radius:14px;padding:18px}
-.guide.open{display:block}
-.guide h2{font-size:20px;color:var(--gold);margin-top:0}
-.guide h3{font-size:14px;color:#ddd6fe;margin-top:18px}
-.guide p,.guide li{font-size:13px;line-height:1.8;color:#b7c0d3}
-.guide ul{padding-left:20px}
-.overlay{
- position:fixed;inset:0;z-index:120;background:#060814ef;
- display:flex;align-items:center;justify-content:center;padding:18px
-}
-.modal{
- width:100%;max-width:450px;max-height:90vh;overflow:auto;
- background:linear-gradient(145deg,#202a43,#111729);
- border:1px solid #ffffff25;border-radius:19px;padding:27px 22px;
- text-align:center;box-shadow:0 25px 80px #000b
-}
-.modal-icon{font-size:52px;margin-bottom:8px}
-.modal h2{font-size:26px;margin:8px 0;color:var(--gold)}
-.modal p{font-size:13px;line-height:1.7;color:#c2c9d9;white-space:pre-line}
+button:active{transform:scale(.96)}
 .primary{
- width:100%;padding:14px;border:0;border-radius:10px;
- background:linear-gradient(100deg,#8b5cf6,#b68aff);
- color:white;font-weight:900;margin-top:13px
+  background:linear-gradient(135deg,#11b9d5,#08799d);
+  border:0;
+  color:#00141b;
 }
-.secondary{
- width:100%;padding:12px;border:1px solid #ffffff25;
- border-radius:10px;background:#27334c;color:white;
- font-weight:bold;margin-top:8px
+.controls{
+  position:fixed;
+  z-index:7;
+  bottom:max(13px,env(safe-area-inset-bottom));
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  padding:0 12px;
+  pointer-events:none;
+}
+.pad,.pedals{
+  display:flex;
+  gap:8px;
+  pointer-events:auto;
+}
+.control{
+  width:60px;
+  height:60px;
+  border-radius:17px;
+  background:#0a192bdc;
+  border:1px solid #ffffff45;
+  font-size:22px;
+  display:grid;
+  place-items:center;
+  user-select:none;
+  touch-action:none;
+}
+.control.pressed{
+  background:#17617b;
+  transform:scale(.95);
+}
+.pedals{align-items:end}
+.pedals .control{
+  width:56px;
+  height:56px;
+  font-size:11px;
+}
+.gas{background:#087e62}
+.brake{background:#a63838}
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:grid;
+  place-items:center;
+  padding:15px;
+  background:#07111eef;
+  overflow:auto;
+}
+.card{
+  width:min(560px,100%);
+  max-height:92vh;
+  overflow:auto;
+  background:#101e2d;
+  border:1px solid #34516b;
+  border-radius:21px;
+  padding:21px;
+  box-shadow:0 15px 50px #0008;
+}
+h1{
+  font-size:clamp(27px,6vw,42px);
+  line-height:1.02;
+  margin:8px 0 12px;
+}
+h2{margin:0 0 12px;font-size:23px}
+h3{margin:16px 0 6px;color:var(--gold)}
+.sub{
+  color:#b8c9d9;
+  line-height:1.55;
+  font-size:14px;
+}
+.bus-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin:15px 0;
+}
+.bus-choice{
+  border:1px solid #35516b;
+  background:#0a1725;
+  border-radius:14px;
+  padding:11px;
+  text-align:left;
+}
+.bus-choice.selected{
+  border:2px solid var(--cyan);
+  background:#102b3a;
+}
+.bus-icon{
+  height:43px;
+  border-radius:8px;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+}
+.row{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.row button{flex:1;min-width:115px}
+.small{
+  font-size:11px;
+  color:#a9bdcf;
+  line-height:1.55;
 }
 .hidden{display:none!important}
-.dialog{
- position:fixed;inset:0;background:#000b;z-index:130;
- display:flex;align-items:center;justify-content:center;padding:18px
+.stop-banner{
+  position:fixed;
+  z-index:4;
+  bottom:96px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#071522df;
+  border:1px solid #ffffff38;
+  padding:8px 13px;
+  border-radius:99px;
+  font-size:11px;
+  white-space:nowrap;
+  pointer-events:none;
+  max-width:90%;
+  text-align:center;
 }
-.dialog-card{
- width:100%;max-width:410px;max-height:88vh;overflow:auto;
- background:#192238;border:1px solid #ffffff25;
- border-radius:17px;padding:23px;text-align:center
+.guide-content{
+  max-height:62vh;
+  overflow:auto;
 }
-.dialog-card h3{color:var(--gold);margin:5px 0 10px}
-.dialog-card p{font-size:13px;color:#c2c9d9;line-height:1.7;white-space:pre-line}
-.dialog-card input,.dialog-card select{
- width:100%;padding:13px;text-align:center;
- background:#0d1322;border:1px solid #ffffff30;
- color:white;border-radius:9px;font-size:18px;margin:10px 0
+@media(max-width:390px){
+  .pill{padding:6px;font-size:9px}
+  .pill b{font-size:12px}
+  .actions{top:66px;gap:4px}
+  .actions button{padding:9px 8px;font-size:10px}
+  .control{width:54px;height:54px}
+  .pedals .control{width:52px;height:52px}
 }
-.dialog-card input{letter-spacing:3px}
-.dialog-card input.answer-text{letter-spacing:1px;text-transform:uppercase}
-.close-btn{float:right;border:0;background:#ffffff15;color:white;border-radius:7px;padding:6px 10px}
-.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
-.level-cell{
- padding:10px 3px;border:1px solid #ffffff20;border-radius:8px;
- background:#27334c;color:white;font-size:12px;font-weight:bold
-}
-.level-cell.locked{opacity:.35;cursor:not-allowed}
-.level-cell.current{border-color:var(--gold);color:var(--gold)}
-.puzzle-type{
- display:inline-block;margin:5px auto 12px;padding:6px 10px;
- border-radius:20px;background:#8b5cf633;border:1px solid #a78bfa66;
- color:#ddd6fe;font-size:10px;font-weight:900;letter-spacing:1px
-}
-.puzzle-question{
- background:#0d1425;border:1px solid #ffffff20;
- border-radius:12px;padding:15px;margin:10px 0;
- color:#fff;font-size:15px;line-height:1.7
-}
-footer{text-align:center;padding:25px 10px;color:#8490a8;font-size:12px}
-footer a{color:#c4b5fd;text-decoration:none}
-@media(max-width:600px){
- header{padding:9px 12px}.logo{font-size:18px}
- .container{padding:10px}.intro{margin:12px 0}
- .room-area{min-height:400px}.wall{left:3%;right:3%}
- .object{width:76px;min-height:74px;font-size:27px}
- .object small{font-size:7.5px;letter-spacing:0}
- #obj4,#obj5{width:88px;min-height:64px}
- #obj6,#obj7{width:72px;min-height:64px}
- #obj1{left:5%}#obj2{left:50%;top:29%}#obj3{right:5%}
- #obj4{left:12%}#obj5{right:12%}
- #obj6{right:3%;top:11%}#obj7{left:3%;top:11%}
- .hud{padding:10px}.stat strong{font-size:15px}
- .small-btn{padding:8px;font-size:11px}
- .room-message{font-size:10px}
- .guide{padding:14px}
- .level-grid{grid-template-columns:repeat(5,1fr)}
+@media(min-width:800px){
+  .controls{padding:0 35px}
+  .control{width:70px;height:70px}
+  .pedals .control{width:68px;height:62px}
+  .hud{left:20px;right:20px;top:18px}
+  .pill{font-size:12px;padding:9px 13px}
+  .pill b{font-size:16px}
 }
 </style>
 </head>
 
 <body>
-<header>
- <div class="logo">PLAY<span>NOVA</span></div>
- <div class="header-right">
-  <button class="nav-btn" onclick="location.href='index.html'">HOME</button>
- </div>
-</header>
 
-<main class="container">
-<section class="intro">
- <h1>ESCAPE ROOM <span>MYSTERY</span></h1>
- <p>50 mysterious rooms. Different puzzles. Hidden clues. One ultimate escape adventure.</p>
-</section>
+<canvas id="game"></canvas>
 
-<section class="game-shell" id="gameShell">
- <div class="hud">
-  <div class="stat">LEVEL<strong id="roomStat">01 / 50</strong></div>
-  <div class="stat">TIME<strong id="timer">45:00</strong></div>
-  <div class="stat">SCORE<strong id="score">0</strong></div>
-  <div class="stat">BEST<strong id="bestScore">0</strong></div>
-  <div class="hud-controls">
-   <button class="small-btn" onclick="toggleSound()" id="soundBtn">🔊 Sound</button>
-   <button class="small-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-   <button class="small-btn" onclick="pauseGame()">Ⅱ Pause</button>
+<div class="hud">
+  <div class="pill">
+    <span class="brand">PLAYNOVA</span>
+    <b id="speed">0 km/h</b>
   </div>
- </div>
-
- <div class="room-area">
-  <div class="room-art" id="roomArt"></div>
-  <div class="wall"></div>
-  <div class="floor"></div>
-  <div class="room-title" id="roomName">THE MYSTERIOUS STUDY</div>
-
-  <button class="object" id="obj1" onclick="inspect('obj1')">🖼️<small>KEY</small></button>
-  <button class="object" id="obj2" onclick="inspect('obj2')">🕰️<small>CLUE</small></button>
-  <button class="object" id="obj3" onclick="inspect('obj3')">📚<small>NOTE</small></button>
-  <button class="object" id="obj4" onclick="inspect('obj4')">🗄️<small>LOCK</small></button>
-  <button class="object" id="obj5" onclick="inspect('obj5')">🚪<small>EXIT</small></button>
-  <button class="object" id="obj6" onclick="inspect('obj6')">🕯️<small>HINT</small></button>
-  <button class="object" id="obj7" onclick="inspect('obj7')">🪞<small>OBJECT</small></button>
-
-  <div class="room-message" id="roomMessage">Explore the room and tap objects to investigate.</div>
- </div>
-
- <div class="progress-area">
-  <div class="progress-label">
-   <span>ROOM DISCOVERY</span>
-   <span id="progressText">0 / 7 discovered</span>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
- </div>
-
- <div class="inventory">
-  <span class="inventory-title">INVENTORY</span>
-  <div class="item-slot" id="slot1">—</div>
-  <div class="item-slot" id="slot2">—</div>
-  <div class="item-slot" id="slot3">—</div>
-  <div class="item-slot" id="slot4">—</div>
-  <div class="item-slot" id="slot5">—</div>
- </div>
-
- <div class="actions">
-  <button class="action gold" onclick="useHint()">💡 GET HINT</button>
-  <button class="action dark" onclick="showLevels()">🗺️ LEVELS</button>
-  <button class="action dark" onclick="restartGame()">↻ RESTART</button>
-  <button class="action" onclick="showInventory()">🎒 ITEMS</button>
- </div>
-
- <div class="overlay" id="startOverlay">
-  <div class="modal">
-   <div class="modal-icon">🗝️</div>
-   <h2>Escape Room Mystery</h2>
-   <p>50 mysterious rooms. 10 puzzle styles. Hidden secrets and challenging escapes.
-Can you solve every room?</p>
-   <button class="primary" onclick="newAdventure()">START NEW ADVENTURE</button>
-   <button class="secondary" onclick="continueGame()" id="continueBtn">CONTINUE SAVED GAME</button>
-   <button class="secondary" onclick="showLevels()">SELECT LEVEL</button>
-  </div>
- </div>
-
- <div class="dialog hidden" id="dialog">
-  <div class="dialog-card">
-   <button class="close-btn" onclick="closeDialog()">✕</button>
-   <h3 id="dialogTitle">Mystery</h3>
-   <p id="dialogText"></p>
-   <div id="dialogExtra"></div>
-   <button class="primary" id="dialogAction" onclick="closeDialog()">CONTINUE</button>
-  </div>
- </div>
-
- <div class="overlay hidden" id="pauseOverlay">
-  <div class="modal">
-   <div class="modal-icon">⏸️</div>
-   <h2>Game Paused</h2>
-   <p>Your adventure is waiting. Your timer is paused.</p>
-   <button class="primary" onclick="resumeGame()">RESUME GAME</button>
-   <button class="secondary" onclick="restartGame()">RESTART ADVENTURE</button>
-  </div>
- </div>
-
- <div class="overlay hidden" id="endOverlay">
-  <div class="modal">
-   <div class="modal-icon" id="endIcon">🏆</div>
-   <h2 id="endTitle">Adventure Complete!</h2>
-   <p id="endText"></p>
-   <button class="primary" onclick="restartGame()">PLAY AGAIN</button>
-   <button class="secondary" onclick="location.href='index.html'">BACK TO PLAYNOVA</button>
-  </div>
- </div>
-</section>
-
-<div class="guide-button-wrap">
- <button class="guide-toggle" id="guideToggle" onclick="toggleGuide()" aria-expanded="false">
-  <span>📖 HOW TO PLAY & FAQs</span><span id="guideArrow">＋</span>
- </button>
+  <div class="pill">COINS<b id="coins">0</b></div>
+  <div class="pill">PASSENGERS<b id="passengers">0 / 24</b></div>
+  <div class="pill">ROUTE<b id="distance">8.5 km</b></div>
 </div>
 
-<section class="guide" id="guide">
- <h2>How to Play Escape Room Mystery</h2>
- <p>Welcome to Escape Room Mystery by PlayNova! Explore 50 mysterious rooms, search for useful objects, collect keys, solve different puzzle challenges and unlock every exit. Each level introduces a new puzzle variation.</p>
+<div class="actions">
+  <button id="horn">HORN</button>
+  <button id="sound">♫ ON</button>
+  <button id="pause">Ⅱ</button>
+  <button id="fullscreen">⛶</button>
+</div>
 
- <h3>Game Instructions</h3>
- <ul>
-  <li>Tap the seven objects in each room to investigate them.</li>
-  <li>Find the hidden room key.</li>
-  <li>Inspect the clue and note to understand the puzzle.</li>
-  <li>Tap the lock and solve the level's unique challenge.</li>
-  <li>Once the lock is solved, tap the exit door.</li>
-  <li>Use hints if you get stuck. Hints reduce your star rating.</li>
-  <li>Complete all 50 levels to become the Mystery Master.</li>
- </ul>
+<div class="stop-banner" id="banner">
+  Hold GAS to drive • Stop at bus stops to collect passengers
+</div>
 
- <h3>Different Puzzle Challenges</h3>
- <ul>
-  <li>Number sequences and missing numbers.</li>
-  <li>Mathematical operations and logic calculations.</li>
-  <li>Reverse-number and digit-sorting puzzles.</li>
-  <li>Clock and time-based calculations.</li>
-  <li>Symbol counting and pattern recognition.</li>
-  <li>Number differences and combination challenges.</li>
- </ul>
+<div class="controls">
+  <div class="pad">
+    <button class="control" data-hold="left">◀</button>
+    <button class="control" data-hold="right">▶</button>
+  </div>
+  <div class="pedals">
+    <button class="control brake" data-hold="brake">BRAKE</button>
+    <button class="control gas" data-hold="gas">GAS</button>
+  </div>
+</div>
 
- <h3>Game Controls</h3>
- <ul>
-  <li><strong>Tap / Click:</strong> Investigate room objects.</li>
-  <li><strong>Get Hint:</strong> Reveal a helpful clue.</li>
-  <li><strong>Levels:</strong> Replay unlocked levels.</li>
-  <li><strong>Pause:</strong> Pause the timer and game.</li>
-  <li><strong>Restart:</strong> Start the adventure again from Level 1.</li>
-  <li><strong>Sound:</strong> Turn sound effects on or off.</li>
-  <li><strong>Fullscreen:</strong> Expand the game for a larger view.</li>
- </ul>
+<!-- MAIN MENU -->
+<div class="overlay" id="menu">
+  <div class="card">
+    <div class="small">PLAYNOVA ORIGINAL • DRIVING SIMULATOR</div>
+    <h1>MetroLine Coach<br><span style="color:#45d9f4">City & Highway</span></h1>
 
- <h3>Scoring and Stars</h3>
- <p>Discovering objects, collecting keys, solving puzzles and escaping rooms earn points. Avoid unnecessary hints and incorrect attempts to earn up to three stars per room.</p>
+    <p class="sub">
+      Choose your coach, explore a colourful city and highway,
+      collect passengers at bus stops and complete your route.
+      Drive carefully and avoid traffic!
+    </p>
 
- <h3>Frequently Asked Questions</h3>
- <h3>Is Escape Room Mystery free?</h3>
- <p>Yes! Escape Room Mystery is free to play online on PlayNova. No payment is required.</p>
+    <h2>Choose Your Bus</h2>
 
- <h3>How many levels are included?</h3>
- <p>The game includes 50 mysterious escape room levels with different puzzle challenges, themes and combinations.</p>
+    <div class="bus-grid">
+      <button class="bus-choice selected" data-bus="0">
+        <div class="bus-icon" style="background:#c73748">🚌</div>
+        <b>Crimson Express</b>
+        <div class="small">Balanced performance</div>
+      </button>
 
- <h3>Are all levels different?</h3>
- <p>Levels use different puzzle mechanics, including number sequences, calculations, reverse codes, digit sorting, clock puzzles, symbol counting and pattern challenges. The difficulty increases as you progress.</p>
+      <button class="bus-choice" data-bus="1">
+        <div class="bus-icon" style="background:#e2b72d">🚌</div>
+        <b>Golden Cruiser</b>
+        <div class="small">Fast acceleration</div>
+      </button>
 
- <h3>Can I play on mobile?</h3>
- <p>Yes. The game supports touch controls on mobile phones and tablets, as well as mouse controls on desktop computers.</p>
+      <button class="bus-choice" data-bus="2">
+        <div class="bus-icon" style="background:#e7edf1;color:#15202b">🚌</div>
+        <b>Pearl Traveller</b>
+        <div class="small">Smooth handling</div>
+      </button>
 
- <h3>Does the game save my progress?</h3>
- <p>Yes. Your current level, score, remaining time, room progress, unlocked levels and best score are saved in your browser. Clearing browser data may remove saved progress.</p>
+      <button class="bus-choice" data-bus="3">
+        <div class="bus-icon" style="background:#138b68">🚌</div>
+        <b>Emerald Coach</b>
+        <div class="small">Strong braking</div>
+      </button>
+    </div>
 
- <h3>Can I replay completed levels?</h3>
- <p>Yes. Use the Levels button to replay any level you have already unlocked.</p>
+    <div class="row">
+      <button class="primary" id="start">START DRIVING</button>
+      <button id="how">HOW TO PLAY</button>
+    </div>
 
- <h3>What happens when time runs out?</h3>
- <p>Your current attempt ends when the timer reaches zero. You can restart and try the adventure again.</p>
+    <p class="small">
+      Keyboard: A/D or arrows to steer • W/↑ accelerate
+      • S/↓ brake • Space horn • P pause.
+    </p>
+  </div>
+</div>
 
- <h3>Do I need to download anything?</h3>
- <p>No download or installation is required. Play directly in your web browser.</p>
+<!-- PAUSE MENU -->
+<div class="overlay hidden" id="pauseScreen">
+  <div class="card">
+    <h2>Game Paused</h2>
+    <p class="sub">Take a break, driver.</p>
+    <div class="row">
+      <button class="primary" id="resume">RESUME</button>
+      <button id="restart">RESTART</button>
+      <button id="exit">MAIN MENU</button>
+    </div>
+  </div>
+</div>
 
- <h3>More PlayNova Games</h3>
- <p>Discover more free puzzle, adventure and arcade games on <a href="index.html" style="color:#c4b5fd">PlayNova Games</a>.</p>
-</section>
-</main>
+<!-- HOW TO PLAY -->
+<div class="overlay hidden" id="guide">
+  <div class="card">
+    <h2>How to Play</h2>
+    <div class="guide-content">
 
-<footer>
- <p>© 2026 PlayNova. All Rights Reserved.</p>
- <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
-</footer>
+      <h3>1. Driving Controls</h3>
+      <p class="sub">
+        Hold GAS to accelerate. Use the left and right arrows
+        to steer. Hold BRAKE to slow down.
+      </p>
+
+      <h3>2. Pick Up Passengers</h3>
+      <p class="sub">
+        Approach a bus stop, reduce your speed below 8 km/h
+        and stop close to the stop marker. Wait for passengers
+        to board. Your bus can carry up to 24 passengers.
+      </p>
+
+      <h3>3. Complete Your Route</h3>
+      <p class="sub">
+        Visit all five bus stops, avoid traffic and reach the
+        final destination to complete your journey.
+      </p>
+
+      <h3>4. Earn Coins</h3>
+      <p class="sub">
+        Pick up passengers and drop off passengers to earn coins.
+        Avoid collisions to protect your rewards.
+      </p>
+
+      <h3>5. Desktop Controls</h3>
+      <p class="sub">
+        WASD or arrow keys = driving. Space = horn.
+        P or Escape = pause.
+      </p>
+
+      <h3>FAQs</h3>
+      <p class="sub">
+        <b>Can I play on mobile?</b><br>
+        Yes. Use the on-screen driving buttons.
+      </p>
+      <p class="sub">
+        <b>How many buses can I choose?</b><br>
+        Four different coaches are available.
+      </p>
+      <p class="sub">
+        <b>How do I board passengers?</b><br>
+        Stop near a bus stop and wait until boarding is complete.
+      </p>
+      <p class="sub">
+        <b>Is the game free?</b><br>
+        Yes. MetroLine Coach is free to play on PlayNova.
+      </p>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="guideBack">BACK</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="overlay hidden" id="result">
+  <div class="card">
+    <div class="small">PLAYNOVA ROUTE REPORT</div>
+    <h1>Route Complete!</h1>
+    <p class="sub" id="report"></p>
+    <div class="row">
+      <button class="primary" id="again">DRIVE AGAIN</button>
+      <button id="resultMenu">MAIN MENU</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
 
-/* PLAYNOVA - ESCAPE ROOM MYSTERY
-   Single-file 50-level puzzle adventure.
-   Each level has its own generated puzzle and answer.
-*/
+/* CANVAS SETUP */
 
-const roomData = [
-["The Mysterious Study",3142],
-["The Forgotten Library",728],
-["The Secret Laboratory",5831],
-["The Haunted Mansion",4261],
-["The Pharaoh's Tomb",1953],
-["The Pirate Ship",8642],
-["The Frozen Cabin",3178],
-["The Dragon's Cave",6429],
-["The Royal Palace",7531],
-["The Secret Bunker",2046],
-["The Abandoned Hospital",9184],
-["The Space Station",5720],
-["The Jungle Temple",3865],
-["The Clockwork Factory",7412],
-["The Secret Garden",2694],
-["The Museum After Dark",8357],
-["The Underground Mine",4916],
-["The Wizard's Tower",6283],
-["The Desert Outpost",1539],
-["The Underwater Base",9072],
-["The Snowy Fortress",4628],
-["The Secret Train",7815],
-["The Cyber Vault",3469],
-["The Lost Lighthouse",8251],
-["The Carnival of Secrets",5903],
-["The Ancient Observatory",2748],
-["The Secret Prison",6194],
-["The Royal Treasury",4386],
-["The Volcano Lab",9527],
-["The Secret Theater",3617],
-["The Moon Base",7084],
-["The Crystal Palace",5263],
-["The Ancient Shipwreck",1847],
-["The Secret Art Studio",6932],
-["The Forbidden Temple",2459],
-["The Robot Workshop",8173],
-["The Hidden Casino",4308],
-["The Mountain Shelter",7652],
-["The Time Traveler's Room",3296],
-["The Secret Aquarium",5814],
-["The Phantom Manor",9461],
-["The Golden Pyramid",1725],
-["The Secret Research Ship",6840],
-["The Dream Castle",2573],
-["The Final Challenge",8396],
-["The Infinity Chamber",4138],
-["The Shadow Fortress",7264],
-["The Master Escape Room",5917],
-["The Forgotten Dimension",8641],
-["The Ultimate Mystery Vault",7295]
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+const ui={
+  banner:$("banner"),
+  menu:$("menu"),
+  pauseScreen:$("pauseScreen"),
+  guide:$("guide"),
+  result:$("result")
+};
+
+let W=innerWidth;
+let H=innerHeight;
+let DPR=Math.min(devicePixelRatio||1,2);
+
+function resizeGame(){
+  W=innerWidth;
+  H=innerHeight;
+  DPR=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(W*DPR);
+  canvas.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+addEventListener("resize",resizeGame);
+resizeGame();
+
+/* BUS DATA */
+
+const buses=[
+  {name:"Crimson Express",color:"#c73748",acceleration:1,handling:1,braking:1},
+  {name:"Golden Cruiser",color:"#e2b72d",acceleration:1.18,handling:.95,braking:.95},
+  {name:"Pearl Traveller",color:"#e7edf1",acceleration:.95,handling:1.18,braking:1},
+  {name:"Emerald Coach",color:"#138b68",acceleration:1,handling:1,braking:1.2}
 ];
 
-const TOTAL_LEVELS=50;
-const START_TIME=2700;
-const SAVE_KEY="playnova_escape_mystery_50_v2";
+let selectedBus=0;
 
-const objectThemes=[
- {key:["🗝️","Golden Key"],clue:["🕰️","Ancient Clock"],note:["📜","Old Scroll"],lock:["🔐","Combination Lock"],hint:["🕯️","Candle"],bonus:["💎","Hidden Gem"]},
- {key:["🔑","Silver Key"],clue:["📚","Secret Book"],note:["📝","Research Note"],lock:["🗄️","Locked Cabinet"],hint:["🔍","Magnifier"],bonus:["✨","Mystery Token"]},
- {key:["🗝️","Royal Key"],clue:["🔮","Crystal Orb"],note:["📖","Secret Diary"],lock:["🔒","Security Lock"],hint:["💡","Signal Lamp"],bonus:["🏆","Golden Emblem"]},
- {key:["🔑","Ancient Key"],clue:["🗿","Stone Symbol"],note:["🧭","Explorer Map"],lock:["⚙️","Puzzle Mechanism"],hint:["🪶","Hidden Feather"],bonus:["💠","Rare Crystal"]},
- {key:["🗝️","Master Key"],clue:["🧩","Puzzle Board"],note:["📋","Coded Note"],lock:["🧰","Vault Lock"],hint:["🪞","Secret Mirror"],bonus:["⭐","Star Token"]}
-];
+/* ROUTE AND GAME VARIABLES */
 
-const rooms=roomData.map((r,i)=>{
- const t=objectThemes[i%objectThemes.length];
- return {
-  name:r[0].toUpperCase(),
-  code:String(r[1]),
-  keyIcon:t.key[0],keyName:t.key[1],
-  clueIcon:t.clue[0],clueName:t.clue[1],
-  noteIcon:t.note[0],noteName:t.note[1],
-  lockIcon:t.lock[0],lockName:t.lock[1],
-  hintIcon:t.hint[0],hintName:t.hint[1],
-  bonusIcon:t.bonus[0],bonusName:t.bonus[1],
-  index:i
- };
-});
+const routeStops=[900,2200,3900,5900,7900];
+const routeLength=8500;
 
-const puzzleNames=[
- "NUMBER SEQUENCE","MATH CHALLENGE","REVERSE CODE","DIGIT TOTAL",
- "NUMBER SORT","CLOCK PUZZLE","SYMBOL COUNT","PATTERN LOGIC",
- "NUMBER DIFFERENCE","MIXED LOGIC"
-];
+let speed=0;
+let steering=0;
+let roadPosition=0;
+let coins=0;
+let passengers=0;
+let totalBoarded=0;
+let totalDropped=0;
+let collisions=0;
+let elapsed=0;
+let stopIndex=0;
+let stopTimer=0;
+let stopMessageTimer=0;
+let collisionCooldown=0;
+let aiSpawnTimer=0;
+let hornCooldown=0;
 
-let roomIndex=0;
-let score=0;
-let bestScore=0;
-let timeLeft=START_TIME;
-let unlockedLevel=1;
-let levelStars={};
-let timerInterval=null;
-let running=false;
-let paused=false;
-let soundOn=true;
+let traffic=[];
+let pedestrians=[];
+
+let gameRunning=false;
+let gamePaused=false;
+let soundEnabled=true;
+let resultShown=false;
+let lastFrame=0;
+
+const controls={
+  left:false,
+  right:false,
+  gas:false,
+  brake:false
+};
+
+const keyboard={
+  left:false,
+  right:false,
+  gas:false,
+  brake:false
+};
+
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const random=(min,max)=>Math.random()*(max-min)+min;
+
+/* AUDIO */
+
 let audioContext=null;
-let hintsUsed=0;
-let wrongAttempts=0;
-let inventory=[];
-let roomState={};
 
-function makeRoomState(){
- return {
-  visited:{},
-  done:{},
-  hasKey:false,
-  clueFound:false,
-  noteFound:false,
-  bonusFound:false,
-  lockSolved:false,
-  escaped:false
- };
+function playTone(frequency=440,duration=.12,type="sine"){
+  if(!soundEnabled)return;
+
+  try{
+    audioContext ||=new(window.AudioContext||window.webkitAudioContext)();
+
+    if(audioContext.state==="suspended")audioContext.resume();
+
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.type=type;
+    oscillator.frequency.value=frequency;
+
+    gain.gain.setValueAtTime(.045,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+  }catch(e){}
 }
 
-function getRoom(){return rooms[roomIndex]}
-function getPuzzle(){return createPuzzle(roomIndex,getRoom().code)}
+/* UI HELPERS */
 
-function createPuzzle(index,code){
- const level=index+1;
- const digits=code.split("").map(Number);
- const first=digits[0]||1;
- const second=digits[1]||2;
- const third=digits[2]||3;
- const last=digits[digits.length-1]||4;
-
- let a,b,c,answer,question,hint;
-
- switch(index%10){
-
-  case 0:{
-   a=2+(index%7);
-   answer=a+6;
-   question="Study this number sequence:\n\n"+a+"  →  "+(a+2)+"  →  "+(a+4)+"  →  ?\n\nWhich number comes next?";
-   hint="The numbers increase by the same amount each time. Find the difference between the first two numbers.";
-   break;
-  }
-
-  case 1:{
-   a=2+(index%8);
-   b=3+((index*2)%7);
-   c=2+((index*3)%5);
-   answer=a+(b*c);
-   question="Solve the equation:\n\n"+a+" + ("+b+" × "+c+") = ?\n\nRemember the correct order of operations.";
-   hint="Multiply the numbers inside the brackets first. Then add the remaining number.";
-   break;
-  }
-
-  case 2:{
-   answer=code.split("").reverse().join("");
-   question="A secret message has been written backwards:\n\n"+code.split("").reverse().join("  ")+"\n\nEnter the original code in the correct order.";
-   hint="Read the displayed digits from right to left.";
-   break;
-  }
-
-  case 3:{
-   answer=digits.reduce((sum,n)=>sum+n,0);
-   question="The lock contains these digits:\n\n"+digits.join("  ")+"\n\nAdd every digit together. What is the total?";
-   hint="Add the digits one by one. Do not multiply them.";
-   break;
-  }
-
-  case 4:{
-   answer=digits.slice().sort((x,y)=>x-y).join("");
-   question="The numbers are mixed up:\n\n"+digits.join("  ")+"\n\nArrange all digits from smallest to largest and enter the new number.";
-   hint="Start with the smallest digit and finish with the largest digit. Keep repeated digits if there are any.";
-   break;
-  }
-
-  case 5:{
-   a=(first*2)+1;
-   b=(second*3)+2;
-   answer=a+b;
-   question="A strange clock shows two readings:\n\nFirst dial: "+a+" hours\nSecond dial: "+b+" minutes\n\nAdd both displayed numbers. What is the total?";
-   hint="This is a simple addition puzzle. Add the first dial reading to the second dial reading.";
-   break;
-  }
-
-  case 6:{
-   a=first+1;
-   b=second+2;
-   c=third+3;
-   answer=a+b+c;
-   question="Three ancient symbols contain hidden counts:\n\n☀️ Sun: "+a+"\n🌙 Moon: "+b+"\n⭐ Star: "+c+"\n\nAdd all three symbol counts.";
-   hint="Add the Sun, Moon and Star values together.";
-   break;
-  }
-
-  case 7:{
-   a=2+(index%5);
-   answer=a*8;
-   question="Complete the growing pattern:\n\n"+a+"  →  "+(a*2)+"  →  "+(a*4)+"  →  ?\n\nWhat number should replace the question mark?";
-   hint="Each number is double the number before it. Double the third number.";
-   break;
-  }
-
-  case 8:{
-   a=Number(code.slice(0,2));
-   b=Number(code.slice(-2));
-   answer=Math.abs(a-b);
-   question="Two security panels show:\n\nPanel A: "+String(a).padStart(2,"0")+"\nPanel B: "+String(b).padStart(2,"0")+"\n\nFind the positive difference between the two numbers.";
-   hint="Subtract the smaller panel number from the larger panel number.";
-   break;
-  }
-
-  default:{
-   a=2+(first%6);
-   b=3+(second%5);
-   c=1+(last%7);
-   answer=(a*b)+c;
-   question="The final control panel shows:\n\n("+a+" × "+b+") + "+c+" = ?\n\nCalculate the correct result.";
-   hint="Multiply the first two numbers. Then add the final number.";
-   break;
-  }
- }
-
- return {
-  type:puzzleNames[index%10],
-  answer:String(answer),
-  question:question,
-  hint:hint
- };
+function setText(id,value){
+  const el=$(id);
+  if(el)el.textContent=value;
 }
 
-function loadProgress(){
- try{
-  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!data)return;
-
-  bestScore=Math.max(0,Number(data.bestScore)||0);
-  unlockedLevel=Math.min(TOTAL_LEVELS,Math.max(1,Number(data.unlockedLevel)||1));
-  levelStars=data.levelStars||{};
- }catch(e){
-  bestScore=0;unlockedLevel=1;levelStars={};
- }
+function hide(el){
+  if(el)el.classList.add("hidden");
 }
 
-function saveProgress(){
- try{
-  const data={
-   currentLevel:roomIndex+1,
-   score:score,
-   timeLeft:timeLeft,
-   bestScore:bestScore,
-   unlockedLevel:unlockedLevel,
-   levelStars:levelStars,
-   hintsUsed:hintsUsed,
-   wrongAttempts:wrongAttempts,
-   inventory:inventory,
-   roomState:roomState,
-   savedAt:Date.now()
-  };
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
- }catch(e){}
+function show(el){
+  if(el)el.classList.remove("hidden");
 }
 
-function restoreProgress(){
- try{
-  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!data)return false;
-
-  roomIndex=Math.max(0,Math.min(TOTAL_LEVELS-1,(Number(data.currentLevel)||1)-1));
-  score=Math.max(0,Number(data.score)||0);
-  timeLeft=Math.max(1,Math.min(START_TIME,Number(data.timeLeft)||START_TIME));
-  bestScore=Math.max(bestScore,Number(data.bestScore)||0);
-  unlockedLevel=Math.max(unlockedLevel,Number(data.unlockedLevel)||1);
-  levelStars=data.levelStars||levelStars;
-  hintsUsed=Math.max(0,Number(data.hintsUsed)||0);
-  wrongAttempts=Math.max(0,Number(data.wrongAttempts)||0);
-  inventory=Array.isArray(data.inventory)?data.inventory:[];
-  roomState=data.roomState&&typeof data.roomState==="object"?data.roomState:makeRoomState();
-
-  if(!roomState.visited)roomState=makeRoomState();
-  return true;
- }catch(e){return false}
+function setOverlay(active=null){
+  [ui.menu,ui.pauseScreen,ui.guide,ui.result].forEach(hide);
+  if(active)show(active);
 }
 
-function sound(freq=500,duration=.12){
- if(!soundOn)return;
- try{
-  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.07,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.start();osc.stop(audioContext.currentTime+duration);
- }catch(e){}
+function announce(message,duration=2.5){
+  ui.banner.textContent=message;
+  show(ui.banner);
+  stopMessageTimer=duration;
 }
 
-function showMessage(message){
- document.getElementById("roomMessage").textContent=message;
+function updateBanner(dt){
+  if(stopMessageTimer>0){
+    stopMessageTimer-=dt;
+    if(stopMessageTimer<=0)hide(ui.banner);
+  }
 }
+
+/* HUD */
 
 function updateHUD(){
- document.getElementById("roomStat").textContent=
-  String(roomIndex+1).padStart(2,"0")+" / "+TOTAL_LEVELS;
+  setText("speed",Math.round(speed)+" km/h");
+  setText("coins",Math.floor(coins));
+  setText("passengers",passengers+" / 24");
 
- document.getElementById("score").textContent=score;
- document.getElementById("bestScore").textContent=bestScore;
-
- const minutes=Math.floor(timeLeft/60);
- const seconds=timeLeft%60;
- document.getElementById("timer").textContent=
-  String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
-
- document.getElementById("roomName").textContent=getRoom().name;
- document.getElementById("progressText").textContent=
-  Object.keys(roomState.visited||{}).length+" / 7 discovered";
-
- document.getElementById("progressFill").style.width=
-  (Object.keys(roomState.visited||{}).length/7*100)+"%";
-
- document.getElementById("soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Sound";
-
- for(let i=0;i<5;i++){
-  document.getElementById("slot"+(i+1)).textContent=
-   inventory[i]?inventory[i].icon:"—";
- }
-
- document.getElementById("continueBtn").style.opacity=
-  localStorage.getItem(SAVE_KEY)?"1":".55";
+  const remaining=Math.max(0,routeLength-roadPosition);
+  setText("distance",(remaining/1000).toFixed(1)+" km");
 }
 
-function startTimer(){
- clearInterval(timerInterval);
- timerInterval=setInterval(()=>{
-  if(!running||paused)return;
-  timeLeft--;
-  if(timeLeft<0)timeLeft=0;
+/* BUS SELECTION */
+
+document.querySelectorAll(".bus-choice").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".bus-choice").forEach(b=>b.classList.remove("selected"));
+    button.classList.add("selected");
+
+    const index=Number(button.dataset.bus);
+    if(Number.isInteger(index)&&buses[index])selectedBus=index;
+  });
+});
+
+/* PASSENGERS */
+
+function createPassengers(){
+  pedestrians=[];
+
+  for(let stop=0;stop<routeStops.length;stop++){
+    const group=[];
+
+    for(let i=0;i<7;i++){
+      group.push({
+        color:["#e65e5e","#3b8fba","#d8b33e","#7e65ad","#e0a27b","#3c9a78"][i%6],
+        skin:["#e0a27b","#bd785c","#f0c7a5"][i%3],
+        phase:random(0,6)
+      });
+    }
+
+    pedestrians.push(group);
+  }
+}
+
+/* TRAFFIC */
+
+function createTraffic(){
+  traffic=[];
+
+  for(let i=0;i<12;i++){
+    traffic.push({
+      z:350+i*320,
+      lane:[-.62,0,.62][i%3],
+      type:i%4===0?"bus":"car",
+      color:["#e7a33b","#3c90bc","#9c70c9","#d7e0e8","#e05d53"][i%5],
+      speed:random(.45,.85),
+      phase:random(0,6)
+    });
+  }
+}
+
+/* RESET */
+
+function resetGame(){
+  speed=0;
+  steering=0;
+  roadPosition=0;
+  coins=0;
+  passengers=0;
+  totalBoarded=0;
+  totalDropped=0;
+  collisions=0;
+  elapsed=0;
+  stopIndex=0;
+  stopTimer=0;
+  stopMessageTimer=0;
+  collisionCooldown=0;
+  aiSpawnTimer=0;
+  hornCooldown=0;
+  resultShown=false;
+
+  Object.keys(controls).forEach(k=>controls[k]=false);
+  Object.keys(keyboard).forEach(k=>keyboard[k]=false);
+
+  document.querySelectorAll("[data-hold]").forEach(b=>b.classList.remove("pressed"));
+
+  createTraffic();
+  createPassengers();
   updateHUD();
-  saveProgress();
-  if(timeLeft<=0)gameOver(false);
- },1000);
 }
+
+/* ROAD PERSPECTIVE */
+
+function roadCurve(z){
+  return Math.sin((roadPosition+z)*.00055)*.28+
+         Math.sin((roadPosition+z)*.0011)*.08;
+}
+
+function projectRoad(z,lane=0){
+  const p=1/(1+Math.max(0,z)*.0012);
+
+  // Correct perspective: near road is at the bottom of the screen.
+  const y=H*.36+p*H*.61;
+  const width=W*.18+p*W*.64;
+  const x=W/2+roadCurve(z)*W*.38+lane*width*.72;
+
+  return{x,y,width,p};
+}
+
+/* SKY */
+
+function drawSky(){
+  const sky=ctx.createLinearGradient(0,0,0,H*.55);
+  sky.addColorStop(0,"#75b9d5");
+  sky.addColorStop(1,"#d5e7dc");
+
+  ctx.fillStyle=sky;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.fillStyle="#6d9e63";
+  ctx.fillRect(0,H*.36,W,H*.64);
+
+  ctx.fillStyle="#f9e4a5";
+  ctx.beginPath();
+  ctx.arc(W*.82,H*.15,26,0,Math.PI*2);
+  ctx.fill();
+}
+
+/* CITY */
+
+function drawCity(){
+  const shift=(roadPosition*.025)%W;
+
+  for(let i=0;i<22;i++){
+    const x=(i*137-shift+W*2)%W;
+    const height=45+(i*37)%105;
+
+    ctx.fillStyle=i%2?"#8babb0":"#779ba4";
+    ctx.fillRect(x,H*.37-height,48,height);
+
+    ctx.fillStyle="#e8d7a0";
+
+    for(let j=0;j<3;j++){
+      ctx.fillRect(x+8+j*12,H*.37-height+12,5,7);
+    }
+  }
+}
+
+/* TREES */
+
+function drawRoadsideTrees(){
+  const offset=115-(roadPosition%115);
+
+  for(let z=offset;z<1200;z+=115){
+    const p=projectRoad(z);
+
+    for(const side of [-1,1]){
+      const x=p.x+side*p.width*.63;
+      const y=p.y;
+      const scale=.35+p.p*1.8;
+
+      ctx.fillStyle="#65452f";
+      ctx.fillRect(x-3*scale,y-22*scale,6*scale,23*scale);
+
+      ctx.fillStyle="#26744e";
+      ctx.beginPath();
+      ctx.arc(x,y-30*scale,15*scale,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+}
+
+/* ROAD */
+
+function drawRoad(){
+  drawSky();
+  drawCity();
+
+  const near=projectRoad(0);
+  const far=projectRoad(1200);
+
+  ctx.fillStyle="#333b43";
+  ctx.beginPath();
+  ctx.moveTo(far.x-far.width*.55,far.y);
+  ctx.lineTo(far.x+far.width*.55,far.y);
+  ctx.lineTo(near.x+near.width*.55,near.y);
+  ctx.lineTo(near.x-near.width*.55,near.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Road markings scroll towards the player.
+  const offset=70-(roadPosition%70);
+
+  for(let z=offset;z<1200;z+=70){
+    const a=projectRoad(z);
+    const b=projectRoad(z+35);
+
+    ctx.strokeStyle="#f8f2d5";
+    ctx.lineWidth=2+(1-a.p)*5;
+
+    ctx.beginPath();
+    ctx.moveTo(a.x-a.width*.18,a.y);
+    ctx.lineTo(b.x-b.width*.18,b.y);
+
+    ctx.moveTo(a.x+a.width*.18,a.y);
+    ctx.lineTo(b.x+b.width*.18,b.y);
+    ctx.stroke();
+
+    ctx.strokeStyle="#e8e5d2";
+    ctx.lineWidth=2+(1-a.p)*4;
+
+    ctx.beginPath();
+    ctx.moveTo(a.x-a.width*.52,a.y);
+    ctx.lineTo(b.x-b.width*.52,b.y);
+
+    ctx.moveTo(a.x+a.width*.52,a.y);
+    ctx.lineTo(b.x+b.width*.52,b.y);
+    ctx.stroke();
+  }
+
+  drawRoadsideTrees();
+}
+
+/* VEHICLE DRAWING */
+
+function roundedRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+}
+
+function drawVehicle(x,y,w,h,color,type="car"){
+  ctx.save();
+  ctx.translate(x,y);
+
+  if(type==="bus"){
+    ctx.fillStyle="#111923";
+    roundedRect(-w*.53,-h*.94,w*1.06,h*.94,7);
+    ctx.fill();
+
+    ctx.fillStyle=color;
+    roundedRect(-w*.48,-h*.92,w*.96,h*.84,6);
+    ctx.fill();
+
+    ctx.fillStyle="#142c3b";
+    roundedRect(-w*.39,-h*.82,w*.78,h*.26,3);
+    ctx.fill();
+
+    for(let i=0;i<4;i++){
+      ctx.fillStyle="#b9e5ed";
+      ctx.fillRect(-w*.34+i*w*.22,-h*.77,w*.14,h*.15);
+    }
+
+    ctx.fillStyle="#e7f4f7";
+    ctx.fillRect(-w*.44,-h*.43,w*.88,h*.035);
+
+    ctx.fillStyle="#111923";
+    ctx.fillRect(-w*.45,-h*.25,w*.9,h*.12);
+  }else{
+    ctx.fillStyle="#141b24";
+    roundedRect(-w*.5,-h*.75,w,h*.7,6);
+    ctx.fill();
+
+    ctx.fillStyle=color;
+    roundedRect(-w*.45,-h*.72,w*.9,h*.58,5);
+    ctx.fill();
+
+    ctx.fillStyle="#9ed8e6";
+    roundedRect(-w*.34,-h*.65,w*.68,h*.22,3);
+    ctx.fill();
+  }
+
+  ctx.fillStyle="#f5d77a";
+  ctx.fillRect(-w*.42,-h*.16,w*.17,h*.08);
+  ctx.fillRect(w*.25,-h*.16,w*.17,h*.08);
+
+  ctx.fillStyle="#101820";
+  ctx.fillRect(-w*.57,-h*.28,w*.12,h*.24);
+  ctx.fillRect(w*.45,-h*.28,w*.12,h*.24);
+
+  ctx.restore();
+}
+
+/* PLAYER BUS */
+
+function drawPlayerBus(){
+  const x=W/2+steering*W*.25;
+  const y=H*.88;
+  const w=Math.min(76,W*.19);
+  const h=w*1.65;
+
+  // Bus shadow
+  ctx.fillStyle="#10182066";
+  ctx.beginPath();
+  ctx.ellipse(x,y-3,w*.7,h*.12,0,0,Math.PI*2);
+  ctx.fill();
+
+  drawVehicle(x,y,w,h,buses[selectedBus].color,"bus");
+}
+
+/* TRAFFIC DRAWING */
+
+function drawTraffic(){
+  for(const vehicle of traffic){
+    if(vehicle.z<0||vehicle.z>1350)continue;
+
+    const p=projectRoad(vehicle.z,vehicle.lane);
+    const scale=.35+p.p*1.05;
+    const w=(vehicle.type==="bus"?43:30)*scale;
+    const h=(vehicle.type==="bus"?94:55)*scale;
+
+    drawVehicle(p.x,p.y,w,h,vehicle.color,vehicle.type);
+  }
+}
+
+/* WAITING PASSENGERS */
+
+function drawWaitingPassengers(x,y,scale,index){
+  const group=pedestrians[index];
+  if(!group)return;
+
+  group.forEach((person,i)=>{
+    const px=x+(-15+i*10)*scale;
+    const py=y-9*scale+Math.sin(elapsed*4+person.phase)*2*scale;
+
+    ctx.fillStyle=person.skin;
+    ctx.beginPath();
+    ctx.arc(px,py-9*scale,3.3*scale,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle=person.color;
+    ctx.fillRect(px-2.5*scale,py-6*scale,5*scale,7*scale);
+
+    ctx.strokeStyle="#202c38";
+    ctx.lineWidth=1.5*scale;
+    ctx.beginPath();
+    ctx.moveTo(px,py);
+    ctx.lineTo(px-2*scale,py+4*scale);
+    ctx.moveTo(px,py);
+    ctx.lineTo(px+2*scale,py+4*scale);
+    ctx.stroke();
+  });
+}
+
+/* BUS STOPS */
+
+function drawBusStop(z,index){
+  if(z<0||z>1250)return;
+
+  const p=projectRoad(z);
+  const scale=.35+p.p*1.15;
+  const x=p.x+p.width*.72;
+  const y=p.y;
+
+  ctx.fillStyle="#253846";
+  ctx.fillRect(x-20*scale,y-45*scale,40*scale,4*scale);
+
+  ctx.fillStyle="#f5d36b";
+  ctx.fillRect(x-18*scale,y-43*scale,36*scale,3*scale);
+
+  ctx.fillStyle="#d8edf2";
+  ctx.fillRect(x-18*scale,y-40*scale,3*scale,35*scale);
+  ctx.fillRect(x+15*scale,y-40*scale,3*scale,35*scale);
+
+  ctx.fillStyle="#f4f0d8";
+  ctx.fillRect(x-24*scale,y-5*scale,48*scale,5*scale);
+
+  ctx.fillStyle="#0b6e83";
+  ctx.font=`bold ${Math.max(7,10*scale)}px Arial`;
+  ctx.fillText("BUS STOP",x-20*scale,y-48*scale);
+
+  if(index>=stopIndex){
+    drawWaitingPassengers(x,y,scale,index);
+  }
+}
+
+/* WORLD */
+
+function drawGameWorld(){
+  drawRoad();
+
+  routeStops.forEach((stop,index)=>{
+    if(index>=stopIndex){
+      drawBusStop(stop-roadPosition,index);
+    }
+  });
+
+  drawTraffic();
+  drawPlayerBus();
+
+  ctx.fillStyle="#fff";
+  ctx.font="bold 12px Arial";
+  ctx.fillText(roadPosition<3000?"CITY ROUTE":"HIGHWAY",16,H*.46);
+
+  if(gameRunning&&!gamePaused&&speed>0){
+    ctx.fillStyle="#ffffff55";
+    ctx.font="bold 10px Arial";
+    ctx.fillText("DRIVING",16,H*.49);
+  }
+}
+
+/* AI TRAFFIC BUS SPAWN */
+
+function spawnTrafficBus(){
+  const colors=["#e84c3d","#f5c542","#36b879","#4a9cff"];
+
+  traffic.push({
+    z:1250,
+    lane:Math.random()>.5?-.62:.62,
+    type:"bus",
+    color:colors[Math.floor(Math.random()*colors.length)],
+    speed:random(.45,.85),
+    phase:random(0,6)
+  });
+}
+
+function updateTraffic(dt){
+  aiSpawnTimer+=dt;
+
+  if(aiSpawnTimer>10){
+    spawnTrafficBus();
+    aiSpawnTimer=0;
+  }
+
+  for(const vehicle of traffic){
+    // Traffic approaches the player as the bus moves forward.
+    vehicle.z-=dt*(speed*.55+10)*vehicle.speed;
+  }
+
+  traffic=traffic.filter(v=>v.z>-100);
+}
+
+/* PASSENGER BOARDING */
+
+function updatePassengersAtStops(dt){
+  if(stopIndex>=routeStops.length)return;
+
+  const distanceToStop=routeStops[stopIndex]-roadPosition;
+
+  if(distanceToStop<220&&distanceToStop>35){
+    if(stopMessageTimer<=0){
+      announce("BUS STOP AHEAD — SLOW DOWN",1.4);
+    }
+  }
+
+  // Wider stopping zone makes stops easier to reach.
+  const nearStop=Math.abs(distanceToStop)<55;
+  const stopped=speed<8;
+
+  if(nearStop&&stopped){
+    stopTimer+=dt;
+
+    if(stopTimer>=2.2){
+      const waiting=Math.floor(random(3,7));
+      const leaving=Math.min(passengers,Math.floor(random(1,4)));
+
+      passengers-=leaving;
+      totalDropped+=leaving;
+
+      const boarded=Math.min(waiting,24-passengers);
+
+      passengers+=boarded;
+      totalBoarded+=boarded;
+      coins+=boarded*5+leaving*3;
+
+      announce(
+        "STOP "+(stopIndex+1)+" • "+boarded+
+        " BOARDED • "+leaving+" LEFT",3
+      );
+
+      playTone(600,.12);
+
+      stopIndex++;
+      stopTimer=0;
+      updateHUD();
+    }
+  }else{
+    stopTimer=0;
+  }
+}
+
+/* COLLISION */
+
+function checkCollision(dt){
+  collisionCooldown=Math.max(0,collisionCooldown-dt);
+  if(collisionCooldown>0)return;
+
+  for(const vehicle of traffic){
+    const close=
+      vehicle.z<55&&
+      vehicle.z>-15&&
+      Math.abs(vehicle.lane-steering)<.38;
+
+    if(close&&speed>12){
+      speed=Math.max(0,speed*.45);
+      coins=Math.max(0,coins-10);
+      collisions++;
+      collisionCooldown=1.8;
+
+      announce("COLLISION! DRIVE CAREFULLY",2);
+      playTone(100,.2,"sawtooth");
+      break;
+    }
+  }
+}
+
+/* GAME UPDATE */
+
+function updateGame(dt){
+  if(!gameRunning||gamePaused)return;
+
+  elapsed+=dt;
+  hornCooldown=Math.max(0,hornCooldown-dt);
+
+  const left=controls.left||keyboard.left;
+  const right=controls.right||keyboard.right;
+  const gas=controls.gas||keyboard.gas;
+  const brake=controls.brake||keyboard.brake;
+
+  const bus=buses[selectedBus];
+
+  // Acceleration and braking
+  if(gas){
+    speed+=42*bus.acceleration*dt;
+  }else{
+    speed-=5*dt;
+  }
+
+  if(brake){
+    speed-=85*bus.braking*dt;
+  }
+
+  speed=clamp(speed,0,145);
+
+  // Steering
+  if(left)steering-=1.9*bus.handling*dt;
+  if(right)steering+=1.9*bus.handling*dt;
+
+  steering=clamp(steering,-.9,.9);
+
+  if(!left&&!right){
+    steering*=Math.pow(.08,dt);
+  }
+
+  // Forward road movement
+  roadPosition+=speed*dt*1.9;
+  roadPosition=Math.min(routeLength,roadPosition);
+
+  updateTraffic(dt);
+  updatePassengersAtStops(dt);
+  checkCollision(dt);
+  updateBanner(dt);
+  updateHUD();
+
+  if(roadPosition>=routeLength){
+    finishRoute();
+  }
+}
+
+/* ROUTE COMPLETE */
+
+function finishRoute(){
+  if(resultShown)return;
+
+  resultShown=true;
+  gameRunning=false;
+  gamePaused=false;
+
+  const bonus=passengers*5+totalBoarded*3+50;
+  coins+=bonus;
+
+  setText(
+    "report",
+    "Coins earned: "+coins+
+    " • Passengers boarded: "+totalBoarded+
+    " • Passengers dropped: "+totalDropped+
+    " • Collisions: "+collisions+
+    " • Journey time: "+Math.floor(elapsed)+" seconds"+
+    " • Completion bonus: "+bonus
+  );
+
+  setOverlay(ui.result);
+  updateHUD();
+}
+
+/* GAME LOOP */
+
+function frame(timestamp){
+  const dt=Math.min(.04,(timestamp-lastFrame)/1000||0);
+  lastFrame=timestamp;
+
+  if(gameRunning&&!gamePaused){
+    updateGame(dt);
+  }
+
+  drawGameWorld();
+  requestAnimationFrame(frame);
+}
+
+/* START GAME */
 
 function startGame(){
- document.getElementById("startOverlay").classList.add("hidden");
- document.getElementById("endOverlay").classList.add("hidden");
- running=true;paused=false;
- sound(600);
- showMessage("Explore the room. Find the key and investigate the clues.");
- startTimer();
- updateHUD();
- saveProgress();
+  resetGame();
+
+  gameRunning=true;
+  gamePaused=false;
+  resultShown=false;
+
+  setOverlay(null);
+  announce("ROUTE STARTED — HOLD GAS TO DRIVE!",3);
+
+  lastFrame=performance.now();
+  updateHUD();
 }
 
-function newAdventure(){
- clearInterval(timerInterval);
- roomIndex=0;
- score=0;
- timeLeft=START_TIME;
- inventory=[];
- hintsUsed=0;
- wrongAttempts=0;
- roomState=makeRoomState();
- paused=false;
- running=false;
- document.getElementById("pauseOverlay").classList.add("hidden");
- document.getElementById("endOverlay").classList.add("hidden");
- document.getElementById("dialog").classList.add("hidden");
- showNextRoom();
- startGame();
-}
-
-function continueGame(){
- if(!restoreProgress()){
-  newAdventure();
-  return;
- }
- document.getElementById("pauseOverlay").classList.add("hidden");
- document.getElementById("endOverlay").classList.add("hidden");
- document.getElementById("dialog").classList.add("hidden");
- showNextRoom();
- startGame();
-}
+/* PAUSE AND RESUME */
 
 function pauseGame(){
- if(!running||paused)return;
- paused=true;
- saveProgress();
- document.getElementById("pauseOverlay").classList.remove("hidden");
- sound(250);
+  if(!gameRunning)return;
+
+  gamePaused=true;
+
+  Object.keys(controls).forEach(k=>controls[k]=false);
+  Object.keys(keyboard).forEach(k=>keyboard[k]=false);
+
+  setOverlay(ui.pauseScreen);
 }
 
 function resumeGame(){
- paused=false;
- document.getElementById("pauseOverlay").classList.add("hidden");
+  if(!gameRunning)return;
+
+  gamePaused=false;
+  setOverlay(null);
+  lastFrame=performance.now();
 }
 
-function toggleSound(){
- soundOn=!soundOn;
- updateHUD();
- if(soundOn)sound(600);
-}
+function returnToMenu(){
+  gameRunning=false;
+  gamePaused=false;
+  speed=0;
 
-function toggleFullscreen(){
- const target=document.getElementById("gameShell");
- const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
- if(!fsEl){
-  if(target.requestFullscreen)target.requestFullscreen().catch(()=>{});
-  else if(target.webkitRequestFullscreen)target.webkitRequestFullscreen();
- }else{
-  if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-  else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
- }
-}
+  Object.keys(controls).forEach(k=>controls[k]=false);
+  Object.keys(keyboard).forEach(k=>keyboard[k]=false);
 
-function openDialog(title,text,actionText="CONTINUE",callback=null){
- document.getElementById("dialogTitle").textContent=title;
- document.getElementById("dialogText").textContent=text;
- document.getElementById("dialogExtra").innerHTML="";
- const button=document.getElementById("dialogAction");
- button.textContent=actionText;
- button.onclick=()=>{
-  closeDialog();
-  if(callback)callback();
- };
- document.getElementById("dialog").classList.remove("hidden");
-}
-
-function closeDialog(){
- document.getElementById("dialog").classList.add("hidden");
-}
-
-function markVisited(id){
- roomState.visited[id]=true;
- roomState.done[id]=true;
- const el=document.getElementById(id);
- if(el)el.classList.add("done");
- updateHUD();
- saveProgress();
-}
-
-function addItem(icon,name){
- if(inventory.some(x=>x.name===name))return;
- inventory.push({icon:icon,name:name});
- updateHUD();
- saveProgress();
-}
-
-function hasKey(){
- return roomState.hasKey===true;
-}
-
-function inspect(id){
- if(!running||paused)return;
- if(roomState.done[id]){
-  showMessage("You have already investigated this object.");
-  return;
- }
-
- const room=getRoom();
- sound(420);
-
- if(id==="obj1"){
-  roomState.hasKey=true;
-  addItem(room.keyIcon,room.keyName);
-  score+=100;
-  markVisited(id);
-  showMessage("You found the key! Now investigate the clues.");
-  openDialog("🗝️ "+room.keyName,
-   "You searched carefully and discovered the "+room.keyName+". Keep it safe. You will need it to open this room's lock.");
-  sound(850);
-  return;
- }
-
- if(id==="obj2"){
-  roomState.clueFound=true;
-  score+=50;
-  markVisited(id);
-  const puzzle=getPuzzle();
-  openDialog("🔍 "+room.clueName,
-   "A mysterious inscription reveals the puzzle type:\n\n"+puzzle.type+"\n\nThe lock contains a challenge based on this clue. Study the puzzle carefully before entering your answer.");
-  return;
- }
-
- if(id==="obj3"){
-  roomState.noteFound=true;
-  score+=50;
-  markVisited(id);
-  const puzzle=getPuzzle();
-  openDialog("📜 "+room.noteName,
-   "You found an old note:\n\n“"+puzzle.hint+"”\n\nThe answer is not written here. Use this information to solve the lock.");
-  return;
- }
-
- if(id==="obj4"){
-  openLockPuzzle();
-  return;
- }
-
- if(id==="obj5"){
-  handleExit();
-  return;
- }
-
- if(id==="obj6"){
-  markVisited(id);
-  score+=25;
-  openDialog("🕯️ "+room.hintName,
-   "A faint message appears on the wall:\n\n“Every mystery has a pattern. Observe the numbers, compare the clues and think carefully before opening the lock.”");
-  return;
- }
-
- if(id==="obj7"){
-  roomState.bonusFound=true;
-  addItem(room.bonusIcon,room.bonusName);
-  score+=100;
-  markVisited(id);
-  openDialog("✨ Bonus Discovery!",
-   "You discovered a hidden "+room.bonusName+" and earned 100 bonus points. This special object is not required to escape, but it rewards careful exploration.");
-  sound(900);
- }
-}
-
-function openLockPuzzle(){
- const room=getRoom();
-
- if(roomState.lockSolved){
-  openDialog("Already Unlocked","This room's lock has already been solved. You can now use the exit.");
-  return;
- }
-
- if(!hasKey()){
-  openDialog("Locked!","You need to find the "+room.keyName+" before you can open this lock.");
-  return;
- }
-
- if(!roomState.clueFound){
-  openDialog("Missing Clue","Investigate the "+room.clueName+" first. It contains information about this room's puzzle.");
-  return;
- }
-
- if(!roomState.noteFound){
-  openDialog("Missing Note","Read the "+room.noteName+" before attempting this challenge. It contains a useful solving instruction.");
-  return;
- }
-
- const puzzle=getPuzzle();
- const extra=document.getElementById("dialogExtra");
- document.getElementById("dialogTitle").textContent="🔐 "+room.lockName;
- document.getElementById("dialogText").textContent=
-  "Solve this level's challenge. Enter your answer below to unlock the door.";
-
- extra.innerHTML=
-  '<div class="puzzle-type">'+puzzle.type+'</div>'+
-  '<div class="puzzle-question" id="puzzleQuestion"></div>'+
-  '<input id="puzzleInput" type="text" inputmode="text" maxlength="12" autocomplete="off" placeholder="YOUR ANSWER" aria-label="Enter puzzle answer">';
-
- document.getElementById("puzzleQuestion").textContent=puzzle.question;
-
- const input=document.getElementById("puzzleInput");
- input.classList.toggle("answer-text",isNaN(Number(puzzle.answer)));
-
- const button=document.getElementById("dialogAction");
- button.textContent="UNLOCK DOOR";
- button.onclick=checkPuzzleAnswer;
-
- document.getElementById("dialog").classList.remove("hidden");
- setTimeout(()=>input.focus(),100);
-}
-
-function checkPuzzleAnswer(){
- const input=document.getElementById("puzzleInput");
- if(!input)return;
-
- const answer=input.value.trim().toUpperCase().replace(/\s+/g,"");
- const correct=getPuzzle().answer.toUpperCase();
-
- if(answer===correct){
-  closeDialog();
-  roomState.lockSolved=true;
-  score+=250;
-  markVisited("obj4");
-  sound(950);
-  showMessage("Excellent! The lock is open. Find the exit door.");
-  openDialog("🎉 Puzzle Solved!",
-   "Excellent work! You solved the "+getPuzzle().type+" challenge and unlocked the "+getRoom().lockName+". Now escape through the exit door.");
+  setOverlay(ui.menu);
   updateHUD();
-  saveProgress();
- }else{
-  wrongAttempts++;
-  score=Math.max(0,score-10);
-  input.value="";
-  input.placeholder="TRY AGAIN";
-  sound(160);
-  updateHUD();
-  saveProgress();
- }
 }
 
-function handleExit(){
- const room=getRoom();
+/* MENU BUTTONS */
 
- if(!hasKey()){
-  openDialog("Exit Locked","You still need the "+room.keyName+". Search the room carefully.");
-  return;
- }
+$("start").addEventListener("click",startGame);
+$("restart").addEventListener("click",startGame);
+$("again").addEventListener("click",startGame);
 
- if(!roomState.clueFound||!roomState.noteFound){
-  openDialog("Missing Clues","Investigate both the clue and the note before trying to escape.");
-  return;
- }
+$("pause").addEventListener("click",()=>{
+  if(gamePaused)resumeGame();
+  else pauseGame();
+});
 
- if(!roomState.lockSolved){
-  openDialog("Exit Sealed","The room's lock is still closed. Solve the unique puzzle first.");
-  return;
- }
+$("resume").addEventListener("click",resumeGame);
+$("exit").addEventListener("click",returnToMenu);
+$("resultMenu").addEventListener("click",returnToMenu);
 
- escapeRoom();
+$("how").addEventListener("click",()=>{
+  setOverlay(ui.guide);
+});
+
+$("guideBack").addEventListener("click",()=>{
+  setOverlay(ui.menu);
+});
+
+/* SOUND */
+
+$("sound").addEventListener("click",()=>{
+  soundEnabled=!soundEnabled;
+  $("sound").textContent=soundEnabled?"♫ ON":"♫ OFF";
+
+  if(soundEnabled)playTone(520,.1);
+});
+
+/* HORN */
+
+function useHorn(){
+  if(!gameRunning||gamePaused||hornCooldown>0)return;
+
+  hornCooldown=.6;
+  playTone(180,.35,"sawtooth");
+  announce("BEEP BEEP!",.7);
 }
 
-function calculateStars(){
- let stars=3;
- if(hintsUsed>0)stars--;
- if(wrongAttempts>0)stars--;
- return Math.max(1,stars);
-}
+$("horn").addEventListener("click",useHorn);
 
-function escapeRoom(){
- if(roomState.escaped)return;
- roomState.escaped=true;
- markVisited("obj5");
- score+=500;
+/* FULLSCREEN */
 
- const earnedStars=calculateStars();
- const key=String(roomIndex+1);
- levelStars[key]=Math.max(Number(levelStars[key]||0),earnedStars);
-
- if(roomIndex+1<TOTAL_LEVELS){
-  unlockedLevel=Math.max(unlockedLevel,roomIndex+2);
- }
-
- bestScore=Math.max(bestScore,score);
- saveProgress();
- sound(1000,.3);
-
- openDialog(
-  "🏆 Level "+(roomIndex+1)+" Complete!",
-  "Fantastic! You escaped "+getRoom().name+".\n\nPuzzle: "+getPuzzle().type+"\nPoints earned: 500\nStars earned: "+earnedStars+" / 3",
-  roomIndex===TOTAL_LEVELS-1?"FINISH ADVENTURE":"NEXT LEVEL",
-  ()=>{
-   if(roomIndex===TOTAL_LEVELS-1){
-    gameOver(true);
-   }else{
-    roomIndex++;
-    roomState=makeRoomState();
-    inventory=[];
-    hintsUsed=0;
-    wrongAttempts=0;
-    showNextRoom();
-    saveProgress();
-   }
+$("fullscreen").addEventListener("click",async()=>{
+  try{
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen();
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(e){
+    announce("Fullscreen is not available in this browser.",2);
   }
- );
- updateHUD();
-}
+});
 
-function showNextRoom(){
- const room=getRoom();
- const objects=[
-  ["obj1",room.keyIcon,room.keyName],
-  ["obj2",room.clueIcon,room.clueName],
-  ["obj3",room.noteIcon,room.noteName],
-  ["obj4",room.lockIcon,room.lockName],
-  ["obj5","🚪","EXIT"],
-  ["obj6",room.hintIcon,room.hintName],
-  ["obj7",room.bonusIcon,room.bonusName]
- ];
+/* MOBILE TOUCH CONTROLS */
 
- objects.forEach(([id,icon,label])=>{
-  const el=document.getElementById(id);
-  el.innerHTML="";
-  el.appendChild(document.createTextNode(icon));
-  const small=document.createElement("small");
-  small.textContent=label.toUpperCase();
-  small.title=label;
-  el.appendChild(small);
-  el.classList.toggle("done",!!roomState.done[id]);
- });
+document.querySelectorAll("[data-hold]").forEach(button=>{
+  const action=button.dataset.hold;
 
- document.getElementById("roomArt").style.filter=
-  "hue-rotate("+(roomIndex*19%360)+"deg)";
+  const release=()=>{
+    controls[action]=false;
+    button.classList.remove("pressed");
+  };
 
- showMessage(room.message||"Explore the room and discover its secrets.");
- updateHUD();
-}
+  button.addEventListener("pointerdown",event=>{
+    event.preventDefault();
 
-function useHint(){
- if(!running||paused)return;
- const puzzle=getPuzzle();
- hintsUsed++;
- score=Math.max(0,score-75);
- openDialog("💡 Helpful Hint",
-  puzzle.hint+"\n\nRemember: the key, clue and note are required before you can use the lock. A hint reduces your star rating.");
- sound(700);
- updateHUD();
- saveProgress();
-}
+    controls[action]=true;
+    button.classList.add("pressed");
 
-function showInventory(){
- const list=inventory.length?
- inventory.map(x=>x.icon+"  "+x.name).join("\n"):
- "Your inventory is currently empty.";
- openDialog("🎒 Your Inventory",list);
-}
+    try{
+      button.setPointerCapture(event.pointerId);
+    }catch(e){}
+  });
 
-function showLevels(){
- const extra=document.getElementById("dialogExtra");
- document.getElementById("dialogTitle").textContent="🗺️ Select a Level";
- document.getElementById("dialogText").textContent=
-  "Choose any level you have already unlocked. Complete earlier rooms to unlock more.";
+  button.addEventListener("pointerup",release);
+  button.addEventListener("pointercancel",release);
+  button.addEventListener("lostpointercapture",release);
 
- let html='<div class="level-grid">';
- for(let i=1;i<=TOTAL_LEVELS;i++){
-  const locked=i>unlockedLevel;
-  const current=i===roomIndex+1;
-  const stars=Number(levelStars[String(i)]||0);
-  html+='<button class="level-cell '+(locked?'locked ':'')+(current?'current':'')+'" '+
-   (locked?'disabled':'')+' onclick="selectLevel('+i+')">'+
-   (locked?'🔒':i+'<br>'+(stars?'⭐'.repeat(stars):'☆'))+'</button>';
- }
- html+='</div>';
+  button.addEventListener("contextmenu",event=>{
+    event.preventDefault();
+  });
+});
 
- extra.innerHTML=html;
- document.getElementById("dialogAction").textContent="CLOSE";
- document.getElementById("dialogAction").onclick=closeDialog;
- document.getElementById("dialog").classList.remove("hidden");
-}
+/* KEYBOARD */
 
-function selectLevel(level){
- if(level<1||level>unlockedLevel)return;
+addEventListener("keydown",event=>{
+  const key=event.key.toLowerCase();
 
- closeDialog();
- clearInterval(timerInterval);
- roomIndex=level-1;
- roomState=makeRoomState();
- inventory=[];
- hintsUsed=0;
- wrongAttempts=0;
+  if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(key)){
+    event.preventDefault();
+  }
 
- document.getElementById("pauseOverlay").classList.add("hidden");
- document.getElementById("endOverlay").classList.add("hidden");
+  if(key==="arrowleft"||key==="a")keyboard.left=true;
+  if(key==="arrowright"||key==="d")keyboard.right=true;
+  if(key==="arrowup"||key==="w")keyboard.gas=true;
+  if(key==="arrowdown"||key==="s")keyboard.brake=true;
 
- showNextRoom();
- startGame();
-}
+  if(key===" "&&!event.repeat)useHorn();
 
-function restartGame(){
- clearInterval(timerInterval);
- roomIndex=0;
- score=0;
- timeLeft=START_TIME;
- inventory=[];
- roomState=makeRoomState();
- hintsUsed=0;
- wrongAttempts=0;
- paused=false;
- running=false;
+  if((key==="p"||key==="escape")&&!event.repeat&&gameRunning){
+    if(gamePaused)resumeGame();
+    else pauseGame();
+  }
+});
 
- document.getElementById("pauseOverlay").classList.add("hidden");
- document.getElementById("endOverlay").classList.add("hidden");
- document.getElementById("dialog").classList.add("hidden");
- document.getElementById("startOverlay").classList.remove("hidden");
+addEventListener("keyup",event=>{
+  const key=event.key.toLowerCase();
 
- saveProgress();
- showNextRoom();
- updateHUD();
-}
+  if(key==="arrowleft"||key==="a")keyboard.left=false;
+  if(key==="arrowright"||key==="d")keyboard.right=false;
+  if(key==="arrowup"||key==="w")keyboard.gas=false;
+  if(key==="arrowdown"||key==="s")keyboard.brake=false;
+});
 
-function gameOver(won){
- clearInterval(timerInterval);
- running=false;
- paused=false;
+/* RELEASE CONTROLS WHEN TAB CHANGES */
 
- bestScore=Math.max(bestScore,score);
- saveProgress();
-
- document.getElementById("endIcon").textContent=won?"🏆":"⏰";
- document.getElementById("endTitle").textContent=
-  won?"Mystery Master!":"Time's Up!";
-
- document.getElementById("endText").textContent=won?
-  "Incredible! You escaped all 50 mysterious rooms and completed the PlayNova Escape Room challenge!\n\nFinal score: "+score+" points.":
-  "The mystery remains unsolved!\n\nYou reached Level "+(roomIndex+1)+".\nYour score: "+score+" points.\n\nTry again and beat your best score.";
-
- document.getElementById("endOverlay").classList.remove("hidden");
- sound(won?1000:150,.3);
-}
-
-function toggleGuide(){
- const guide=document.getElementById("guide");
- const isOpen=guide.classList.toggle("open");
- document.getElementById("guideArrow").textContent=isOpen?"−":"＋";
- document.getElementById("guideToggle").setAttribute("aria-expanded",String(isOpen));
- if(isOpen){
-  setTimeout(()=>guide.scrollIntoView({behavior:"smooth",block:"start"}),80);
- }
-}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    Object.keys(controls).forEach(k=>controls[k]=false);
+    Object.keys(keyboard).forEach(k=>keyboard[k]=false);
+  }
+});
 
 /* INITIALIZE */
-loadProgress();
-roomState=makeRoomState();
+
+createTraffic();
+createPassengers();
 updateHUD();
-showNextRoom();
+requestAnimationFrame(frame);
+
 </script>
 </body>
 </html>
