@@ -500,3 +500,1453 @@ h2 {
 
  </div>
 </div>
+<script>
+/* =========================================
+   METROLINE COACH — PART 2
+   GRAPHICS, ROAD, BUSES & PASSENGERS
+========================================= */
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let W = innerWidth;
+let H = innerHeight;
+let DPR = Math.min(devicePixelRatio || 1, 2);
+
+function resizeGame(){
+    W = innerWidth;
+    H = innerHeight;
+
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+
+addEventListener("resize",resizeGame);
+resizeGame();
+
+const gameBuses = [
+    {
+        name:"Crimson Express",
+        color:"#c73748",
+        speed:1,
+        handling:1
+    },
+    {
+        name:"Golden Cruiser",
+        color:"#e2b72d",
+        speed:1.12,
+        handling:.95
+    },
+    {
+        name:"Pearl Traveller",
+        color:"#e7edf1",
+        speed:.96,
+        handling:1.12
+    },
+    {
+        name:"Emerald Coach",
+        color:"#138b68",
+        speed:1.02,
+        handling:1
+    }
+];
+
+let selectedBus = 0;
+
+let speed = 0;
+let steering = 0;
+let roadPosition = 0;
+
+let coins = 0;
+let passengers = 0;
+let totalBoarded = 0;
+
+let elapsed = 0;
+let collisions = 0;
+
+let traffic = [];
+let pedestrians = [];
+let particles = [];
+
+let stopIndex = 0;
+let stopTimer = 0;
+
+const routeStops = [
+    900,
+    2200,
+    3900,
+    5900,
+    7900
+];
+
+const routeLength = 8500;
+
+let gameRunning = false;
+let gamePaused = false;
+let soundEnabled = true;
+
+let controls = {
+    left:false,
+    right:false,
+    gas:false,
+    brake:false
+};
+
+let keyboard = {};
+
+function random(min,max){
+    return Math.random() * (max-min) + min;
+}
+
+/* AUDIO */
+
+function playTone(frequency=440,duration=.1,type="sine"){
+    if(!soundEnabled) return;
+
+    try{
+        const audio = new (window.AudioContext || window.webkitAudioContext)();
+
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(.04,audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            audio.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start();
+        oscillator.stop(audio.currentTime + duration);
+
+        oscillator.onended = ()=>audio.close();
+
+    }catch(error){}
+}
+
+/* RESET GAME */
+
+function resetGame(){
+
+    speed = 0;
+    steering = 0;
+    roadPosition = 0;
+
+    coins = 0;
+    passengers = 0;
+    totalBoarded = 0;
+
+    elapsed = 0;
+    collisions = 0;
+
+    stopIndex = 0;
+    stopTimer = 0;
+
+    traffic = [];
+    pedestrians = [];
+    particles = [];
+
+    for(let i=0;i<15;i++){
+
+        traffic.push({
+            z:350+i*390,
+            lane:[-.62,0,.62][i%3],
+            type:i%4===0?"bus":"car",
+            color:[
+                "#e7a33b",
+                "#3c90bc",
+                "#9c70c9",
+                "#d7e0e8",
+                "#e05d53"
+            ][i%5],
+            speed:random(.45,.85),
+            phase:random(0,6)
+        });
+
+    }
+
+    createPassengers();
+
+}
+
+/* PASSENGER CHARACTERS */
+
+function createPassengers(){
+
+    pedestrians = [];
+
+    for(let stop=0;stop<routeStops.length;stop++){
+
+        let group=[];
+
+        for(let i=0;i<7;i++){
+
+            group.push({
+                x:random(-18,18),
+                color:[
+                    "#e65e5e",
+                    "#3b8fba",
+                    "#d8b33e",
+                    "#7e65ad",
+                    "#e0a27b",
+                    "#3c9a78"
+                ][i%6],
+                skin:[
+                    "#e0a27b",
+                    "#bd785c",
+                    "#f0c7a5"
+                ][i%3],
+                phase:random(0,6),
+                walking:false
+            });
+
+        }
+
+        pedestrians.push(group);
+
+    }
+
+}
+
+/* PERSPECTIVE ROAD */
+
+function roadCurve(z){
+
+    return (
+        Math.sin((roadPosition+z)*.00055)*.28+
+        Math.sin((roadPosition+z)*.0011)*.08
+    );
+
+}
+
+function projectRoad(z,lane=0){
+
+    let p = 1/(1+z*.0012);
+
+    let y = H*.36+(1-p)*H*.61;
+
+    let width = W*.18+(1-p)*W*.64;
+
+    let x =
+        W/2+
+        roadCurve(z)*W*.38+
+        lane*width*.72;
+
+    return {
+        x,
+        y,
+        width,
+        p
+    };
+
+}
+
+/* ROUND RECTANGLE */
+
+function roundedRect(x,y,w,h,r){
+
+    ctx.beginPath();
+
+    ctx.roundRect(x,y,w,h,r);
+
+}
+
+/* BACKGROUND */
+
+function drawSky(){
+
+    const sky = ctx.createLinearGradient(0,0,0,H*.55);
+
+    sky.addColorStop(0,"#75b9d5");
+    sky.addColorStop(1,"#d5e7dc");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle = "#6d9e63";
+    ctx.fillRect(0,H*.38,W,H*.62);
+
+}
+
+/* CITY BUILDINGS */
+
+function drawCity(){
+
+    for(let i=0;i<20;i++){
+
+        let x = (
+            i*137-
+            (roadPosition*.025)%W+
+            W*2
+        )%W;
+
+        let height = 45+(i*37)%105;
+
+        ctx.fillStyle = i%2
+            ? "#8babb0"
+            : "#779ba4";
+
+        ctx.fillRect(
+            x,
+            H*.37-height,
+            48,
+            height
+        );
+
+        ctx.fillStyle = "#e8d7a0";
+
+        for(let j=0;j<3;j++){
+
+            ctx.fillRect(
+                x+8+j*12,
+                H*.37-height+12,
+                5,
+                7
+            );
+
+        }
+
+    }
+
+}
+
+/* ROAD DRAWING */
+
+function drawRoad(){
+
+    drawSky();
+    drawCity();
+
+    const near = projectRoad(0);
+    const far = projectRoad(1100);
+
+    ctx.fillStyle = "#333b43";
+
+    ctx.beginPath();
+
+    ctx.moveTo(far.x-far.width*.55,far.y);
+    ctx.lineTo(far.x+far.width*.55,far.y);
+    ctx.lineTo(near.x+near.width*.55,H);
+    ctx.lineTo(near.x-near.width*.55,H);
+
+    ctx.closePath();
+    ctx.fill();
+
+    for(let z=0;z<1200;z+=35){
+
+        let a = projectRoad(z);
+        let b = projectRoad(z+35);
+
+        let stripe =
+            Math.floor((roadPosition+z)/70)%2===0;
+
+        ctx.strokeStyle = stripe
+            ? "#f4f0d8"
+            : "#c4c7bd";
+
+        ctx.lineWidth = 1+(1-a.p)*4;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            a.x-a.width*.18,
+            a.y
+        );
+
+        ctx.lineTo(
+            b.x-b.width*.18,
+            b.y
+        );
+
+        ctx.moveTo(
+            a.x+a.width*.18,
+            a.y
+        );
+
+        ctx.lineTo(
+            b.x+b.width*.18,
+            b.y
+        );
+
+        ctx.stroke();
+
+        if(stripe){
+
+            ctx.strokeStyle = "#f8f2d5";
+            ctx.lineWidth = 2+(1-a.p)*5;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                a.x-a.width*.52,
+                a.y
+            );
+
+            ctx.lineTo(
+                b.x-b.width*.52,
+                b.y
+            );
+
+            ctx.moveTo(
+                a.x+a.width*.52,
+                a.y
+            );
+
+            ctx.lineTo(
+                b.x+b.width*.52,
+                b.y
+            );
+
+            ctx.stroke();
+
+        }
+
+    }
+
+    drawRoadsideTrees();
+
+}
+
+/* TREES */
+
+function drawRoadsideTrees(){
+
+    for(let z=100;z<1200;z+=115){
+
+        let p = projectRoad(z);
+
+        for(let side of [-1,1]){
+
+            let x = p.x+side*p.width*.63;
+            let y = p.y;
+
+            let scale = 1+(1-p.p)*4;
+
+            ctx.fillStyle = "#65452f";
+
+            ctx.fillRect(
+                x-3*scale,
+                y-22*scale,
+                6*scale,
+                23*scale
+            );
+
+            ctx.fillStyle = "#26744e";
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y-30*scale,
+                15*scale,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fill();
+
+        }
+
+    }
+
+}
+
+/* BUS AND CAR GRAPHICS */
+
+function drawVehicle(x,y,w,h,color,type="car"){
+
+    ctx.save();
+
+    ctx.translate(x,y);
+
+    if(type==="bus"){
+
+        ctx.fillStyle = "#111923";
+
+        roundedRect(
+            -w*.53,
+            -h*.94,
+            w*1.06,
+            h*.94,
+            7
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle = color;
+
+        roundedRect(
+            -w*.48,
+            -h*.92,
+            w*.96,
+            h*.84,
+            6
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle = "#142c3b";
+
+        roundedRect(
+            -w*.39,
+            -h*.82,
+            w*.78,
+            h*.26,
+            3
+        );
+
+        ctx.fill();
+
+        /* WINDOWS */
+
+        for(let i=0;i<4;i++){
+
+            ctx.fillStyle = "#b9e5ed";
+
+            ctx.fillRect(
+                -w*.34+i*w*.22,
+                -h*.77,
+                w*.14,
+                h*.15
+            );
+
+        }
+
+        ctx.fillStyle = "#e7f4f7";
+
+        ctx.fillRect(
+            -w*.44,
+            -h*.43,
+            w*.88,
+            h*.035
+        );
+
+    }else{
+
+        ctx.fillStyle = "#141b24";
+
+        roundedRect(
+            -w*.5,
+            -h*.75,
+            w,
+            h*.7,
+            6
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle = color;
+
+        roundedRect(
+            -w*.45,
+            -h*.72,
+            w*.9,
+            h*.58,
+            5
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle = "#9ed8e6";
+
+        roundedRect(
+            -w*.34,
+            -h*.65,
+            w*.68,
+            h*.22,
+            3
+        );
+
+        ctx.fill();
+
+    }
+
+    /* LIGHTS */
+
+    ctx.fillStyle = "#f5d77a";
+
+    ctx.fillRect(
+        -w*.42,
+        -h*.16,
+        w*.17,
+        h*.08
+    );
+
+    ctx.fillRect(
+        w*.25,
+        -h*.16,
+        w*.17,
+        h*.08
+    );
+
+    /* WHEELS */
+
+    ctx.fillStyle = "#101820";
+
+    ctx.fillRect(
+        -w*.57,
+        -h*.28,
+        w*.12,
+        h*.24
+    );
+
+    ctx.fillRect(
+        w*.45,
+        -h*.28,
+        w*.12,
+        h*.24
+    );
+
+    ctx.restore();
+
+}
+
+/* PLAYER BUS */
+
+function drawPlayerBus(){
+
+    let x = W/2+steering*W*.25;
+
+    let y = H*.88;
+
+    let w = Math.min(76,W*.19);
+
+    let h = w*1.65;
+
+    drawVehicle(
+        x,
+        y,
+        w,
+        h,
+        gameBuses[selectedBus].color,
+        "bus"
+    );
+
+}
+
+/* AI TRAFFIC */
+
+function drawTraffic(){
+
+    for(let vehicle of traffic){
+
+        let p = projectRoad(
+            vehicle.z,
+            vehicle.lane
+        );
+
+        let scale = 1+(1-p.p)*.8;
+
+        let w = (
+            vehicle.type==="bus"
+            ? 43
+            : 30
+        )*scale;
+
+        let h = (
+            vehicle.type==="bus"
+            ? 94
+            : 55
+        )*scale;
+
+        if(vehicle.z>0&&vehicle.z<1350){
+
+            drawVehicle(
+                p.x,
+                p.y,
+                w,
+                h,
+                vehicle.color,
+                vehicle.type
+            );
+
+        }
+
+    }
+
+}
+
+/* BUS STOPS */
+
+function drawBusStop(z,index){
+
+    if(z<0||z>1250) return;
+
+    let p = projectRoad(z);
+
+    let scale = 1+(1-p.p)*1.4;
+
+    let x = p.x+p.width*.72;
+    let y = p.y;
+
+    /* SHELTER */
+
+    ctx.fillStyle = "#253846";
+
+    ctx.fillRect(
+        x-20*scale,
+        y-45*scale,
+        40*scale,
+        4*scale
+    );
+
+    ctx.fillStyle = "#f5d36b";
+
+    ctx.fillRect(
+        x-18*scale,
+        y-43*scale,
+        36*scale,
+        3*scale
+    );
+
+    ctx.fillStyle = "#d8edf2";
+
+    ctx.fillRect(
+        x-18*scale,
+        y-40*scale,
+        3*scale,
+        35*scale
+    );
+
+    ctx.fillRect(
+        x+15*scale,
+        y-40*scale,
+        3*scale,
+        35*scale
+    );
+
+    ctx.fillStyle = "#f4f0d8";
+
+    ctx.fillRect(
+        x-24*scale,
+        y-5*scale,
+        48*scale,
+        5*scale
+    );
+
+    ctx.fillStyle = "#0b6e83";
+
+    ctx.font = `bold ${10*scale}px Arial`;
+
+    ctx.fillText(
+        "BUS STOP",
+        x-20*scale,
+        y-48*scale
+    );
+
+    drawWaitingPassengers(
+        x,
+        y,
+        scale,
+        index
+    );
+
+}
+
+/* WAITING PASSENGERS */
+
+function drawWaitingPassengers(x,y,scale,index){
+
+    let group = pedestrians[index];
+
+    if(!group) return;
+
+    group.forEach((person,i)=>{
+
+        let px =
+            x+
+            (-15+i*10)*scale;
+
+        let py =
+            y-
+            9*scale+
+            Math.sin(elapsed*4+person.phase)*2*scale;
+
+        /* HEAD */
+
+        ctx.fillStyle = person.skin;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            px,
+            py-9*scale,
+            3.3*scale,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        /* BODY */
+
+        ctx.fillStyle = person.color;
+
+        ctx.fillRect(
+            px-2.5*scale,
+            py-6*scale,
+            5*scale,
+            7*scale
+        );
+
+        /* LEGS */
+
+        ctx.strokeStyle = "#202c38";
+
+        ctx.lineWidth = 1.5*scale;
+
+        ctx.beginPath();
+
+        ctx.moveTo(px,py);
+        ctx.lineTo(px-2*scale,py+4*scale);
+
+        ctx.moveTo(px,py);
+        ctx.lineTo(px+2*scale,py+4*scale);
+
+        ctx.stroke();
+
+    });
+
+}
+
+/* COMPLETE WORLD FRAME */
+
+function drawGameWorld(){
+
+    drawRoad();
+
+    for(let i=0;i<routeStops.length;i++){
+
+        drawBusStop(
+            routeStops[i]-roadPosition,
+            i
+        );
+
+    }
+
+    drawTraffic();
+
+    drawPlayerBus();
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.font = "bold 12px Arial";
+
+    ctx.fillText(
+        roadPosition<3000
+        ? "CITY ROUTE"
+        : "HIGHWAY",
+        16,
+        H*.46
+    );
+
+}
+
+/* PART 2 COMPLETE */
+</script>
+
+<script>
+/* ==========================================
+   METROLINE COACH — PART 3/3
+   Game engine, controls, AI buses, passengers
+========================================== */
+
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  const gameCanvas = $("game");
+  const ui = {
+    speed: $("speed"),
+    coins: $("coins"),
+    passengers: $("passengers"),
+    distance: $("distance"),
+    horn: $("horn"),
+    sound: $("sound"),
+    pause: $("pause"),
+    fullscreen: $("fullscreen"),
+    banner: $("banner"),
+
+    menu: $("menu"),
+    pauseScreen: $("pauseScreen"),
+    guide: $("guide"),
+    result: $("result"),
+
+    busGrid: $("busGrid"),
+    start: $("start"),
+    how: $("how"),
+    resume: $("resume"),
+    restart: $("restart"),
+    exit: $("exit"),
+    guideBack: $("guideBack"),
+    again: $("again"),
+    resultMenu: $("resultMenu")
+  };
+
+  if (!gameCanvas) {
+    console.error("MetroLine Coach: canvas #game was not found.");
+    return;
+  }
+
+  let lastFrame = 0;
+  let animationId = 0;
+  let gameTime = 0;
+  let stopMessageTimer = 0;
+  let hornCooldown = 0;
+  let collisionCooldown = 0;
+  let resultShown = false;
+  let selectedBusName = "Crimson";
+  let touchBindings = [];
+  let aiBusSpawnTimer = 0;
+
+  const clamp = (value, min, max) =>
+    Math.max(min, Math.min(max, value));
+
+  const setText = (element, value) => {
+    if (element) element.textContent = value;
+  };
+
+  const show = (element) => {
+    if (element) element.classList.remove("hidden");
+  };
+
+  const hide = (element) => {
+    if (element) element.classList.add("hidden");
+  };
+
+  function updateHUD() {
+    setText(ui.speed, Math.round(Math.max(0, speed)) + " km/h");
+    setText(ui.coins, Math.floor(coins));
+    setText(ui.passengers, passengers);
+
+    const remaining = Math.max(0, routeLength - roadPosition);
+    setText(ui.distance, (remaining / 1000).toFixed(1) + " km");
+  }
+
+  function announce(message, duration = 2.5) {
+    if (!ui.banner) return;
+    ui.banner.textContent = message;
+    ui.banner.classList.remove("hidden");
+    stopMessageTimer = duration;
+  }
+
+  function updateBanner(dt) {
+    if (stopMessageTimer > 0) {
+      stopMessageTimer -= dt;
+      if (stopMessageTimer <= 0) hide(ui.banner);
+    }
+  }
+
+  function setOverlay(active) {
+    [ui.menu, ui.pauseScreen, ui.guide, ui.result].forEach(hide);
+    if (active) show(active);
+  }
+
+  function chooseBus(button) {
+    if (!button) return;
+
+    document.querySelectorAll(".bus-choice").forEach((item) => {
+      item.classList.remove("selected", "active");
+    });
+
+    button.classList.add("selected");
+
+    selectedBusName =
+      button.dataset.bus ||
+      button.dataset.name ||
+      button.textContent.trim().split(/\s+/)[0] ||
+      "Crimson";
+
+    selectedBus = selectedBusName;
+  }
+
+  /* ---------- AI BUS TRAFFIC ---------- */
+
+  function spawnAIBus() {
+    const colors = ["#e84c3d", "#f5c542", "#36b879", "#4a9cff"];
+    const lane = Math.random() > 0.5 ? -0.48 : 0.48;
+
+    const bus = {
+      x: lane,
+      z: 0.95 + Math.random() * 0.2,
+      speed: 0.18 + Math.random() * 0.16,
+      type: "bus",
+      kind: "bus",
+      color: colors[Math.floor(Math.random() * colors.length)],
+      width: 1.2,
+      height: 2.2,
+      isBus: true
+    };
+
+    if (Array.isArray(gameBuses)) {
+      gameBuses.push(bus);
+    } else if (Array.isArray(traffic)) {
+      traffic.push(bus);
+    }
+  }
+
+  function updateAIBuses(dt) {
+    aiBusSpawnTimer += dt;
+
+    if (aiBusSpawnTimer > 8 + Math.random() * 5) {
+      spawnAIBus();
+      aiBusSpawnTimer = 0;
+    }
+
+    if (Array.isArray(gameBuses)) {
+      for (let i = gameBuses.length - 1; i >= 0; i--) {
+        const bus = gameBuses[i];
+        if (!bus || typeof bus !== "object") continue;
+
+        if (typeof bus.z === "number") {
+          bus.z -= dt * (0.025 + (speed / 10000));
+        } else if (typeof bus.distance === "number") {
+          bus.distance -= dt * 20;
+        }
+
+        if (
+          (typeof bus.z === "number" && bus.z < -0.2) ||
+          (typeof bus.distance === "number" && bus.distance < -100)
+        ) {
+          gameBuses.splice(i, 1);
+        }
+      }
+    }
+  }
+
+  /* ---------- TRAFFIC MOVEMENT ---------- */
+
+  function updateTraffic(dt) {
+    if (!Array.isArray(traffic)) return;
+
+    for (let i = traffic.length - 1; i >= 0; i--) {
+      const car = traffic[i];
+      if (!car || typeof car !== "object") continue;
+
+      if (typeof car.z === "number") {
+        car.z -= dt * (0.018 + speed / 12000);
+      } else if (typeof car.distance === "number") {
+        car.distance -= dt * (8 + speed * 0.25);
+      }
+
+      if (
+        (typeof car.z === "number" && car.z < -0.25) ||
+        (typeof car.distance === "number" && car.distance < -150)
+      ) {
+        traffic.splice(i, 1);
+      }
+    }
+  }
+
+  /* ---------- PASSENGER SYSTEM ---------- */
+
+  function updatePassengersAtStops(dt) {
+    if (!Array.isArray(routeStops) || stopIndex >= routeStops.length) return;
+
+    const stop = routeStops[stopIndex];
+    const stopDistance =
+      typeof stop === "number"
+        ? stop
+        : (stop && (stop.distance ?? stop.position ?? stop.z)) || 0;
+
+    const distanceToStop = stopDistance - roadPosition;
+
+    if (distanceToStop < 180 && distanceToStop > -100) {
+      announce("BUS STOP AHEAD — SLOW DOWN", 1.2);
+    }
+
+    const nearStop = Math.abs(distanceToStop) < 45;
+    const safelyStopped = speed < 8;
+
+    if (nearStop && safelyStopped) {
+      stopTimer += dt;
+
+      if (stopTimer > 1.2) {
+        const waiting = Math.max(
+          0,
+          Math.min(8, Math.floor(Math.random() * 5) + 2)
+        );
+
+        const leaving = Math.min(
+          passengers,
+          Math.floor(Math.random() * 4) + 1
+        );
+
+        passengers = Math.max(0, passengers - leaving);
+        passengers = Math.min(24, passengers + waiting);
+
+        totalBoarded += waiting;
+        coins += waiting * 5 + leaving * 3;
+
+        if (typeof createPassengers === "function") {
+          try {
+            createPassengers();
+          } catch (error) {
+            console.warn("Passenger refresh skipped:", error);
+          }
+        }
+
+        announce(
+          "STOP " + (stopIndex + 1) +
+          " • " + waiting + " BOARDED • " +
+          leaving + " LEFT",
+          3
+        );
+
+        stopIndex++;
+        stopTimer = 0;
+        updateHUD();
+      }
+    } else {
+      stopTimer = 0;
+    }
+  }
+
+  /* ---------- COLLISION CHECK ---------- */
+
+  function checkTrafficCollision(dt) {
+    collisionCooldown = Math.max(0, collisionCooldown - dt);
+
+    if (collisionCooldown > 0 || !Array.isArray(traffic)) return;
+
+    for (const car of traffic) {
+      if (!car) continue;
+
+      const carX = Number(car.x ?? car.lane ?? 0);
+      const carZ = Number(car.z ?? 1);
+
+      const closeInLane =
+        Math.abs(carX - steering) < 0.34 &&
+        carZ > 0.35 &&
+        carZ < 0.58;
+
+      if (closeInLane && speed > 12) {
+        speed = Math.max(0, speed * 0.48);
+        coins = Math.max(0, coins - 10);
+        collisions++;
+        collisionCooldown = 1.8;
+
+        announce("COLLISION! DRIVE CAREFULLY", 2.2);
+
+        try {
+          if (soundEnabled && typeof playTone === "function") {
+            playTone(100, 0.18);
+          }
+        } catch (error) {}
+
+        updateHUD();
+        break;
+      }
+    }
+  }
+
+  /* ---------- GAME PHYSICS ---------- */
+
+  function updateGame(dt) {
+    if (!gameRunning || gamePaused) return;
+
+    gameTime += dt;
+    elapsed += dt;
+
+    const leftPressed = !!controls.left || !!keyboard.left;
+    const rightPressed = !!controls.right || !!keyboard.right;
+    const gasPressed = !!controls.gas || !!keyboard.gas;
+    const brakePressed = !!controls.brake || !!keyboard.brake;
+
+    if (gasPressed) {
+      speed += 38 * dt;
+    } else {
+      speed -= 9 * dt;
+    }
+
+    if (brakePressed) {
+      speed -= 78 * dt;
+    }
+
+    speed = clamp(speed, 0, 145);
+
+    if (leftPressed) steering -= 1.8 * dt;
+    if (rightPressed) steering += 1.8 * dt;
+
+    steering = clamp(steering, -0.9, 0.9);
+
+    if (!leftPressed && !rightPressed) {
+      steering *= Math.pow(0.08, dt);
+    }
+
+    roadPosition += speed * dt * 1.9;
+    roadPosition = Math.min(routeLength, roadPosition);
+
+    if (typeof roadCurve === "function") {
+      // Road scenery is drawn by the Part 2 renderer.
+    }
+
+    updateTraffic(dt);
+    updateAIBuses(dt);
+    updatePassengersAtStops(dt);
+    checkTrafficCollision(dt);
+    updateBanner(dt);
+    updateHUD();
+
+    if (roadPosition >= routeLength) {
+      finishRoute();
+    }
+  }
+
+  /* ---------- ROUTE COMPLETION ---------- */
+
+  function finishRoute() {
+    if (resultShown) return;
+
+    resultShown = true;
+    gameRunning = false;
+    gamePaused = false;
+
+    const bonus = Math.max(50, passengers * 5 + totalBoarded * 3);
+    coins += bonus;
+
+    setText($("resultCoins"), Math.floor(coins));
+    setText($("resultPassengers"), totalBoarded);
+    setText($("resultCollisions"), collisions);
+    setText($("resultTime"), Math.floor(elapsed) + " sec");
+
+    setOverlay(ui.result);
+    updateHUD();
+  }
+
+  /* ---------- DRAW LOOP ---------- */
+
+  function frame(timestamp) {
+    const dt = Math.min(0.04, (timestamp - lastFrame) / 1000 || 0);
+    lastFrame = timestamp;
+
+    if (gameRunning && !gamePaused) {
+      updateGame(dt);
+    }
+
+    if (typeof drawGameWorld === "function") {
+      drawGameWorld();
+    }
+
+    animationId = requestAnimationFrame(frame);
+  }
+
+  /* ---------- START / RESET ---------- */
+
+  function startGame() {
+    if (typeof resetGame === "function") {
+      resetGame();
+    }
+
+    gameRunning = true;
+    gamePaused = false;
+    resultShown = false;
+    gameTime = 0;
+    stopTimer = 0;
+    aiBusSpawnTimer = 0;
+    lastFrame = performance.now();
+
+    setOverlay(null);
+    announce("ROUTE STARTED — DRIVE SAFELY!", 3);
+    updateHUD();
+  }
+
+  function pauseGame() {
+    if (!gameRunning) return;
+
+    gamePaused = true;
+    setOverlay(ui.pauseScreen);
+  }
+
+  function resumeGame() {
+    if (!gameRunning) return;
+
+    gamePaused = false;
+    setOverlay(null);
+    lastFrame = performance.now();
+  }
+
+  function returnToMenu() {
+    gameRunning = false;
+    gamePaused = false;
+    setOverlay(ui.menu);
+  }
+
+  /* ---------- BUTTON EVENTS ---------- */
+
+  ui.start?.addEventListener("click", startGame);
+  ui.restart?.addEventListener("click", startGame);
+  ui.again?.addEventListener("click", startGame);
+
+  ui.pause?.addEventListener("click", () => {
+    if (gamePaused) resumeGame();
+    else pauseGame();
+  });
+
+  ui.resume?.addEventListener("click", resumeGame);
+  ui.exit?.addEventListener("click", returnToMenu);
+  ui.resultMenu?.addEventListener("click", returnToMenu);
+
+  ui.how?.addEventListener("click", () => {
+    setOverlay(ui.guide);
+  });
+
+  ui.guideBack?.addEventListener("click", () => {
+    setOverlay(ui.menu);
+  });
+
+  ui.sound?.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    ui.sound.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+  });
+
+  ui.horn?.addEventListener("click", () => {
+    if (hornCooldown > 0) return;
+    hornCooldown = 0.5;
+
+    try {
+      if (soundEnabled && typeof playTone === "function") {
+        playTone(420, 0.16);
+      }
+    } catch (error) {}
+
+    announce("HONK!", 0.6);
+  });
+
+  ui.fullscreen?.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      announce("FULLSCREEN NOT AVAILABLE", 1.5);
+    }
+  });
+
+  /* ---------- BUS SELECTION ---------- */
+
+  ui.busGrid?.addEventListener("click", (event) => {
+    const button = event.target.closest(".bus-choice");
+    if (button) chooseBus(button);
+  });
+
+  /* ---------- TOUCH / MOUSE CONTROLS ---------- */
+
+  document.querySelectorAll("[data-hold]").forEach((button) => {
+    const action = button.dataset.hold;
+
+    const press = (event) => {
+      event.preventDefault();
+      controls[action] = true;
+      button.classList.add("pressed");
+    };
+
+    const release = (event) => {
+      event.preventDefault();
+      controls[action] = false;
+      button.classList.remove("pressed");
+    };
+
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointerleave", release);
+    button.addEventListener("pointercancel", release);
+
+    touchBindings.push({ button, action, release });
+  });
+
+  /* ---------- KEYBOARD CONTROLS ---------- */
+
+  window.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+
+    if (
+      ["arrowup", "arrowdown", "arrowleft", "arrowright", " "]
+        .includes(key)
+    ) {
+      event.preventDefault();
+    }
+
+    if (key === "arrowleft" || key === "a") keyboard.left = true;
+    if (key === "arrowright" || key === "d") keyboard.right = true;
+    if (key === "arrowup" || key === "w") keyboard.gas = true;
+    if (key === "arrowdown" || key === "s") keyboard.brake = true;
+
+    if (key === " " && !event.repeat) {
+      ui.horn?.click();
+    }
+
+    if (key === "escape" && gameRunning) {
+      if (gamePaused) resumeGame();
+      else pauseGame();
+    }
+
+    if (key === "c" && gameRunning) {
+      announce("CAMERA VIEW", 1);
+    }
+  });
+
+  window.addEventListener("keyup", (event) => {
+    const key = event.key.toLowerCase();
+
+    if (key === "arrowleft" || key === "a") keyboard.left = false;
+    if (key === "arrowright" || key === "d") keyboard.right = false;
+    if (key === "arrowup" || key === "w") keyboard.gas = false;
+    if (key === "arrowdown" || key === "s") keyboard.brake = false;
+  });
+
+  window.addEventListener("blur", () => {
+    controls.left = false;
+    controls.right = false;
+    controls.gas = false;
+    controls.brake = false;
+
+    keyboard.left = false;
+    keyboard.right = false;
+    keyboard.gas = false;
+    keyboard.brake = false;
+  });
+
+  /* ---------- INITIALIZE ---------- */
+
+  if (typeof resizeGame === "function") {
+    resizeGame();
+  }
+
+  if (Array.isArray(gameBuses)) {
+    gameBuses.length = 0;
+  }
+
+  if (Array.isArray(traffic)) {
+    // Keep the original traffic created in Part 2.
+  }
+
+  if (ui.busGrid) {
+    const firstBus = ui.busGrid.querySelector(".bus-choice");
+    if (firstBus) chooseBus(firstBus);
+  }
+
+  setOverlay(ui.menu);
+  updateHUD();
+
+  if (!animationId) {
+    lastFrame = performance.now();
+    animationId = requestAnimationFrame(frame);
+  }
+
+  console.log("MetroLine Coach: Part 3 initialized.");
+})();
+</script>
+
+</body>
+</html>
