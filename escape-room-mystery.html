@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,12 +7,12 @@
 <meta name="theme-color" content="#090b16">
 
 <title>Escape Room Mystery - 50 Free Online Escape Puzzle Levels | PlayNova</title>
-<meta name="description" content="Play Escape Room Mystery by PlayNova for free! Explore 50 mysterious escape rooms, discover hidden keys, solve clever codes, unlock doors and complete an exciting puzzle adventure.">
+<meta name="description" content="Play Escape Room Mystery by PlayNova for free! Explore 50 mysterious escape rooms, discover hidden keys, solve unique logic puzzles, unlock doors and complete an exciting puzzle adventure.">
 <meta name="keywords" content="escape room game, 50 escape room levels, free escape puzzle game, mystery adventure, hidden objects, online puzzle game, PlayNova">
 <meta name="author" content="PlayNova">
 <link rel="canonical" href="https://playnovagames.online/escape-room-mystery.html">
 <meta property="og:title" content="Escape Room Mystery - 50 Levels | PlayNova">
-<meta property="og:description" content="Explore 50 mysterious rooms, discover hidden clues, solve puzzles and escape. Play free online!">
+<meta property="og:description" content="Explore 50 mysterious rooms, discover hidden clues, solve unique puzzles and escape. Play free online!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/escape-room-mystery.html">
 <meta property="og:site_name" content="PlayNova">
@@ -21,7 +22,7 @@
  "@context":"https://schema.org",
  "@type":"VideoGame",
  "name":"Escape Room Mystery",
- "description":"Explore 50 mysterious escape rooms, discover hidden clues, collect keys, solve puzzles and escape in this original free online puzzle adventure.",
+ "description":"Explore 50 mysterious escape rooms, discover hidden clues, collect keys, solve different logic puzzles and escape in this original free online puzzle adventure.",
  "genre":["Puzzle","Adventure","Escape Room"],
  "gamePlatform":"Web Browser",
  "applicationCategory":"Game",
@@ -37,35 +38,25 @@
 
 <style>
 :root{
- --bg:#090b16;
- --panel:#141a2b;
- --panel2:#1d263a;
- --gold:#f6c76b;
- --purple:#a78bfa;
- --text:#f5f3ff;
- --muted:#a5aec4;
- --green:#4ade80;
- --red:#fb7185;
+ --bg:#090b16;--panel:#141a2b;--panel2:#1d263a;
+ --gold:#f6c76b;--purple:#a78bfa;--text:#f5f3ff;
+ --muted:#a5aec4;--green:#4ade80;--red:#fb7185;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;min-height:100vh;
-}
-button,select,input{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
 button{cursor:pointer}
 header{
  min-height:60px;padding:10px 18px;display:flex;
  justify-content:space-between;align-items:center;
  border-bottom:1px solid #ffffff12;background:#0d1020;
- position:sticky;top:0;z-index:20;
+ position:sticky;top:0;z-index:20
 }
 .logo{font-size:21px;font-weight:900;color:white;letter-spacing:1px}
 .logo span{color:var(--purple)}
-.header-right{display:flex;gap:8px}
 .nav-btn,.small-btn{
- border:1px solid #ffffff20;background:#242d45;
- color:white;padding:9px 12px;border-radius:9px;font-size:12px;
+ border:1px solid #ffffff20;background:#242d45;color:white;
+ padding:9px 12px;border-radius:9px;font-size:12px
 }
 .container{max-width:1100px;margin:auto;padding:18px}
 .intro{text-align:center;margin:12px 0 20px}
@@ -73,31 +64,28 @@ header{
 .intro h1 span{color:var(--gold)}
 .intro p{color:var(--muted);font-size:13px;line-height:1.6}
 .game-shell{
- position:relative;
- background:var(--panel);border:1px solid #ffffff16;
- border-radius:17px;overflow:hidden;box-shadow:0 20px 60px #0006;
+ position:relative;background:var(--panel);
+ border:1px solid #ffffff16;border-radius:17px;
+ overflow:hidden;box-shadow:0 20px 60px #0006
 }
-.game-shell:fullscreen{
- border-radius:0;overflow-y:auto;background:var(--panel);
-}
+.game-shell:fullscreen{border-radius:0;overflow-y:auto;background:var(--panel)}
 .hud{
  display:flex;justify-content:space-between;align-items:center;
  gap:10px;padding:12px 15px;background:#111729;
- border-bottom:1px solid #ffffff12;flex-wrap:wrap;
+ border-bottom:1px solid #ffffff12;flex-wrap:wrap
 }
 .stat{font-size:11px;color:var(--muted)}
 .stat strong{display:block;color:white;font-size:17px;margin-top:3px}
 .hud-controls{display:flex;gap:7px;flex-wrap:wrap}
 .small-btn:active,.action:active{transform:scale(.96)}
-.room-area{
- position:relative;min-height:440px;overflow:hidden;background:#151b2c;
-}
+.room-area{position:relative;min-height:440px;overflow:hidden;background:#151b2c}
 .room-art{
  position:absolute;inset:0;
  background:
  radial-gradient(ellipse at 50% 38%,#b77c4b22,transparent 50%),
  linear-gradient(90deg,#080d19aa,transparent 20%,transparent 80%,#080d19aa),
  linear-gradient(180deg,#18233b 0%,#293249 67%,#171b2b 68%,#101523 100%);
+ transition:filter .4s
 }
 .wall{
  position:absolute;left:6%;right:6%;top:7%;height:63%;
@@ -106,19 +94,19 @@ header{
  linear-gradient(90deg,transparent 49.5%,#ffffff0b 50%,transparent 50.5%),
  repeating-linear-gradient(0deg,transparent 0 94px,#ffffff08 95px 97px),
  linear-gradient(135deg,#394257,#202a40);
- box-shadow:inset 0 0 35px #0009,0 10px 20px #0005;
+ box-shadow:inset 0 0 35px #0009,0 10px 20px #0005
 }
 .floor{
  position:absolute;left:0;right:0;bottom:0;height:30%;
  background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px),
  linear-gradient(180deg,#40352f,#171c2a);
- transform:perspective(250px) rotateX(5deg);transform-origin:top;
+ transform:perspective(250px) rotateX(5deg);transform-origin:top
 }
 .room-title{
  position:absolute;top:13px;left:50%;transform:translateX(-50%);
  color:#f6d89d;font-size:12px;font-weight:900;letter-spacing:2px;
  text-shadow:0 2px 8px black;white-space:nowrap;max-width:90%;
- overflow:hidden;text-overflow:ellipsis;
+ overflow:hidden;text-overflow:ellipsis
 }
 .object{
  position:absolute;display:flex;align-items:center;justify-content:center;
@@ -127,18 +115,18 @@ header{
  box-shadow:0 8px 20px #0006,inset 0 0 15px #ffffff0c;
  border-radius:12px;color:white;font-size:32px;
  width:88px;min-height:84px;padding:6px 4px;
- cursor:pointer;transition:.2s;user-select:none;text-align:center;
+ cursor:pointer;transition:.2s;user-select:none;text-align:center
 }
 .object:hover{transform:translateY(-4px);border-color:var(--gold);filter:brightness(1.2)}
 .object small{
  display:block;width:100%;font-size:8.5px;line-height:1.25;
  color:#e8d4a7;margin-top:4px;letter-spacing:.3px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
 .object.done{opacity:.48;border-color:var(--green)}
 .object.done:after{
  content:"✓";position:absolute;top:-8px;right:-7px;
- background:#15803d;border-radius:50%;padding:2px 6px;font-size:11px;
+ background:#15803d;border-radius:50%;padding:2px 6px;font-size:11px
 }
 #obj1{left:10%;top:31%}
 #obj2{left:50%;top:28%;transform:translateX(-50%)}
@@ -152,36 +140,24 @@ header{
  position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
  background:#080b16e8;border:1px solid #ffffff20;padding:9px 15px;
  border-radius:9px;font-size:12px;text-align:center;
- width:max-content;max-width:90%;color:#f8e8c5;
+ width:max-content;max-width:90%;color:#f8e8c5
 }
 .progress-area{padding:13px 16px;background:#111729}
-.progress-label{
- display:flex;justify-content:space-between;font-size:11px;
- color:var(--muted);margin-bottom:7px;
-}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
 .progress-track{height:7px;background:#30394e;border-radius:10px;overflow:hidden}
-.progress-fill{
- height:100%;background:linear-gradient(90deg,#8b5cf6,#f6c76b);
- width:0%;transition:.3s;
-}
-.inventory{
- display:flex;gap:9px;align-items:center;padding:13px 15px;
- border-top:1px solid #ffffff12;flex-wrap:wrap;
-}
+.progress-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#f6c76b);width:0%;transition:.3s}
+.inventory{display:flex;gap:9px;align-items:center;padding:13px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
 .inventory-title{font-size:11px;color:var(--muted);font-weight:bold}
 .item-slot{
  min-width:43px;height:42px;border:1px dashed #ffffff30;
  border-radius:9px;display:flex;align-items:center;justify-content:center;
- font-size:22px;background:#ffffff06;
+ font-size:22px;background:#ffffff06
 }
-.actions{
- display:flex;gap:8px;padding:12px 15px;
- border-top:1px solid #ffffff12;flex-wrap:wrap;
-}
+.actions{display:flex;gap:8px;padding:12px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
 .action{
  flex:1;min-width:100px;border:0;border-radius:9px;
  padding:12px 10px;font-weight:800;font-size:12px;
- background:#8b5cf6;color:white;
+ background:#8b5cf6;color:white
 }
 .action.gold{background:#c38b35;color:#17100a}
 .action.dark{background:#29344d;color:white;border:1px solid #ffffff20}
@@ -192,10 +168,9 @@ header{
  background:linear-gradient(110deg,#8b5cf6,#6d28d9);
  border:1px solid #c4b5fd;border-radius:12px;color:#fff;
  font-size:13px;font-weight:900;letter-spacing:.5px;
- box-shadow:0 8px 25px #6d28d933;
+ box-shadow:0 8px 25px #6d28d933
 }
-.guide{display:none;margin-top:12px;background:#141a2b;
- border:1px solid #ffffff15;border-radius:14px;padding:18px}
+.guide{display:none;margin-top:12px;background:#141a2b;border:1px solid #ffffff15;border-radius:14px;padding:18px}
 .guide.open{display:block}
 .guide h2{font-size:20px;color:var(--gold);margin-top:0}
 .guide h3{font-size:14px;color:#ddd6fe;margin-top:18px}
@@ -203,67 +178,70 @@ header{
 .guide ul{padding-left:20px}
 .overlay{
  position:fixed;inset:0;z-index:120;background:#060814ef;
- display:flex;align-items:center;justify-content:center;padding:18px;
+ display:flex;align-items:center;justify-content:center;padding:18px
 }
 .modal{
  width:100%;max-width:450px;max-height:90vh;overflow:auto;
  background:linear-gradient(145deg,#202a43,#111729);
  border:1px solid #ffffff25;border-radius:19px;padding:27px 22px;
- text-align:center;box-shadow:0 25px 80px #000b;
+ text-align:center;box-shadow:0 25px 80px #000b
 }
 .modal-icon{font-size:52px;margin-bottom:8px}
 .modal h2{font-size:26px;margin:8px 0;color:var(--gold)}
-.modal p{font-size:13px;line-height:1.7;color:#c2c9d9}
+.modal p{font-size:13px;line-height:1.7;color:#c2c9d9;white-space:pre-line}
 .primary{
  width:100%;padding:14px;border:0;border-radius:10px;
  background:linear-gradient(100deg,#8b5cf6,#b68aff);
- color:white;font-weight:900;margin-top:13px;
+ color:white;font-weight:900;margin-top:13px
 }
 .secondary{
  width:100%;padding:12px;border:1px solid #ffffff25;
  border-radius:10px;background:#27334c;color:white;
- font-weight:bold;margin-top:8px;
+ font-weight:bold;margin-top:8px
 }
 .hidden{display:none!important}
 .dialog{
  position:fixed;inset:0;background:#000b;z-index:130;
- display:flex;align-items:center;justify-content:center;padding:18px;
+ display:flex;align-items:center;justify-content:center;padding:18px
 }
 .dialog-card{
- width:100%;max-width:390px;max-height:88vh;overflow:auto;
+ width:100%;max-width:410px;max-height:88vh;overflow:auto;
  background:#192238;border:1px solid #ffffff25;
- border-radius:17px;padding:23px;text-align:center;
+ border-radius:17px;padding:23px;text-align:center
 }
 .dialog-card h3{color:var(--gold);margin:5px 0 10px}
 .dialog-card p{font-size:13px;color:#c2c9d9;line-height:1.7;white-space:pre-line}
 .dialog-card input,.dialog-card select{
  width:100%;padding:13px;text-align:center;
  background:#0d1322;border:1px solid #ffffff30;
- color:white;border-radius:9px;font-size:18px;margin:10px 0;
+ color:white;border-radius:9px;font-size:18px;margin:10px 0
 }
-.dialog-card input{letter-spacing:5px}
-.close-btn{
- float:right;border:0;background:#ffffff15;
- color:white;border-radius:7px;padding:6px 10px;
-}
-.level-grid{
- display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px;
-}
+.dialog-card input{letter-spacing:3px}
+.dialog-card input.answer-text{letter-spacing:1px;text-transform:uppercase}
+.close-btn{float:right;border:0;background:#ffffff15;color:white;border-radius:7px;padding:6px 10px}
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
 .level-cell{
  padding:10px 3px;border:1px solid #ffffff20;border-radius:8px;
- background:#27334c;color:white;font-size:12px;font-weight:bold;
+ background:#27334c;color:white;font-size:12px;font-weight:bold
 }
 .level-cell.locked{opacity:.35;cursor:not-allowed}
 .level-cell.current{border-color:var(--gold);color:var(--gold)}
+.puzzle-type{
+ display:inline-block;margin:5px auto 12px;padding:6px 10px;
+ border-radius:20px;background:#8b5cf633;border:1px solid #a78bfa66;
+ color:#ddd6fe;font-size:10px;font-weight:900;letter-spacing:1px
+}
+.puzzle-question{
+ background:#0d1425;border:1px solid #ffffff20;
+ border-radius:12px;padding:15px;margin:10px 0;
+ color:#fff;font-size:15px;line-height:1.7
+}
 footer{text-align:center;padding:25px 10px;color:#8490a8;font-size:12px}
 footer a{color:#c4b5fd;text-decoration:none}
 @media(max-width:600px){
- header{padding:9px 12px}
- .logo{font-size:18px}
- .container{padding:10px}
- .intro{margin:12px 0}
- .room-area{min-height:400px}
- .wall{left:3%;right:3%}
+ header{padding:9px 12px}.logo{font-size:18px}
+ .container{padding:10px}.intro{margin:12px 0}
+ .room-area{min-height:400px}.wall{left:3%;right:3%}
  .object{width:76px;min-height:74px;font-size:27px}
  .object small{font-size:7.5px;letter-spacing:0}
  #obj4,#obj5{width:88px;min-height:64px}
@@ -271,8 +249,7 @@ footer a{color:#c4b5fd;text-decoration:none}
  #obj1{left:5%}#obj2{left:50%;top:29%}#obj3{right:5%}
  #obj4{left:12%}#obj5{right:12%}
  #obj6{right:3%;top:11%}#obj7{left:3%;top:11%}
- .hud{padding:10px}
- .stat strong{font-size:15px}
+ .hud{padding:10px}.stat strong{font-size:15px}
  .small-btn{padding:8px;font-size:11px}
  .room-message{font-size:10px}
  .guide{padding:14px}
@@ -292,7 +269,7 @@ footer a{color:#c4b5fd;text-decoration:none}
 <main class="container">
 <section class="intro">
  <h1>ESCAPE ROOM <span>MYSTERY</span></h1>
- <p>50 mysterious rooms. Hidden clues. Clever puzzles. One ultimate escape adventure.</p>
+ <p>50 mysterious rooms. Different puzzles. Hidden clues. One ultimate escape adventure.</p>
 </section>
 
 <section class="game-shell" id="gameShell">
@@ -303,24 +280,24 @@ footer a{color:#c4b5fd;text-decoration:none}
   <div class="stat">BEST<strong id="bestScore">0</strong></div>
   <div class="hud-controls">
    <button class="small-btn" onclick="toggleSound()" id="soundBtn">🔊 Sound</button>
-   <button class="small-btn" onclick="toggleFullscreen()" id="fsBtn">⛶ Fullscreen</button>
+   <button class="small-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
    <button class="small-btn" onclick="pauseGame()">Ⅱ Pause</button>
   </div>
  </div>
 
  <div class="room-area">
-  <div class="room-art"></div>
+  <div class="room-art" id="roomArt"></div>
   <div class="wall"></div>
   <div class="floor"></div>
   <div class="room-title" id="roomName">THE MYSTERIOUS STUDY</div>
 
-  <div class="object" id="obj1" onclick="inspect('obj1')">🖼️<small>KEY</small></div>
-  <div class="object" id="obj2" onclick="inspect('obj2')">🕰️<small>CLUE</small></div>
-  <div class="object" id="obj3" onclick="inspect('obj3')">📚<small>NOTE</small></div>
-  <div class="object" id="obj4" onclick="inspect('obj4')">🗄️<small>LOCK</small></div>
-  <div class="object" id="obj5" onclick="inspect('obj5')">🚪<small>EXIT</small></div>
-  <div class="object" id="obj6" onclick="inspect('obj6')">🕯️<small>HINT</small></div>
-  <div class="object" id="obj7" onclick="inspect('obj7')">🪞<small>OBJECT</small></div>
+  <button class="object" id="obj1" onclick="inspect('obj1')">🖼️<small>KEY</small></button>
+  <button class="object" id="obj2" onclick="inspect('obj2')">🕰️<small>CLUE</small></button>
+  <button class="object" id="obj3" onclick="inspect('obj3')">📚<small>NOTE</small></button>
+  <button class="object" id="obj4" onclick="inspect('obj4')">🗄️<small>LOCK</small></button>
+  <button class="object" id="obj5" onclick="inspect('obj5')">🚪<small>EXIT</small></button>
+  <button class="object" id="obj6" onclick="inspect('obj6')">🕯️<small>HINT</small></button>
+  <button class="object" id="obj7" onclick="inspect('obj7')">🪞<small>OBJECT</small></button>
 
   <div class="room-message" id="roomMessage">Explore the room and tap objects to investigate.</div>
  </div>
@@ -349,19 +326,18 @@ footer a{color:#c4b5fd;text-decoration:none}
   <button class="action" onclick="showInventory()">🎒 ITEMS</button>
  </div>
 
- <!-- START -->
  <div class="overlay" id="startOverlay">
   <div class="modal">
    <div class="modal-icon">🗝️</div>
    <h2>Escape Room Mystery</h2>
-   <p>50 mysterious rooms. Hidden clues. Challenging puzzles.<br>Can you escape every room?</p>
-   <button class="primary" onclick="startGame()">START ADVENTURE</button>
-   <button class="secondary" onclick="continueGame()">CONTINUE SAVED GAME</button>
+   <p>50 mysterious rooms. 10 puzzle styles. Hidden secrets and challenging escapes.
+Can you solve every room?</p>
+   <button class="primary" onclick="newAdventure()">START NEW ADVENTURE</button>
+   <button class="secondary" onclick="continueGame()" id="continueBtn">CONTINUE SAVED GAME</button>
    <button class="secondary" onclick="showLevels()">SELECT LEVEL</button>
   </div>
  </div>
 
- <!-- DIALOG -->
  <div class="dialog hidden" id="dialog">
   <div class="dialog-card">
    <button class="close-btn" onclick="closeDialog()">✕</button>
@@ -372,18 +348,16 @@ footer a{color:#c4b5fd;text-decoration:none}
   </div>
  </div>
 
- <!-- PAUSE -->
  <div class="overlay hidden" id="pauseOverlay">
   <div class="modal">
    <div class="modal-icon">⏸️</div>
    <h2>Game Paused</h2>
-   <p>Your adventure is waiting. Take a break!</p>
+   <p>Your adventure is waiting. Your timer is paused.</p>
    <button class="primary" onclick="resumeGame()">RESUME GAME</button>
    <button class="secondary" onclick="restartGame()">RESTART ADVENTURE</button>
   </div>
  </div>
 
- <!-- GAME OVER -->
  <div class="overlay hidden" id="endOverlay">
   <div class="modal">
    <div class="modal-icon" id="endIcon">🏆</div>
@@ -403,45 +377,58 @@ footer a{color:#c4b5fd;text-decoration:none}
 
 <section class="guide" id="guide">
  <h2>How to Play Escape Room Mystery</h2>
- <p>Welcome to Escape Room Mystery by PlayNova! Explore 50 mysterious rooms, search for useful objects, collect keys, discover secret codes and unlock every exit. Each room has its own theme and escape challenge.</p>
+ <p>Welcome to Escape Room Mystery by PlayNova! Explore 50 mysterious rooms, search for useful objects, collect keys, solve different puzzle challenges and unlock every exit. Each level introduces a new puzzle variation.</p>
 
  <h3>Game Instructions</h3>
  <ul>
   <li>Tap the seven objects in each room to investigate them.</li>
-  <li>Find the room's special key.</li>
-  <li>Inspect clues to discover the lock combination.</li>
-  <li>Use the key and enter the correct code to unlock the room's lock.</li>
+  <li>Find the hidden room key.</li>
+  <li>Inspect the clue and note to understand the puzzle.</li>
+  <li>Tap the lock and solve the level's unique challenge.</li>
   <li>Once the lock is solved, tap the exit door.</li>
-  <li>Use hints if you get stuck.</li>
+  <li>Use hints if you get stuck. Hints reduce your star rating.</li>
   <li>Complete all 50 levels to become the Mystery Master.</li>
+ </ul>
+
+ <h3>Different Puzzle Challenges</h3>
+ <ul>
+  <li>Number sequences and missing numbers.</li>
+  <li>Mathematical operations and logic calculations.</li>
+  <li>Reverse-number and digit-sorting puzzles.</li>
+  <li>Clock and time-based calculations.</li>
+  <li>Symbol counting and pattern recognition.</li>
+  <li>Number differences and combination challenges.</li>
  </ul>
 
  <h3>Game Controls</h3>
  <ul>
   <li><strong>Tap / Click:</strong> Investigate room objects.</li>
-  <li><strong>Get Hint:</strong> Reveal helpful information.</li>
-  <li><strong>Levels:</strong> Replay previously unlocked levels.</li>
+  <li><strong>Get Hint:</strong> Reveal a helpful clue.</li>
+  <li><strong>Levels:</strong> Replay unlocked levels.</li>
   <li><strong>Pause:</strong> Pause the timer and game.</li>
-  <li><strong>Restart:</strong> Restart the adventure from Level 1.</li>
+  <li><strong>Restart:</strong> Start the adventure again from Level 1.</li>
   <li><strong>Sound:</strong> Turn sound effects on or off.</li>
   <li><strong>Fullscreen:</strong> Expand the game for a larger view.</li>
  </ul>
 
  <h3>Scoring and Stars</h3>
- <p>Discovering objects, collecting keys, solving locks and escaping rooms earn points. Complete levels quickly and avoid unnecessary hints to improve your score and earn up to three stars per room.</p>
+ <p>Discovering objects, collecting keys, solving puzzles and escaping rooms earn points. Avoid unnecessary hints and incorrect attempts to earn up to three stars per room.</p>
 
  <h3>Frequently Asked Questions</h3>
  <h3>Is Escape Room Mystery free?</h3>
  <p>Yes! Escape Room Mystery is free to play online on PlayNova. No payment is required.</p>
 
  <h3>How many levels are included?</h3>
- <p>The game includes 50 mysterious escape room levels, each with its own theme, key, clues, combination lock and exit.</p>
+ <p>The game includes 50 mysterious escape room levels with different puzzle challenges, themes and combinations.</p>
+
+ <h3>Are all levels different?</h3>
+ <p>Levels use different puzzle mechanics, including number sequences, calculations, reverse codes, digit sorting, clock puzzles, symbol counting and pattern challenges. The difficulty increases as you progress.</p>
 
  <h3>Can I play on mobile?</h3>
  <p>Yes. The game supports touch controls on mobile phones and tablets, as well as mouse controls on desktop computers.</p>
 
  <h3>Does the game save my progress?</h3>
- <p>Yes. Unlocked levels and your best score are saved in your browser. Clearing browser data may remove saved progress.</p>
+ <p>Yes. Your current level, score, remaining time, room progress, unlocked levels and best score are saved in your browser. Clearing browser data may remove saved progress.</p>
 
  <h3>Can I replay completed levels?</h3>
  <p>Yes. Use the Levels button to replay any level you have already unlocked.</p>
@@ -466,117 +453,285 @@ footer a{color:#c4b5fd;text-decoration:none}
 "use strict";
 
 /* PLAYNOVA - ESCAPE ROOM MYSTERY
-   50 LEVEL SINGLE-FILE GAME ENGINE
+   Single-file 50-level puzzle adventure.
+   Each level has its own generated puzzle and answer.
 */
 
 const roomData = [
-["The Mysterious Study","An old study filled with forgotten secrets.","🗝️","Golden Key","🖼️","Painting","🕰️","Clock","📚","Books","🗄️","Drawer","🕯️","Candle","🪞","Mirror",3142],
-["The Forgotten Library","Dusty books hide a secret passage.","🗝️","Brass Key","📕","Golden Book","🕰️","Library Clock","📚","Bookshelf","🗄️","Cabinet","📝","Desk","💡","Crystal Lamp",728],
-["The Secret Laboratory","A strange experiment has locked the laboratory.","🔑","Security Key","🧪","Chemical Vials","💻","Computer","📁","Research Files","🔒","Safe","🎛️","Control Panel","📦","Storage Box",5831],
-["The Haunted Mansion","An abandoned mansion hides a forgotten treasure.","🗝️","Silver Key","🖼️","Portrait","🕯️","Chandelier","📖","Diary","🧰","Chest","🪟","Window","🪞","Mirror",4261],
-["The Pharaoh's Tomb","Ancient symbols guard the royal tomb.","🗝️","Pharaoh Key","🏺","Ancient Vase","☀️","Sun Tablet","🐍","Snake Carving","⚱️","Sarcophagus","🪨","Stone Tablet","🦅","Eagle Statue",1953],
-["The Pirate Ship","A hidden treasure waits aboard the ship.","🗝️","Captain Key","🧭","Compass","⚓","Anchor","🗺️","Treasure Map","📦","Treasure Chest","🏴‍☠️","Pirate Flag","🦜","Parrot Perch",8642],
-["The Frozen Cabin","A frozen cabin conceals a secret exit.","🔑","Ice Key","❄️","Snow Globe","🕰️","Frozen Clock","🧤","Gloves","🧳","Travel Trunk","🔥","Fireplace","🪵","Wood Pile",3178],
-["The Dragon's Cave","A dragon's treasure chamber has sealed itself.","🗝️","Dragon Key","🐉","Dragon Statue","💎","Crystal","🔥","Fire Bowl","📦","Treasure Box","🛡️","Shield","⚔️","Ancient Sword",6429],
-["The Royal Palace","A royal chamber hides a coded lock.","🗝️","Royal Key","👑","Crown","🖼️","Royal Portrait","📜","Royal Decree","🧰","Royal Chest","🕯️","Candle Stand","💍","Ring Box",7531],
-["The Secret Bunker","An underground bunker has gone into lockdown.","🔑","Access Key","📡","Radio","🖥️","Terminal","🗺️","Map Screen","🔐","Security Locker","🔋","Battery","📻","Transmitter",2046],
-["The Abandoned Hospital","A deserted hospital hides a medical mystery.","🗝️","Ward Key","🩺","Stethoscope","💉","Medicine Tray","📋","Patient File","🗄️","Medical Cabinet","🩻","X-Ray","🧪","Test Tube",9184],
-["The Space Station","A damaged space station is sealed from outside.","🔑","Airlock Key","🚀","Model Rocket","🪐","Planet Model","🖥️","Navigation Screen","🔒","Control Locker","🛰️","Satellite","🔋","Power Cell",5720],
-["The Jungle Temple","An ancient temple is hidden beneath the vines.","🗝️","Temple Key","🌿","Vines","🗿","Stone Idol","🐒","Monkey Statue","⚱️","Temple Urn","🌺","Rare Flower","🪶","Golden Feather",3865],
-["The Clockwork Factory","A giant machine has locked the factory doors.","🔑","Factory Key","⚙️","Gear Wheel","🕰️","Gear Clock","🔩","Metal Bolts","🧰","Tool Chest","🔧","Wrench","💡","Signal Lamp",7412],
-["The Secret Garden","A hidden garden gate protects an old secret.","🗝️","Garden Key","🌹","Rose Bush","⛲","Fountain","🪴","Flower Pot","📦","Garden Box","🦋","Butterfly","🪨","Stone Bench",2694],
-["The Museum After Dark","A museum exhibit holds a mysterious code.","🔑","Museum Key","🦖","Fossil","🏺","Ancient Jar","🖼️","Exhibit Frame","🗄️","Display Cabinet","🔍","Magnifier","📜","Museum Note",8357],
-["The Underground Mine","A blocked mine tunnel hides a way out.","🗝️","Miner Key","⛏️","Pickaxe","💎","Gemstone","🪨","Rock Wall","📦","Mining Crate","🪔","Lantern","🛒","Mine Cart",4916],
-["The Wizard's Tower","A wizard has hidden the tower's exit spell.","🔑","Wizard Key","🧙","Wizard Hat","📕","Spell Book","🔮","Crystal Ball","🧰","Magic Chest","🪄","Magic Wand","⭐","Star Charm",6283],
-["The Desert Outpost","A remote desert outpost has a locked supply room.","🗝️","Outpost Key","🌵","Cactus","🧭","Compass","🏜️","Sand Map","📦","Supply Crate","💧","Water Flask","🪙","Old Coin",1539],
-["The Underwater Base","A submerged research base has lost its access code.","🔑","Diver Key","🐚","Seashell","🫧","Bubble Tank","🐠","Fish Display","🔒","Pressure Locker","🤿","Diving Mask","⚓","Anchor Model",9072],
-["The Snowy Fortress","A frozen fortress is sealed by an ancient lock.","🗝️","Fortress Key","🏰","Castle Model","❄️","Ice Crystal","🛡️","Knight Shield","🧰","Armory Chest","🧊","Ice Block","🔥","Torch",4628],
-["The Secret Train","A mysterious train has stopped between stations.","🔑","Conductor Key","🚂","Train Model","🎫","Ticket","🕰️","Station Clock","🧳","Luggage Box","📯","Horn","🗺️","Route Map",7815],
-["The Cyber Vault","A high-security vault protects digital secrets.","🔐","Vault Key","💻","Mainframe","📱","Control Tablet","📡","Antenna","🔒","Vault Lock","🔋","Power Unit","💾","Data Drive",3469],
-["The Lost Lighthouse","A lighthouse lamp reveals a hidden message.","🗝️","Keeper Key","🔦","Lantern","🌊","Wave Model","🧭","Compass","📦","Supply Box","💡","Beacon Lamp","🐚","Shell",8251],
-["The Carnival of Secrets","An empty carnival hides a strange puzzle.","🔑","Carnival Key","🎪","Tent","🎭","Mask","🎈","Balloon","🎁","Prize Box","🎡","Ferris Wheel","🎟️","Ticket Booth",5903],
-["The Ancient Observatory","A star observatory contains a celestial code.","🗝️","Astronomer Key","🔭","Telescope","🌙","Moon Model","⭐","Star Chart","🧰","Instrument Chest","🪐","Planet Globe","📜","Star Notes",2748],
-["The Secret Prison","A deserted prison cell has a hidden escape route.","🔑","Cell Key","⛓️","Chains","🪑","Chair","📖","Prison Journal","🗄️","Evidence Locker","🔦","Flashlight","🧱","Loose Brick",6194],
-["The Royal Treasury","A royal treasury is protected by a combination lock.","🗝️","Treasury Key","💰","Coin Pile","👑","Royal Crown","💎","Gem Display","🔐","Treasure Safe","⚖️","Gold Scale","📜","Royal Record",4386],
-["The Volcano Lab","A research station beside a volcano is sealed.","🔑","Lab Key","🌋","Volcano Model","🧪","Lava Sample","🌡️","Thermometer","🔒","Research Locker","🧯","Fire Extinguisher","🧤","Heat Gloves",9527],
-["The Secret Theater","An old theater stage conceals a hidden room.","🗝️","Stage Key","🎭","Theater Mask","🎬","Film Reel","🎟️","Ticket","📦","Prop Chest","🎤","Microphone","🎹","Piano",3617],
-["The Moon Base","A lunar station is locked after a system failure.","🔑","Lunar Key","🌕","Moon Rock","🛰️","Satellite","🖥️","Navigation Console","🔐","Airlock Safe","🧑‍🚀","Space Suit","🔋","Energy Cell",7084],
-["The Crystal Palace","A palace of crystals hides a secret combination.","🗝️","Crystal Key","💎","Crystal Cluster","🪞","Glass Mirror","🌈","Prism","📦","Crystal Box","🔮","Crystal Orb","🕯️","Light Stand",5263],
-["The Ancient Shipwreck","A sunken ship contains a locked captain's cabin.","🔑","Captain's Key","⚓","Anchor","🧭","Compass","🦀","Crab Statue","🧰","Captain Chest","🐚","Shell","🗺️","Sea Chart",1847],
-["The Secret Art Studio","A painter has hidden the studio's exit code.","🗝️","Artist Key","🎨","Paint Palette","🖌️","Paint Brush","🖼️","Canvas","🗄️","Art Cabinet","🧑‍🎨","Artist Statue","📒","Sketchbook",6932],
-["The Forbidden Temple","A forbidden chamber is protected by an ancient seal.","🔑","Temple Seal Key","🗿","Stone Idol","🐉","Dragon Carving","🌞","Sun Symbol","⚱️","Temple Chest","🪷","Lotus Statue","🪨","Rune Stone",2459],
-["The Robot Workshop","A robot workshop has entered security lockdown.","🗝️","Workshop Key","🤖","Robot","⚙️","Machine Gear","🔌","Power Cable","🧰","Tool Cabinet","🔋","Battery Pack","💿","Data Disc",8173],
-["The Hidden Casino","A secret casino room hides a winning combination.","🔑","Casino Key","🎲","Dice","🃏","Playing Cards","🎰","Slot Machine","🔒","Prize Safe","♠️","Card Symbol","🪙","Lucky Coin",4308],
-["The Mountain Shelter","A remote mountain shelter has a locked emergency exit.","🗝️","Shelter Key","🏔️","Mountain Model","🧤","Winter Gloves","🧭","Compass","📦","Supply Locker","🪓","Axe","🪵","Firewood",7652],
-["The Time Traveler's Room","A time machine has trapped its owner in the past.","🔑","Time Key","⌛","Hourglass","🕰️","Time Clock","🚀","Time Machine","🔐","Control Safe","📜","Old Letter","⚙️","Time Gear",3296],
-["The Secret Aquarium","A hidden aquarium room contains an underwater puzzle.","🗝️","Aquarium Key","🐠","Fish Tank","🐙","Octopus Model","🐚","Shell Display","🧰","Filter Cabinet","🫧","Bubble Tube","🪸","Coral",5814],
-["The Phantom Manor","A mysterious manor is filled with strange discoveries.","🔑","Manor Key","👻","Ghost Portrait","🕯️","Candle Holder","📖","Old Diary","🗄️","Manor Cabinet","🪞","Haunted Mirror","🖼️","Family Painting",9461],
-["The Golden Pyramid","A golden pyramid contains one final ancient challenge.","🗝️","Pyramid Key","🔺","Golden Triangle","🪲","Scarab","☀️","Sun Symbol","⚱️","Gold Urn","🐍","Serpent Idol","🪨","Pyramid Stone",1725],
-["The Secret Research Ship","A research vessel has sealed its control room.","🔑","Ship Key","🚢","Ship Model","📡","Radar","🧪","Sample Bottle","🔒","Control Locker","🧭","Navigation Compass","📓","Captain Log",6840],
-["The Dream Castle","A dreamlike castle hides a magical exit.","🗝️","Dream Key","🏰","Castle Statue","🌙","Moon Lamp","⭐","Star Ornament","📦","Magic Box","🦄","Unicorn Figure","🔮","Dream Orb",2573],
-["The Final Challenge","The final chamber tests everything you have learned.","🔐","Master Key","🏆","Golden Trophy","📜","Final Scroll","💎","Master Crystal","🔒","Final Vault","🧩","Puzzle Piece","🚪","Grand Exit",8396],
-["The Infinity Chamber","A mysterious chamber holds an endless pattern.","🗝️","Infinity Key","♾️","Infinity Symbol","🔢","Number Board","🌀","Spiral","📦","Infinity Box","🪞","Mirror Portal","⭐","Star Token",4138],
-["The Shadow Fortress","A dark fortress hides the last secret passage.","🔑","Shadow Key","🌑","Dark Moon","🛡️","Black Shield","🗡️","Shadow Blade","🔐","Fortress Vault","🕯️","Dark Candle","🦉","Owl Statue",7264],
-["The Master Escape Room","The ultimate PlayNova escape challenge awaits.","👑","Master Escape Key","🏅","Champion Medal","📜","Master Clue","💠","Final Crystal","🔒","Master Lock","🗝️","Hidden Key","🚪","Ultimate Exit",5917]
+["The Mysterious Study",3142],
+["The Forgotten Library",728],
+["The Secret Laboratory",5831],
+["The Haunted Mansion",4261],
+["The Pharaoh's Tomb",1953],
+["The Pirate Ship",8642],
+["The Frozen Cabin",3178],
+["The Dragon's Cave",6429],
+["The Royal Palace",7531],
+["The Secret Bunker",2046],
+["The Abandoned Hospital",9184],
+["The Space Station",5720],
+["The Jungle Temple",3865],
+["The Clockwork Factory",7412],
+["The Secret Garden",2694],
+["The Museum After Dark",8357],
+["The Underground Mine",4916],
+["The Wizard's Tower",6283],
+["The Desert Outpost",1539],
+["The Underwater Base",9072],
+["The Snowy Fortress",4628],
+["The Secret Train",7815],
+["The Cyber Vault",3469],
+["The Lost Lighthouse",8251],
+["The Carnival of Secrets",5903],
+["The Ancient Observatory",2748],
+["The Secret Prison",6194],
+["The Royal Treasury",4386],
+["The Volcano Lab",9527],
+["The Secret Theater",3617],
+["The Moon Base",7084],
+["The Crystal Palace",5263],
+["The Ancient Shipwreck",1847],
+["The Secret Art Studio",6932],
+["The Forbidden Temple",2459],
+["The Robot Workshop",8173],
+["The Hidden Casino",4308],
+["The Mountain Shelter",7652],
+["The Time Traveler's Room",3296],
+["The Secret Aquarium",5814],
+["The Phantom Manor",9461],
+["The Golden Pyramid",1725],
+["The Secret Research Ship",6840],
+["The Dream Castle",2573],
+["The Final Challenge",8396],
+["The Infinity Chamber",4138],
+["The Shadow Fortress",7264],
+["The Master Escape Room",5917],
+["The Forgotten Dimension",8641],
+["The Ultimate Mystery Vault",7295]
 ];
-
-const rooms = roomData.map((r,i)=>({
- name:r[0].toUpperCase(),
- message:r[1],
- keyIcon:r[2],
- keyName:r[3],
- keyObject:{icon:r[4],label:r[5]},
- clueObject:{icon:r[6],label:r[7]},
- noteObject:{icon:r[8],label:r[9]},
- lockObject:{icon:r[10],label:r[11]},
- hintObject:{icon:r[12],label:r[13]},
- bonusObject:{icon:r[14],label:r[15]},
- code:String(r[16]),
- index:i
-}));
 
 const TOTAL_LEVELS=50;
 const START_TIME=2700;
-const SAVE_KEY="playnova_escape_mystery_50_v1";
+const SAVE_KEY="playnova_escape_mystery_50_v2";
+
+const objectThemes=[
+ {key:["🗝️","Golden Key"],clue:["🕰️","Ancient Clock"],note:["📜","Old Scroll"],lock:["🔐","Combination Lock"],hint:["🕯️","Candle"],bonus:["💎","Hidden Gem"]},
+ {key:["🔑","Silver Key"],clue:["📚","Secret Book"],note:["📝","Research Note"],lock:["🗄️","Locked Cabinet"],hint:["🔍","Magnifier"],bonus:["✨","Mystery Token"]},
+ {key:["🗝️","Royal Key"],clue:["🔮","Crystal Orb"],note:["📖","Secret Diary"],lock:["🔒","Security Lock"],hint:["💡","Signal Lamp"],bonus:["🏆","Golden Emblem"]},
+ {key:["🔑","Ancient Key"],clue:["🗿","Stone Symbol"],note:["🧭","Explorer Map"],lock:["⚙️","Puzzle Mechanism"],hint:["🪶","Hidden Feather"],bonus:["💠","Rare Crystal"]},
+ {key:["🗝️","Master Key"],clue:["🧩","Puzzle Board"],note:["📋","Coded Note"],lock:["🧰","Vault Lock"],hint:["🪞","Secret Mirror"],bonus:["⭐","Star Token"]}
+];
+
+const rooms=roomData.map((r,i)=>{
+ const t=objectThemes[i%objectThemes.length];
+ return {
+  name:r[0].toUpperCase(),
+  code:String(r[1]),
+  keyIcon:t.key[0],keyName:t.key[1],
+  clueIcon:t.clue[0],clueName:t.clue[1],
+  noteIcon:t.note[0],noteName:t.note[1],
+  lockIcon:t.lock[0],lockName:t.lock[1],
+  hintIcon:t.hint[0],hintName:t.hint[1],
+  bonusIcon:t.bonus[0],bonusName:t.bonus[1],
+  index:i
+ };
+});
+
+const puzzleNames=[
+ "NUMBER SEQUENCE","MATH CHALLENGE","REVERSE CODE","DIGIT TOTAL",
+ "NUMBER SORT","CLOCK PUZZLE","SYMBOL COUNT","PATTERN LOGIC",
+ "NUMBER DIFFERENCE","MIXED LOGIC"
+];
 
 let roomIndex=0;
 let score=0;
+let bestScore=0;
 let timeLeft=START_TIME;
+let unlockedLevel=1;
+let levelStars={};
 let timerInterval=null;
 let running=false;
 let paused=false;
 let soundOn=true;
-let inventory=[];
-let visited={};
-let completed={};
-let puzzleSolved={};
-let hintsUsed=0;
 let audioContext=null;
-let unlockedLevel=1;
-let bestScore=0;
-let levelStars={};
+let hintsUsed=0;
+let wrongAttempts=0;
+let inventory=[];
+let roomState={};
+
+function makeRoomState(){
+ return {
+  visited:{},
+  done:{},
+  hasKey:false,
+  clueFound:false,
+  noteFound:false,
+  bonusFound:false,
+  lockSolved:false,
+  escaped:false
+ };
+}
 
 function getRoom(){return rooms[roomIndex]}
+function getPuzzle(){return createPuzzle(roomIndex,getRoom().code)}
+
+function createPuzzle(index,code){
+ const level=index+1;
+ const digits=code.split("").map(Number);
+ const first=digits[0]||1;
+ const second=digits[1]||2;
+ const third=digits[2]||3;
+ const last=digits[digits.length-1]||4;
+
+ let a,b,c,answer,question,hint;
+
+ switch(index%10){
+
+  case 0:{
+   a=2+(index%7);
+   answer=a+6;
+   question="Study this number sequence:\n\n"+a+"  →  "+(a+2)+"  →  "+(a+4)+"  →  ?\n\nWhich number comes next?";
+   hint="The numbers increase by the same amount each time. Find the difference between the first two numbers.";
+   break;
+  }
+
+  case 1:{
+   a=2+(index%8);
+   b=3+((index*2)%7);
+   c=2+((index*3)%5);
+   answer=a+(b*c);
+   question="Solve the equation:\n\n"+a+" + ("+b+" × "+c+") = ?\n\nRemember the correct order of operations.";
+   hint="Multiply the numbers inside the brackets first. Then add the remaining number.";
+   break;
+  }
+
+  case 2:{
+   answer=code.split("").reverse().join("");
+   question="A secret message has been written backwards:\n\n"+code.split("").reverse().join("  ")+"\n\nEnter the original code in the correct order.";
+   hint="Read the displayed digits from right to left.";
+   break;
+  }
+
+  case 3:{
+   answer=digits.reduce((sum,n)=>sum+n,0);
+   question="The lock contains these digits:\n\n"+digits.join("  ")+"\n\nAdd every digit together. What is the total?";
+   hint="Add the digits one by one. Do not multiply them.";
+   break;
+  }
+
+  case 4:{
+   answer=digits.slice().sort((x,y)=>x-y).join("");
+   question="The numbers are mixed up:\n\n"+digits.join("  ")+"\n\nArrange all digits from smallest to largest and enter the new number.";
+   hint="Start with the smallest digit and finish with the largest digit. Keep repeated digits if there are any.";
+   break;
+  }
+
+  case 5:{
+   a=(first*2)+1;
+   b=(second*3)+2;
+   answer=a+b;
+   question="A strange clock shows two readings:\n\nFirst dial: "+a+" hours\nSecond dial: "+b+" minutes\n\nAdd both displayed numbers. What is the total?";
+   hint="This is a simple addition puzzle. Add the first dial reading to the second dial reading.";
+   break;
+  }
+
+  case 6:{
+   a=first+1;
+   b=second+2;
+   c=third+3;
+   answer=a+b+c;
+   question="Three ancient symbols contain hidden counts:\n\n☀️ Sun: "+a+"\n🌙 Moon: "+b+"\n⭐ Star: "+c+"\n\nAdd all three symbol counts.";
+   hint="Add the Sun, Moon and Star values together.";
+   break;
+  }
+
+  case 7:{
+   a=2+(index%5);
+   answer=a*8;
+   question="Complete the growing pattern:\n\n"+a+"  →  "+(a*2)+"  →  "+(a*4)+"  →  ?\n\nWhat number should replace the question mark?";
+   hint="Each number is double the number before it. Double the third number.";
+   break;
+  }
+
+  case 8:{
+   a=Number(code.slice(0,2));
+   b=Number(code.slice(-2));
+   answer=Math.abs(a-b);
+   question="Two security panels show:\n\nPanel A: "+String(a).padStart(2,"0")+"\nPanel B: "+String(b).padStart(2,"0")+"\n\nFind the positive difference between the two numbers.";
+   hint="Subtract the smaller panel number from the larger panel number.";
+   break;
+  }
+
+  default:{
+   a=2+(first%6);
+   b=3+(second%5);
+   c=1+(last%7);
+   answer=(a*b)+c;
+   question="The final control panel shows:\n\n("+a+" × "+b+") + "+c+" = ?\n\nCalculate the correct result.";
+   hint="Multiply the first two numbers. Then add the final number.";
+   break;
+  }
+ }
+
+ return {
+  type:puzzleNames[index%10],
+  answer:String(answer),
+  question:question,
+  hint:hint
+ };
+}
 
 function loadProgress(){
  try{
-  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"{}");
-  unlockedLevel=Math.min(TOTAL_LEVELS,Math.max(1,Number(data.unlockedLevel)||1));
+  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(!data)return;
+
   bestScore=Math.max(0,Number(data.bestScore)||0);
+  unlockedLevel=Math.min(TOTAL_LEVELS,Math.max(1,Number(data.unlockedLevel)||1));
   levelStars=data.levelStars||{};
  }catch(e){
-  unlockedLevel=1;bestScore=0;levelStars={};
+  bestScore=0;unlockedLevel=1;levelStars={};
  }
 }
 
 function saveProgress(){
  try{
-  localStorage.setItem(SAVE_KEY,JSON.stringify({
-   unlockedLevel:unlockedLevel,
+  const data={
+   currentLevel:roomIndex+1,
+   score:score,
+   timeLeft:timeLeft,
    bestScore:bestScore,
-   levelStars:levelStars
-  }));
+   unlockedLevel:unlockedLevel,
+   levelStars:levelStars,
+   hintsUsed:hintsUsed,
+   wrongAttempts:wrongAttempts,
+   inventory:inventory,
+   roomState:roomState,
+   savedAt:Date.now()
+  };
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
  }catch(e){}
+}
+
+function restoreProgress(){
+ try{
+  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(!data)return false;
+
+  roomIndex=Math.max(0,Math.min(TOTAL_LEVELS-1,(Number(data.currentLevel)||1)-1));
+  score=Math.max(0,Number(data.score)||0);
+  timeLeft=Math.max(1,Math.min(START_TIME,Number(data.timeLeft)||START_TIME));
+  bestScore=Math.max(bestScore,Number(data.bestScore)||0);
+  unlockedLevel=Math.max(unlockedLevel,Number(data.unlockedLevel)||1);
+  levelStars=data.levelStars||levelStars;
+  hintsUsed=Math.max(0,Number(data.hintsUsed)||0);
+  wrongAttempts=Math.max(0,Number(data.wrongAttempts)||0);
+  inventory=Array.isArray(data.inventory)?data.inventory:[];
+  roomState=data.roomState&&typeof data.roomState==="object"?data.roomState:makeRoomState();
+
+  if(!roomState.visited)roomState=makeRoomState();
+  return true;
+ }catch(e){return false}
 }
 
 function sound(freq=500,duration=.12){
@@ -611,16 +766,21 @@ function updateHUD(){
   String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
 
  document.getElementById("roomName").textContent=getRoom().name;
+ document.getElementById("progressText").textContent=
+  Object.keys(roomState.visited||{}).length+" / 7 discovered";
 
- const count=Object.keys(visited[roomIndex]||{}).length;
- document.getElementById("progressText").textContent=count+" / 7 discovered";
- document.getElementById("progressFill").style.width=(count/7*100)+"%";
+ document.getElementById("progressFill").style.width=
+  (Object.keys(roomState.visited||{}).length/7*100)+"%";
+
  document.getElementById("soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Sound";
 
  for(let i=0;i<5;i++){
-  const slot=document.getElementById("slot"+(i+1));
-  slot.textContent=inventory[i]?inventory[i].icon:"—";
+  document.getElementById("slot"+(i+1)).textContent=
+   inventory[i]?inventory[i].icon:"—";
  }
+
+ document.getElementById("continueBtn").style.opacity=
+  localStorage.getItem(SAVE_KEY)?"1":".55";
 }
 
 function startTimer(){
@@ -628,7 +788,9 @@ function startTimer(){
  timerInterval=setInterval(()=>{
   if(!running||paused)return;
   timeLeft--;
+  if(timeLeft<0)timeLeft=0;
   updateHUD();
+  saveProgress();
   if(timeLeft<=0)gameOver(false);
  },1000);
 }
@@ -638,15 +800,38 @@ function startGame(){
  document.getElementById("endOverlay").classList.add("hidden");
  running=true;paused=false;
  sound(600);
- showMessage(getRoom().message);
+ showMessage("Explore the room. Find the key and investigate the clues.");
  startTimer();
  updateHUD();
+ saveProgress();
+}
+
+function newAdventure(){
+ clearInterval(timerInterval);
+ roomIndex=0;
+ score=0;
+ timeLeft=START_TIME;
+ inventory=[];
+ hintsUsed=0;
+ wrongAttempts=0;
+ roomState=makeRoomState();
+ paused=false;
+ running=false;
+ document.getElementById("pauseOverlay").classList.add("hidden");
+ document.getElementById("endOverlay").classList.add("hidden");
+ document.getElementById("dialog").classList.add("hidden");
+ showNextRoom();
+ startGame();
 }
 
 function continueGame(){
- roomIndex=Math.min(unlockedLevel-1,TOTAL_LEVELS-1);
- score=0;timeLeft=START_TIME;inventory=[];
- visited={};completed={};puzzleSolved={};hintsUsed=0;
+ if(!restoreProgress()){
+  newAdventure();
+  return;
+ }
+ document.getElementById("pauseOverlay").classList.add("hidden");
+ document.getElementById("endOverlay").classList.add("hidden");
+ document.getElementById("dialog").classList.add("hidden");
  showNextRoom();
  startGame();
 }
@@ -654,6 +839,7 @@ function continueGame(){
 function pauseGame(){
  if(!running||paused)return;
  paused=true;
+ saveProgress();
  document.getElementById("pauseOverlay").classList.remove("hidden");
  sound(250);
 }
@@ -673,17 +859,11 @@ function toggleFullscreen(){
  const target=document.getElementById("gameShell");
  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
  if(!fsEl){
-  if(target.requestFullscreen){
-   target.requestFullscreen().catch(()=>{});
-  }else if(target.webkitRequestFullscreen){
-   target.webkitRequestFullscreen();
-  }
+  if(target.requestFullscreen)target.requestFullscreen().catch(()=>{});
+  else if(target.webkitRequestFullscreen)target.webkitRequestFullscreen();
  }else{
-  if(document.exitFullscreen){
-   document.exitFullscreen().catch(()=>{});
-  }else if(document.webkitExitFullscreen){
-   document.webkitExitFullscreen();
-  }
+  if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
  }
 }
 
@@ -704,269 +884,306 @@ function closeDialog(){
  document.getElementById("dialog").classList.add("hidden");
 }
 
-function addItem(icon,name){
- if(inventory.some(x=>x.name===name))return true;
- inventory.push({icon,name});
+function markVisited(id){
+ roomState.visited[id]=true;
+ roomState.done[id]=true;
+ const el=document.getElementById(id);
+ if(el)el.classList.add("done");
  updateHUD();
- return true;
+ saveProgress();
 }
 
-function hasItem(name){
- return inventory.some(x=>x.name===name);
+function addItem(icon,name){
+ if(inventory.some(x=>x.name===name))return;
+ inventory.push({icon:icon,name:name});
+ updateHUD();
+ saveProgress();
 }
 
-function markDone(id){
- document.getElementById(id).classList.add("done");
- completed[roomIndex]=completed[roomIndex]||{};
- completed[roomIndex][id]=true;
+function hasKey(){
+ return roomState.hasKey===true;
 }
 
 function inspect(id){
  if(!running||paused)return;
- const room=getRoom();
- visited[roomIndex]=visited[roomIndex]||{};
-
- if(completed[roomIndex]?.[id]){
-  showMessage("You have already completed this object.");
+ if(roomState.done[id]){
+  showMessage("You have already investigated this object.");
   return;
  }
 
- sound(400);
+ const room=getRoom();
+ sound(420);
 
  if(id==="obj1"){
-  if(visited[roomIndex][id]){
-   showMessage("The hiding place is empty.");
-   return;
-  }
-  visited[roomIndex][id]=true;
+  roomState.hasKey=true;
   addItem(room.keyIcon,room.keyName);
   score+=100;
-  markDone(id);
-  openDialog(room.keyObject.label,
-   "You searched the "+room.keyObject.label.toLowerCase()+" and discovered the "+room.keyName+"! Keep it safe. You will need it to unlock this room.");
+  markVisited(id);
+  showMessage("You found the key! Now investigate the clues.");
+  openDialog("🗝️ "+room.keyName,
+   "You searched carefully and discovered the "+room.keyName+". Keep it safe. You will need it to open this room's lock.");
   sound(850);
+  return;
  }
 
- else if(id==="obj2"){
-  if(visited[roomIndex][id]){
-   showMessage("You have already studied this clue.");
-   return;
-  }
-  visited[roomIndex][id]=true;
-  score+=50;markDone(id);
-  openDialog(room.clueObject.label,
-   "A hidden message appears: THE ROOM CODE IS "+room.code+". Remember this combination. You will need it to unlock the "+room.lockObject.label+".");
+ if(id==="obj2"){
+  roomState.clueFound=true;
+  score+=50;
+  markVisited(id);
+  const puzzle=getPuzzle();
+  openDialog("🔍 "+room.clueName,
+   "A mysterious inscription reveals the puzzle type:\n\n"+puzzle.type+"\n\nThe lock contains a challenge based on this clue. Study the puzzle carefully before entering your answer.");
+  return;
  }
 
- else if(id==="obj3"){
-  if(visited[roomIndex][id]){
-   showMessage("You have already read this note.");
-   return;
-  }
-  visited[roomIndex][id]=true;
-  score+=50;markDone(id);
-  openDialog(room.noteObject.label,
-   "You discover an old message: 'Every locked door has a secret. Search carefully, trust the clues and never ignore the objects around you.'");
+ if(id==="obj3"){
+  roomState.noteFound=true;
+  score+=50;
+  markVisited(id);
+  const puzzle=getPuzzle();
+  openDialog("📜 "+room.noteName,
+   "You found an old note:\n\n“"+puzzle.hint+"”\n\nThe answer is not written here. Use this information to solve the lock.");
+  return;
  }
 
- else if(id==="obj4"){
-  handlePuzzle(id);
+ if(id==="obj4"){
+  openLockPuzzle();
+  return;
  }
 
- else if(id==="obj5"){
+ if(id==="obj5"){
   handleExit();
+  return;
  }
 
- else if(id==="obj6"){
-  if(visited[roomIndex][id]){
-   showMessage("You have already examined this object.");
-   return;
-  }
-  visited[roomIndex][id]=true;
-  score+=50;markDone(id);
-  openDialog(room.hintObject.label,
-   "A faded inscription reads: 'Find the "+room.keyName+", discover the number hidden in the "+room.clueObject.label+", and use both to open the "+room.lockObject.label+".'");
+ if(id==="obj6"){
+  markVisited(id);
+  score+=25;
+  openDialog("🕯️ "+room.hintName,
+   "A faint message appears on the wall:\n\n“Every mystery has a pattern. Observe the numbers, compare the clues and think carefully before opening the lock.”");
+  return;
  }
 
- else if(id==="obj7"){
-  if(visited[roomIndex][id]){
-   showMessage("You have already searched this object.");
-   return;
-  }
-  visited[roomIndex][id]=true;
-  addItem("✨",room.bonusObject.label+" Token");
-  score+=100;markDone(id);
-  openDialog(room.bonusObject.label,
-   "You discovered a hidden "+room.bonusObject.label+"! You collected a bonus token and earned 100 points.");
+ if(id==="obj7"){
+  roomState.bonusFound=true;
+  addItem(room.bonusIcon,room.bonusName);
+  score+=100;
+  markVisited(id);
+  openDialog("✨ Bonus Discovery!",
+   "You discovered a hidden "+room.bonusName+" and earned 100 bonus points. This special object is not required to escape, but it rewards careful exploration.");
+  sound(900);
  }
-
- updateHUD();
 }
 
-function handlePuzzle(id){
+function openLockPuzzle(){
  const room=getRoom();
- const lockKey="lock_"+roomIndex;
 
- if(puzzleSolved[lockKey]){
+ if(roomState.lockSolved){
   openDialog("Already Unlocked","This room's lock has already been solved. You can now use the exit.");
   return;
  }
 
- if(!hasItem(room.keyName)){
+ if(!hasKey()){
   openDialog("Locked!","You need to find the "+room.keyName+" before you can open this lock.");
   return;
  }
 
- if(!visited[roomIndex]?.obj2){
-  openDialog("Missing Clue","Investigate the "+room.clueObject.label+" first. It may reveal the combination.");
+ if(!roomState.clueFound){
+  openDialog("Missing Clue","Investigate the "+room.clueName+" first. It contains information about this room's puzzle.");
   return;
  }
 
- openCodePuzzle(room.code,room.lockObject.label);
+ if(!roomState.noteFound){
+  openDialog("Missing Note","Read the "+room.noteName+" before attempting this challenge. It contains a useful solving instruction.");
+  return;
+ }
+
+ const puzzle=getPuzzle();
+ const extra=document.getElementById("dialogExtra");
+ document.getElementById("dialogTitle").textContent="🔐 "+room.lockName;
+ document.getElementById("dialogText").textContent=
+  "Solve this level's challenge. Enter your answer below to unlock the door.";
+
+ extra.innerHTML=
+  '<div class="puzzle-type">'+puzzle.type+'</div>'+
+  '<div class="puzzle-question" id="puzzleQuestion"></div>'+
+  '<input id="puzzleInput" type="text" inputmode="text" maxlength="12" autocomplete="off" placeholder="YOUR ANSWER" aria-label="Enter puzzle answer">';
+
+ document.getElementById("puzzleQuestion").textContent=puzzle.question;
+
+ const input=document.getElementById("puzzleInput");
+ input.classList.toggle("answer-text",isNaN(Number(puzzle.answer)));
+
+ const button=document.getElementById("dialogAction");
+ button.textContent="UNLOCK DOOR";
+ button.onclick=checkPuzzleAnswer;
+
+ document.getElementById("dialog").classList.remove("hidden");
+ setTimeout(()=>input.focus(),100);
 }
 
-function openCodePuzzle(correct,label){
- document.getElementById("dialogTitle").textContent="🔐 "+label;
- document.getElementById("dialogText").textContent=
-  "Enter the secret combination you discovered in this room. You also need the correct key.";
- const extra=document.getElementById("dialogExtra");
- extra.innerHTML='<input id="puzzleInput" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="ENTER CODE" aria-label="Enter secret code">';
- const button=document.getElementById("dialogAction");
- button.textContent="UNLOCK";
+function checkPuzzleAnswer(){
+ const input=document.getElementById("puzzleInput");
+ if(!input)return;
 
- button.onclick=()=>{
-  const input=document.getElementById("puzzleInput");
-  const answer=input.value.trim();
+ const answer=input.value.trim().toUpperCase().replace(/\s+/g,"");
+ const correct=getPuzzle().answer.toUpperCase();
 
-  if(answer===correct){
-   closeDialog();
-   puzzleSolved["lock_"+roomIndex]=true;
-   score+=250;
-   markDone("obj4");
-   sound(950);
-   showMessage("Lock unlocked! Now find the exit door.");
-   openDialog("Puzzle Solved!","Excellent! You unlocked the "+label+" and earned 250 points. Find the exit to complete this level.");
-   updateHUD();
-  }else{
-   input.value="";
-   input.placeholder="TRY AGAIN";
-   sound(160);
-  }
- };
- document.getElementById("dialog").classList.remove("hidden");
- setTimeout(()=>document.getElementById("puzzleInput")?.focus(),100);
+ if(answer===correct){
+  closeDialog();
+  roomState.lockSolved=true;
+  score+=250;
+  markVisited("obj4");
+  sound(950);
+  showMessage("Excellent! The lock is open. Find the exit door.");
+  openDialog("🎉 Puzzle Solved!",
+   "Excellent work! You solved the "+getPuzzle().type+" challenge and unlocked the "+getRoom().lockName+". Now escape through the exit door.");
+  updateHUD();
+  saveProgress();
+ }else{
+  wrongAttempts++;
+  score=Math.max(0,score-10);
+  input.value="";
+  input.placeholder="TRY AGAIN";
+  sound(160);
+  updateHUD();
+  saveProgress();
+ }
 }
 
 function handleExit(){
- if(!hasItem(getRoom().keyName)){
-  openDialog("Exit Locked","You still need the "+getRoom().keyName+". Search the room carefully.");
+ const room=getRoom();
+
+ if(!hasKey()){
+  openDialog("Exit Locked","You still need the "+room.keyName+". Search the room carefully.");
   return;
  }
- if(!visited[roomIndex]?.obj2){
-  openDialog("Missing Clue","You have not discovered the room's secret combination yet.");
+
+ if(!roomState.clueFound||!roomState.noteFound){
+  openDialog("Missing Clues","Investigate both the clue and the note before trying to escape.");
   return;
  }
- if(!puzzleSolved["lock_"+roomIndex]){
-  openDialog("Exit Sealed","The room's lock is still closed. Solve the combination puzzle first.");
+
+ if(!roomState.lockSolved){
+  openDialog("Exit Sealed","The room's lock is still closed. Solve the unique puzzle first.");
   return;
  }
+
  escapeRoom();
 }
 
+function calculateStars(){
+ let stars=3;
+ if(hintsUsed>0)stars--;
+ if(wrongAttempts>0)stars--;
+ return Math.max(1,stars);
+}
+
 function escapeRoom(){
- markDone("obj5");
+ if(roomState.escaped)return;
+ roomState.escaped=true;
+ markVisited("obj5");
  score+=500;
+
  const earnedStars=calculateStars();
- levelStars[String(roomIndex+1)]=Math.max(
-  Number(levelStars[String(roomIndex+1)]||0),earnedStars
- );
+ const key=String(roomIndex+1);
+ levelStars[key]=Math.max(Number(levelStars[key]||0),earnedStars);
 
  if(roomIndex+1<TOTAL_LEVELS){
   unlockedLevel=Math.max(unlockedLevel,roomIndex+2);
  }
+
  bestScore=Math.max(bestScore,score);
  saveProgress();
  sound(1000,.3);
 
  openDialog(
-  "Level "+(roomIndex+1)+" Complete!",
-  "Fantastic! You escaped "+getRoom().name+". You earned 500 escape points and "+earnedStars+" star(s).",
+  "🏆 Level "+(roomIndex+1)+" Complete!",
+  "Fantastic! You escaped "+getRoom().name+".\n\nPuzzle: "+getPuzzle().type+"\nPoints earned: 500\nStars earned: "+earnedStars+" / 3",
   roomIndex===TOTAL_LEVELS-1?"FINISH ADVENTURE":"NEXT LEVEL",
   ()=>{
    if(roomIndex===TOTAL_LEVELS-1){
     gameOver(true);
    }else{
     roomIndex++;
+    roomState=makeRoomState();
+    inventory=[];
+    hintsUsed=0;
+    wrongAttempts=0;
     showNextRoom();
+    saveProgress();
    }
   }
  );
  updateHUD();
 }
 
-function calculateStars(){
- let stars=1;
- if(hintsUsed===0)stars++;
- if(timeLeft>START_TIME*.25)stars++;
- return Math.min(3,stars);
-}
-
 function showNextRoom(){
  const room=getRoom();
- visited[roomIndex]=visited[roomIndex]||{};
- completed[roomIndex]=completed[roomIndex]||{};
-
  const objects=[
-  ["obj1",room.keyObject.icon,room.keyObject.label],
-  ["obj2",room.clueObject.icon,room.clueObject.label],
-  ["obj3",room.noteObject.icon,room.noteObject.label],
-  ["obj4",room.lockObject.icon,room.lockObject.label],
+  ["obj1",room.keyIcon,room.keyName],
+  ["obj2",room.clueIcon,room.clueName],
+  ["obj3",room.noteIcon,room.noteName],
+  ["obj4",room.lockIcon,room.lockName],
   ["obj5","🚪","EXIT"],
-  ["obj6",room.hintObject.icon,room.hintObject.label],
-  ["obj7",room.bonusObject.icon,room.bonusObject.label]
+  ["obj6",room.hintIcon,room.hintName],
+  ["obj7",room.bonusIcon,room.bonusName]
  ];
 
  objects.forEach(([id,icon,label])=>{
   const el=document.getElementById(id);
-  el.innerHTML=icon+"<small title=\""+label+"\">"+label.toUpperCase()+"</small>";
-  el.classList.toggle("done",!!completed[roomIndex][id]);
+  el.innerHTML="";
+  el.appendChild(document.createTextNode(icon));
+  const small=document.createElement("small");
+  small.textContent=label.toUpperCase();
+  small.title=label;
+  el.appendChild(small);
+  el.classList.toggle("done",!!roomState.done[id]);
  });
 
- showMessage(room.message);
+ document.getElementById("roomArt").style.filter=
+  "hue-rotate("+(roomIndex*19%360)+"deg)";
+
+ showMessage(room.message||"Explore the room and discover its secrets.");
  updateHUD();
 }
 
 function useHint(){
  if(!running||paused)return;
+ const puzzle=getPuzzle();
  hintsUsed++;
- const room=getRoom();
- const hint="First find the "+room.keyName+". Then inspect the "+room.clueObject.label+" to reveal the code "+room.code+". Use the key and code on the "+room.lockObject.label+", then escape through the exit.";
- openDialog("Helpful Hint 💡",hint);
+ score=Math.max(0,score-75);
+ openDialog("💡 Helpful Hint",
+  puzzle.hint+"\n\nRemember: the key, clue and note are required before you can use the lock. A hint reduces your star rating.");
  sound(700);
+ updateHUD();
+ saveProgress();
 }
 
 function showInventory(){
  const list=inventory.length?
- inventory.map(x=>x.icon+" "+x.name).join("\n"):
+ inventory.map(x=>x.icon+"  "+x.name).join("\n"):
  "Your inventory is currently empty.";
- openDialog("Your Inventory",list);
+ openDialog("🎒 Your Inventory",list);
 }
 
 function showLevels(){
  const extra=document.getElementById("dialogExtra");
  document.getElementById("dialogTitle").textContent="🗺️ Select a Level";
  document.getElementById("dialogText").textContent=
-  "Choose any level you have already unlocked. Locked levels must be reached by completing earlier rooms.";
+  "Choose any level you have already unlocked. Complete earlier rooms to unlock more.";
 
  let html='<div class="level-grid">';
  for(let i=1;i<=TOTAL_LEVELS;i++){
   const locked=i>unlockedLevel;
   const current=i===roomIndex+1;
   const stars=Number(levelStars[String(i)]||0);
-  html+='<button class="level-cell '+(locked?'locked ':'')+(current?'current':'')+'" '+(locked?'disabled':'')+' onclick="selectLevel('+i+')">'+
-   (locked?'🔒':i+'<br>'+'⭐'.repeat(stars))+'</button>';
+  html+='<button class="level-cell '+(locked?'locked ':'')+(current?'current':'')+'" '+
+   (locked?'disabled':'')+' onclick="selectLevel('+i+')">'+
+   (locked?'🔒':i+'<br>'+(stars?'⭐'.repeat(stars):'☆'))+'</button>';
  }
  html+='</div>';
+
  extra.innerHTML=html;
  document.getElementById("dialogAction").textContent="CLOSE";
  document.getElementById("dialogAction").onclick=closeDialog;
@@ -975,40 +1192,49 @@ function showLevels(){
 
 function selectLevel(level){
  if(level<1||level>unlockedLevel)return;
+
  closeDialog();
  clearInterval(timerInterval);
  roomIndex=level-1;
- score=0;
- timeLeft=START_TIME;
+ roomState=makeRoomState();
  inventory=[];
- visited={};
- completed={};
- puzzleSolved={};
  hintsUsed=0;
+ wrongAttempts=0;
+
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
+
  showNextRoom();
  startGame();
 }
 
 function restartGame(){
  clearInterval(timerInterval);
- roomIndex=0;score=0;timeLeft=START_TIME;
- inventory=[];visited={};completed={};puzzleSolved={};
- hintsUsed=0;paused=false;running=false;
+ roomIndex=0;
+ score=0;
+ timeLeft=START_TIME;
+ inventory=[];
+ roomState=makeRoomState();
+ hintsUsed=0;
+ wrongAttempts=0;
+ paused=false;
+ running=false;
 
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
  document.getElementById("dialog").classList.add("hidden");
  document.getElementById("startOverlay").classList.remove("hidden");
 
+ saveProgress();
  showNextRoom();
  updateHUD();
 }
 
 function gameOver(won){
  clearInterval(timerInterval);
- running=false;paused=false;
+ running=false;
+ paused=false;
+
  bestScore=Math.max(bestScore,score);
  saveProgress();
 
@@ -1017,14 +1243,13 @@ function gameOver(won){
   won?"Mystery Master!":"Time's Up!";
 
  document.getElementById("endText").textContent=won?
-  "Incredible! You escaped all 50 mysterious rooms and completed the PlayNova Escape Room challenge! Final score: "+score+" points.":
-  "The mystery remains unsolved! You reached Level "+(roomIndex+1)+". Your score: "+score+" points. Try again and beat your best score.";
+  "Incredible! You escaped all 50 mysterious rooms and completed the PlayNova Escape Room challenge!\n\nFinal score: "+score+" points.":
+  "The mystery remains unsolved!\n\nYou reached Level "+(roomIndex+1)+".\nYour score: "+score+" points.\n\nTry again and beat your best score.";
 
  document.getElementById("endOverlay").classList.remove("hidden");
  sound(won?1000:150,.3);
 }
 
-/* GUIDE */
 function toggleGuide(){
  const guide=document.getElementById("guide");
  const isOpen=guide.classList.toggle("open");
@@ -1037,6 +1262,7 @@ function toggleGuide(){
 
 /* INITIALIZE */
 loadProgress();
+roomState=makeRoomState();
 updateHUD();
 showNextRoom();
 </script>
