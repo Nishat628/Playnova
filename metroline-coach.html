@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08111d">
+
+<title>MetroLine Coach: City & Highway - Free Bus Driving Game | PlayNova</title>
+
+<meta name="description" content="Drive MetroLine Coach by PlayNova. Choose your bus, pick up passengers, avoid traffic and explore city roads and highways in this free online bus driving simulator.">
+
+<link rel="canonical" href="https://playnovagames.online/metroline-coach.html">
+
+<meta property="og:title" content="MetroLine Coach: City & Highway | PlayNova">
+<meta property="og:description" content="Choose your coach, collect passengers and drive through the city and highway.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/metroline-coach.html">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"MetroLine Coach: City & Highway",
+ "genre":["Driving","Simulation","Arcade"],
+ "gamePlatform":"Web browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "url":"https://playnovagames.online/metroline-coach.html",
+ "author":{"@type":"Organization","name":"PlayNova"},
+ "description":"Drive a coach, collect passengers and complete a city and highway route."
+}
+</script>
+
+<style>
+:root {
+ --bg:#08111d;
+ --panel:#101e2e;
+ --cyan:#45d9f4;
+ --gold:#ffd36a;
+ --white:#f3f8ff;
+}
+
+* {
+ box-sizing:border-box;
+}
+
+html,body {
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,system-ui,sans-serif;
+ touch-action:none;
+}
+
+#game {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ display:block;
+ background:#8bc5d6;
+}
+
+.hud {
+ position:fixed;
+ z-index:5;
+ top:10px;
+ left:10px;
+ right:10px;
+ display:flex;
+ gap:7px;
+ align-items:flex-start;
+ justify-content:space-between;
+ pointer-events:none;
+}
+
+.pill {
+ background:#091522e8;
+ border:1px solid #ffffff25;
+ border-radius:12px;
+ padding:8px 11px;
+ font-size:12px;
+}
+
+.pill b {
+ display:block;
+ font-size:16px;
+ color:var(--gold);
+ margin-top:3px;
+}
+
+.brand {
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.actions {
+ position:fixed;
+ right:12px;
+ top:76px;
+ z-index:6;
+ display:flex;
+ gap:7px;
+}
+
+button {
+ border:1px solid #ffffff28;
+ background:#101f30;
+ color:white;
+ border-radius:12px;
+ padding:10px 13px;
+ font-weight:800;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+
+button:active {
+ transform:scale(.96);
+}
+
+.primary {
+ background:linear-gradient(135deg,#11b9d5,#08799d);
+ border:0;
+ color:#00141b;
+}
+
+.controls {
+ position:fixed;
+ z-index:7;
+ bottom:max(14px,env(safe-area-inset-bottom));
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ padding:0 14px;
+ pointer-events:none;
+}
+
+.pad,.pedals {
+ display:flex;
+ gap:9px;
+ pointer-events:auto;
+}
+
+.control {
+ width:62px;
+ height:62px;
+ border-radius:18px;
+ background:#0a192bdc;
+ border:1px solid #ffffff45;
+ font-size:23px;
+ display:grid;
+ place-items:center;
+ user-select:none;
+}
+
+.pedals {
+ align-items:end;
+}
+
+.pedals .control {
+ width:57px;
+ height:57px;
+ font-size:12px;
+}
+
+.gas {
+ background:#087e62;
+}
+
+.brake {
+ background:#a63838;
+}
+
+.overlay {
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:grid;
+ place-items:center;
+ padding:18px;
+ background:#07111eeF;
+ overflow:auto;
+}
+
+.card {
+ width:min(560px,100%);
+ max-height:92vh;
+ overflow:auto;
+ background:#101e2d;
+ border:1px solid #34516b;
+ border-radius:22px;
+ padding:22px;
+}
+
+h1 {
+ font-size:clamp(25px,6vw,42px);
+ line-height:1.02;
+ margin:0 0 10px;
+}
+
+h2 {
+ margin:0 0 10px;
+}
+
+.sub {
+ color:#b8c9d9;
+ line-height:1.5;
+ font-size:14px;
+}
+
+.bus-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px;
+ margin:16px 0;
+}
+
+.bus-choice {
+ border:1px solid #35516b;
+ background:#0a1725;
+ border-radius:14px;
+ padding:12px;
+ text-align:left;
+}
+
+.bus-choice.selected {
+ border:2px solid var(--cyan);
+ background:#102b3a;
+}
+
+.bus-icon {
+ height:42px;
+ border-radius:8px;
+ margin-bottom:8px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:24px;
+}
+
+.row {
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:14px;
+}
+
+.row button {
+ flex:1;
+ min-width:120px;
+}
+
+.small {
+ font-size:12px;
+ color:#a9bdcf;
+ line-height:1.5;
+}
+
+.hidden {
+ display:none!important;
+}
+
+.stop-banner {
+ position:fixed;
+ z-index:4;
+ bottom:95px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#071522df;
+ border:1px solid #ffffff38;
+ padding:8px 14px;
+ border-radius:99px;
+ font-size:12px;
+ white-space:nowrap;
+ pointer-events:none;
+}
+
+@media(min-width:800px) {
+ .controls {
+  padding:0 35px;
+ }
+ .control {
+  width:70px;
+  height:70px;
+ }
+ .pedals .control {
+  width:68px;
+  height:62px;
+ }
+ .hud {
+  left:20px;
+  right:20px;
+  top:18px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div class="hud">
+
+ <div class="pill">
+  <span class="brand">PLAYNOVA</span>
+  <b id="speed">0 km/h</b>
+ </div>
+
+ <div class="pill">
+  COINS
+  <b id="coins">0</b>
+ </div>
+
+ <div class="pill">
+  PASSENGERS
+  <b id="passengers">0 / 24</b>
+ </div>
+
+ <div class="pill">
+  ROUTE
+  <b id="distance">0.0 km</b>
+ </div>
+
+</div>
+
+<div class="actions">
+ <button id="horn">HORN</button>
+ <button id="sound">♫ ON</button>
+ <button id="pause">Ⅱ</button>
+ <button id="fullscreen">⛶</button>
+</div>
+
+<div class="stop-banner" id="banner">
+ Follow the road • Stop at bus stops to collect passengers
+</div>
+
+<div class="controls">
+
+ <div class="pad">
+  <button class="control" data-hold="left">◀</button>
+  <button class="control" data-hold="right">▶</button>
+ </div>
+
+ <div class="pedals">
+  <button class="control brake" data-hold="brake">BRAKE</button>
+  <button class="control gas" data-hold="gas">GAS</button>
+ </div>
+
+</div>
+
+<!-- MAIN MENU -->
+
+<div class="overlay" id="menu">
+
+ <div class="card">
+
+  <div class="small">
+   PLAYNOVA ORIGINAL • DRIVING SIMULATOR
+  </div>
+
+  <h1>
+   MetroLine Coach
+   <br>
+   <span style="color:#45d9f4">
+    City & Highway
+   </span>
+  </h1>
+
+  <p class="sub">
+   Choose your coach, drive through a colourful city
+   and collect passengers at bus stops. Watch traffic,
+   manage your speed and complete your route!
+  </p>
+
+  <h2>Choose Your Bus</h2>
+
+  <div class="bus-grid" id="busGrid">
+
+   <button class="bus-choice selected" data-bus="0">
+    <div class="bus-icon" style="background:#c73748">🚌</div>
+    <b>Crimson Express</b>
+    <div class="small">Balanced coach</div>
+   </button>
+
+   <button class="bus-choice" data-bus="1">
+    <div class="bus-icon" style="background:#e2b72d">🚌</div>
+    <b>Golden Cruiser</b>
+    <div class="small">Quick acceleration</div>
+   </button>
+
+   <button class="bus-choice" data-bus="2">
+    <div class="bus-icon" style="background:#e7edf1;color:#15202b">🚌</div>
+    <b>Pearl Traveller</b>
+    <div class="small">Smooth handling</div>
+   </button>
+
+   <button class="bus-choice" data-bus="3">
+    <div class="bus-icon" style="background:#138b68">🚌</div>
+    <b>Emerald Coach</b>
+    <div class="small">Strong brakes</div>
+   </button>
+
+  </div>
+
+  <div class="row">
+   <button class="primary" id="start">
+    START DRIVING
+   </button>
+
+   <button id="how">
+    HOW TO PLAY
+   </button>
+  </div>
+
+  <p class="small">
+   Keyboard: A/D or arrows to steer • W/↑ accelerate
+   • S/↓ brake • Space horn • P pause.
+  </p>
+
+ </div>
+</div>
+
+<!-- PAUSE MENU -->
+
+<div class="overlay hidden" id="pauseScreen">
+ <div class="card">
+
+  <h2>Game Paused</h2>
+
+  <p class="sub">
+   Take a break, driver.
+  </p>
+
+  <div class="row">
+   <button class="primary" id="resume">RESUME</button>
+   <button id="restart">RESTART</button>
+   <button id="exit">MAIN MENU</button>
+  </div>
+
+ </div>
+</div>
+
+<!-- HOW TO PLAY -->
+
+<div class="overlay hidden" id="guide">
+ <div class="card">
+
+  <h2>How to Play</h2>
+
+  <p class="sub">
+   <b>Drive:</b> Hold GAS to accelerate and use
+   the left/right buttons to steer. BRAKE slows
+   your coach.
+  </p>
+
+  <p class="sub">
+   <b>Pick up passengers:</b> Slow down and stop
+   inside the glowing bus-stop zone. Wait while
+   passengers board. Maximum capacity is 24.
+  </p>
+
+  <p class="sub">
+   <b>Complete the route:</b> Visit all five stops,
+   avoid traffic and reach your final destination.
+  </p>
+
+  <p class="sub">
+   <b>Desktop:</b> WASD or arrow keys.
+   Space = horn. P or Escape = pause.
+  </p>
+
+  <div class="row">
+   <button class="primary" id="guideBack">BACK</button>
+  </div>
+
+ </div>
+</div>
+
+<!-- RESULT -->
+
+<div class="overlay hidden" id="result">
+ <div class="card">
+
+  <div class="small">ROUTE REPORT</div>
+
+  <h1>Route Complete!</h1>
+
+  <p class="sub" id="report"></p>
+
+  <div class="row">
+   <button class="primary" id="again">DRIVE AGAIN</button>
+   <button id="resultMenu">MAIN MENU</button>
+  </div>
+
+ </div>
+</div>
