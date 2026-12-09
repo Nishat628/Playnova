@@ -394,26 +394,33 @@ const levels=Array.from({length:50},(_,idx)=>{
  const tier=idx<10?0:idx<20?1:idx<30?2:idx<40?3:4;
  const names=["JADE GARDEN","MOON PALACE","CELESTIAL REALM","DRAGON TEMPLE","ETERNAL JADE"];
  const subs=[
-  "Beginner puzzle in the Jade Garden",
-  "Layered challenge in the Moon Palace",
-  "Medium puzzle across the Celestial Realm",
-  "Hard layout inside the Dragon Temple",
-  "Expert mastery in the Eternal Jade"
+  "Gentle opening layers in the Jade Garden",
+  "Stepped palace layers in the Moon Palace",
+  "Balanced multi-block puzzle across the Celestial Realm",
+  "Deep overlapping layers inside the Dragon Temple",
+  "Master-tier layered board in the Eternal Jade"
  ];
- const rows=idx<10?6:8;
- const cols=idx<5?6:idx<20?6:8;
- const upperCount=Math.min(rows*cols-4,Math.max(0,tier*4+(idx%5)*2));
- const seen=new Set();
- const upper=[];
- for(let k=0;k<upperCount;k++){
-  const r=1+(k%(Math.max(1,rows-2)));
-  const c=1+((k*2)%(Math.max(1,cols-2)));
-  const key=`${r}:${c}`;
-  if(!seen.has(key)){
-   seen.add(key);
-   upper.push([r,c]);
+ const rows=idx<6?6:8;
+ const cols=idx<4?6:idx<16?6:8;
+
+ // Smoothly increasing upper layer count (always even so pairs stay balanced)
+ const targetUpper=Math.min(rows*cols-6,2+Math.floor(idx*0.65)+(tier*2));
+ const upperCount=targetUpper-(targetUpper%2);
+
+ // Build candidate inner cells and pick evenly/varied so difficulty rises smoothly
+ const candidates=[];
+ for(let r=1;r<rows-1;r++){
+  for(let c=1;c<cols-1;c++){
+   candidates.push([r,c]);
   }
  }
+ // Deterministic yet varied order per level so adjacent levels feel distinct & fair
+ candidates.sort((a,b)=>{
+  const scoreA=((a[0]*7+a[1]*13+idx*5)%19)+Math.abs(a[0]-(rows-1)/2)+Math.abs(a[1]-(cols-1)/2);
+  const scoreB=((b[0]*7+b[1]*13+idx*5)%19)+Math.abs(b[0]-(rows-1)/2)+Math.abs(b[1]-(cols-1)/2);
+  return scoreA-scoreB;
+ });
+ const upper=candidates.slice(0,Math.max(0,upperCount));
  return {name:names[tier],sub:subs[tier],rows,cols,upper};
 });
 const faces=[
@@ -462,7 +469,6 @@ function assignSolvableFaces(positions){
  }
  return result;
 }
-function shuffled(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function generate(){
  const L=levels[level],pos=positionsFor(level);
  const faceMap=assignSolvableFaces(pos);
@@ -521,7 +527,7 @@ function choose(uid){
    first.removed=true;t.removed=true;score+=100; $("score").textContent=score.toLocaleString();tone(720,.11);
    draw();say("Beautiful match! +100 points.");
    if(tiles.every(x=>x.removed))win();
-   else if(validPairs().length===0){say("No matching moves remain. Use Shuffle to continue.");}
+   else if(validPairs().length===0){say("No open matching pairs right now. Use Shuffle or Undo.");}
  }else{tone(220,.12,"triangle");say("Those tiles do not match. Find an identical pair.");draw()}
 }
 function win(){
@@ -536,10 +542,9 @@ function win(){
  $("nextBtn").classList.toggle("hidden",level>=49);$("endOverlay").classList.remove("hidden");tone(880,.25);
  say("Level completed. Well played!");
 }
-function snapshot(){return tiles.map(t=>({uid:t.uid,removed:t.removed,face:{...t.face}}))}
 function undo(){if(!history.length||!started)return;const h=history.pop();tiles.find(t=>t.uid===h.a).removed=false;tiles.find(t=>t.uid===h.b).removed=false;score=h.score;seconds=h.seconds;$("score").textContent=score.toLocaleString();$("timer").textContent=fmt(seconds);selected=null;draw();say("Last move undone.");tone(390)}
 function hint(){
- if(!started||paused)return;const pairs=validPairs();if(!pairs.length){say("No available pairs. Try Shuffle.");return}
+ if(!started||paused)return;const pairs=validPairs();if(!pairs.length){say("No available pairs. Try Shuffle or Undo.");return}
  const pair=pairs[Math.floor(Math.random()*pairs.length)];draw();
  pair.forEach(t=>{const el=board.querySelector(`[data-uid="${t.uid}"]`);if(el)el.classList.add("hinted")});
  say("Try the highlighted pair.");tone(620,.1);
