@@ -1,41 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101c28">
+
 <title>Jade Harmony Mahjong - Free Online Mahjong Solitaire | PlayNova</title>
-<meta name="description" content="Play Jade Harmony Mahjong by PlayNova. Match beautiful tiles, solve original layered puzzles, unlock new levels and enjoy a relaxing free Mahjong Solitaire experience.">
+<meta name="description" content="Play Jade Harmony Mahjong by PlayNova. Match beautiful tiles, solve 50 original Mahjong Solitaire puzzles, unlock new levels and enjoy a free relaxing puzzle game.">
 <link rel="canonical" href="https://playnovagames.online/mahjong.html">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jade Harmony Mahjong | PlayNova">
-<meta property="og:description" content="Match, relax and master original Mahjong Solitaire puzzles in Jade Harmony Mahjong by PlayNova.">
+<meta property="og:description" content="Match, relax and master 50 original Mahjong Solitaire puzzles in Jade Harmony Mahjong by PlayNova.">
 <meta property="og:url" content="https://playnovagames.online/mahjong.html">
 <meta name="twitter:card" content="summary">
+
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"VideoGame",
   "name":"Jade Harmony Mahjong",
   "url":"https://playnovagames.online/mahjong.html",
-  "description":"An original Mahjong Solitaire puzzle game by PlayNova. Match free tile pairs, clear layered boards and unlock new challenges.",
+  "description":"An original Mahjong Solitaire puzzle game by PlayNova. Match free tile pairs, clear layered boards and unlock 50 increasingly challenging levels.",
   "genre":["Puzzle","Mahjong Solitaire"],
   "gamePlatform":["Web Browser","Mobile Browser"],
   "applicationCategory":"Game",
   "operatingSystem":"Any"
 }
 </script>
+
 <style>
-:root{--navy:#101c28;--navy2:#172936;--jade:#126b57;--jade2:#1c8a70;--gold:#d6ad62;--gold2:#f0d59b;--ivory:#f6f0e3;--ink:#27352f;--muted:#aab8b4;--line:rgba(214,173,98,.24);--shadow:0 12px 28px rgba(0,0,0,.28)}
+:root{
+ --navy:#101c28;
+ --navy2:#172936;
+ --jade:#126b57;
+ --jade2:#1c8a70;
+ --gold:#d6ad62;
+ --gold2:#f0d59b;
+ --ivory:#f6f0e3;
+ --muted:#aab8b4;
+ --line:rgba(214,173,98,.24);
+ --shadow:0 12px 28px rgba(0,0,0,.28);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at top,#1c3440 0,#101c28 55%,#0b141e 100%);color:#f8f7f2;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button{font:inherit}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#1c3440 0,#101c28 55%,#0b141e 100%);
+ color:#f8f7f2;
+ font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+button,select{font:inherit}
+button{touch-action:manipulation}
 .site{max-width:1200px;margin:auto;padding:16px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}
-.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:19px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:19px;text-decoration:none}
 .brand small{display:block;font-size:9px;letter-spacing:3px;color:#a9b8b2;font-weight:700;margin-top:2px}
-.top-links{display:flex;gap:8px;flex-wrap:wrap}
 .top-links a,.footer a{color:#d9e2dc;text-decoration:none;font-size:13px;padding:8px 10px;border-radius:9px}
 .top-links a:hover,.footer a:hover{background:#ffffff12;color:var(--gold2)}
 .hero{text-align:center;padding:12px 0 18px}
@@ -52,154 +73,63 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .stat b{display:block;color:#fff;font-size:17px;margin-top:2px;font-variant-numeric:tabular-nums}
 .board-wrap{padding:14px;background:linear-gradient(135deg,#0c493d,#126b57 55%,#0d5144)}
 .board-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e7d8b5;font-size:11px;font-weight:800;letter-spacing:1px;margin:0 2px 12px}
-.board{position:relative;width:100%;max-width:900px;height:clamp(310px,62vw,560px);margin:auto;border:1px solid #d6ad6255;border-radius:15px;background:radial-gradient(ellipse at center,#25866d 0,#12624f 62%,#0c4a3e 100%);box-shadow:inset 0 0 40px #052f2870,0 10px 24px #041b17aa;overflow:hidden;touch-action:manipulation}
+.board{
+ position:relative;width:100%;max-width:900px;
+ height:clamp(330px,62vw,560px);margin:auto;
+ border:1px solid #d6ad6255;border-radius:15px;
+ background:radial-gradient(ellipse at center,#25866d 0,#12624f 62%,#0c4a3e 100%);
+ box-shadow:inset 0 0 40px #052f2870,0 10px 24px #041b17aa;
+ overflow:hidden;touch-action:manipulation;
+}
 .board:before{content:"";position:absolute;inset:9px;border:1px solid #e5c47c30;border-radius:10px;pointer-events:none}
-
-/* PREMIUM 3D MAHJONG TILES */
 .tile{
-  position:absolute;
-  width:var(--tw,7.4%);
-  height:var(--th,13%);
-  border:1px solid #e6c982;
-  border-radius:9px;
-  background:
-    linear-gradient(145deg,#ffffff 0%,#fff9e9 48%,#e7d8b8 100%);
-  box-shadow:
-    0 5px 0 #a98d5d,
-    0 7px 12px #001b16a8,
-    inset 0 2px 3px #ffffff,
-    inset 0 -3px 5px #c6b58e;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#173c32;
-  font-size:clamp(18px,3.5vw,32px);
-  font-weight:900;
-  cursor:pointer;
-  user-select:none;
-  transition:transform .16s,filter .16s,box-shadow .16s;
-  z-index:var(--z,1);
-  padding:0;
-  overflow:hidden;
+ position:absolute;
+ width:var(--tw);
+ height:var(--th);
+ border:1px solid #e6c982;
+ border-radius:9px;
+ background:linear-gradient(145deg,#fff 0%,#fff9e9 48%,#e7d8b8 100%);
+ box-shadow:0 4px 0 #a98d5d,0 6px 10px #001b16a8,inset 0 2px 3px #fff,inset 0 -3px 5px #c6b58e;
+ display:flex;align-items:center;justify-content:center;
+ color:#173c32;
+ font-size:clamp(16px,3.5vw,32px);
+ font-weight:900;cursor:pointer;user-select:none;
+ transition:transform .16s,filter .16s,opacity .16s;
+ z-index:var(--z,1);padding:0;overflow:hidden;
 }
-
-.tile:before{
-  content:"";
-  position:absolute;
-  inset:3px;
-  border:1px solid #d8b66d;
-  border-radius:6px;
-  pointer-events:none;
-}
-
-.tile:after{
-  content:"✦";
-  position:absolute;
-  top:3px;
-  right:5px;
-  font-size:8px;
-  color:#d0a64e;
-  opacity:.8;
-  pointer-events:none;
-}
-
-.tile .glyph{
-  position:relative;
-  z-index:2;
-  line-height:1;
-  filter:drop-shadow(0 2px 1px #b8a47c);
-}
-
-/* Flower tiles */
-.tile-flower{
-  background:linear-gradient(145deg,#fff7fb,#ffdce9 55%,#eab0c8);
-  border-color:#e9a4c2;
-}
+.tile:before{content:"";position:absolute;inset:3px;border:1px solid #d8b66d;border-radius:6px;pointer-events:none}
+.tile:after{content:"✦";position:absolute;top:3px;right:5px;font-size:8px;color:#d0a64e;opacity:.8;pointer-events:none}
+.tile .glyph{position:relative;z-index:2;line-height:1}
+.tile-flower{background:linear-gradient(145deg,#fff7fb,#ffdce9 55%,#eab0c8);border-color:#e9a4c2}
 .tile-flower .glyph{color:#d82e78}
-
-/* Bamboo tiles */
-.tile-bamboo{
-  background:linear-gradient(145deg,#f4fff0,#d5f1c9 55%,#a9d89c);
-  border-color:#86bd78;
-}
+.tile-bamboo{background:linear-gradient(145deg,#f4fff0,#d5f1c9 55%,#a9d89c);border-color:#86bd78}
 .tile-bamboo .glyph{color:#16834a}
-
-/* Dragon tiles */
-.tile-dragon{
-  background:linear-gradient(145deg,#fff5ed,#ffd0b5 55%,#e9a17e);
-  border-color:#dc946b;
-}
+.tile-dragon{background:linear-gradient(145deg,#fff5ed,#ffd0b5 55%,#e9a17e);border-color:#dc946b}
 .tile-dragon .glyph{color:#c62925}
-
-/* Wind tiles */
-.tile-wind{
-  background:linear-gradient(145deg,#f0f7ff,#d1e5ff 55%,#a9c8ef);
-  border-color:#8eafe0;
-}
+.tile-wind{background:linear-gradient(145deg,#f0f7ff,#d1e5ff 55%,#a9c8ef);border-color:#8eafe0}
 .tile-wind .glyph{color:#235eb3}
-
-/* Season tiles */
-.tile-season{
-  background:linear-gradient(145deg,#fffbea,#f8e8a9 55%,#e6c76c);
-  border-color:#d6ae4e;
-}
+.tile-season{background:linear-gradient(145deg,#fffbea,#f8e8a9 55%,#e6c76c);border-color:#d6ae4e}
 .tile-season .glyph{color:#bd7415}
-
-/* Jade tiles */
-.tile-jade{
-  background:linear-gradient(145deg,#eafff5,#bcebd8 55%,#82c9ae);
-  border-color:#66b69a;
-}
+.tile-jade{background:linear-gradient(145deg,#eafff5,#bcebd8 55%,#82c9ae);border-color:#66b69a}
 .tile-jade .glyph{color:#087b58}
-
-/* Gold tiles */
-.tile-gold{
-  background:linear-gradient(145deg,#fffbea,#f7e0a0 55%,#d8b65e);
-  border-color:#d2a642;
-}
+.tile-gold{background:linear-gradient(145deg,#fffbea,#f7e0a0 55%,#d8b65e);border-color:#d2a642}
 .tile-gold .glyph{color:#9a650c}
-
-/* Ruby tiles */
-.tile-ruby{
-  background:linear-gradient(145deg,#fff1f1,#ffc8cb 55%,#e89a9f);
-  border-color:#df8b91;
-}
+.tile-ruby{background:linear-gradient(145deg,#fff1f1,#ffc8cb 55%,#e89a9f);border-color:#df8b91}
 .tile-ruby .glyph{color:#bd1f3c}
-
-/* Other symbols */
-.tile-sun,.tile-moon,.tile-star,.tile-leaf{
-  background:linear-gradient(145deg,#f5f1ff,#e3d9ff 55%,#bca9eb);
-  border-color:#b19bdc;
-}
-.tile-sun .glyph,.tile-moon .glyph,
-.tile-star .glyph,.tile-leaf .glyph{color:#7048ae}
-
-.tile.selected{
-  transform:translateY(-6px);
-  outline:3px solid #ffe08a;
-  box-shadow:0 7px 0 #a58c5c,0 12px 20px #0009;
-  filter:brightness(1.08);
-}
-
-.tile.hinted{
-  outline:3px solid #ffe15a;
-  filter:brightness(1.2);
-  animation:pulse .7s ease-in-out 2;
-}
-
+.tile-sun,.tile-moon,.tile-star,.tile-leaf{background:linear-gradient(145deg,#f5f1ff,#e3d9ff 55%,#bca9eb);border-color:#b19bdc}
+.tile-sun .glyph,.tile-moon .glyph,.tile-star .glyph,.tile-leaf .glyph{color:#7048ae}
+.tile.selected{outline:3px solid #ffe08a;filter:brightness(1.1);transform:translateY(-5px)!important}
+.tile.hinted{outline:3px solid #ffe15a;filter:brightness(1.2);animation:pulse .7s ease-in-out 2}
 .tile.blocked{cursor:not-allowed;filter:brightness(.88)}
-.tile.removing{transform:scale(.2) rotate(12deg);opacity:0}
-
-@keyframes pulse{50%{filter:brightness(1.35);transform:translateY(-4px)}}
-
-@media(max-width:620px){
-  .tile{border-radius:6px}
-  .tile:before{inset:2px}
-  .tile:after{font-size:6px;top:2px;right:3px}
-}
-
+.tile:disabled{cursor:not-allowed}
+@keyframes pulse{50%{filter:brightness(1.35)}}
 .toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px 12px 16px}
-.action{border:1px solid #d6ad6270;background:linear-gradient(180deg,#e2c27f,#c69a4b);color:#17252b;border-radius:11px;padding:10px 15px;font-weight:850;font-size:12px;letter-spacing:.3px;cursor:pointer;box-shadow:0 3px 0 #8c6832;min-width:82px}
+.action{
+ border:1px solid #d6ad6270;background:linear-gradient(180deg,#e2c27f,#c69a4b);
+ color:#17252b;border-radius:11px;padding:10px 15px;font-weight:850;
+ font-size:12px;letter-spacing:.3px;cursor:pointer;
+ box-shadow:0 3px 0 #8c6832;min-width:82px;
+}
 .action.secondary{background:#203943;color:#f5e9ce;border-color:#668579;box-shadow:0 3px 0 #0a1b20}
 .action:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .action:active{transform:translateY(2px);box-shadow:none}
@@ -208,8 +138,11 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .lower-tools{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:0 12px 16px;color:#bdcbc5;font-size:12px}
 .toggle{display:flex;align-items:center;gap:6px;cursor:pointer}
 .toggle input{accent-color:var(--gold)}
+.level-control{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:0 12px 15px}
+.level-control label{font-size:12px;color:#c4d0ca;font-weight:700}
+.level-control select{background:#0d1a23;color:#f0d59b;border:1px solid #d6ad6270;border-radius:9px;padding:8px 12px;max-width:220px}
 .overlay{position:absolute;inset:0;background:#08151bdc;display:flex;align-items:center;justify-content:center;padding:18px;z-index:100;backdrop-filter:blur(5px)}
-.dialog{width:min(420px,100%);background:linear-gradient(145deg,#203a42,#10252d);border:1px solid #d6ad6280;border-radius:19px;padding:24px;text-align:center;box-shadow:0 20px 50px #0009}
+.dialog{width:min(420px,100%);max-height:90%;overflow:auto;background:linear-gradient(145deg,#203a42,#10252d);border:1px solid #d6ad6280;border-radius:19px;padding:24px;text-align:center;box-shadow:0 20px 50px #0009}
 .dialog h2{font-family:Georgia,serif;color:var(--gold2);font-size:27px;margin:0 0 8px}
 .dialog p{color:#c3d0ca;font-size:13px;line-height:1.6}
 .dialog .action{margin:5px}
@@ -228,389 +161,977 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .game-links{display:flex;flex-wrap:wrap;gap:9px}
 .game-links a{color:#e8d3a5;text-decoration:none;border:1px solid #d6ad6250;border-radius:9px;padding:9px 12px;font-size:12px}
 .footer{padding:20px 4px 32px;text-align:center;color:#93a69f;font-size:12px}
-@media(max-width:620px){.site{padding:10px}.topbar{align-items:flex-start}.top-links{max-width:190px;justify-content:flex-end}.top-links a{font-size:11px;padding:7px}.game-head{padding:12px}.stat{min-width:70px;padding:7px 9px}.stat b{font-size:15px}.board-wrap{padding:8px}.board{height:clamp(330px,100vw,460px)}.action{min-width:70px;padding:10px 11px;font-size:11px}.section{padding:17px}.guide-grid{grid-template-columns:1fr}}
-
-/* Clean, game-first presentation */
 .guide-panel{display:none}
 .guide-panel.guide-open{display:block;position:fixed;z-index:12000;inset:12px;max-width:900px;margin:auto;overflow:auto;box-shadow:0 20px 70px #000c}
 .guide-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-
-.guide-subsection{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.guide-subsection h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 12px;font-size:24px}
-.guide-subsection h3{color:#ead6a7;font-size:16px;margin:18px 0 7px}
-.guide-subsection p,.guide-subsection li{color:#c4d0ca;font-size:14px;line-height:1.75}
-.guide-subsection ul{padding-left:20px}
-.guide-subsection.faq details{border-bottom:1px solid #ffffff18;padding:13px 0}
-.guide-subsection.faq summary{cursor:pointer;color:#f0dfb8;font-weight:750;font-size:14px}
-.guide-subsection.faq details p{margin:8px 0 2px}
-
 .guide-modal-head h2{margin:0}
+.guide-subsection{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 body.fullscreen-fallback{overflow:hidden}
 body.fullscreen-fallback .site{position:fixed;inset:0;z-index:11000;max-width:none;width:100%;height:100dvh;overflow:auto;padding:8px;background:#101c28}
-body.fullscreen-fallback .game-shell{min-height:calc(100dvh - 86px)}
-body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:260px;max-height:none}
+body.fullscreen-fallback .topbar,body.fullscreen-fallback .hero{display:none}
+body.fullscreen-fallback .board{height:calc(100dvh - 300px);min-height:240px}
 @media(max-width:620px){
+ .site{padding:10px}
+ .topbar{align-items:flex-start;padding-bottom:8px}
  .hero{padding:2px 0 10px}
  .hero p{font-size:12px}
- .topbar{padding-bottom:8px}
  .game-head{padding:8px 10px}
+ .stat{min-width:70px;padding:7px 9px}
+ .stat b{font-size:15px}
  .board-wrap{padding:6px}
  .board{height:clamp(330px,calc(100dvh - 300px),520px)}
+ .tile{border-radius:6px}
+ .tile:before{inset:2px}
+ .tile:after{font-size:6px;top:2px;right:3px}
  .toolbar{gap:6px;padding:9px 6px}
  .action{min-width:62px;padding:9px 8px;font-size:10px}
  .lower-tools{padding-bottom:9px}
- body.fullscreen-fallback .topbar,body.fullscreen-fallback .hero{display:none}
- body.fullscreen-fallback .board{height:calc(100dvh - 230px);min-height:220px}
+ .section{padding:17px}
+ .guide-grid{grid-template-columns:1fr}
+ body.fullscreen-fallback .board{height:calc(100dvh - 220px);min-height:220px}
 }
 </style>
 </head>
+
 <body>
 <div class="site">
+
 <header class="topbar">
-  <a class="brand" href="index.html" style="text-decoration:none">PLAYNOVA<small>A NEW WORLD OF PLAY</small></a>
-  <nav class="top-links"><a href="index.html">Home</a></nav>
+ <a class="brand" href="index.html">PLAYNOVA<small>A NEW WORLD OF PLAY</small></a>
+ <nav class="top-links"><a href="index.html">Home</a></nav>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">A PLAYNOVA ORIGINAL PUZZLE</div>
-  <h1>Jade Harmony Mahjong</h1>
-  <p>Clear the layers. Find your rhythm. Master the harmony.</p>
+ <div class="eyebrow">A PLAYNOVA ORIGINAL PUZZLE</div>
+ <h1>Jade Harmony Mahjong</h1>
+ <p>Clear the layers. Find your rhythm. Master the harmony.</p>
 </section>
 
 <main>
 <section class="game-shell" aria-label="Jade Harmony Mahjong game">
-  <div class="game-head">
-    <div><div class="level-name" id="levelName">JADE GARDEN · LEVEL 01</div><div class="level-sub" id="levelSub">A gentle first arrangement</div></div>
-    <div class="stats">
-      <div class="stat"><span>SCORE</span><b id="score">0</b></div>
-      <div class="stat"><span>TIME</span><b id="timer">00:00</b></div>
-      <div class="stat"><span>PAIRS LEFT</span><b id="pairsLeft">18</b></div>
+
+ <div class="game-head">
+  <div>
+   <div class="level-name" id="levelName">JADE GARDEN · LEVEL 01</div>
+   <div class="level-sub" id="levelSub">A gentle first arrangement</div>
+  </div>
+  <div class="stats">
+   <div class="stat"><span>SCORE</span><b id="score">0</b></div>
+   <div class="stat"><span>TIME</span><b id="timer">00:00</b></div>
+   <div class="stat"><span>PAIRS LEFT</span><b id="pairsLeft">18</b></div>
+  </div>
+ </div>
+
+ <div class="board-wrap">
+  <div class="board-topline">
+   <span>JADE TABLE</span>
+   <span id="progressText">0% CLEARED</span>
+  </div>
+
+  <div class="board" id="board" aria-label="Mahjong tile board">
+
+   <div class="overlay" id="startOverlay">
+    <div class="dialog">
+     <div class="eyebrow">WELCOME TO PLAYNOVA</div>
+     <h2>Find Your Harmony</h2>
+     <p>Match identical free tiles, uncover the layers and clear the table. Your 50-level journey begins here.</p>
+     <button class="action" id="startBtn">START GAME</button>
+     <button class="action secondary" id="quickGuideBtn">HOW TO PLAY</button>
     </div>
-  </div>
-  <div class="board-wrap">
-    <div class="board-topline"><span>JADE TABLE</span><span id="progressText">0% CLEARED</span></div>
-    <div class="board" id="board" aria-label="Mahjong tile board">
-      <div class="overlay" id="startOverlay">
-        <div class="dialog">
-          <div class="eyebrow">WELCOME TO PLAYNOVA</div>
-          <h2>Find Your Harmony</h2>
-          <p>Match identical free tiles, uncover the layers and clear the table. Your first journey begins in the Jade Garden.</p>
-          <button class="action" id="startBtn">START GAME</button>
-          <button class="action secondary" id="quickGuideBtn">HOW TO PLAY</button>
-        </div>
-      </div>
-      <div class="overlay hidden" id="pauseOverlay">
-        <div class="dialog"><h2>Game Paused</h2><p>Take a breath. Your board is waiting.</p><button class="action" id="resumeBtn">RESUME</button></div>
-      </div>
-      <div class="overlay hidden" id="endOverlay">
-        <div class="dialog"><h2 id="endTitle">Harmony Restored!</h2><p id="endText">You cleared the board.</p><div id="stars" style="font-size:27px;color:#f0d59b;margin:10px">★★★</div><button class="action" id="nextBtn">NEXT LEVEL</button><button class="action secondary" id="replayBtn">PLAY AGAIN</button></div>
-      </div>
+   </div>
+
+   <div class="overlay hidden" id="pauseOverlay">
+    <div class="dialog">
+     <h2>Game Paused</h2>
+     <p>Take a breath. Your board is waiting.</p>
+     <button class="action" id="resumeBtn">RESUME</button>
     </div>
+   </div>
+
+   <div class="overlay hidden" id="endOverlay">
+    <div class="dialog">
+     <h2 id="endTitle">Harmony Restored!</h2>
+     <p id="endText">You cleared the board.</p>
+     <div id="stars" style="font-size:27px;color:#f0d59b;margin:10px">★★★</div>
+     <button class="action" id="nextBtn">NEXT LEVEL</button>
+     <button class="action secondary" id="replayBtn">PLAY AGAIN</button>
+    </div>
+   </div>
+
   </div>
-  <div class="toolbar">
-    <button class="action" id="hintBtn">HINT</button>
-    <button class="action secondary" id="undoBtn" disabled>UNDO</button>
-    <button class="action secondary" id="shuffleBtn">SHUFFLE</button>
-    <button class="action secondary" id="pauseBtn">PAUSE</button>
-    <button class="action secondary" id="restartBtn">RESTART</button>
-    <button class="action secondary" id="fullBtn">FULLSCREEN</button>
-    <button class="action secondary" id="guideBtn">HOW TO PLAY</button>
-  </div>
-  <div class="message" id="message" aria-live="polite">Choose Start Game to begin your first puzzle.</div>
-  <div class="lower-tools">
-    <label class="toggle"><input type="checkbox" id="soundToggle" checked> Sound effects</label>
-    <label class="toggle"><input type="checkbox" id="musicToggle"> Music</label>
-  </div>
+ </div>
+
+ <div class="toolbar">
+  <button class="action" id="hintBtn">HINT</button>
+  <button class="action secondary" id="undoBtn" disabled>UNDO</button>
+  <button class="action secondary" id="shuffleBtn">SHUFFLE</button>
+  <button class="action secondary" id="pauseBtn">PAUSE</button>
+  <button class="action secondary" id="restartBtn">RESTART</button>
+  <button class="action secondary" id="fullBtn">FULLSCREEN</button>
+  <button class="action secondary" id="guideBtn">HOW TO PLAY</button>
+ </div>
+
+ <div class="message" id="message" aria-live="polite">Choose Start Game to begin your first puzzle.</div>
+
+ <div class="level-control">
+  <label for="levelSelect">SELECT LEVEL</label>
+  <select id="levelSelect" aria-label="Select unlocked level"></select>
+ </div>
+
+ <div class="lower-tools">
+  <label class="toggle"><input type="checkbox" id="soundToggle" checked> Sound effects</label>
+  <label class="toggle"><input type="checkbox" id="musicToggle"> Music</label>
+ </div>
+
 </section>
 
 <section class="section guide-panel" id="how-to-play">
-  <div class="guide-modal-head"><h2>How to Play</h2><button class="action secondary" id="closeGuideBtn">CLOSE ✕</button></div>
-  <p>Jade Harmony Mahjong is a solitaire matching puzzle. Your goal is to remove every tile from the table by selecting matching pairs that are free to play.</p>
-  <div class="guide-grid">
-    <div class="guide-card"><h3>1. Find a matching pair</h3><p>Select two tiles with the same face. A valid pair disappears from the board and earns points.</p></div>
-    <div class="guide-card"><h3>2. Check whether a tile is free</h3><p>A tile is free when no tile covers it and at least one of its left or right sides is open.</p></div>
-    <div class="guide-card"><h3>3. Reveal covered tiles</h3><p>Remove tiles from upper layers and blocked positions to uncover new choices below.</p></div>
-    <div class="guide-card"><h3>4. Clear the table</h3><p>Remove every pair to complete the level. Plan ahead so useful matching choices remain available.</p></div>
+ <div class="guide-modal-head">
+  <h2>How to Play</h2>
+  <button class="action secondary" id="closeGuideBtn">CLOSE ✕</button>
+ </div>
+
+ <p>Jade Harmony Mahjong is a solitaire matching puzzle. Remove every tile from the table by selecting matching pairs that are free to play.</p>
+
+ <div class="guide-grid">
+  <div class="guide-card">
+   <h3>1. Find a matching pair</h3>
+   <p>Select two tiles with the same face. A valid pair disappears and earns points.</p>
   </div>
-  <h3>Special matching groups</h3>
-  <p>Most tiles match their exact symbol. The four seasonal emblems match one another as a group, and the four flower emblems match one another as a group.</p>
-  <h3>Game controls</h3>
-  <ul><li><b>Tap / Click:</b> Select a tile.</li><li><b>Hint:</b> Briefly highlight a valid pair.</li><li><b>Undo:</b> Restore the previous move.</li><li><b>Shuffle:</b> Rearrange the remaining faces while keeping the current board positions.</li><li><b>Pause:</b> Stop the timer and pause play.</li><li><b>Restart:</b> Start the current level again.</li></ul>
-  <h3>50-Level Journey</h3>
-  <ul>
-    <li><b>Levels 1-10:</b> Jade Garden – Beginner puzzles.</li>
-    <li><b>Levels 11-20:</b> Moon Palace – Layered challenges.</li>
-    <li><b>Levels 21-30:</b> Celestial Realm – Medium difficulty.</li>
-    <li><b>Levels 31-40:</b> Dragon Temple – Hard puzzles.</li>
-    <li><b>Levels 41-50:</b> Eternal Jade – Expert challenges.</li>
-  </ul>
+  <div class="guide-card">
+   <h3>2. Check whether a tile is free</h3>
+   <p>A tile is free when no tile covers it and at least one of its left or right sides is open.</p>
+  </div>
+  <div class="guide-card">
+   <h3>3. Reveal covered tiles</h3>
+   <p>Remove upper-layer tiles and blocked positions to uncover new choices below.</p>
+  </div>
+  <div class="guide-card">
+   <h3>4. Clear the table</h3>
+   <p>Remove every pair to complete the level. Plan your moves and keep useful choices open.</p>
+  </div>
+ </div>
 
-<div class="guide-subsection" id="game-details">
-<h2>About Jade Harmony Mahjong</h2>
-  <p>Jade Harmony Mahjong is an original PlayNova browser puzzle built around the familiar Mahjong Solitaire idea: uncover the board by pairing available tiles. Its jade table, warm ivory pieces and gold accents create a calm setting for short breaks or longer puzzle sessions.</p>
-  <p>Play at your own pace, use a hint when you need a nudge, and try to improve your completion time. The game is designed for desktop and mobile browsers and does not require an account.</p>
+ <h3>Special matching groups</h3>
+ <p>Most tiles match their exact symbol. Flower tiles match other flower tiles, and season tiles match other season tiles.</p>
+
+ <h3>Game controls</h3>
+ <ul>
+  <li><b>Tap / Click:</b> Select a tile.</li>
+  <li><b>Hint:</b> Highlight a currently available pair.</li>
+  <li><b>Undo:</b> Restore your previous move.</li>
+  <li><b>Shuffle:</b> Rearrange the remaining pairs.</li>
+  <li><b>Pause:</b> Stop the timer and pause the game.</li>
+  <li><b>Restart:</b> Start the current level again.</li>
+ </ul>
+
+ <h3>50-Level Journey</h3>
+ <ul>
+  <li><b>Levels 1–10:</b> Jade Garden – Beginner puzzles.</li>
+  <li><b>Levels 11–20:</b> Moon Palace – Layered challenges.</li>
+  <li><b>Levels 21–30:</b> Celestial Realm – Medium difficulty.</li>
+  <li><b>Levels 31–40:</b> Dragon Temple – Hard puzzles.</li>
+  <li><b>Levels 41–50:</b> Eternal Jade – Expert challenges.</li>
+ </ul>
+
+ <div class="guide-subsection">
+  <h2>About Jade Harmony Mahjong</h2>
+  <p>Jade Harmony Mahjong is an original PlayNova browser puzzle inspired by Mahjong Solitaire. Match available tile pairs, uncover the board and complete increasingly challenging arrangements.</p>
+  <p>Play at your own pace, use hints when needed and try to improve your completion time. The game is designed for desktop and mobile browsers and does not require an account.</p>
+
   <h3>Tips for better play</h3>
-  <ul><li>Look at the upper layers before removing an easy pair.</li><li>When possible, choose a move that opens more than one covered position.</li><li>Do not leave a long row blocked on both sides.</li><li>Use hints when you are stuck, not automatically after every move.</li><li>Undo is useful for learning how a choice changes the board.</li></ul>
-</div>
+  <ul>
+   <li>Look at the upper layers before removing an easy pair.</li>
+   <li>Choose moves that uncover more positions.</li>
+   <li>Try to open both ends of a blocked row.</li>
+   <li>Use hints when you are stuck.</li>
+   <li>Use Undo to review a move that did not help.</li>
+  </ul>
+ </div>
 
-<div class="guide-subsection" id="faqs">
-<h2>Frequently Asked Questions</h2>
+ <div class="guide-subsection faq">
+  <h2>Frequently Asked Questions</h2>
+
   <details><summary>What is Jade Harmony Mahjong?</summary><p>It is a free Mahjong Solitaire-style puzzle from PlayNova. Match available tile pairs until the board is clear.</p></details>
   <details><summary>How do I match Mahjong tiles?</summary><p>Select two matching free tiles. If both can be played, they are removed from the board.</p></details>
   <details><summary>What makes a tile free?</summary><p>A tile must not have another tile covering it, and at least one horizontal side must be open.</p></details>
-  <details><summary>Can flower and season tiles match?</summary><p>Yes. In this game, any flower emblem matches another flower emblem, and any season emblem matches another season emblem.</p></details>
-  <details><summary>What does the Hint button do?</summary><p>Hint highlights one currently available matching pair for a short time.</p></details>
-  <details><summary>Can I undo a move?</summary><p>Yes. Undo restores the most recent move, including the score before that move.</p></details>
-  <details><summary>What happens when I shuffle?</summary><p>The remaining tile faces are rearranged among the remaining positions. The board layout stays in place.</p></details>
+  <details><summary>Can flower and season tiles match?</summary><p>Yes. Any flower emblem matches another flower emblem, and any season emblem matches another season emblem.</p></details>
+  <details><summary>What does the Hint button do?</summary><p>Hint highlights one currently available matching pair.</p></details>
+  <details><summary>Can I undo a move?</summary><p>Yes. Undo restores the most recent move, including the score and timer value before that move.</p></details>
+  <details><summary>What happens when I shuffle?</summary><p>The remaining matching pairs are rearranged among the remaining board positions.</p></details>
   <details><summary>Can I play on a mobile phone?</summary><p>Yes. The board and controls adapt to smaller screens, and tiles can be selected with touch.</p></details>
   <details><summary>Is Jade Harmony Mahjong free?</summary><p>Yes. You can play this browser game for free on PlayNova.</p></details>
-  <details><summary>Does the game save my progress?</summary><p>Your best scores and unlocked level are saved locally in your browser on this device. Clearing browser site data may erase that information.</p></details>
-</div>
+  <details><summary>Does the game save my progress?</summary><p>Your unlocked level and best scores are saved locally in your browser. Clearing browser site data may erase that information.</p></details>
+ </div>
 
-<div class="guide-subsection" id="more-games">
-<h2>Explore More PlayNova Games</h2>
+ <div class="guide-subsection">
+  <h2>Explore More PlayNova Games</h2>
   <p>Continue your next adventure with more free browser games.</p>
   <div class="game-links">
-    <a href="index.html">All Games</a>
-    <a href="nova-2048.html">Nova 2048</a>
-    <a href="block-blast.html">Block Blast</a>
-    <a href="solitaire.html">Solitaire</a>
-    <a href="ludo.html">PlayNova Ludo</a>
-    <a href="candy-pop-mania.html">Candy Pop Mania</a>
-    <a href="typing-rush.html">Typing Rush</a>
+   <a href="index.html">All Games</a>
+   <a href="nova-2048.html">Nova 2048</a>
+   <a href="block-blast.html">Block Blast</a>
+   <a href="solitaire.html">Solitaire</a>
+   <a href="ludo.html">PlayNova Ludo</a>
+   <a href="candy-pop-mania.html">Candy Pop Mania</a>
+   <a href="typing-rush.html">Typing Rush</a>
   </div>
-</div>
+ </div>
 </section>
 </main>
-<footer class="footer">© <span id="year"></span> PlayNova · A New World of Play · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></footer>
+
+<footer class="footer">
+ © <span id="year"></span> PlayNova · A New World of Play ·
+ <a href="privacy.html">Privacy</a> ·
+ <a href="contact.html">Contact</a>
+</footer>
 </div>
 
 <script>
 "use strict";
+
 (()=>{
 const $=id=>document.getElementById(id);
 const board=$("board");
-const levels=Array.from({length:50},(_,idx)=>{
- const tier=idx<10?0:idx<20?1:idx<30?2:idx<40?3:4;
- const names=["JADE GARDEN","MOON PALACE","CELESTIAL REALM","DRAGON TEMPLE","ETERNAL JADE"];
- const subs=[
-  "Gentle opening layers in the Jade Garden",
-  "Stepped palace layers in the Moon Palace",
-  "Balanced multi-block puzzle across the Celestial Realm",
-  "Deep overlapping layers inside the Dragon Temple",
-  "Master-tier layered board in the Eternal Jade"
- ];
- const rows=idx<6?6:8;
- const cols=idx<4?6:idx<16?6:8;
 
- // Smoothly increasing upper layer count (always even so pairs stay balanced)
- const targetUpper=Math.min(rows*cols-6,2+Math.floor(idx*0.65)+(tier*2));
- const upperCount=targetUpper-(targetUpper%2);
+const names=[
+ "JADE GARDEN",
+ "MOON PALACE",
+ "CELESTIAL REALM",
+ "DRAGON TEMPLE",
+ "ETERNAL JADE"
+];
 
- // Build candidate inner cells and pick evenly/varied so difficulty rises smoothly
- const candidates=[];
- for(let r=1;r<rows-1;r++){
-  for(let c=1;c<cols-1;c++){
+const descriptions=[
+ "Gentle opening layers in the Jade Garden",
+ "Stepped palace layers in the Moon Palace",
+ "Balanced multi-block puzzle across the Celestial Realm",
+ "Deep overlapping layers inside the Dragon Temple",
+ "Master-tier layered board in the Eternal Jade"
+];
+
+const unlockedKey="pn_jade_unlocked_v2";
+const bestKey="pn_jade_best_v2";
+
+let unlocked=Math.max(1,Math.min(50,Number(localStorage.getItem(unlockedKey)||1)));
+let level=0;
+let tiles=[];
+let selected=null;
+let score=0;
+let seconds=0;
+let timer=null;
+let started=false;
+let paused=false;
+let history=[];
+let hintsUsed=0;
+let audioCtx=null;
+let musicTimer=null;
+let musicIndex=0;
+
+const symbols=[
+ ["●","jade"],["◆","gold"],["✿","flower"],["❖","ruby"],
+ ["♣","bamboo"],["☯","wind"],["龍","dragon"],["☀","sun"],
+ ["☾","moon"],["✦","star"],["♠","leaf"],["❋","season"],
+ ["❀","flower"],["❁","flower"],["♜","season"],["♧","season"],
+ ["紅","ruby"],["竹","bamboo"],["✾","flower"],["❄","season"],
+ ["♢","gold"],["♧","jade"],["☘","leaf"],["✧","star"],
+ ["♛","gold"],["♕","gold"],["♚","dragon"],["♔","dragon"],
+ ["♨","wind"],["☼","sun"],["☽","moon"],["♩","wind"],
+ ["♫","wind"],["♬","wind"],["❂","sun"],["❃","flower"],
+ ["❊","flower"],["❉","flower"],["❈","star"],["✺","sun"],
+ ["✹","sun"],["✷","star"],["✵","star"],["✴","star"],
+ ["❇","jade"],["❆","wind"],["♧","bamboo"],["♤","leaf"],
+ ["♢","gold"],["♙","jade"]
+];
+
+function fmt(n){
+ return String(Math.floor(n/60)).padStart(2,"0")+":"+
+ String(n%60).padStart(2,"0");
+}
+
+function say(message){
+ $("message").textContent=message;
+}
+
+function tone(freq=520,duration=.07,type="sine"){
+ if(!$("soundToggle").checked)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const oscillator=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  oscillator.type=type;
+  oscillator.frequency.value=freq;
+  gain.gain.setValueAtTime(.045,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+function stopMusic(){
+ if(musicTimer)clearInterval(musicTimer);
+ musicTimer=null;
+}
+
+function startMusic(){
+ stopMusic();
+ if(!$("musicToggle").checked)return;
+
+ const notes=[392,494,587,494,440,523,659,523];
+ musicTimer=setInterval(()=>{
+  if(!started||paused)return;
+  tone(notes[musicIndex++%notes.length],.16);
+ },650);
+}
+
+/* Level difficulty increases in five chapters. */
+function levelConfig(index){
+ const chapter=Math.floor(index/10);
+ const rows=index<10?6:8;
+ const cols=index<10?6:8;
+
+ const base=rows*cols;
+ const maxUpper=(rows-2)*(cols-2);
+ const desired=Math.floor((index+1)*.65)+chapter*2;
+ const upperCount=Math.min(maxUpper,desired*2);
+ const safeUpper=upperCount-(upperCount%2);
+
+ return{
+  rows,cols,
+  upperCount:safeUpper,
+  name:names[chapter],
+  description:descriptions[chapter]
+ };
+}
+
+/* Build a different upper-layer arrangement for every level. */
+function createPositions(index){
+ const cfg=levelConfig(index);
+ const positions=[];
+ const cellW=92/cfg.cols;
+ const cellH=84/cfg.rows;
+
+ for(let r=0;r<cfg.rows;r++){
+  for(let c=0;c<cfg.cols;c++){
+   positions.push({
+    r,c,layer:0,
+    x:4+c*cellW,
+    y:8+r*cellH
+   });
+  }
+ }
+
+ let candidates=[];
+ for(let r=1;r<cfg.rows-1;r++){
+  for(let c=1;c<cfg.cols-1;c++){
    candidates.push([r,c]);
   }
  }
- // Deterministic yet varied order per level so adjacent levels feel distinct & fair
+
+ /* Deterministic variation, without randomizing the puzzle solution. */
  candidates.sort((a,b)=>{
-  const scoreA=((a[0]*7+a[1]*13+idx*5)%19)+Math.abs(a[0]-(rows-1)/2)+Math.abs(a[1]-(cols-1)/2);
-  const scoreB=((b[0]*7+b[1]*13+idx*5)%19)+Math.abs(b[0]-(rows-1)/2)+Math.abs(b[1]-(cols-1)/2);
+  const scoreA=((a[0]*7+a[1]*13+index*5)%23)+
+   Math.abs(a[0]-(cfg.rows-1)/2)+Math.abs(a[1]-(cfg.cols-1)/2);
+  const scoreB=((b[0]*7+b[1]*13+index*5)%23)+
+   Math.abs(b[0]-(cfg.rows-1)/2)+Math.abs(b[1]-(cfg.cols-1)/2);
   return scoreA-scoreB;
  });
- const upper=candidates.slice(0,Math.max(0,upperCount));
- return {name:names[tier],sub:subs[tier],rows,cols,upper};
-});
-const faces=[
- ["●","jade"],["◆","gold"],["✿","flower"],["❖","ruby"],["♣","bamboo"],["☯","wind"],
- ["龍","dragon"],["☀","sun"],["☾","moon"],["✦","star"],["♠","leaf"],["❋","season"],
- ["❀","flower"],["❁","flower"],["♜","season"],["♧","season"],["紅","ruby"],["竹","bamboo"]
-];
-const specialFlower=["✿","❀","❁","✾"],specialSeason=["☀","☾","❄","♜"];
-let tiles=[],selected=null,score=0,seconds=0,timer=null,started=false,paused=false,level=0,history=[],musicTimer=null,audioCtx=null,musicOsc=null;
-let unlocked=Number(localStorage.getItem("pn_jade_unlocked")||1);
-const bestKey="pn_jade_best_v1";
-function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
-function say(t){$("message").textContent=t}
-function audio(){if(!$("soundToggle").checked)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();return audioCtx}catch(e){}}
-function tone(freq=520,dur=.07,type="sine"){if(!$("soundToggle").checked)return;const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur)}
-function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(musicOsc){try{musicOsc.stop()}catch(e){}musicOsc=null}}
-function startMusic(){stopMusic();if(!$("musicToggle").checked)return;const c=audio();if(!c)return;let i=0;const notes=[392,494,587,494,440,523,659,523];musicTimer=setInterval(()=>{if(paused||!started)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.value=.012;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.22)},520)}
-function positionsFor(lv){
- const L=levels[lv],out=[],cellW=92/L.cols,cellH=84/L.rows;
- for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++)out.push({r,c,layer:0,x:4+c*cellW,y:8+r*cellH});
- L.upper.forEach(([r,c])=>out.push({r,c,layer:1,x:4+c*cellW+cellW*.18,y:8+r*cellH+cellH*.18}));
- return out;
-}
-function assignSolvableFaces(positions){
- const byLayer=[1,0],removalPairs=[],singles=[];
- for(const layer of byLayer){
-   const rows=[...new Set(positions.filter(p=>p.layer===layer).map(p=>p.r))].sort((a,b)=>a-b);
-   for(const r of rows){
-     const row=positions.filter(p=>p.layer===layer&&p.r===r).slice().sort((a,b)=>a.c-b.c);
-     while(row.length>=2) removalPairs.push([row.shift(),row.pop()]);
-     if(row.length) singles.push(row[0]);
-   }
- }
- while(singles.length>=2) removalPairs.push([singles.shift(),singles.shift()]);
- const result=new Map();
- removalPairs.forEach((pair,i)=>{
-   let f;
-   if(i%13===0)f={glyph:specialFlower[(i/13|0)%specialFlower.length],group:"flower"};
-   else if(i%17===0)f={glyph:specialSeason[(i/17|0)%specialSeason.length],group:"season"};
-   else {const item=faces[(i*5+Math.floor(i/2))%faces.length];f={glyph:item[0],group:item[1]};}
-   pair.forEach(p=>result.set(p,{...f}));
+
+ const chosen=candidates.slice(0,cfg.upperCount);
+
+ chosen.forEach(([r,c])=>{
+  positions.push({
+   r,c,layer:1,
+   x:4+c*cellW+cellW*.18,
+   y:8+r*cellH+cellH*.18
+  });
  });
- if(singles.length===1){
-   const item=faces[0];
-   result.set(singles[0],{glyph:item[0],group:item[1]});
+
+ return positions;
+}
+
+/*
+ Create a legal removal order:
+ 1. Upper layer first.
+ 2. Each row is cleared from its outside edges inward.
+ 3. Any leftover single positions are paired after their rows are cleared.
+*/
+function getRemovalPairs(positions){
+ const pairs=[];
+ const singles=[];
+
+ const layers=[1,0];
+
+ for(const layer of layers){
+  const rowNumbers=[...new Set(
+   positions.filter(p=>p.layer===layer).map(p=>p.r)
+  )].sort((a,b)=>a-b);
+
+  for(const rowNumber of rowNumbers){
+   const row=positions
+    .filter(p=>p.layer===layer&&p.r===rowNumber)
+    .slice()
+    .sort((a,b)=>a.c-b.c);
+
+   while(row.length>=2){
+    pairs.push([row.shift(),row.pop()]);
+   }
+
+   if(row.length===1)singles.push(row[0]);
+  }
  }
+
+ while(singles.length>=2){
+  pairs.push([singles.shift(),singles.shift()]);
+ }
+
+ return pairs;
+}
+
+/* Each matching pair receives its own symbol. */
+function assignFaces(positions){
+ const pairs=getRemovalPairs(positions);
+ const result=new Map();
+
+ pairs.forEach((pair,index)=>{
+  const face=symbols[index%symbols.length];
+
+  pair.forEach(position=>{
+   result.set(position,{
+    glyph:face[0],
+    group:face[1],
+    pairId:index
+   });
+  });
+ });
+
  return result;
 }
+
 function generate(){
- const L=levels[level],pos=positionsFor(level);
- const faceMap=assignSolvableFaces(pos);
- tiles=pos.map((p,i)=>({...p,uid:i,face:faceMap.get(p)||{glyph:faces[0][0],group:faces[0][1]},removed:false}));
- history=[];selected=null;score=0;seconds=0;started=false;paused=false;
- clearInterval(timer);timer=null;stopMusic();
- $("score").textContent="0";$("timer").textContent="00:00";$("pairsLeft").textContent=String(Math.floor(tiles.length/2));
- $("levelName").textContent=L.name+" · LEVEL "+String(level+1).padStart(2,"0");
- $("levelSub").textContent=L.sub;$("progressText").textContent="0% CLEARED";
- $("startOverlay").classList.remove("hidden");$("pauseOverlay").classList.add("hidden");$("endOverlay").classList.add("hidden");
- $("undoBtn").disabled=true;$("pauseBtn").disabled=false;
- draw();say("Choose Start Game to begin your puzzle.");
+ const cfg=levelConfig(level);
+ const positions=createPositions(level);
+ const faceMap=assignFaces(positions);
+
+ tiles=positions.map((p,index)=>({
+  ...p,
+  uid:index,
+  face:faceMap.get(p),
+  removed:false
+ }));
+
+ score=0;
+ seconds=0;
+ hintsUsed=0;
+ selected=null;
+ history=[];
+ started=false;
+ paused=false;
+
+ clearInterval(timer);
+ timer=null;
+ stopMusic();
+
+ $("score").textContent="0";
+ $("timer").textContent="00:00";
+ $("pairsLeft").textContent=String(tiles.length/2);
+ $("levelName").textContent=cfg.name+" · LEVEL "+String(level+1).padStart(2,"0");
+ $("levelSub").textContent=cfg.description;
+ $("progressText").textContent="0% CLEARED";
+
+ $("startOverlay").classList.remove("hidden");
+ $("pauseOverlay").classList.add("hidden");
+ $("endOverlay").classList.add("hidden");
+
+ $("undoBtn").disabled=true;
+ $("pauseBtn").disabled=false;
+
+ updateLevelSelect();
+ draw();
+ say("Choose Start Game to begin your puzzle.");
 }
-function isCovered(t){return tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer>t.layer&&Math.abs(o.r-t.r)<1&&Math.abs(o.c-t.c)<1)}
-function isFree(t){
- if(t.removed||isCovered(t))return false;
- const left=tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer===t.layer&&o.r===t.r&&o.c===t.c-1);
- const right=tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer===t.layer&&o.r===t.r&&o.c===t.c+1);
+
+/* A tile is covered when an active tile occupies its same board cell above it. */
+function isCovered(tile){
+ return tiles.some(other=>
+  !other.removed &&
+  other.uid!==tile.uid &&
+  other.layer>tile.layer &&
+  other.r===tile.r &&
+  other.c===tile.c
+ );
+}
+
+function isFree(tile){
+ if(tile.removed||isCovered(tile))return false;
+
+ const left=tiles.some(other=>
+  !other.removed&&other.uid!==tile.uid&&
+  other.layer===tile.layer&&
+  other.r===tile.r&&other.c===tile.c-1
+ );
+
+ const right=tiles.some(other=>
+  !other.removed&&other.uid!==tile.uid&&
+  other.layer===tile.layer&&
+  other.r===tile.r&&other.c===tile.c+1
+ );
+
  return !left||!right;
 }
-function match(a,b){if(a.face.group==="flower"&&b.face.group==="flower")return true;if(a.face.group==="season"&&b.face.group==="season")return true;return a.face.glyph===b.face.glyph}
-function validPairs(){
- const free=tiles.filter(isFree),out=[];
- for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++)if(match(free[i],free[j]))out.push([free[i],free[j]]);
- return out;
+
+function matches(a,b){
+ if(!a||!b)return false;
+
+ if(a.face.group==="flower"&&b.face.group==="flower")return true;
+ if(a.face.group==="season"&&b.face.group==="season")return true;
+
+ return a.face.pairId===b.face.pairId;
 }
+
+function validPairs(){
+ const free=tiles.filter(isFree);
+ const pairs=[];
+
+ for(let i=0;i<free.length;i++){
+  for(let j=i+1;j<free.length;j++){
+   if(matches(free[i],free[j]))pairs.push([free[i],free[j]]);
+  }
+ }
+
+ return pairs;
+}
+
 function draw(){
- board.querySelectorAll(".tile").forEach(n=>n.remove());
- const L=levels[level];
- tiles.filter(t=>!t.removed).sort((a,b)=>a.layer-b.layer||a.r-b.r||a.c-b.c).forEach(t=>{
-   const el=document.createElement("button");
-   el.className="tile tile-"+t.face.group;el.type="button";el.dataset.uid=t.uid;el.setAttribute("aria-label","Tile "+t.face.glyph+(isFree(t)?" free":" blocked"));
-   const w=92/L.cols,h=84/L.rows;
-   el.style.setProperty("--tw",w+"%");el.style.setProperty("--th",h+"%");
-   el.style.left=(t.x)+"%";el.style.top=(t.y)+"%";el.style.zIndex=String(2+t.layer*20);
-   el.style.transform=`translate(${t.layer*2}px,${t.layer*-2}px)`;
-   if(!isFree(t))el.classList.add("blocked");
-   if(selected===t.uid)el.classList.add("selected");
-   const span=document.createElement("span");span.className="glyph";span.textContent=t.face.glyph;el.appendChild(span);
-   el.addEventListener("click",()=>choose(t.uid));board.appendChild(el);
- });
- const total=tiles.length,remaining=tiles.filter(t=>!t.removed).length;
- $("pairsLeft").textContent=String(Math.floor(remaining/2));$("progressText").textContent=Math.round((total-remaining)/total*100)+"% CLEARED";
+ board.querySelectorAll(".tile").forEach(element=>element.remove());
+
+ const cfg=levelConfig(level);
+ const cellW=92/cfg.cols;
+ const cellH=84/cfg.rows;
+
+ tiles
+  .filter(tile=>!tile.removed)
+  .sort((a,b)=>a.layer-b.layer||a.r-b.r||a.c-b.c)
+  .forEach(tile=>{
+   const element=document.createElement("button");
+
+   element.type="button";
+   element.className="tile tile-"+tile.face.group;
+   element.dataset.uid=tile.uid;
+
+   element.setAttribute(
+    "aria-label",
+    "Mahjong tile "+tile.face.glyph+(isFree(tile)?" free":" blocked")
+   );
+
+   element.style.setProperty("--tw",cellW+"%");
+   element.style.setProperty("--th",cellH+"%");
+   element.style.left=tile.x+"%";
+   element.style.top=tile.y+"%";
+   element.style.zIndex=String(2+tile.layer*20);
+
+   if(!isFree(tile)){
+    element.classList.add("blocked");
+    element.setAttribute("aria-disabled","true");
+   }
+
+   if(selected===tile.uid)element.classList.add("selected");
+
+   const glyph=document.createElement("span");
+   glyph.className="glyph";
+   glyph.textContent=tile.face.glyph;
+
+   element.appendChild(glyph);
+   element.addEventListener("click",()=>choose(tile.uid));
+
+   board.appendChild(element);
+  });
+
+ const total=tiles.length;
+ const remaining=tiles.filter(t=>!t.removed).length;
+ const cleared=total-remaining;
+
+ $("pairsLeft").textContent=String(remaining/2);
+ $("progressText").textContent=Math.round(cleared/total*100)+"% CLEARED";
  $("undoBtn").disabled=history.length===0;
 }
-function begin(){if(started)return;started=true;paused=false;$("startOverlay").classList.add("hidden");timer=setInterval(()=>{if(started&&!paused){seconds++;$("timer").textContent=fmt(seconds)}},1000);startMusic();say("Select two identical free tiles.");}
+
+function begin(){
+ if(started)return;
+
+ started=true;
+ paused=false;
+
+ $("startOverlay").classList.add("hidden");
+
+ timer=setInterval(()=>{
+  if(started&&!paused){
+   seconds++;
+   $("timer").textContent=fmt(seconds);
+  }
+ },1000);
+
+ startMusic();
+ say("Select two matching free tiles.");
+}
+
+function saveHistory(){
+ history.push({
+  tiles:tiles.map(tile=>({
+   uid:tile.uid,
+   removed:tile.removed,
+   face:{...tile.face}
+  })),
+  score,
+  seconds,
+  hintsUsed
+ });
+
+ if(history.length>30)history.shift();
+}
+
 function choose(uid){
  if(!started||paused)return;
- const t=tiles.find(x=>x.uid===uid);if(!t||t.removed)return;
- if(!isFree(t)){say("That tile is blocked. Try a tile with an open side.");tone(180,.08,"triangle");return}
- if(selected===uid){selected=null;draw();return}
- if(selected===null){selected=uid;tone(460);draw();return}
- const first=tiles.find(x=>x.uid===selected);selected=null;
- if(first&&first.uid!==t.uid&&match(first,t)){
-   history.push({a:first.uid,b:t.uid,score,seconds});
-   first.removed=true;t.removed=true;score+=100; $("score").textContent=score.toLocaleString();tone(720,.11);
-   draw();say("Beautiful match! +100 points.");
-   if(tiles.every(x=>x.removed))win();
-   else if(validPairs().length===0){say("No open matching pairs right now. Use Shuffle or Undo.");}
- }else{tone(220,.12,"triangle");say("Those tiles do not match. Find an identical pair.");draw()}
+
+ const tile=tiles.find(item=>item.uid===uid);
+ if(!tile||tile.removed)return;
+
+ if(!isFree(tile)){
+  say("That tile is blocked. Try a tile with an open side.");
+  tone(180,.08,"triangle");
+  return;
+ }
+
+ if(selected===uid){
+  selected=null;
+  draw();
+  return;
+ }
+
+ if(selected===null){
+  selected=uid;
+  tone(460);
+  draw();
+  return;
+ }
+
+ const first=tiles.find(item=>item.uid===selected);
+ selected=null;
+
+ if(first&&first.uid!==tile.uid&&matches(first,tile)){
+  saveHistory();
+
+  first.removed=true;
+  tile.removed=true;
+
+  score+=100;
+  $("score").textContent=score.toLocaleString();
+
+  tone(720,.11);
+  draw();
+
+  say("Beautiful match! +100 points.");
+
+  if(tiles.every(item=>item.removed)){
+   win();
+  }else if(validPairs().length===0){
+   say("No open matching pairs. Try Shuffle or Undo.");
+  }
+ }else{
+  tone(220,.12,"triangle");
+  say("Those tiles do not match. Find an identical pair.");
+  draw();
+ }
 }
+
 function win(){
- clearInterval(timer);timer=null;started=false;paused=false;stopMusic();
- const stars=seconds<90?3:seconds<180?2:1;
+ clearInterval(timer);
+ timer=null;
+ started=false;
+ paused=false;
+ stopMusic();
+
+ let stars=1;
+ if(seconds<=120&&hintsUsed===0)stars=3;
+ else if(seconds<=240)stars=2;
+
  $("endTitle").textContent="Harmony Restored!";
- $("endText").textContent=`You cleared ${levels[level].name} in ${fmt(seconds)} and earned ${score.toLocaleString()} points.`;
+ $("endText").textContent=
+  "You cleared "+levelConfig(level).name+
+  " in "+fmt(seconds)+" and earned "+score.toLocaleString()+" points.";
+
  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
- const key=bestKey+"_level_"+level;const old=Number(localStorage.getItem(key)||0);if(score>old)localStorage.setItem(key,String(score));
+
+ const key=bestKey+"_level_"+level;
+ const old=Number(localStorage.getItem(key)||0);
+
+ if(score>old)localStorage.setItem(key,String(score));
+
  unlocked=Math.max(unlocked,Math.min(50,level+2));
- localStorage.setItem("pn_jade_unlocked",String(unlocked));
- $("nextBtn").classList.toggle("hidden",level>=49);$("endOverlay").classList.remove("hidden");tone(880,.25);
+ localStorage.setItem(unlockedKey,String(unlocked));
+
+ updateLevelSelect();
+
+ $("nextBtn").classList.toggle("hidden",level>=49);
+ $("endOverlay").classList.remove("hidden");
+
+ tone(880,.25);
  say("Level completed. Well played!");
 }
-function undo(){if(!history.length||!started)return;const h=history.pop();tiles.find(t=>t.uid===h.a).removed=false;tiles.find(t=>t.uid===h.b).removed=false;score=h.score;seconds=h.seconds;$("score").textContent=score.toLocaleString();$("timer").textContent=fmt(seconds);selected=null;draw();say("Last move undone.");tone(390)}
-function hint(){
- if(!started||paused)return;const pairs=validPairs();if(!pairs.length){say("No available pairs. Try Shuffle or Undo.");return}
- const pair=pairs[Math.floor(Math.random()*pairs.length)];draw();
- pair.forEach(t=>{const el=board.querySelector(`[data-uid="${t.uid}"]`);if(el)el.classList.add("hinted")});
- say("Try the highlighted pair.");tone(620,.1);
- setTimeout(()=>board.querySelectorAll(".hinted").forEach(e=>e.classList.remove("hinted")),1500);
+
+function undo(){
+ if(!history.length||!started||paused)return;
+
+ const previous=history.pop();
+
+ previous.tiles.forEach(saved=>{
+  const tile=tiles.find(item=>item.uid===saved.uid);
+  if(tile){
+   tile.removed=saved.removed;
+   tile.face={...saved.face};
+  }
+ });
+
+ score=previous.score;
+ seconds=previous.seconds;
+ hintsUsed=previous.hintsUsed;
+ selected=null;
+
+ $("score").textContent=score.toLocaleString();
+ $("timer").textContent=fmt(seconds);
+
+ draw();
+ say("Last move undone.");
+ tone(390);
 }
+
+/* Hint highlights a pair that can currently be removed. */
+function hint(){
+ if(!started||paused)return;
+
+ const pairs=validPairs();
+
+ if(!pairs.length){
+  say("No available pairs. Try Shuffle or Undo.");
+  return;
+ }
+
+ const pair=pairs[0];
+ draw();
+
+ pair.forEach(tile=>{
+  const element=board.querySelector('[data-uid="'+tile.uid+'"]');
+  if(element)element.classList.add("hinted");
+ });
+
+ hintsUsed++;
+ say("Try the highlighted pair.");
+ tone(620,.1);
+
+ setTimeout(()=>{
+  board.querySelectorAll(".hinted").forEach(element=>{
+   element.classList.remove("hinted");
+  });
+ },1600);
+}
+
+/*
+ Shuffle keeps the board solvable:
+ it assigns complete matching pairs to a fresh legal removal order
+ among the tiles that remain on the board.
+*/
 function shuffle(){
  if(!started||paused)return;
- const remaining=tiles.filter(t=>!t.removed);if(remaining.length<2)return;
- const faceMap=assignSolvableFaces(remaining);
- remaining.forEach(t=>t.face=faceMap.get(t)||{glyph:faces[0][0],group:faces[0][1]});
- draw();say("The remaining tiles have been safely reshuffled.");tone(540,.1);
+
+ const remaining=tiles.filter(tile=>!tile.removed);
+
+ if(remaining.length<2)return;
+
+ saveHistory();
+
+ const pairs=getRemovalPairs(remaining);
+ const faceMap=new Map();
+
+ pairs.forEach((pair,index)=>{
+  const face=symbols[index%symbols.length];
+
+  pair.forEach(position=>{
+   faceMap.set(position.uid,{
+    glyph:face[0],
+    group:face[1],
+    pairId:index
+   });
+  });
+ });
+
+ remaining.forEach(tile=>{
+  const newFace=faceMap.get(tile.uid);
+  if(newFace)tile.face=newFace;
+ });
+
+ selected=null;
+ draw();
+
+ say("Remaining tiles have been safely reshuffled.");
+ tone(540,.1);
 }
-function pause(){if(!started)return;paused=true;$("pauseOverlay").classList.remove("hidden");stopMusic();say("Game paused.");}
-function resume(){paused=false;$("pauseOverlay").classList.add("hidden");startMusic();say("Back to the table.");}
-function restart(){generate();begin()}
-function next() {
-  if (level < 49) {
-    level++;
-    generate();
-    begin();
-  } else {
-    clearInterval(timer);
-    timer = null;
-    started = false;
-    stopMusic();
 
-    $("endTitle").textContent = "50 LEVELS COMPLETED!";
-    $("endText").textContent =
-      "Congratulations! You have mastered all 50 Jade Harmony Mahjong levels.";
+function pause(){
+ if(!started)return;
 
-    $("stars").textContent = "★★★";
-    $("nextBtn").classList.add("hidden");
-    $("endOverlay").classList.remove("hidden");
-
-    say("You are a Mahjong master!");
-  }
+ paused=true;
+ $("pauseOverlay").classList.remove("hidden");
+ stopMusic();
+ say("Game paused.");
 }
+
+function resume(){
+ if(!started)return;
+
+ paused=false;
+ $("pauseOverlay").classList.add("hidden");
+ startMusic();
+ say("Back to the table.");
+}
+
+function restart(){
+ generate();
+ begin();
+}
+
+function next(){
+ if(level<49){
+  level++;
+  generate();
+  begin();
+ }else{
+  clearInterval(timer);
+  timer=null;
+  started=false;
+  stopMusic();
+
+  $("endTitle").textContent="50 LEVELS COMPLETED!";
+  $("endText").textContent=
+   "Congratulations! You have mastered all 50 Jade Harmony Mahjong levels.";
+
+  $("stars").textContent="★★★";
+  $("nextBtn").classList.add("hidden");
+  $("endOverlay").classList.remove("hidden");
+
+  say("You are a Mahjong master!");
+ }
+}
+
+function updateLevelSelect(){
+ const select=$("levelSelect");
+ select.innerHTML="";
+
+ for(let i=0;i<50;i++){
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent="Level "+String(i+1).padStart(2,"0")+
+   (i<unlocked?"":" · Locked");
+  option.disabled=i>=unlocked;
+  select.appendChild(option);
+ }
+
+ select.value=String(level);
+}
+
+function changeLevel(newLevel){
+ if(newLevel<0||newLevel>=unlocked)return;
+
+ level=newLevel;
+ generate();
+ say("Level "+(level+1)+" selected. Press Start Game.");
+}
+
 async function fullscreen(){
  const target=$(".game-shell");
+
  try{
-   if(document.fullscreenElement){await document.exitFullscreen();}
-   else if(target.requestFullscreen){await target.requestFullscreen();}
-   else {document.body.classList.add("fullscreen-fallback");}
- }catch(err){
-   document.body.classList.toggle("fullscreen-fallback");
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+  }else if(target.requestFullscreen){
+   await target.requestFullscreen();
+  }else{
+   document.body.classList.add("fullscreen-fallback");
+  }
+ }catch(error){
+  document.body.classList.toggle("fullscreen-fallback");
  }
 }
+
 document.addEventListener("fullscreenchange",()=>{
- if(!document.fullscreenElement)document.body.classList.remove("fullscreen-fallback");
-});
-function openGuide(){ $("how-to-play").classList.add("guide-open"); }
-function closeGuide(){ $("how-to-play").classList.remove("guide-open"); }
-$("startBtn").onclick=begin;$("quickGuideBtn").onclick=openGuide;
-$("guideBtn").onclick=openGuide;$("closeGuideBtn").onclick=closeGuide;
-$("hintBtn").onclick=hint;$("undoBtn").onclick=undo;$("shuffleBtn").onclick=shuffle;$("pauseBtn").onclick=pause;$("resumeBtn").onclick=resume;
-$("restartBtn").onclick=restart;$("replayBtn").onclick=restart;$("nextBtn").onclick=next;$("fullBtn").onclick=fullscreen;
-$("musicToggle").addEventListener("change",()=>{if($("musicToggle").checked&&started&&!paused)startMusic();else stopMusic()});
-$("soundToggle").addEventListener("change",()=>{if($("soundToggle").checked)tone(520)});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-   closeGuide();
-   if(document.body.classList.contains("fullscreen-fallback"))document.body.classList.remove("fullscreen-fallback");
+ if(!document.fullscreenElement){
+  document.body.classList.remove("fullscreen-fallback");
  }
 });
+
+function openGuide(){
+ $("how-to-play").classList.add("guide-open");
+}
+
+function closeGuide(){
+ $("how-to-play").classList.remove("guide-open");
+}
+
+/* Buttons */
+$("startBtn").onclick=begin;
+$("quickGuideBtn").onclick=openGuide;
+$("guideBtn").onclick=openGuide;
+$("closeGuideBtn").onclick=closeGuide;
+
+$("hintBtn").onclick=hint;
+$("undoBtn").onclick=undo;
+$("shuffleBtn").onclick=shuffle;
+$("pauseBtn").onclick=pause;
+$("resumeBtn").onclick=resume;
+
+$("restartBtn").onclick=restart;
+$("replayBtn").onclick=restart;
+$("nextBtn").onclick=next;
+$("fullBtn").onclick=fullscreen;
+
+$("levelSelect").addEventListener("change",event=>{
+ const chosenLevel=Number(event.target.value);
+ changeLevel(chosenLevel);
+});
+
+$("musicToggle").addEventListener("change",()=>{
+ if($("musicToggle").checked&&started&&!paused){
+  startMusic();
+ }else{
+  stopMusic();
+ }
+});
+
+$("soundToggle").addEventListener("change",()=>{
+ if($("soundToggle").checked)tone(520);
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeGuide();
+
+  if(document.body.classList.contains("fullscreen-fallback")){
+   document.body.classList.remove("fullscreen-fallback");
+  }
+ }
+
+ if(event.key===" "&&started&&!paused){
+  event.preventDefault();
+  pause();
+ }
+});
+
 $("year").textContent=new Date().getFullYear();
+
 generate();
+
 })();
 </script>
 </body>
