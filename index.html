@@ -537,6 +537,87 @@ nav a:focus-visible {
   font-size:13px;
 }
 
+/* GAMING GEAR SECTION */
+
+.gear-section {
+  padding-top:10px;
+  padding-bottom:35px;
+}
+
+.gear-box {
+  border:1px solid #392547;
+  border-radius:18px;
+  padding:28px;
+  background:linear-gradient(120deg,#1b1028,#110c1a);
+}
+
+.gear-head {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.gear-head h2 {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-.6px;
+}
+
+.gear-disclosure {
+  color:#b9acc7;
+  font-size:11px;
+}
+
+.gear-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.gear-card {
+  background:#171120;
+  border:1px solid #30213f;
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.gear-card h3 {
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.gear-card p {
+  color:#b9acc7;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.gear-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  padding:11px 16px;
+  border-radius:8px;
+  background:linear-gradient(100deg,#8739d5,#bd67f5);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.gear-btn:hover {
+  transform:translateY(-2px);
+}
+
 /* ABOUT */
 
 .about {
@@ -740,6 +821,14 @@ footer p {
   .filter {
     padding:9px 13px;
     font-size:10px;
+  }
+
+  .gear-box {
+    padding:20px 16px;
+  }
+
+  .gear-head h2 {
+    font-size:21px;
   }
 
   .about {
@@ -1205,6 +1294,27 @@ footer p {
 
 </section>
 
+<!-- GAMING GEAR (AFFILIATE) -->
+
+<section class="container gear-section" id="gaming-gear" aria-label="Gaming Gear">
+  <div class="gear-box">
+    <div class="gear-head">
+      <h2>Gaming Gear</h2>
+      <p class="gear-disclosure">Affiliate links: qualifying purchases may earn a commission.</p>
+    </div>
+
+    <div class="gear-grid">
+      <div class="gear-card">
+        <div>
+          <h3>LED Display Wireless Gaming Earbuds</h3>
+          <p>Wireless earbuds with LED power display and built-in mic for everyday gaming.</p>
+        </div>
+        <a href="https://s.click.aliexpress.com/e/_c3MjY46p" class="gear-btn" target="_blank" rel="nofollow sponsored">View on AliExpress →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 
 <section class="about" id="about">
@@ -1289,4 +1399,4 @@ filters.forEach(button => {
 </script>
 
 </body>
-</html>
+      </html>
