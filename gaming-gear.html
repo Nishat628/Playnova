@@ -6,15 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090711">
 
-  <title>Gaming Gear & Accessories | PlayNova</title>
-  <meta name="description" content="Explore gaming gear and accessories selected by PlayNova. Discover RGB gaming mice, keyboard accessories and more. Check the latest prices on AliExpress.">
+  <title>Gaming Gear & Accessories | Gaming Setup Essentials - PlayNova</title>
+
+  <meta name="description" content="Explore gaming gear and accessories selected by PlayNova, including a wireless ergonomic mouse, gaming earbuds, RGB replacement keycaps and useful tech accessories.">
+
+  <meta name="keywords" content="gaming gear, gaming accessories, wireless ergonomic mouse, gaming earbuds, RGB keycaps, gaming setup accessories">
+
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://playnovagames.online/gaming-gear.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gaming Gear & Accessories | PlayNova">
-  <meta property="og:description" content="Explore gaming accessories selected for gamers by PlayNova.">
+  <meta property="og:description" content="Explore gaming accessories and useful tech products selected by PlayNova.">
   <meta property="og:url" content="https://playnovagames.online/gaming-gear.html">
+  <meta property="og:site_name" content="PlayNova">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -26,6 +35,7 @@
       --white: #f8f5ff;
       --muted: #aaa3bb;
       --border: rgba(216,180,254,.15);
+      --green: #86efac;
     }
 
     * {
@@ -36,6 +46,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -58,7 +69,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
       background: rgba(9,7,17,.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -90,6 +101,10 @@
       font-size: 14px;
     }
 
+    nav a {
+      transition: color .2s;
+    }
+
     nav a:hover {
       color: var(--light);
     }
@@ -100,6 +115,11 @@
       padding: 9px 16px;
       border-radius: 9px;
       font-weight: 700;
+    }
+
+    .nav-button:hover {
+      background: #9333ea;
+      color: white;
     }
 
     .hero {
@@ -157,6 +177,10 @@
       font-size: 13px;
     }
 
+    .products-section {
+      padding-top: 12px;
+    }
+
     .section-heading {
       margin: 12px 0 28px;
     }
@@ -175,7 +199,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-      padding-bottom: 65px;
+      padding-bottom: 38px;
     }
 
     .product-card {
@@ -184,6 +208,8 @@
       border-radius: 18px;
       overflow: hidden;
       transition: transform .25s, border-color .25s;
+      display: flex;
+      flex-direction: column;
     }
 
     .product-card:hover {
@@ -221,10 +247,14 @@
 
     .product-content {
       padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .product-tag {
       display: inline-block;
+      width: fit-content;
       color: var(--light);
       background: rgba(168,85,247,.12);
       border-radius: 20px;
@@ -253,6 +283,7 @@
       margin-bottom: 22px;
       color: #ded6ed;
       font-size: 13px;
+      flex: 1;
     }
 
     .features li::before {
@@ -301,6 +332,13 @@
       color: var(--light);
     }
 
+    .shopping-note {
+      text-align: center;
+      padding: 0 15px 45px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .about {
       text-align: center;
       padding: 42px 20px;
@@ -314,7 +352,7 @@
     }
 
     .about p {
-      max-width: 650px;
+      max-width: 700px;
       margin: auto;
       color: var(--muted);
       font-size: 14px;
@@ -328,9 +366,20 @@
       font-size: 12px;
     }
 
+    footer .footer-links {
+      margin-top: 9px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
     footer a {
       color: var(--light);
-      margin: 0 8px;
+    }
+
+    footer a:hover {
+      color: white;
     }
 
     @media (max-width: 700px) {
@@ -364,6 +413,18 @@
         padding: 20px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -371,10 +432,15 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Gaming Gear & Accessories",
-    "description": "Gaming accessories selected by PlayNova.",
+    "description": "Gaming accessories and setup essentials selected by PlayNova.",
     "url": "https://playnovagames.online/gaming-gear.html",
     "isPartOf": {
       "@type": "WebSite",
+      "name": "PlayNova",
+      "url": "https://playnovagames.online/"
+    },
+    "publisher": {
+      "@type": "Organization",
       "name": "PlayNova",
       "url": "https://playnovagames.online/"
     }
@@ -386,9 +452,9 @@
 
   <header>
     <div class="container navbar">
-      <a class="logo" href="index.html">Play<span>Nova</span></a>
+      <a class="logo" href="index.html" aria-label="PlayNova Home">Play<span>Nova</span></a>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="#products">Gaming Gear</a>
         <a href="#about">About</a>
@@ -398,54 +464,57 @@
   </header>
 
   <main>
+
     <section class="hero">
       <span class="eyebrow">PLAY BETTER. GEAR UP.</span>
 
       <h1>LEVEL UP YOUR<br><span>GAMING SETUP</span></h1>
 
       <p>
-        Discover gaming accessories and setup essentials selected
-        for gamers. Explore products and check their latest prices
-        on AliExpress.
+        Discover gaming accessories and useful tech products selected
+        for our gaming community. Explore our featured picks and check
+        the latest product details and prices on AliExpress.
       </p>
 
       <div class="benefits">
         <span>Gaming Accessories</span>
         <span>Setup Essentials</span>
-        <span>Product Picks</span>
+        <span>Useful Tech Picks</span>
       </div>
     </section>
 
-    <section class="container" id="products">
+    <section class="container products-section" id="products">
+
       <div class="section-heading">
         <h2>Featured Gaming Gear</h2>
-        <p>Explore our selected accessories for your gaming setup.</p>
+        <p>Explore selected accessories for your gaming and everyday setup.</p>
       </div>
 
       <div class="products">
 
-        <!-- PRODUCT 1: RGB GAMING MOUSE -->
+        <!-- PRODUCT 1: WIRELESS ERGONOMIC MOUSE -->
+
         <article class="product-card">
           <div class="product-visual">
             <div class="visual-icon" aria-hidden="true">🖱️</div>
-            <span class="visual-label">GAMING ACCESSORY</span>
+            <span class="visual-label">DESK ESSENTIAL</span>
           </div>
 
           <div class="product-content">
-            <span class="product-tag">GAMING MOUSE</span>
+            <span class="product-tag">ERGONOMIC ACCESSORY</span>
 
-            <h3>Wireless RGB Gaming Mouse</h3>
+            <h3>Wireless Ergonomic Mouse</h3>
 
             <p>
-              Add a gaming-inspired look to your desk with this
-              wireless RGB mouse. Check the seller's listing for
-              connection details, supported devices and specifications.
+              A wireless ergonomic mouse designed with a comfort-focused
+              shape for everyday computer use. Visit the seller's listing
+              to check its exact features, connection type and compatibility.
             </p>
 
             <ul class="features">
-              <li>RGB lighting design</li>
-              <li>Wireless mouse design</li>
-              <li>Check product specifications before ordering</li>
+              <li>Ergonomic-style mouse design</li>
+              <li>Wireless convenience</li>
+              <li>Check device compatibility before ordering</li>
             </ul>
 
             <a
@@ -453,17 +522,19 @@
               href="https://s.click.aliexpress.com/e/_c2utgiLL"
               target="_blank"
               rel="sponsored nofollow noopener"
+              aria-label="View Wireless Ergonomic Mouse on AliExpress"
             >
               View on AliExpress →
             </a>
 
             <div class="price-note">
-              Price and shipping may change. Check the latest listing.
+              Check the seller's latest price and shipping details.
             </div>
           </div>
         </article>
 
-        <!-- PRODUCT 2: LOGITECH COMPATIBLE KEYCAPS -->
+        <!-- PRODUCT 2: TRANSPARENT RGB REPLACEMENT KEYCAPS -->
+
         <article class="product-card">
           <div class="product-visual">
             <div class="visual-icon" aria-hidden="true">⌨️</div>
@@ -476,15 +547,15 @@
             <h3>Transparent RGB Replacement Keycaps</h3>
 
             <p>
-              Transparent replacement keycaps designed for compatible
-              Logitech gaming keyboard models. These are keycaps only,
-              not a complete keyboard.
+              Transparent replacement keycaps designed for selected
+              Logitech gaming keyboard models. These are replacement
+              keycaps only, not a complete keyboard.
             </p>
 
             <ul class="features">
-              <li>Transparent RGB-style design</li>
+              <li>Transparent RGB-style appearance</li>
               <li>Replacement keycap accessory</li>
-              <li>Confirm your keyboard model and compatibility</li>
+              <li>Check keyboard model compatibility carefully</li>
             </ul>
 
             <a
@@ -492,12 +563,95 @@
               href="https://s.click.aliexpress.com/e/_c3GfCFpT"
               target="_blank"
               rel="sponsored nofollow noopener"
+              aria-label="View Transparent RGB Replacement Keycaps on AliExpress"
             >
               View on AliExpress →
             </a>
 
             <div class="price-note">
-              Price and shipping may change. Check the latest listing.
+              Check the seller's latest price and product details.
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3: LED DISPLAY WIRELESS GAMING EARBUDS -->
+
+        <article class="product-card">
+          <div class="product-visual">
+            <div class="visual-icon" aria-hidden="true">🎧</div>
+            <span class="visual-label">AUDIO ACCESSORY</span>
+          </div>
+
+          <div class="product-content">
+            <span class="product-tag">GAMING AUDIO</span>
+
+            <h3>LED Display Wireless Gaming Earbuds</h3>
+
+            <p>
+              Wireless earbuds featuring an LED display charging case.
+              Explore the seller's listing for audio features, battery
+              information, connection details and supported devices.
+            </p>
+
+            <ul class="features">
+              <li>Wireless earbuds design</li>
+              <li>LED display charging case</li>
+              <li>Check device compatibility and specifications</li>
+            </ul>
+
+            <a
+              class="product-button"
+              href="https://s.click.aliexpress.com/e/_c3MjY46p"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              aria-label="View LED Display Wireless Gaming Earbuds on AliExpress"
+            >
+              View on AliExpress →
+            </a>
+
+            <div class="price-note">
+              Check the seller's latest price and shipping details.
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 4: 6-IN-1 FAST CHARGING CAR ADAPTER -->
+
+        <article class="product-card">
+          <div class="product-visual">
+            <div class="visual-icon" aria-hidden="true">🔌</div>
+            <span class="visual-label">TECH ACCESSORY</span>
+          </div>
+
+          <div class="product-content">
+            <span class="product-tag">USEFUL TECH</span>
+
+            <h3>6-in-1 Fast Charging Car Adapter</h3>
+
+            <p>
+              A multi-connection car charging accessory for compatible
+              devices. Check the seller's listing for port types, charging
+              output, supported devices and safety specifications.
+            </p>
+
+            <ul class="features">
+              <li>Multi-connection charging design</li>
+              <li>Designed for compatible car power outlets</li>
+              <li>Verify charging output and device compatibility</li>
+            </ul>
+
+            <a
+              class="product-button"
+              href="https://s.click.aliexpress.com/e/_c3mGZyzR"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              aria-label="View 6-in-1 Fast Charging Car Adapter on AliExpress"
+            >
+              View on AliExpress →
+            </a>
+
+            <div class="price-note">
+              Check the seller's latest price and specifications.
             </div>
           </div>
         </article>
@@ -506,36 +660,55 @@
 
       <div class="disclosure">
         <strong>Affiliate Disclosure:</strong>
-        Some links on this page are affiliate links. If you purchase
-        through these links, PlayNova may earn a commission at no
-        additional cost to you. Product prices, availability, shipping
-        charges and specifications are controlled by the seller and
-        may change. Please check the product listing before ordering.
+        Some links on this page are affiliate links. This means PlayNova
+        may earn a commission if you make a purchase through these links,
+        at no additional cost to you. Our affiliate relationships do not
+        guarantee product quality or seller reliability. Product prices,
+        availability, shipping charges, specifications and delivery
+        conditions are controlled by the seller and may change.
+        Always review the complete product listing before ordering.
+      </div>
+
+    </section>
+
+    <section class="shopping-note">
+      <div class="container">
+        PlayNova is an independent gaming website. Product links may
+        take you to third-party shopping websites. Purchases and
+        customer service are handled by the respective seller.
       </div>
     </section>
 
     <section class="about" id="about">
       <div class="container">
         <h2>About PlayNova Gaming Gear</h2>
+
         <p>
           PlayNova brings gamers together through free online games
           and gaming-related discoveries. Our Gaming Gear page highlights
-          accessories that may help you personalize your gaming setup.
-          Always review seller information and product compatibility
-          before making a purchase.
+          accessories and useful tech products that may complement your
+          setup. We encourage visitors to review product specifications,
+          seller ratings, compatibility, shipping information and return
+          policies before making a purchase.
         </p>
       </div>
     </section>
+
   </main>
 
   <footer>
     <div class="container">
+
       <p>© <span id="year"></span> PlayNova. All rights reserved.</p>
-      <p style="margin-top:9px;">
+
+      <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
         <a href="contact.html">Contact</a>
-      </p>
+      </div>
+
     </div>
   </footer>
 
