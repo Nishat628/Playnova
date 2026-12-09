@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+
+  <title>Gaming Gear & Accessories | PlayNova</title>
+  <meta name="description" content="Explore gaming gear and accessories selected by PlayNova. Discover RGB gaming mice, keyboard accessories and more. Check the latest prices on AliExpress.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playnovagames.online/gaming-gear.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gaming Gear & Accessories | PlayNova">
+  <meta property="og:description" content="Explore gaming accessories selected for gamers by PlayNova.">
+  <meta property="og:url" content="https://playnovagames.online/gaming-gear.html">
+
+  <style>
+    :root {
+      --bg: #090711;
+      --surface: #12101e;
+      --surface2: #191528;
+      --purple: #a855f7;
+      --light: #d8b4fe;
+      --white: #f8f5ff;
+      --muted: #aaa3bb;
+      --border: rgba(216,180,254,.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9,7,17,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--light);
+    }
+
+    .nav-button {
+      background: var(--purple);
+      color: white;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 82px 15px 60px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.23), transparent 65%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--light);
+      border: 1px solid var(--border);
+      background: rgba(168,85,247,.10);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--light);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .benefits {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .benefits span {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: 30px;
+      padding: 8px 14px;
+      color: #ded6ed;
+      font-size: 13px;
+    }
+
+    .section-heading {
+      margin: 12px 0 28px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      margin-bottom: 6px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding-bottom: 65px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #171326, #100e19);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(168,85,247,.65);
+    }
+
+    .product-visual {
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(168,85,247,.25), transparent 55%),
+        linear-gradient(135deg, #211633, #100e1b);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .visual-icon {
+      font-size: 88px;
+      filter: drop-shadow(0 10px 24px rgba(168,85,247,.35));
+    }
+
+    .visual-label {
+      position: absolute;
+      bottom: 13px;
+      right: 15px;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .product-content {
+      padding: 23px;
+    }
+
+    .product-tag {
+      display: inline-block;
+      color: var(--light);
+      background: rgba(168,85,247,.12);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .product-content h3 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .product-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: #ded6ed;
+      font-size: 13px;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: #c084fc;
+      font-weight: 900;
+      margin-right: 9px;
+    }
+
+    .product-button {
+      display: block;
+      text-align: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: linear-gradient(100deg, #9333ea, #a855f7);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .product-button:hover {
+      opacity: .9;
+      transform: scale(1.01);
+    }
+
+    .price-note {
+      color: #8e879e;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .disclosure {
+      background: rgba(168,85,247,.07);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 0 auto 55px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .disclosure strong {
+      color: var(--light);
+    }
+
+    .about {
+      text-align: center;
+      padding: 42px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,.015);
+    }
+
+    .about h2 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .about p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      text-align: center;
+      color: #898197;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--light);
+      margin: 0 8px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        min-height: 65px;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      nav a:not(.nav-button) {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 12px 45px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .product-visual {
+        min-height: 200px;
+      }
+
+      .product-content {
+        padding: 20px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Gaming Gear & Accessories",
+    "description": "Gaming accessories selected by PlayNova.",
+    "url": "https://playnovagames.online/gaming-gear.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PlayNova",
+      "url": "https://playnovagames.online/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="index.html">Play<span>Nova</span></a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#products">Gaming Gear</a>
+        <a href="#about">About</a>
+        <a class="nav-button" href="index.html">Play Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">PLAY BETTER. GEAR UP.</span>
+
+      <h1>LEVEL UP YOUR<br><span>GAMING SETUP</span></h1>
+
+      <p>
+        Discover gaming accessories and setup essentials selected
+        for gamers. Explore products and check their latest prices
+        on AliExpress.
+      </p>
+
+      <div class="benefits">
+        <span>Gaming Accessories</span>
+        <span>Setup Essentials</span>
+        <span>Product Picks</span>
+      </div>
+    </section>
+
+    <section class="container" id="products">
+      <div class="section-heading">
+        <h2>Featured Gaming Gear</h2>
+        <p>Explore our selected accessories for your gaming setup.</p>
+      </div>
+
+      <div class="products">
+
+        <!-- PRODUCT 1: RGB GAMING MOUSE -->
+        <article class="product-card">
+          <div class="product-visual">
+            <div class="visual-icon" aria-hidden="true">🖱️</div>
+            <span class="visual-label">GAMING ACCESSORY</span>
+          </div>
+
+          <div class="product-content">
+            <span class="product-tag">GAMING MOUSE</span>
+
+            <h3>Wireless RGB Gaming Mouse</h3>
+
+            <p>
+              Add a gaming-inspired look to your desk with this
+              wireless RGB mouse. Check the seller's listing for
+              connection details, supported devices and specifications.
+            </p>
+
+            <ul class="features">
+              <li>RGB lighting design</li>
+              <li>Wireless mouse design</li>
+              <li>Check product specifications before ordering</li>
+            </ul>
+
+            <a
+              class="product-button"
+              href="https://s.click.aliexpress.com/e/_c2utgiLL"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+            >
+              View on AliExpress →
+            </a>
+
+            <div class="price-note">
+              Price and shipping may change. Check the latest listing.
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2: LOGITECH COMPATIBLE KEYCAPS -->
+        <article class="product-card">
+          <div class="product-visual">
+            <div class="visual-icon" aria-hidden="true">⌨️</div>
+            <span class="visual-label">KEYBOARD ACCESSORY</span>
+          </div>
+
+          <div class="product-content">
+            <span class="product-tag">KEYBOARD ACCESSORY</span>
+
+            <h3>Transparent RGB Replacement Keycaps</h3>
+
+            <p>
+              Transparent replacement keycaps designed for compatible
+              Logitech gaming keyboard models. These are keycaps only,
+              not a complete keyboard.
+            </p>
+
+            <ul class="features">
+              <li>Transparent RGB-style design</li>
+              <li>Replacement keycap accessory</li>
+              <li>Confirm your keyboard model and compatibility</li>
+            </ul>
+
+            <a
+              class="product-button"
+              href="https://s.click.aliexpress.com/e/_c3GfCFpT"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+            >
+              View on AliExpress →
+            </a>
+
+            <div class="price-note">
+              Price and shipping may change. Check the latest listing.
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="disclosure">
+        <strong>Affiliate Disclosure:</strong>
+        Some links on this page are affiliate links. If you purchase
+        through these links, PlayNova may earn a commission at no
+        additional cost to you. Product prices, availability, shipping
+        charges and specifications are controlled by the seller and
+        may change. Please check the product listing before ordering.
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <h2>About PlayNova Gaming Gear</h2>
+        <p>
+          PlayNova brings gamers together through free online games
+          and gaming-related discoveries. Our Gaming Gear page highlights
+          accessories that may help you personalize your gaming setup.
+          Always review seller information and product compatibility
+          before making a purchase.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> PlayNova. All rights reserved.</p>
+      <p style="margin-top:9px;">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
