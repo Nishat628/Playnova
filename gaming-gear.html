@@ -217,7 +217,8 @@
     }
 
     .product-visual {
-      min-height: 230px;
+      min-height: 270px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -227,6 +228,15 @@
         radial-gradient(circle at 50% 45%, rgba(168,85,247,.25), transparent 55%),
         linear-gradient(135deg, #211633, #100e1b);
       border-bottom: 1px solid var(--border);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 12px;
+      display: block;
     }
 
     .visual-icon {
@@ -405,7 +415,11 @@
       }
 
       .product-visual {
-        min-height: 200px;
+        min-height: 230px;
+      }
+
+      .product-img {
+        height: 210px;
       }
 
       .product-content {
@@ -494,12 +508,12 @@
         <!-- PRODUCT 1: WIRELESS ERGONOMIC MOUSE -->
 
         <article class="product-card">
-          <div class="product-visual" style="min-height: 260px; padding: 12px;">
+          <div class="product-visual">
             <img
               src="1796837863355.jpg"
               alt="Wireless Ergonomic Mouse"
               loading="lazy"
-              style="width:100%; height:236px; object-fit:contain; background:#ffffff; border-radius:12px; display:block;"
+              class="product-img"
             >
           </div>
 
@@ -539,12 +553,12 @@
         <!-- PRODUCT 2: TRANSPARENT RGB REPLACEMENT KEYCAPS -->
 
         <article class="product-card">
-          <div class="product-visual" style="min-height: 260px; padding: 12px;">
+          <div class="product-visual">
             <img
               src="images.jpeg"
               alt="Transparent RGB Replacement Keycaps"
               loading="lazy"
-              style="width:100%; height:236px; object-fit:contain; background:#ffffff; border-radius:12px; display:block;"
+              class="product-img"
             >
           </div>
 
@@ -585,8 +599,12 @@
 
         <article class="product-card">
           <div class="product-visual">
-            <div class="visual-icon" aria-hidden="true">🎧</div>
-            <span class="visual-label">AUDIO ACCESSORY</span>
+            <img
+              src="IMG_ab2726b7-7f26-488b-a64c-773804107c55.jpg"
+              alt="LED Display Wireless Gaming Earbuds"
+              loading="lazy"
+              class="product-img"
+            >
           </div>
 
           <div class="product-content">
