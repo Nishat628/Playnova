@@ -524,11 +524,11 @@ nav a:hover {
 
 .mouse-affiliate-card {
   margin-top: 24px;
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  gap: 18px;
-  align-items: center;
-  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 18px;
   border-radius: 16px;
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -540,24 +540,48 @@ nav a:hover {
   transform: translateY(-2px);
 }
 
-.mouse-affiliate-card img {
-  width: 120px;
-  height: 120px;
+.mouse-affiliate-img {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 12px;
   display: block;
+  margin-inline: auto;
 }
 
 .mouse-affiliate-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--text);
   margin-bottom: 4px;
+  text-align: center;
 }
 
 .mouse-affiliate-sub {
   font-size: 12px;
   color: var(--muted);
+  text-align: center;
+}
+
+.mouse-affiliate-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 19px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  border: 1px solid rgba(168,85,247,.4);
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  transition: .2s;
+}
+
+.mouse-affiliate-link:hover {
+  background: #9333ea;
 }
 
 /* ABOUT */
@@ -770,13 +794,8 @@ nav a:hover {
     width: 100%;
   }
 
-  .mouse-affiliate-card {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .mouse-affiliate-card img {
-    margin-inline: auto;
+  .mouse-affiliate-img {
+    max-width: 100%;
   }
 
   .footer-inner {
@@ -1222,14 +1241,27 @@ nav a:hover {
 
     </div>
 
-    <a href="APNA-MOUSE-AFFILIATE-LINK" target="_blank" rel="nofollow sponsored noopener" class="mouse-affiliate-card">
-      <img src="1796837863355.jpg" alt="Gaming Mouse" loading="lazy" decoding="async">
+    <div class="mouse-affiliate-card">
+      <img
+        src="1796837863355.jpg"
+        alt="Wireless RGB Gaming Mouse"
+        class="mouse-affiliate-img"
+        loading="lazy"
+        decoding="async">
+
       <div>
-        <div class="mouse-affiliate-title">Featured Gaming Mouse</div>
+        <div class="mouse-affiliate-title">Wireless RGB Gaming Mouse</div>
         <div class="mouse-affiliate-sub">Check out this pick for faster control and smoother gameplay.</div>
       </div>
-      <span class="gear-btn">VIEW DEAL →</span>
-    </a>
+
+      <a
+        href="APNA-MOUSE-AFFILIATE-LINK"
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="mouse-affiliate-link">
+        VIEW DEAL →
+      </a>
+    </div>
 
   </div>
 
