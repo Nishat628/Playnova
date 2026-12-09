@@ -228,7 +228,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);letter-spacing:1px;c
 .game-links{display:flex;flex-wrap:wrap;gap:9px}
 .game-links a{color:#e8d3a5;text-decoration:none;border:1px solid #d6ad6250;border-radius:9px;padding:9px 12px;font-size:12px}
 .footer{padding:20px 4px 32px;text-align:center;color:#93a69f;font-size:12px}
-@media(max-width:620px){.site{padding:10px}.topbar{align-items:flex-start}.top-links{max-width:190px;justify-content:flex-end}.top-links a{font-size:11px;padding:7px}.game-head{padding:12px}.stat{min-width:70px;padding:7px 9px}.stat b{font-size:15px}.board-wrap{padding:8px}.board{height:clamp(300px,100vw,460px)}.action{min-width:70px;padding:10px 11px;font-size:11px}.section{padding:17px}.guide-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.site{padding:10px}.topbar{align-items:flex-start}.top-links{max-width:190px;justify-content:flex-end}.top-links a{font-size:11px;padding:7px}.game-head{padding:12px}.stat{min-width:70px;padding:7px 9px}.stat b{font-size:15px}.board-wrap{padding:8px}.board{height:clamp(330px,100vw,460px)}.action{min-width:70px;padding:10px 11px;font-size:11px}.section{padding:17px}.guide-grid{grid-template-columns:1fr}}
 
 /* Clean, game-first presentation */
 .guide-panel{display:none}
@@ -403,11 +403,16 @@ const levels=Array.from({length:50},(_,idx)=>{
  const rows=idx<10?6:8;
  const cols=idx<5?6:idx<20?6:8;
  const upperCount=Math.min(rows*cols-4,Math.max(0,tier*4+(idx%5)*2));
+ const seen=new Set();
  const upper=[];
  for(let k=0;k<upperCount;k++){
   const r=1+(k%(Math.max(1,rows-2)));
   const c=1+((k*2)%(Math.max(1,cols-2)));
-  upper.push([r,c]);
+  const key=`${r}:${c}`;
+  if(!seen.has(key)){
+   seen.add(key);
+   upper.push([r,c]);
+  }
  }
  return {name:names[tier],sub:subs[tier],rows,cols,upper};
 });
@@ -449,29 +454,33 @@ function assignSolvableFaces(positions){
    if(i%13===0)f={glyph:specialFlower[(i/13|0)%specialFlower.length],group:"flower"};
    else if(i%17===0)f={glyph:specialSeason[(i/17|0)%specialSeason.length],group:"season"};
    else {const item=faces[(i*5+Math.floor(i/2))%faces.length];f={glyph:item[0],group:item[1]};}
-   pair.forEach(p=>result.set(`${p.layer}:${p.r}:${p.c}`,{...f}));
+   pair.forEach(p=>result.set(p,{...f}));
  });
+ if(singles.length===1){
+   const item=faces[0];
+   result.set(singles[0],{glyph:item[0],group:item[1]});
+ }
  return result;
 }
 function shuffled(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function generate(){
  const L=levels[level],pos=positionsFor(level);
  const faceMap=assignSolvableFaces(pos);
- tiles=pos.map((p,i)=>({...p,uid:i,face:faceMap.get(`${p.layer}:${p.r}:${p.c}`),removed:false}));
+ tiles=pos.map((p,i)=>({...p,uid:i,face:faceMap.get(p)||{glyph:faces[0][0],group:faces[0][1]},removed:false}));
  history=[];selected=null;score=0;seconds=0;started=false;paused=false;
  clearInterval(timer);timer=null;stopMusic();
- $("score").textContent="0";$("timer").textContent="00:00";$("pairsLeft").textContent=String(tiles.length/2);
+ $("score").textContent="0";$("timer").textContent="00:00";$("pairsLeft").textContent=String(Math.floor(tiles.length/2));
  $("levelName").textContent=L.name+" · LEVEL "+String(level+1).padStart(2,"0");
  $("levelSub").textContent=L.sub;$("progressText").textContent="0% CLEARED";
  $("startOverlay").classList.remove("hidden");$("pauseOverlay").classList.add("hidden");$("endOverlay").classList.add("hidden");
  $("undoBtn").disabled=true;$("pauseBtn").disabled=false;
  draw();say("Choose Start Game to begin your puzzle.");
 }
-function isCovered(t){return tiles.some(o=>!o.removed&&o.layer>t.layer&&Math.abs(o.r-t.r)<1&&Math.abs(o.c-t.c)<1)}
+function isCovered(t){return tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer>t.layer&&Math.abs(o.r-t.r)<1&&Math.abs(o.c-t.c)<1)}
 function isFree(t){
  if(t.removed||isCovered(t))return false;
- const left=tiles.some(o=>!o.removed&&o.layer===t.layer&&o.r===t.r&&o.c===t.c-1);
- const right=tiles.some(o=>!o.removed&&o.layer===t.layer&&o.r===t.r&&o.c===t.c+1);
+ const left=tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer===t.layer&&o.r===t.r&&o.c===t.c-1);
+ const right=tiles.some(o=>!o.removed&&o.uid!==t.uid&&o.layer===t.layer&&o.r===t.r&&o.c===t.c+1);
  return !left||!right;
 }
 function match(a,b){if(a.face.group==="flower"&&b.face.group==="flower")return true;if(a.face.group==="season"&&b.face.group==="season")return true;return a.face.glyph===b.face.glyph}
@@ -496,7 +505,7 @@ function draw(){
    el.addEventListener("click",()=>choose(t.uid));board.appendChild(el);
  });
  const total=tiles.length,remaining=tiles.filter(t=>!t.removed).length;
- $("pairsLeft").textContent=String(remaining/2);$("progressText").textContent=Math.round((total-remaining)/total*100)+"% CLEARED";
+ $("pairsLeft").textContent=String(Math.floor(remaining/2));$("progressText").textContent=Math.round((total-remaining)/total*100)+"% CLEARED";
  $("undoBtn").disabled=history.length===0;
 }
 function begin(){if(started)return;started=true;paused=false;$("startOverlay").classList.add("hidden");timer=setInterval(()=>{if(started&&!paused){seconds++;$("timer").textContent=fmt(seconds)}},1000);startMusic();say("Select two identical free tiles.");}
@@ -507,7 +516,7 @@ function choose(uid){
  if(selected===uid){selected=null;draw();return}
  if(selected===null){selected=uid;tone(460);draw();return}
  const first=tiles.find(x=>x.uid===selected);selected=null;
- if(first&&match(first,t)){
+ if(first&&first.uid!==t.uid&&match(first,t)){
    history.push({a:first.uid,b:t.uid,score,seconds});
    first.removed=true;t.removed=true;score+=100; $("score").textContent=score.toLocaleString();tone(720,.11);
    draw();say("Beautiful match! +100 points.");
@@ -540,7 +549,7 @@ function shuffle(){
  if(!started||paused)return;
  const remaining=tiles.filter(t=>!t.removed);if(remaining.length<2)return;
  const faceMap=assignSolvableFaces(remaining);
- remaining.forEach(t=>t.face=faceMap.get(`${t.layer}:${t.r}:${t.c}`));
+ remaining.forEach(t=>t.face=faceMap.get(t)||{glyph:faces[0][0],group:faces[0][1]});
  draw();say("The remaining tiles have been safely reshuffled.");tone(540,.1);
 }
 function pause(){if(!started)return;paused=true;$("pauseOverlay").classList.remove("hidden");stopMusic();say("Game paused.");}
