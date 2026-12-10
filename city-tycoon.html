@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071B1B">
+<meta name="theme-color" content="#090711">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <title>City Tycoon – Free Online 3D City Building Game | PlayNova</title>
@@ -53,20 +52,21 @@ gtag('config','G-T97V3MGW7D');
 <style>
 :root{
   color-scheme:dark;
-  --bg:#071B1B;
-  --surface:#0D2928;
-  --surface-2:#10302F;
-  --panel:#123735;
-  --panel-2:#17413F;
-  --accent:#35D6C5;
-  --accent-soft:#8AF5E8;
-  --text:#F1FFFC;
-  --muted:#9BBDB8;
-  --border:rgba(53,214,197,.18);
-  --shadow:rgba(0,0,0,.42);
+  --bg:#090711;
+  --surface:#100d1b;
+  --surface-2:#171126;
+  --panel:#211633;
+  --panel-2:#291b40;
+  --accent:#a855f7;
+  --accent-soft:#d8b4fe;
+  --text:#f7f3ff;
+  --muted:#a49ab5;
+  --footer-bg:#080610;
+  --border:rgba(168,85,247,.22);
+  --shadow:rgba(0,0,0,.45);
   --danger:#ff8290;
   --gold:#ffd166;
-  --accent-gradient:linear-gradient(135deg,#35D6C5,#8AF5E8);
+  --accent-gradient:linear-gradient(135deg,#a855f7,#d8b4fe);
 }
 
 *{
@@ -85,8 +85,8 @@ html{
 body{
   min-height:100vh;
   background:
-    radial-gradient(ellipse at 12% 0%,rgba(53,214,197,.12),transparent 36%),
-    radial-gradient(ellipse at 100% 12%,rgba(138,245,232,.07),transparent 34%),
+    radial-gradient(ellipse at 12% 0%,rgba(168,85,247,.13),transparent 36%),
+    radial-gradient(ellipse at 100% 12%,rgba(216,180,254,.08),transparent 34%),
     var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -146,11 +146,11 @@ a:focus-visible{
   flex-shrink:0;
   border-radius:14px;
   background:var(--accent-gradient);
-  color:#06201E;
+  color:#090711;
   display:grid;
   place-items:center;
   font-weight:950;
-  box-shadow:0 7px 22px rgba(53,214,197,.2);
+  box-shadow:0 7px 22px rgba(168,85,247,.25);
 }
 
 .brand h1{
@@ -183,7 +183,7 @@ a:focus-visible{
 }
 
 .level-pill{
-  background:rgba(53,214,197,.1);
+  background:rgba(168,85,247,.12);
   border:1px solid var(--border);
   color:var(--accent-soft);
 }
@@ -257,7 +257,7 @@ a:focus-visible{
 
 .progress-track{
   height:10px;
-  background:#061716;
+  background:#090711;
   border:1px solid var(--border);
   border-radius:20px;
   overflow:hidden;
@@ -291,9 +291,9 @@ a:focus-visible{
   padding:11px 8px;
   font-size:.8rem;
   font-weight:900;
-  color:#06201E;
+  color:#090711;
   background:var(--accent-gradient);
-  box-shadow:0 7px 18px rgba(53,214,197,.15);
+  box-shadow:0 7px 18px rgba(168,85,247,.18);
 }
 
 .btn.danger{
@@ -348,8 +348,8 @@ a:focus-visible{
 
 .tool-btn.active{
   border-color:var(--accent);
-  box-shadow:0 0 0 1px var(--accent),0 8px 20px rgba(53,214,197,.12);
-  background:linear-gradient(145deg,#1c514d,#123735);
+  box-shadow:0 0 0 1px var(--accent),0 8px 20px rgba(168,85,247,.15);
+  background:linear-gradient(145deg,#392052,#211633);
 }
 
 .tool-btn:disabled{
@@ -409,7 +409,7 @@ a:focus-visible{
   width:100%;
   height:440px;
   border-radius:13px;
-  background:#071B1B;
+  background:#100d1b;
   touch-action:none;
   outline:none;
 }
@@ -478,7 +478,7 @@ a:focus-visible{
 }
 
 .intro-detail{
-  background:rgba(53,214,197,.06);
+  background:rgba(168,85,247,.07);
   border:1px solid var(--border);
   border-radius:10px;
   padding:9px;
@@ -500,14 +500,14 @@ a:focus-visible{
 
 .guide-btn{
   width:100%;
-  border:1px solid rgba(53,214,197,.4);
+  border:1px solid rgba(168,85,247,.4);
   border-radius:13px;
   padding:14px;
-  background:linear-gradient(110deg,#164944,#103936 55%,#0D2928);
+  background:linear-gradient(110deg,#392052,#211633 55%,#100d1b);
   color:var(--accent-soft);
   font-size:.84rem;
   font-weight:950;
-  box-shadow:0 8px 24px rgba(53,214,197,.08);
+  box-shadow:0 8px 24px rgba(168,85,247,.09);
 }
 
 .guide-btn:hover{
@@ -519,7 +519,7 @@ a:focus-visible{
   inset:0;
   display:none;
   z-index:100;
-  background:rgba(3,15,14,.94);
+  background:rgba(9,7,17,.94);
   backdrop-filter:blur(10px);
   padding:14px;
   overflow:auto;
@@ -580,7 +580,7 @@ a:focus-visible{
 .guide-tab.active{
   background:var(--accent-gradient);
   border-color:transparent;
-  color:#06201E;
+  color:#090711;
 }
 
 .guide-section{display:none}
@@ -678,7 +678,7 @@ a:focus-visible{
   left:50%;
   transform:translate(-50%,18px);
   background:var(--accent-gradient);
-  color:#06201E;
+  color:#090711;
   padding:11px 17px;
   border-radius:30px;
   font-size:.78rem;
@@ -704,6 +704,9 @@ footer{
   color:var(--muted);
   margin:8px 0 0;
   line-height:1.8;
+  background:var(--footer-bg);
+  border-radius:12px;
+  padding:10px;
 }
 
 footer a{
@@ -1124,27 +1127,27 @@ const BUILDINGS={
   house:{
     name:"House",icon:"🏠",cost:80,income:6,pop:10,
     happy:1,desc:"+$6/s · +10 people",unlock:1,xp:1,
-    color:0x35D6C5
+    color:0xa855f7
   },
   shop:{
     name:"Nova Shop",icon:"🛍️",cost:160,income:18,pop:2,
     happy:-2,desc:"+$18/s · +2 people",unlock:1,xp:2,
-    color:0x8AF5E8
+    color:0xd8b4fe
   },
   park:{
     name:"Neon Park",icon:"🌳",cost:120,income:4,pop:0,
     happy:8,desc:"+$4/s · +8 happiness",unlock:1,xp:1,
-    color:0x3BD69C
+    color:0xc084fc
   },
   tower:{
     name:"Power Hub",icon:"⚡",cost:300,income:36,pop:5,
     happy:-4,desc:"+$36/s · -4 happiness",unlock:2,xp:3,
-    color:0x39C7ED
+    color:0x8b5cf6
   },
   landmark:{
     name:"Skyline Tower",icon:"🏙️",cost:850,income:95,pop:25,
     happy:5,desc:"+$95/s · +25 people",unlock:4,xp:5,
-    color:0x8AF5E8
+    color:0xd8b4fe
   },
   bulldoze:{
     name:"Demolish",icon:"🧹",cost:0,income:0,pop:0,
@@ -1338,8 +1341,8 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.25;
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x071B1B);
-scene.fog=new THREE.Fog(0x071B1B,25,65);
+scene.background=new THREE.Color(0x090711);
+scene.fog=new THREE.Fog(0x090711,25,65);
 
 const camera=new THREE.PerspectiveCamera(
   42,
@@ -1363,7 +1366,7 @@ function updateCamera(){
 
 updateCamera();
 
-const ambient=new THREE.HemisphereLight(0xc9fff6,0x123735,2.1);
+const ambient=new THREE.HemisphereLight(0xf0dcff,0x211633,2.1);
 scene.add(ambient);
 
 const mainLight=new THREE.DirectionalLight(0xffffff,2.5);
@@ -1376,11 +1379,11 @@ mainLight.shadow.camera.top=18;
 mainLight.shadow.camera.bottom=-18;
 scene.add(mainLight);
 
-const aquaLight=new THREE.PointLight(0x35D6C5,35,24);
-aquaLight.position.set(-8,4,-6);
-scene.add(aquaLight);
+const purpleLight=new THREE.PointLight(0xa855f7,35,24);
+purpleLight.position.set(-8,4,-6);
+scene.add(purpleLight);
 
-const softLight=new THREE.PointLight(0x8AF5E8,28,24);
+const softLight=new THREE.PointLight(0xd8b4fe,28,24);
 softLight.position.set(8,3,6);
 scene.add(softLight);
 
@@ -1390,7 +1393,7 @@ scene.add(cityGroup);
 const ground=new THREE.Mesh(
   new THREE.PlaneGeometry(60,60),
   new THREE.MeshStandardMaterial({
-    color:0x0D2928,
+    color:0x100d1b,
     roughness:.88,
     metalness:.12
   })
@@ -1403,7 +1406,7 @@ cityGroup.add(ground);
 const road=new THREE.Mesh(
   new THREE.PlaneGeometry(14,14),
   new THREE.MeshStandardMaterial({
-    color:0x17413F,
+    color:0x211633,
     roughness:.8
   })
 );
@@ -1413,7 +1416,7 @@ road.receiveShadow=true;
 cityGroup.add(road);
 
 const roadLineMaterial=new THREE.MeshBasicMaterial({
-  color:0x35D6C5
+  color:0xa855f7
 });
 
 for(let i=0;i<6;i++){
@@ -1437,7 +1440,7 @@ const tileGeometry=new THREE.BoxGeometry(
 
 const tileMaterials={
   empty:new THREE.MeshStandardMaterial({
-    color:0x17413F,
+    color:0x291b40,
     roughness:.85,
     metalness:.1
   })
@@ -1471,7 +1474,7 @@ function createPlot(index){
   const border=new THREE.Mesh(
     new THREE.BoxGeometry(TILE_SIZE-.04,.025,TILE_SIZE-.04),
     new THREE.MeshBasicMaterial({
-      color:0x35D6C5,
+      color:0xa855f7,
       transparent:true,
       opacity:.35
     })
@@ -1536,11 +1539,11 @@ function createHouse(group,level,color){
   const height=1.05+level*.22;
 
   addBox(group,1.12,height,.95,color,0,.7);
-  addBox(group,1.25,.18,1.08,0x17413F,height,.6);
+  addBox(group,1.25,.18,1.08,0x291b40,height,.6);
 
   const roof=new THREE.Mesh(
     new THREE.ConeGeometry(.82,.65,4),
-    material(0x8AF5E8,.55)
+    material(0xd8b4fe,.55)
   );
 
   roof.position.y=height+.5;
@@ -1548,20 +1551,20 @@ function createHouse(group,level,color){
   roof.castShadow=true;
   group.add(roof);
 
-  addGlow(group,.17,.35,.05,0x8AF5E8,height*.55,-.28,.49);
-  addGlow(group,.17,.35,.05,0x35D6C5,height*.55,.28,.49);
+  addGlow(group,.17,.35,.05,0xd8b4fe,height*.55,-.28,.49);
+  addGlow(group,.17,.35,.05,0xa855f7,height*.55,.28,.49);
 }
 
 function createShop(group,level,color){
   const height=1.15+level*.25;
   addBox(group,1.35,height,1.15,color,0,.6);
-  addBox(group,1.45,.16,1.25,0x123735,height,.5);
-  addGlow(group,1.1,.12,.06,0x8AF5E8,height+.05,0,.6);
-  addGlow(group,.8,.4,.05,0x35D6C5,.45,0,.59);
+  addBox(group,1.45,.16,1.25,0x211633,height,.5);
+  addGlow(group,1.1,.12,.06,0xd8b4fe,height+.05,0,.6);
+  addGlow(group,.8,.4,.05,0xa855f7,.45,0,.59);
 }
 
 function createPark(group,level,color){
-  addBox(group,1.5,.12,1.5,0x17413F,0,.85);
+  addBox(group,1.5,.12,1.5,0x291b40,0,.85);
   addCylinder(group,.1,.5,0x6b4423,.3,0,0);
 
   const tree=new THREE.Mesh(
@@ -1573,23 +1576,23 @@ function createPark(group,level,color){
   tree.castShadow=true;
   group.add(tree);
 
-  addGlow(group,.22,.22,.22,0x8AF5E8,.25,.45,.45);
+  addGlow(group,.22,.22,.22,0xd8b4fe,.25,.45,.45);
 }
 
 function createTower(group,level,color){
   const height=1.8+level*.3;
-  addBox(group,.95,height,.95,0x123735,0,.4);
+  addBox(group,.95,height,.95,0x211633,0,.4);
   addGlow(group,.15,height*.8,.98,color,height*.5,0,0);
   addGlow(group,.98,height*.8,.15,color,height*.5,0,0);
-  addCylinder(group,.08,.6,0x8AF5E8,height+.3,0,0);
+  addCylinder(group,.08,.6,0xd8b4fe,height+.3,0,0);
 }
 
 function createLandmark(group,level,color){
   const height=2.4+level*.35;
-  addBox(group,1.25,height*.45,1.25,0x17413F,0,.4);
+  addBox(group,1.25,height*.45,1.25,0x291b40,0,.4);
   addBox(group,.85,height*.55,.85,color,height*.45,.3);
-  addGlow(group,.9,.12,.9,0x35D6C5,height*.45,0,0);
-  addCylinder(group,.06,.9,0x8AF5E8,height+.45,0,0);
+  addGlow(group,.9,.12,.9,0xa855f7,height*.45,0,0);
+  addCylinder(group,.06,.9,0xd8b4fe,height+.45,0,0);
 }
 
 function rebuildCity(){
