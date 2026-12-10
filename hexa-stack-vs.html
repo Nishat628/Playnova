@@ -3,34 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger 10-tile blasts and beat your opponent.">
-<meta name="keywords" content="Hexa Stack VS, tile stacking puzzle, merge tiles game, PlayNova Arcade">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#eef2f7">
-<title>Hexa Stack VS — PlayNova Arcade</title>
+<meta name="description" content="Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger powerful 10-tile blasts and beat your opponent in this strategic puzzle game.">
+<meta name="keywords" content="Hexa Stack VS, free tile stacking game, merge puzzle game, strategy puzzle, PlayNova games">
+<meta name="author" content="PlayNova">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#090711">
+
+<title>Hexa Stack VS - Free Online Tile Merge Puzzle Game | PlayNova</title>
+
 <link rel="canonical" href="https://playnovagames.online/hexa-stack-vs.html">
-<meta property="og:title" content="Hexa Stack VS — PlayNova Arcade">
-<meta property="og:description" content="Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger 10-tile blasts and beat your opponent.">
+
+<meta property="og:title" content="Hexa Stack VS - Free Online Tile Merge Puzzle Game | PlayNova">
+<meta property="og:description" content="Stack colorful tiles, merge matching neighbors, trigger powerful 10-tile blasts and beat your opponent in Hexa Stack VS. Play free on PlayNova.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/hexa-stack-vs.html">
 <meta property="og:site_name" content="PlayNova">
+
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Hexa Stack VS — PlayNova Arcade">
-<meta name="twitter:description" content="Stack colorful tiles, merge matching neighbors, trigger 10-tile blasts and beat your opponent.">
+<meta name="twitter:title" content="Hexa Stack VS - PlayNova">
+<meta name="twitter:description" content="Play this free tile-stacking strategy puzzle. Merge matching colors and beat your opponent.">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"VideoGame",
   "name":"Hexa Stack VS",
-  "description":"Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger 10-tile blasts and beat your opponent.",
+  "description":"Play Hexa Stack VS free online on PlayNova. Stack colorful tiles, merge matching neighbors, trigger powerful 10-tile blasts and beat your opponent in this strategic puzzle game.",
   "genre":["Puzzle","Strategy"],
   "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
   "applicationCategory":"Game",
   "operatingSystem":"Any",
   "url":"https://playnovagames.online/hexa-stack-vs.html",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "publisher":{"@type":"Organization","name":"PlayNova","url":"https://playnovagames.online/"}
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayNova",
+    "url":"https://playnovagames.online/"
+  }
 }
 </script>
 
@@ -44,38 +57,52 @@ gtag('config','G-T97V3MGW7D');
 
 <style>
 :root{
---bg:#eef2f7;
---surface:#fff;
---slot-bg:#dce3ee;
---slot-border:#c5d0e0;
---text:#162033;
---muted:#64748b;
---accent:#2563eb;
---accent-2:#f59e0b;
---good:#10b981;
---dark-stage:#0f172a;
+--bg:#090711;
+--surface:#100d1b;
+--surface-2:#171126;
+--slot-bg:#211633;
+--slot-border:#4c3266;
+--text:#f7f3ff;
+--muted:#a49ab5;
+--accent:#a855f7;
+--accent-light:#d8b4fe;
+--accent-dark:#7e22ce;
+--good:#4ade80;
+--gold:#F6D36B;
+--dark-stage:#100d1b;
+--border:rgba(168,85,247,.24);
 }
+
 *{
 box-sizing:border-box;
 margin:0;
 padding:0;
 -webkit-tap-highlight-color:transparent;
 }
+
 html,body{
 width:100%;
 max-width:100%;
 min-height:100vh;
 overflow-x:hidden;
-background:linear-gradient(180deg,#f8fafc 0%,#e6edf6 100%);
+background:
+radial-gradient(ellipse at 50% 5%,rgba(168,85,247,.13) 0%,transparent 55%),
+linear-gradient(180deg,#090711 0%,#100d1b 100%);
 color:var(--text);
 font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+color-scheme:dark;
 }
+
 body{
 padding:10px;
 display:flex;
 justify-content:center;
 }
+
 button{font-family:inherit}
+
+a{color:var(--accent-light)}
+
 .app{
 width:100%;
 max-width:560px;
@@ -84,27 +111,30 @@ display:flex;
 flex-direction:column;
 gap:10px;
 }
+
 #game-stage{
 position:relative;
 background:var(--surface);
-border:1px solid #dbe3ef;
+border:1px solid var(--border);
 border-radius:22px;
 padding:12px 12px 14px;
-box-shadow:0 10px 28px rgba(15,23,42,.08);
+box-shadow:0 12px 35px rgba(0,0,0,.28);
 display:flex;
 flex-direction:column;
 gap:10px;
 min-width:0;
 }
+
 .top-nav{
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:8px;
 }
+
 .icon-btn{
-border:1px solid #dbe3ef;
-background:#f8fafc;
+border:1px solid var(--border);
+background:var(--surface-2);
 color:var(--text);
 border-radius:12px;
 padding:7px 11px;
@@ -117,16 +147,40 @@ gap:5px;
 text-decoration:none;
 white-space:nowrap;
 }
+
+.icon-btn:active{transform:scale(.97)}
+
 .star-btn{
-border-color:rgba(234,179,8,.45);
-background:#fefce8;
-color:#a16207;
+border-color:rgba(246,211,107,.4);
+background:#2b2418;
+color:var(--gold);
 }
+
 .fs-btn{
-border-color:rgba(37,99,235,.35);
-background:#eff6ff;
-color:#1d4ed8;
+border-color:rgba(168,85,247,.45);
+background:#291b40;
+color:var(--accent-light);
 }
+
+.game-heading{
+text-align:center;
+padding:5px 4px 3px;
+}
+
+.game-heading h1{
+font-size:clamp(1.2rem,4vw,1.55rem);
+font-weight:900;
+letter-spacing:-.4px;
+color:var(--text);
+}
+
+.game-heading p{
+font-size:.76rem;
+line-height:1.5;
+color:var(--muted);
+margin-top:4px;
+}
+
 .vs-banner{
 display:grid;
 grid-template-columns:1fr auto 1fr;
@@ -134,70 +188,81 @@ align-items:center;
 gap:8px;
 padding:4px 2px;
 }
+
 .score-col{
 display:flex;
 flex-direction:column;
 gap:4px;
 min-width:0;
 }
+
 .score-col.right{align-items:flex-end}
+
 .score-label{
 font-size:.8rem;
 font-weight:700;
-color:#3b82f6;
+color:var(--accent-light);
 }
-.score-label.opp{color:#475569}
-.score-label.turn-glow{color:#059669}
+
+.score-label.opp{color:var(--muted)}
+.score-label.turn-glow{color:var(--good)}
+
 .score-pill{
 width:100%;
 max-width:165px;
-background:#e2e8f0;
+background:#211633;
 border-radius:10px;
 padding:5px 10px;
 font-size:1rem;
 font-weight:900;
-color:#0f172a;
-border:1px solid #cbd5e1;
+color:var(--text);
+border:1px solid var(--border);
 }
+
 .score-col.right .score-pill{text-align:right}
+
 .vs-center{
 display:flex;
 flex-direction:column;
 align-items:center;
 line-height:1.05;
 }
+
 .goal-num{
 font-size:1.05rem;
 font-weight:900;
-color:#0f172a;
+color:var(--text);
 }
+
 .vs-badge{
 font-size:1.25rem;
 font-weight:900;
 letter-spacing:.5px;
-background:linear-gradient(180deg,#fde047 0%,#f59e0b 55%,#ea580c 100%);
+background:linear-gradient(180deg,#fde68a 0%,#f59e0b 55%,#ea580c 100%);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
 filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));
 }
+
 .status-strip{
-background:#f1f5f9;
-border:1px solid #e2e8f0;
+background:#171126;
+border:1px solid var(--border);
 border-radius:12px;
 padding:6px 10px;
 font-size:.76rem;
 font-weight:600;
-color:#334155;
+color:#e7d9f7;
 text-align:center;
 min-height:36px;
 display:flex;
 align-items:center;
 justify-content:center;
 }
+
 .board-arena{
-background:#f8fafc;
-border:1px solid #e2e8f0;
+background:#171126;
+border:1px solid var(--border);
 border-radius:18px;
 padding:18px 8px;
 display:flex;
@@ -206,6 +271,7 @@ align-items:center;
 overflow:hidden;
 min-height:280px;
 }
+
 .iso-grid{
 display:grid;
 grid-template-columns:repeat(4,62px);
@@ -215,13 +281,14 @@ transform:rotate(-18deg) skewX(18deg);
 transform-origin:center;
 margin:8px 0;
 }
+
 .iso-slot{
 width:62px;
 height:62px;
 border-radius:12px;
 background:var(--slot-bg);
 border:2px solid var(--slot-border);
-box-shadow:inset 0 3px 0 rgba(255,255,255,.65),0 4px 0 #b8c5d8;
+box-shadow:inset 0 3px 0 rgba(255,255,255,.08),0 4px 0 #100d1b;
 position:relative;
 cursor:pointer;
 display:flex;
@@ -229,12 +296,16 @@ align-items:center;
 justify-content:center;
 transition:transform .12s ease,border-color .12s ease;
 }
+
 .iso-slot:active{transform:translateY(2px)}
+
 .iso-slot.merge-ready{
 border-color:#f59e0b;
-box-shadow:0 0 0 2px rgba(245,158,11,.45),inset 0 2px 0 rgba(255,255,255,.7);
+box-shadow:0 0 0 2px rgba(245,158,11,.4),inset 0 2px 0 rgba(255,255,255,.1);
 }
+
 .iso-slot.full-blocked{opacity:.55}
+
 .stack-visual{
 position:relative;
 width:52px;
@@ -244,14 +315,16 @@ align-items:center;
 justify-content:center;
 pointer-events:none;
 }
+
 .iso-layer{
 position:absolute;
 width:48px;
 height:48px;
 border-radius:10px;
 border:1px solid rgba(255,255,255,.45);
-box-shadow:0 2px 0 rgba(15,23,42,.25);
+box-shadow:0 2px 0 rgba(0,0,0,.3);
 }
+
 .iso-top-cap{
 position:relative;
 z-index:20;
@@ -268,13 +341,14 @@ font-weight:900;
 font-size:.85rem;
 text-shadow:0 1px 2px rgba(0,0,0,.45);
 }
+
 .merge-tag{
 position:absolute;
 bottom:-8px;
 right:-4px;
 z-index:30;
 background:#f59e0b;
-color:#0f172a;
+color:#090711;
 font-size:.58rem;
 font-weight:900;
 padding:1px 5px;
@@ -282,17 +356,19 @@ border-radius:999px;
 transform:skewX(-18deg) rotate(18deg);
 white-space:nowrap;
 }
+
 .tray-row{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:10px;
 padding:6px 4px 2px;
 }
+
 .tray-item{
 min-height:82px;
 border-radius:14px;
-background:#f8fafc;
-border:1.5px solid #e2e8f0;
+background:#171126;
+border:1.5px solid var(--border);
 display:flex;
 align-items:center;
 justify-content:center;
@@ -300,15 +376,18 @@ cursor:pointer;
 position:relative;
 padding:8px;
 }
+
 .tray-item.selected{
-border-color:#2563eb;
-background:#eff6ff;
-box-shadow:0 0 0 2px rgba(37,99,235,.22);
+border-color:var(--accent);
+background:#291b40;
+box-shadow:0 0 0 2px rgba(168,85,247,.22);
 }
+
 .tray-item.used{
 opacity:.25;
 pointer-events:none;
 }
+
 .tray-diamond{
 width:44px;
 height:44px;
@@ -321,9 +400,10 @@ color:#fff;
 font-weight:900;
 font-size:.85rem;
 text-shadow:0 1px 2px rgba(0,0,0,.45);
-box-shadow:0 4px 0 rgba(15,23,42,.22);
+box-shadow:0 4px 0 rgba(0,0,0,.25);
 transform:rotate(-18deg) skewX(18deg);
 }
+
 .tray-count{
 position:absolute;
 top:5px;
@@ -332,6 +412,7 @@ font-size:.66rem;
 font-weight:800;
 color:var(--muted);
 }
+
 .bottom-actions{
 display:flex;
 align-items:center;
@@ -339,91 +420,107 @@ justify-content:space-between;
 gap:8px;
 flex-wrap:wrap;
 }
+
 .btn-main{
 border:none;
 border-radius:11px;
 padding:9px 13px;
 font-size:.8rem;
 font-weight:800;
-color:#fff;
-background:#2563eb;
+color:#090711;
+background:linear-gradient(135deg,#d8b4fe,#a855f7);
 cursor:pointer;
 }
+
+.btn-main:active{transform:scale(.97)}
+
 .btn-soft{
-border:1px solid #cbd5e1;
+border:1px solid var(--border);
 border-radius:11px;
 padding:8px 12px;
 font-size:.8rem;
 font-weight:700;
-color:#1e293b;
-background:#f8fafc;
+color:var(--text);
+background:var(--surface-2);
 cursor:pointer;
 }
+
 .guide-btn{
 width:100%;
-border:1px solid #bfdbfe;
+border:1px solid rgba(168,85,247,.4);
 border-radius:12px;
 padding:11px 14px;
 font-size:.88rem;
 font-weight:800;
-color:#1d4ed8;
-background:linear-gradient(135deg,#eff6ff,#dbeafe);
+color:var(--accent-light);
+background:linear-gradient(135deg,#291b40,#171126);
 cursor:pointer;
 }
+
 .guide-btn:active{transform:scale(.99)}
 
 /* Existing game modals */
+
 .modal-backdrop{
 position:fixed;
 inset:0;
-background:rgba(15,23,42,.65);
+background:rgba(5,3,12,.78);
 display:none;
 align-items:center;
 justify-content:center;
 padding:14px;
 z-index:1200;
+backdrop-filter:blur(4px);
 }
+
 .modal-backdrop.open{display:flex}
+
 .modal-card{
 width:100%;
 max-width:420px;
 max-height:86dvh;
 overflow-y:auto;
-background:#fff;
-color:#0f172a;
+background:linear-gradient(180deg,#211633,#100d1b);
+color:var(--text);
+border:1px solid var(--border);
 border-radius:18px;
 padding:16px;
 display:flex;
 flex-direction:column;
 gap:12px;
-box-shadow:0 18px 40px rgba(15,23,42,.25);
+box-shadow:0 18px 40px rgba(0,0,0,.4);
 }
+
 .modal-head{
 display:flex;
 align-items:center;
 justify-content:space-between;
 }
+
 .modal-head h2{font-size:1rem;font-weight:800}
+
 .close-x{
-border:1px solid #cbd5e1;
-background:#f1f5f9;
-color:#0f172a;
+border:1px solid var(--border);
+background:#291b40;
+color:var(--text);
 border-radius:8px;
 padding:4px 9px;
 font-size:.8rem;
 font-weight:800;
 cursor:pointer;
 }
+
 .opt-list{
-border:1px solid #e2e8f0;
+border:1px solid var(--border);
 border-radius:12px;
 overflow:hidden;
-background:#f8fafc;
+background:#171126;
 }
+
 .opt-btn{
 width:100%;
 border:none;
-border-bottom:1px solid #e2e8f0;
+border-bottom:1px solid var(--border);
 background:transparent;
 padding:11px 12px;
 display:flex;
@@ -433,121 +530,138 @@ gap:10px;
 text-align:left;
 font-size:.86rem;
 font-weight:700;
-color:#0f172a;
+color:var(--text);
 cursor:pointer;
 }
+
 .opt-btn:last-child{border-bottom:none}
+
 .opt-sub{
 font-size:.74rem;
 font-weight:500;
-color:#64748b;
+color:var(--muted);
 margin-top:2px;
 }
+
 .detail-box{
-background:#f1f5f9;
-border:1px solid #cbd5e1;
+background:#171126;
+border:1px solid var(--border);
 border-radius:12px;
 padding:11px;
 font-size:.8rem;
 line-height:1.5;
-color:#1e293b;
+color:#e7d9f7;
 display:none;
 }
+
 .star-badge{
 width:52px;
 height:52px;
 border-radius:999px;
-background:#fef9c3;
+background:#3b2d16;
 border:2px solid #facc15;
-color:#ca8a04;
+color:#facc15;
 display:grid;
 place-items:center;
 font-size:1.5rem;
 margin:0 auto;
 }
+
 .bar-bg{
 width:100%;
 height:8px;
-background:#e2e8f0;
+background:#291b40;
 border-radius:999px;
 overflow:hidden;
 }
+
 .bar-fill{
 height:100%;
 width:0%;
-background:linear-gradient(90deg,#f59e0b,#2563eb);
+background:linear-gradient(90deg,#f59e0b,#a855f7);
 }
 
 /* How to Play popup */
+
 .guide-backdrop{
 position:fixed;
 inset:0;
 z-index:3000;
-background:rgba(15,23,42,.78);
+background:rgba(5,3,12,.84);
 backdrop-filter:blur(5px);
 display:none;
 align-items:center;
 justify-content:center;
 padding:12px;
 }
+
 .guide-backdrop.open{display:flex}
+
 .guide-card{
 width:100%;
 max-width:560px;
 max-height:92dvh;
-background:#fff;
-color:#162033;
+background:#100d1b;
+color:var(--text);
+border:1px solid var(--border);
 border-radius:20px;
 overflow:hidden;
 display:flex;
 flex-direction:column;
-box-shadow:0 22px 65px rgba(0,0,0,.3);
+box-shadow:0 22px 65px rgba(0,0,0,.5);
 }
+
 .guide-head{
 padding:15px 16px;
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:10px;
-background:#eff6ff;
-border-bottom:1px solid #dbeafe;
+background:#211633;
+border-bottom:1px solid var(--border);
 }
+
 .guide-head h2{
 font-size:1.05rem;
 font-weight:900;
 }
+
 .guide-close{
-border:1px solid #cbd5e1;
-background:#fff;
-color:#0f172a;
+border:1px solid var(--border);
+background:#291b40;
+color:var(--text);
 border-radius:9px;
 padding:6px 10px;
 font-weight:900;
 cursor:pointer;
 }
+
 .guide-tabs{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:6px;
 padding:10px 12px;
-background:#f8fafc;
-border-bottom:1px solid #e2e8f0;
+background:#171126;
+border-bottom:1px solid var(--border);
 }
+
 .guide-tab{
-border:1px solid #dbe3ef;
-background:#fff;
-color:#475569;
+border:1px solid var(--border);
+background:#211633;
+color:var(--muted);
 border-radius:9px;
 padding:9px 5px;
 font-size:.76rem;
 font-weight:800;
 cursor:pointer;
 }
+
 .guide-tab.active{
-background:#2563eb;
-color:#fff;
-border-color:#2563eb;
+background:var(--accent);
+color:#090711;
+border-color:var(--accent);
 }
+
 .guide-body{
 padding:16px;
 overflow-y:auto;
@@ -555,59 +669,91 @@ overscroll-behavior:contain;
 line-height:1.65;
 font-size:.87rem;
 }
+
 .guide-page[hidden]{display:none!important}
+
 .guide-body h3{
 font-size:.98rem;
-color:#1d4ed8;
+color:var(--accent-light);
 margin:15px 0 6px;
 }
+
 .guide-body h3:first-child{margin-top:0}
+
 .guide-body p{
-color:#475569;
+color:#c4b8d5;
 margin-bottom:9px;
 }
+
 .guide-body ul{
 padding-left:20px;
 margin:6px 0 12px;
-color:#475569;
+color:#c4b8d5;
 }
+
 .guide-body li{margin-bottom:7px}
+
 .guide-note{
 padding:11px 12px;
 border-radius:11px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-color:#1e40af;
+background:#211633;
+border:1px solid var(--border);
+color:var(--accent-light);
 margin:10px 0;
 }
+
 .faq-item{
 padding:11px 0;
-border-bottom:1px solid #e2e8f0;
+border-bottom:1px solid var(--border);
 }
+
 .faq-item:last-child{border-bottom:0}
+
 .faq-item strong{
 display:block;
-color:#1e293b;
+color:var(--text);
 margin-bottom:4px;
 }
+
 .guide-footer{
 padding:10px 15px;
-border-top:1px solid #e2e8f0;
-background:#f8fafc;
+border-top:1px solid var(--border);
+background:#171126;
 display:flex;
 justify-content:flex-end;
 }
+
 .guide-done{
 border:0;
 border-radius:10px;
 padding:9px 17px;
-background:#2563eb;
-color:#fff;
+background:var(--accent);
+color:#090711;
 font-weight:800;
 cursor:pointer;
 }
 
+.related-games{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:8px;
+}
+
+.related-games a{
+display:inline-block;
+padding:7px 10px;
+border:1px solid var(--border);
+border-radius:9px;
+background:#211633;
+color:var(--accent-light);
+font-size:.78rem;
+font-weight:700;
+text-decoration:none;
+}
+
 /* Fullscreen */
+
 #game-stage:fullscreen,
 #game-stage.mobile-expanded{
 position:fixed;
@@ -620,43 +766,49 @@ max-height:var(--stage-height,100dvh);
 border-radius:0;
 border:none;
 background:var(--dark-stage);
-color:#f8fafc;
+color:var(--text);
 padding:10px;
 overflow-y:auto;
 align-items:center;
 }
+
 #game-stage:fullscreen>*,
 #game-stage.mobile-expanded>*{
 width:100%;
 max-width:520px;
 }
+
 #game-stage:fullscreen .status-strip,
 #game-stage.mobile-expanded .status-strip,
 #game-stage:fullscreen .board-arena,
 #game-stage.mobile-expanded .board-arena,
 #game-stage:fullscreen .tray-item,
 #game-stage.mobile-expanded .tray-item{
-background:#1e293b;
-border-color:#334155;
-color:#f8fafc;
+background:#171126;
+border-color:var(--border);
+color:var(--text);
 }
+
 #game-stage:fullscreen .score-pill,
 #game-stage.mobile-expanded .score-pill,
 #game-stage:fullscreen .goal-num,
 #game-stage.mobile-expanded .goal-num{
-color:#fff;
+color:var(--text);
 }
+
 #game-stage:fullscreen .score-pill,
 #game-stage.mobile-expanded .score-pill{
-background:#334155;
-border-color:#475569;
+background:#291b40;
+border-color:var(--border);
 }
+
 #game-stage:fullscreen .guide-btn,
 #game-stage.mobile-expanded .guide-btn{
-background:#1e3a8a;
-border-color:#3b82f6;
-color:#dbeafe;
+background:#291b40;
+border-color:var(--accent);
+color:var(--accent-light);
 }
+
 @media(max-width:390px){
 body{padding:6px}
 #game-stage{padding:9px}
@@ -673,10 +825,12 @@ gap:7px;
 
 <body>
 <main class="app">
+
 <div id="game-stage">
 
 <div class="top-nav">
 <a href="index.html" class="icon-btn" title="Back to PlayNova">‹ Games</a>
+
 <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
 <button type="button" id="dailyBtn" class="icon-btn star-btn">★ Daily (<span id="starCount">0</span>)</button>
 <button type="button" id="fullscreen-btn" class="icon-btn fs-btn">⛶ Fullscreen</button>
@@ -684,15 +838,22 @@ gap:7px;
 </div>
 </div>
 
+<header class="game-heading">
+<h1>Hexa Stack VS</h1>
+<p>Play a colorful tile-stacking strategy puzzle. Merge matching neighbors, trigger 10-tile blasts and beat your opponent.</p>
+</header>
+
 <section class="vs-banner">
 <div class="score-col">
 <span id="youLabel" class="score-label turn-glow">You</span>
 <div id="youScore" class="score-pill">0</div>
 </div>
+
 <div class="vs-center">
 <span id="goalScore" class="goal-num">220</span>
 <span class="vs-badge">VS</span>
 </div>
+
 <div class="score-col right">
 <span id="oppLabel" class="score-label opp">Opponent</span>
 <div id="oppScore" class="score-pill">0</div>
@@ -715,76 +876,118 @@ Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors mer
 </div>
 
 <button type="button" id="openGuideBtn" class="guide-btn">📖 How to Play &amp; Game Guide</button>
+
 </div>
 
 <!-- Daily Challenges Modal -->
+
 <div id="dailyModal" class="modal-backdrop" role="dialog" aria-modal="true">
 <div class="modal-card">
+
 <div class="modal-head">
 <h2>Daily Challenges</h2>
 <button type="button" class="close-x" data-close="dailyModal">✕</button>
 </div>
+
 <div class="star-badge">★</div>
-<p style="text-align:center;font-size:.82rem;color:#475569">
+
+<p style="text-align:center;font-size:.82rem;color:#c4b8d5">
 Score 160+ points in a match today to win a Gold Star!
 </p>
+
 <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:800">
 <span id="dailyStatusText">In Progress</span>
 <span>Best Today: <span id="todayBestText">0</span></span>
 </div>
+
 <div class="bar-bg"><div id="dailyBarFill" class="bar-fill"></div></div>
-<div style="font-size:.78rem;color:#475569;display:flex;justify-content:space-between">
+
+<div style="font-size:.78rem;color:#c4b8d5;display:flex;justify-content:space-between">
 <span>Streak: <strong id="streakText">0</strong> days</span>
 <span>Total Stars: <strong id="modalStarText">0</strong></span>
 </div>
+
 <button type="button" class="btn-main" data-close="dailyModal" style="width:100%">Continue</button>
+
 </div>
 </div>
 
 <!-- Options Modal -->
+
 <div id="optionsModal" class="modal-backdrop" role="dialog" aria-modal="true">
 <div class="modal-card">
+
 <div class="modal-head">
 <h2>Options</h2>
 <button type="button" class="close-x" data-close="optionsModal">✕</button>
 </div>
 
 <div class="opt-list">
+
 <button type="button" class="opt-btn" id="toggleSoundBtn">
-<div><div>Sound Effects</div><div class="opt-sub">Merge &amp; blast feedback</div></div>
-<span id="soundStatus" style="color:#059669">ON</span>
+<div>
+<div>Sound Effects</div>
+<div class="opt-sub">Merge &amp; blast feedback</div>
+</div>
+<span id="soundStatus" style="color:#4ade80">ON</span>
 </button>
+
 <button type="button" class="opt-btn" id="toggleHintsBtn">
-<div><div>Merge Highlights</div><div class="opt-sub">Show neighbor merge slots</div></div>
-<span id="hintsStatus" style="color:#059669">ON</span>
+<div>
+<div>Merge Highlights</div>
+<div class="opt-sub">Show neighbor merge slots</div>
+</div>
+<span id="hintsStatus" style="color:#4ade80">ON</span>
 </button>
+
 </div>
 
 <div class="opt-list">
+
 <button type="button" class="opt-btn" id="optHelpBtn">
-<div><div>Help / How to Play</div><div class="opt-sub">Game rules and instructions</div></div>
-<span>›</span>
-</button>
-<button type="button" class="opt-btn" id="optAboutBtn">
-<div><div>About Game</div><div class="opt-sub">Hexa Stack VS on PlayNova</div></div>
-<span>›</span>
-</button>
-<button type="button" class="opt-btn" id="optPrivacyBtn">
-<div><div>Privacy Rights &amp; Preferences</div><div class="opt-sub">Local save &amp; privacy policy info</div></div>
-<span>›</span>
-</button>
-<button type="button" class="opt-btn" id="optAdsBtn">
-<div><div>Ad Preferences</div><div class="opt-sub">Browser play &amp; ad consent details</div></div>
-<span style="color:#d97706">INFO</span>
-</button>
+<div>
+<div>Help / How to Play</div>
+<div class="opt-sub">Game rules and instructions</div>
 </div>
+<span>›</span>
+</button>
+
+<button type="button" class="opt-btn" id="optAboutBtn">
+<div>
+<div>About Game</div>
+<div class="opt-sub">Hexa Stack VS on PlayNova</div>
+</div>
+<span>›</span>
+</button>
+
+<button type="button" class="opt-btn" id="optPrivacyBtn">
+<div>
+<div>Privacy Rights &amp; Preferences</div>
+<div class="opt-sub">Local save &amp; privacy policy info</div>
+</div>
+<span>›</span>
+</button>
+
+<button type="button" class="opt-btn" id="optAdsBtn">
+<div>
+<div>Ad Preferences</div>
+<div class="opt-sub">Browser play &amp; ad consent details</div>
+</div>
+<span style="color:#F6D36B">INFO</span>
+</button>
+
+</div>
+
 <div id="detailBox" class="detail-box"></div>
 </div>
 </div>
 
 <!-- How to Play / Description / FAQs popup -->
+
 <div id="guideModal" class="guide-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+
 <div class="guide-card">
+
 <div class="guide-head">
 <h2 id="guideTitle">How to Play Hexa Stack VS</h2>
 <button type="button" id="closeGuideBtn" class="guide-close" aria-label="Close guide">✕</button>
@@ -799,15 +1002,20 @@ Score 160+ points in a match today to win a Gold Star!
 <div class="guide-body">
 
 <div class="guide-page" id="guide-how">
+
 <h3>Game Objective</h3>
+
 <p>Hexa Stack VS is a colorful tile-stacking puzzle game. Your goal is to place stacks strategically, merge matching neighboring colors, create powerful 10-tile blasts and score more points than your opponent.</p>
 
-<div class="guide-note"><strong>Winning goal:</strong> Reach 220 points before your opponent to win the match.</div>
+<div class="guide-note">
+<strong>Winning goal:</strong> Reach 220 points before your opponent to win the match.
+</div>
 
 <h3>How to Play</h3>
+
 <ul>
 <li>Look at the three available tile stacks at the bottom of the game.</li>
-<li>Tap one stack to select it. The selected stack gets a blue highlight.</li>
+<li>Tap one stack to select it. The selected stack gets a purple highlight.</li>
 <li>Tap an empty or available board slot to place your selected stack.</li>
 <li>You can place a stack only when the total number of tiles in that slot stays at 10 or fewer.</li>
 <li>When neighboring stacks have matching top colors, matching tiles automatically merge into your placed stack.</li>
@@ -817,6 +1025,7 @@ Score 160+ points in a match today to win a Gold Star!
 </ul>
 
 <h3>Controls</h3>
+
 <ul>
 <li><strong>Select a stack:</strong> Tap one of the three stacks at the bottom.</li>
 <li><strong>Place tiles:</strong> Tap an available slot on the board.</li>
@@ -826,6 +1035,7 @@ Score 160+ points in a match today to win a Gold Star!
 </ul>
 
 <h3>Scoring System</h3>
+
 <ul>
 <li>Placing tiles: 10 points for each tile in your selected stack.</li>
 <li>Matching merge: 15 bonus points for every merged tile.</li>
@@ -834,6 +1044,7 @@ Score 160+ points in a match today to win a Gold Star!
 </ul>
 
 <h3>Smart Puzzle Tips</h3>
+
 <ul>
 <li>Check the gold-highlighted slots before placing your stack. These show useful matching opportunities.</li>
 <li>Choose stacks carefully and look at the top color of each stack.</li>
@@ -843,13 +1054,20 @@ Score 160+ points in a match today to win a Gold Star!
 <li>Use the merge highlights setting in Options to turn hints on or off.</li>
 </ul>
 
-<div class="guide-note"><strong>Pro Tip:</strong> Before every move, check the highlighted slots and compare the top color of your selected stack. A well-planned merge can help you reach the winning score faster.</div>
+<div class="guide-note">
+<strong>Pro Tip:</strong> Before every move, check the highlighted slots and compare the top color of your selected stack. A well-planned merge can help you reach the winning score faster.
+</div>
+
 </div>
 
 <div class="guide-page" id="guide-about" hidden>
+
 <h3>About Hexa Stack VS</h3>
+
 <p>Hexa Stack VS is a strategy-based tile puzzle game available on PlayNova. It combines colorful stacked tiles, automatic neighbor merging, competitive VS scoring and daily challenges.</p>
+
 <h3>Game Features</h3>
+
 <ul>
 <li>3D-inspired colorful stacked tile board.</li>
 <li>Player versus computer opponent gameplay.</li>
@@ -860,62 +1078,87 @@ Score 160+ points in a match today to win a Gold Star!
 <li>Mobile-friendly controls and fullscreen mode.</li>
 <li>Local browser saving for stars, streak and settings.</li>
 </ul>
-<h3>Play on PlayNova</h3>
-<p>Play more free browser games on PlayNova. No game installation is required. Open the game in your browser and start playing.</p>
+
+<h3>Play More Free Games</h3>
+
+<p>Explore more free browser games on PlayNova. Try these puzzle and arcade games:</p>
+
+<div class="related-games">
+<a href="nova-2048.html">Nova 2048</a>
+<a href="block-blast.html">Block Blast</a>
+<a href="ludo.html">Ludo</a>
+<a href="match-3.html">Match 3</a>
+<a href="index.html">All Games</a>
+</div>
+
+<p style="margin-top:12px">No game installation is required. Open a game in your browser and start playing.</p>
+
 </div>
 
 <div class="guide-page" id="guide-faq" hidden>
+
 <h3>Frequently Asked Questions</h3>
 
 <div class="faq-item">
 <strong>1. Is Hexa Stack VS free to play?</strong>
 <p>Yes. You can play Hexa Stack VS for free on PlayNova in your web browser.</p>
 </div>
+
 <div class="faq-item">
 <strong>2. How do I win the match?</strong>
 <p>Reach 220 points before your opponent to win the match.</p>
 </div>
+
 <div class="faq-item">
 <strong>3. How do tile merges work?</strong>
 <p>When you place a stack next to a stack with the same top color, matching top tiles automatically merge into your stack.</p>
 </div>
+
 <div class="faq-item">
 <strong>4. What happens when a stack reaches 10 tiles?</strong>
 <p>The stack blasts and clears the slot, giving you a 100-point bonus.</p>
 </div>
+
 <div class="faq-item">
 <strong>5. Can I play on my mobile phone?</strong>
 <p>Yes. The game supports touch controls on mobile phones and tablets.</p>
 </div>
+
 <div class="faq-item">
 <strong>6. What do the gold highlights mean?</strong>
 <p>Gold-highlighted slots show where matching neighbor colors are available for a possible merge.</p>
 </div>
+
 <div class="faq-item">
 <strong>7. How do I earn a Gold Star?</strong>
 <p>Score at least 160 points in a match to complete the Daily Challenge and earn a Gold Star.</p>
 </div>
+
 <div class="faq-item">
 <strong>8. Does the game save my progress?</strong>
 <p>Your stars, streak, daily best score and settings are saved locally in your browser when local storage is available.</p>
 </div>
+
 <div class="faq-item">
 <strong>9. Can I restart the game?</strong>
 <p>Yes. Press New Match to start a fresh match.</p>
 </div>
+
 <div class="faq-item">
 <strong>10. Do I need to install anything?</strong>
 <p>No. Hexa Stack VS runs directly in your browser.</p>
 </div>
-</div>
 
+</div>
 </div>
 
 <div class="guide-footer">
 <button type="button" class="guide-done" id="guideDoneBtn">Got it</button>
 </div>
+
 </div>
 </div>
+
 </main>
 
 <script>
@@ -1100,6 +1343,7 @@ persist();
 }else{
 oppScore+=pts;
 }
+
 return{pts,merged,blasted};
 }
 
@@ -1107,6 +1351,7 @@ function refreshHud(){
 youScoreEl.textContent=String(youScore);
 oppScoreEl.textContent=String(oppScore);
 starCountEl.textContent=String(data.stars);
+
 youLabelEl.classList.toggle("turn-glow",myTurn&&!over);
 youLabelEl.textContent=myTurn&&!over?"You • Turn":"You";
 oppLabelEl.textContent=!myTurn&&!over?"Opponent...":"Opponent";
@@ -1126,6 +1371,7 @@ $("hintsStatus").textContent=data.hints?"ON":"OFF";
 function checkWin(){
 if(youScore>=GOAL||oppScore>=GOAL){
 over=true;
+
 if(youScore>oppScore){
 statusStripEl.textContent="You win! "+youScore+" vs "+oppScore+" — Tap New Match to play again.";
 }else if(oppScore>youScore){
@@ -1133,6 +1379,7 @@ statusStripEl.textContent="Opponent wins ("+oppScore+" vs "+youScore+") — Tap 
 }else{
 statusStripEl.textContent="Draw at "+youScore+"! Tap New Match to play again.";
 }
+
 return true;
 }
 return false;
@@ -1140,24 +1387,32 @@ return false;
 
 function aiTurn(){
 if(over)return;
+
 const botPiece=randStack();
+
 let valid=board.map((s,i)=>({s,i})).filter(x=>x.s.length+botPiece.length<=MAX_STACK);
+
 if(!valid.length){
 board=Array.from({length:SLOTS},()=>[]);
 valid=board.map((s,i)=>({s,i}));
 }
+
 const pick=valid[Math.floor(Math.random()*valid.length)];
 const res=placeStack(pick.i,botPiece,false);
+
 myTurn=true;
+
 if(!checkWin()){
 const note=res.blasted?" 10-TILE BLAST!":(res.merged>0?" Merged +"+res.merged+"!":"");
 statusStripEl.textContent="Opponent +"+res.pts+"."+note+" Your turn!";
 }
+
 draw();
 }
 
 function onSlotClick(idx){
 if(!myTurn||over)return;
+
 const piece=tray[selectedTray];
 if(!piece)return;
 
@@ -1182,8 +1437,11 @@ return;
 }
 
 myTurn=false;
+
 const note=res.blasted?" 10-TILE BLAST (+100)!":(res.merged>0?" Pulled +"+res.merged+" tiles!":"");
+
 statusStripEl.textContent="You +"+res.pts+"."+note+" Opponent turn...";
+
 draw();
 setTimeout(aiTurn,500);
 }
@@ -1191,6 +1449,7 @@ setTimeout(aiTurn,500);
 function draw(){
 refreshHud();
 isoGridEl.innerHTML="";
+
 const active=tray[selectedTray];
 const activeTopColor=active?active[active.length-1].color:null;
 
@@ -1243,6 +1502,7 @@ isoGridEl.appendChild(slot);
 });
 
 trayRowEl.innerHTML="";
+
 tray.forEach((piece,idx)=>{
 const item=document.createElement("button");
 item.type="button";
@@ -1253,6 +1513,7 @@ item.classList.add("used");
 item.disabled=true;
 }else{
 if(idx===selectedTray)item.classList.add("selected");
+
 const top=piece[piece.length-1];
 const dia=document.createElement("div");
 dia.className="tray-diamond";
@@ -1266,11 +1527,13 @@ cnt.textContent=piece.length+" tiles";
 item.appendChild(cnt);
 
 item.setAttribute("aria-label","Select stack with "+piece.length+" tiles");
+
 item.addEventListener("click",()=>{
 selectedTray=idx;
 draw();
 });
 }
+
 trayRowEl.appendChild(item);
 });
 }
@@ -1282,13 +1545,16 @@ oppScore=0;
 myTurn=true;
 over=false;
 refillTray();
+
 statusStripEl.textContent="Select a stack below and tap any slot (up to 10 tiles). Same-color neighbors merge & 10 tiles blast!";
+
 draw();
 }
 
 function openModal(id){
 $(id).classList.add("open");
 }
+
 function closeModal(id){
 $(id).classList.remove("open");
 }
@@ -1332,6 +1598,7 @@ draw();
 });
 
 /* Guide popup tabs */
+
 const guideModal=$("guideModal");
 const guideTitle=$("guideTitle");
 
@@ -1354,29 +1621,36 @@ how:$("guide-how"),
 about:$("guide-about"),
 faq:$("guide-faq")
 };
+
 Object.keys(pages).forEach(key=>{
 pages[key].hidden=key!==tab;
 });
+
 document.querySelectorAll(".guide-tab").forEach(btn=>{
 btn.classList.toggle("active",btn.dataset.guide===tab);
 });
+
 guideTitle.textContent=
 tab==="faq"?"Frequently Asked Questions":
 tab==="about"?"About Hexa Stack VS":
 "How to Play Hexa Stack VS";
+
 $("guide-how").parentElement.scrollTop=0;
 }
 
 $("openGuideBtn").addEventListener("click",()=>openGuide("how"));
 $("helpQuickBtn").addEventListener("click",()=>openGuide("how"));
+
 $("optHelpBtn").addEventListener("click",()=>{
 closeModal("optionsModal");
 openGuide("how");
 });
+
 $("optAboutBtn").addEventListener("click",()=>{
 closeModal("optionsModal");
 openGuide("about");
 });
+
 $("closeGuideBtn").addEventListener("click",closeGuide);
 $("guideDoneBtn").addEventListener("click",closeGuide);
 
@@ -1396,10 +1670,17 @@ document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove(
 });
 
 $("optPrivacyBtn").addEventListener("click",()=>{
-showDetail("Privacy Rights & Preferences","Stars, streak and settings are saved locally in your browser. See the PlayNova Privacy Policy for full details.");
+showDetail(
+"Privacy Rights & Preferences",
+"Stars, streak and settings are saved locally in your browser. See the PlayNova Privacy Policy for full details."
+);
 });
+
 $("optAdsBtn").addEventListener("click",()=>{
-showDetail("Ad Preferences","Play directly in your browser. Check the PlayNova Privacy Policy for ad consent and cookie information.");
+showDetail(
+"Ad Preferences",
+"Play directly in your browser. Check the PlayNova Privacy Policy for ad consent and cookie information."
+);
 });
 
 $("newMatchBtn").addEventListener("click",newGame);
@@ -1412,6 +1693,7 @@ gameStage.style.setProperty("--stage-height",h+"px");
 
 fsBtn.addEventListener("click",async()=>{
 syncViewport();
+
 try{
 if(!document.fullscreenElement){
 await gameStage.requestFullscreen();
@@ -1424,6 +1706,7 @@ fsBtn.textContent="⛶ Fullscreen";
 const expanded=gameStage.classList.toggle("mobile-expanded");
 fsBtn.textContent=expanded?"✕ Exit":"⛶ Fullscreen";
 }
+
 syncViewport();
 });
 
@@ -1439,11 +1722,14 @@ if(window.visualViewport){
 window.visualViewport.addEventListener("resize",syncViewport);
 window.visualViewport.addEventListener("scroll",syncViewport);
 }
+
 window.addEventListener("resize",syncViewport);
 
 syncViewport();
 newGame();
+
 })();
 </script>
+
 </body>
 </html>
