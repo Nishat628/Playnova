@@ -3,31 +3,85 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#100824">
-<meta name="description" content="Play Candy Pop Mania by PlayNova. Match colorful candies, unlock exciting themes and complete unlimited match-3 puzzle levels.">
-<meta property="og:title" content="Candy Pop Mania | PlayNova">
-<meta property="og:description" content="Match candies, unlock new candy themes and complete exciting levels.">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071B1B">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="PlayNova">
+
+<title>Candy Pop Mania – Free Online Match 3 Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Candy Pop Mania free online at PlayNova. Match colorful candies, beat puzzle levels, unlock seven candy themes and save your progress. Play on mobile or desktop.">
+
 <link rel="canonical" href="https://playnovagames.online/candy-pop-mania.html">
-<title>Candy Pop Mania | PlayNova</title>
+
+<meta property="og:title" content="Candy Pop Mania – Free Match 3 Puzzle Game | PlayNova">
+<meta property="og:description" content="Match colorful candies, complete puzzle levels and unlock exciting candy themes in Candy Pop Mania.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnovagames.online/candy-pop-mania.html">
+<meta property="og:site_name" content="PlayNova">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Candy Pop Mania | PlayNova">
+<meta name="twitter:description" content="Play a free online match-3 candy puzzle game. Match candies and unlock new themes.">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Candy Pop Mania",
+  "description":"An original free online match-3 puzzle game. Swap candies, create combinations, complete levels and unlock colorful candy themes.",
+  "genre":["Puzzle","Match 3","Casual"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://playnovagames.online/candy-pop-mania.html",
+  "isAccessibleForFree":true,
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayNova",
+    "url":"https://playnovagames.online/"
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-T97V3MGW7D');
+</script>
 
 <style>
 :root{
- --bg:#100824;
- --panel:#241344;
- --purple:#a855f7;
- --pink:#ff62c0;
- --gold:#ffd76a;
- --text:#fff;
- --muted:#d2c0eb;
+ --bg:#071B1B;
+ --surface:#0D2928;
+ --surface-2:#10302F;
+ --panel:#123735;
+ --panel-2:#17413F;
+ --accent:#35D6C5;
+ --accent-soft:#8AF5E8;
+ --text:#F1FFFC;
+ --muted:#9BBDB8;
+ --border:rgba(53,214,197,.18);
+ --shadow:rgba(0,0,0,.42);
+ --gold:#FFD76A;
+ --good:#35D6C5;
+ --bad:#FB7185;
  --candy-a:#ffffff70;
  --candy-b:#ffffff10;
- --board-a:#bd76ff;
- --board-b:#592590;
- --glow:#dcaaff;
+ --board-a:#247F78;
+ --board-b:#0B3936;
+ --glow:#8AF5E8;
 }
+
 *{box-sizing:border-box}
+
 html,body{
  margin:0;
  width:100%;
@@ -35,44 +89,61 @@ html,body{
  font-family:Arial,Helvetica,sans-serif;
  color:var(--text);
  background:
- radial-gradient(ellipse at 50% 0%,#54258a 0%,transparent 50%),
- linear-gradient(180deg,#170d2d,#090614);
+ radial-gradient(ellipse at 50% 0%,#164B46 0%,transparent 48%),
+ linear-gradient(180deg,#0A2423,#071B1B);
 }
-body{min-height:100dvh;overflow-x:hidden}
+
+body{
+ min-height:100dvh;
+ overflow-x:hidden;
+}
+
 button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid white;outline-offset:3px}
+
+button:focus-visible,
+a:focus-visible{
+ outline:3px solid var(--accent-soft);
+ outline-offset:3px;
+}
+
 a{color:inherit;text-decoration:none}
 
 .header{
- height:55px;
+ min-height:55px;
  display:flex;
  justify-content:space-between;
  align-items:center;
- padding:0 15px;
- background:#10091fed;
- border-bottom:1px solid #ffffff20;
+ padding:7px 15px;
+ background:rgba(7,27,27,.96);
+ border-bottom:1px solid var(--border);
 }
+
 .logo{
  font-size:19px;
  font-weight:1000;
  letter-spacing:1.5px;
- color:#ffd7ff;
- text-shadow:0 0 12px #db69ff;
+ color:var(--accent);
 }
+
 .logo small{
  display:block;
  font-size:7px;
  letter-spacing:3px;
- color:#c8a4ff;
+ color:var(--muted);
  margin-top:2px;
 }
+
 .header-link{
  font-size:12px;
- color:#e8d6ff;
- background:#ffffff12;
- border:1px solid #ffffff25;
+ color:var(--accent-soft);
+ background:var(--surface);
+ border:1px solid var(--border);
  border-radius:9px;
  padding:9px 12px;
+}
+
+.header-link:hover{
+ background:var(--panel);
 }
 
 .main{
@@ -83,14 +154,16 @@ a{color:inherit;text-decoration:none}
  justify-content:center;
  padding:9px 10px 14px;
 }
+
 .game-shell{
  width:min(100%,510px);
  padding:12px;
  border-radius:22px;
- border:1px solid #ffffff30;
- background:linear-gradient(145deg,#32195a,#170d30);
- box-shadow:0 15px 45px #0008,inset 0 1px 0 #ffffff20;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#123735,#0D2928);
+ box-shadow:0 15px 45px var(--shadow),inset 0 1px 0 #ffffff12;
 }
+
 .game-topline{
  display:flex;
  align-items:center;
@@ -98,23 +171,35 @@ a{color:inherit;text-decoration:none}
  gap:8px;
  margin-bottom:10px;
 }
+
 .game-title{
- color:#f4d7ff;
+ color:var(--accent-soft);
  font-size:12px;
  font-weight:900;
  letter-spacing:1.1px;
 }
-.top-actions{display:flex;gap:6px}
+
+.top-actions{
+ display:flex;
+ gap:6px;
+}
+
 .iconbtn{
- border:1px solid #ffffff30;
- background:#ffffff15;
- color:white;
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--text);
  border-radius:9px;
  min-width:37px;
  min-height:35px;
  padding:6px 9px;
  font-size:16px;
 }
+
+.iconbtn:hover{
+ background:var(--panel-2);
+ border-color:var(--accent);
+}
+
 .iconbtn:active{transform:scale(.94)}
 
 .level-line{
@@ -124,56 +209,78 @@ a{color:inherit;text-decoration:none}
  gap:8px;
  margin:0 2px 7px;
 }
-.level-name{color:#ffdbfa;font-size:12px;font-weight:900}
-.level-tag{color:#ffe18a;font-size:11px;font-weight:bold}
+
+.level-name{
+ color:var(--accent-soft);
+ font-size:12px;
+ font-weight:900;
+}
+
+.level-tag{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:bold;
+}
+
 .theme-name{
  text-align:center;
- color:#f5c9ff;
+ color:var(--accent-soft);
  font-size:10px;
  font-weight:900;
  letter-spacing:1px;
  margin-bottom:7px;
 }
+
 .level-progress{
  height:6px;
  border-radius:20px;
- background:#ffffff20;
+ background:#ffffff15;
  overflow:hidden;
  margin-bottom:10px;
 }
+
 .level-progress-fill{
  height:100%;
  width:0%;
- background:linear-gradient(90deg,#ff62c0,#ffd76a);
+ background:linear-gradient(90deg,#35D6C5,#8AF5E8);
  transition:width .3s;
 }
+
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:8px;
  margin-bottom:10px;
 }
+
 .stat{
  text-align:center;
  border-radius:12px;
  padding:9px 4px;
- background:linear-gradient(145deg,#7941b9,#3c206e);
- border:1px solid #ffffff30;
- box-shadow:inset 0 1px 0 #ffffff30,0 4px 9px #0004;
+ background:linear-gradient(145deg,#17413F,#10302F);
+ border:1px solid var(--border);
+ box-shadow:inset 0 1px 0 #ffffff12,0 4px 9px #0003;
 }
+
 .stat small{
  display:block;
- color:#e8d0ff;
+ color:var(--muted);
  font-size:9px;
  font-weight:bold;
  letter-spacing:1px;
  margin-bottom:4px;
 }
-.stat strong{font-size:20px;font-weight:900}
+
+.stat strong{
+ font-size:20px;
+ font-weight:900;
+ color:var(--text);
+}
+
 .message{
  min-height:24px;
  text-align:center;
- color:#ffe69b;
+ color:var(--accent-soft);
  font-weight:bold;
  font-size:12px;
  margin:0 0 7px;
@@ -181,13 +288,14 @@ a{color:inherit;text-decoration:none}
 
 .board-frame{
  width:100%;
- background:linear-gradient(145deg,var(--board-a),var(--board-b) 50%,#2b104d);
+ background:linear-gradient(145deg,var(--board-a),var(--board-b) 50%,#092221);
  border:3px solid var(--glow);
  border-radius:16px;
  padding:7px;
- box-shadow:0 10px 25px #0008,inset 0 2px 5px #fff8;
+ box-shadow:0 10px 25px #0007,inset 0 2px 5px #ffffff55;
  transition:background .4s,border-color .4s;
 }
+
 .board{
  display:grid;
  grid-template-columns:repeat(8,minmax(0,1fr));
@@ -196,6 +304,7 @@ a{color:inherit;text-decoration:none}
  aspect-ratio:1;
  touch-action:manipulation;
 }
+
 .candy{
  min-width:0;
  min-height:0;
@@ -207,20 +316,24 @@ a{color:inherit;text-decoration:none}
  justify-content:center;
  font-size:clamp(17px,5.4vw,31px);
  background:linear-gradient(145deg,var(--candy-a),var(--candy-b) 55%,#0003);
- box-shadow:inset 0 3px 4px #fff8,inset 0 -4px 5px #0002,0 3px 4px #0004;
+ box-shadow:inset 0 3px 4px #ffffff55,inset 0 -4px 5px #0002,0 3px 4px #0004;
  text-shadow:0 3px 3px #0005;
  user-select:none;
  -webkit-tap-highlight-color:transparent;
  transition:background .35s,filter .35s;
 }
+
 .candy:active{transform:scale(.88)}
+
 .candy.selected{
  transform:scale(1.08);
- outline:3px solid white;
+ outline:3px solid var(--accent-soft);
  z-index:2;
  filter:brightness(1.3);
 }
+
 .candy.pop{animation:pop .24s ease}
+
 @keyframes pop{
  0%{transform:scale(1);opacity:1}
  60%{transform:scale(1.3);opacity:.7}
@@ -233,31 +346,44 @@ a{color:inherit;text-decoration:none}
  gap:8px;
  margin-top:10px;
 }
+
 .control{
- border:1px solid #ffffff35;
+ border:1px solid var(--border);
  border-radius:11px;
  padding:11px 7px;
- color:white;
+ color:var(--text);
  font-size:12px;
  font-weight:900;
- background:linear-gradient(145deg,#803fbd,#49217b);
- box-shadow:0 4px 9px #0005;
+ background:linear-gradient(145deg,#17413F,#10302F);
+ box-shadow:0 4px 9px #0004;
 }
+
+.control:hover{
+ border-color:var(--accent);
+ background:var(--panel-2);
+}
+
 .control:active{transform:scale(.97)}
+
 .bottom-actions{
  display:flex;
  justify-content:center;
  gap:16px;
  margin-top:10px;
 }
+
 .text-action{
  border:0;
  padding:5px;
- color:#e4c8ff;
+ color:var(--accent-soft);
  background:transparent;
  font-size:10px;
  font-weight:bold;
 }
+
+.text-action:hover{color:white}
+
+/* MODALS */
 
 .modal{
  position:fixed;
@@ -267,51 +393,86 @@ a{color:inherit;text-decoration:none}
  align-items:center;
  justify-content:center;
  padding:18px;
- background:#080414ef;
+ background:rgba(3,17,17,.94);
  backdrop-filter:blur(8px);
 }
+
 .modal.show{display:flex}
+
 .modal-box{
  width:100%;
  max-width:370px;
  text-align:center;
  padding:25px 20px;
  border-radius:22px;
- border:2px solid #d89aff;
- background:linear-gradient(150deg,#59288f,#241044);
- box-shadow:0 15px 50px #000b,0 0 25px #b34aff55;
+ border:1px solid var(--accent);
+ background:linear-gradient(150deg,#17413F,#0D2928);
+ box-shadow:0 15px 50px #000b,0 0 25px #35D6C522;
 }
-.modal-box h2{color:#ffe0ff;font-size:25px;margin:9px 0}
-.modal-box p{color:#e5d2fa;line-height:1.6;font-size:13px}
+
+.modal-box h2{
+ color:var(--accent-soft);
+ font-size:25px;
+ margin:9px 0;
+}
+
+.modal-box p{
+ color:#D0EAE5;
+ line-height:1.6;
+ font-size:13px;
+}
+
 .big-candy{font-size:48px}
+
 .primary{
  width:100%;
  border:0;
  border-radius:12px;
  padding:13px;
- color:white;
+ color:#06201E;
  font-size:13px;
  font-weight:900;
- background:linear-gradient(90deg,#ff65bd,#a94cf0);
- box-shadow:0 5px 18px #bd4cff45;
+ background:linear-gradient(135deg,#35D6C5,#8AF5E8);
+ box-shadow:0 5px 18px #35D6C522;
  margin-top:12px;
 }
+
+.primary:hover{filter:brightness(1.08)}
+
 .secondary{
  width:100%;
- border:1px solid #ffffff35;
+ border:1px solid var(--border);
  border-radius:12px;
  padding:11px;
- color:white;
- background:#ffffff15;
+ color:var(--text);
+ background:var(--panel);
  font-weight:bold;
  margin-top:8px;
 }
-.help-box{max-width:430px;max-height:80dvh;overflow:auto;text-align:left}
-.help-box h2{text-align:center}
-.help-box p{font-size:13px;line-height:1.7;color:#e2d2f6}
-.help-box h3{color:#ffd5fa;font-size:14px;margin:15px 0 5px}
 
-/* THEMES */
+.help-box{
+ max-width:430px;
+ max-height:80dvh;
+ overflow:auto;
+ text-align:left;
+}
+
+.help-box h2{text-align:center}
+
+.help-box p{
+ font-size:13px;
+ line-height:1.7;
+ color:#D0EAE5;
+}
+
+.help-box h3{
+ color:var(--accent-soft);
+ font-size:14px;
+ margin:15px 0 5px;
+}
+
+/* CANDY THEMES: GAME ARTWORK REMAINS COLORFUL */
+
 body.theme-neon{
  --board-a:#25c9ed;
  --board-b:#34217f;
@@ -319,6 +480,7 @@ body.theme-neon{
  --candy-a:#a5ffff;
  --candy-b:#1b4b9a;
 }
+
 body.theme-gem{
  --board-a:#d26eff;
  --board-b:#37116f;
@@ -326,6 +488,7 @@ body.theme-gem{
  --candy-a:#f5c5ff;
  --candy-b:#54218d;
 }
+
 body.theme-crystal{
  --board-a:#52d8ff;
  --board-b:#164b82;
@@ -333,6 +496,7 @@ body.theme-crystal{
  --candy-a:#e8ffff;
  --candy-b:#2373b8;
 }
+
 body.theme-rainbow{
  --board-a:#ff65b7;
  --board-b:#6533bc;
@@ -340,6 +504,7 @@ body.theme-rainbow{
  --candy-a:#fff3a8;
  --candy-b:#b92d96;
 }
+
 body.theme-magic{
  --board-a:#ffad54;
  --board-b:#7c287f;
@@ -347,6 +512,7 @@ body.theme-magic{
  --candy-a:#fff0c2;
  --candy-b:#8c3eaa;
 }
+
 body.theme-cosmic{
  --board-a:#5c54ff;
  --board-b:#14194f;
@@ -354,18 +520,23 @@ body.theme-cosmic{
  --candy-a:#e2e4ff;
  --candy-b:#252d91;
 }
+
 body.theme-neon .candy,
 body.theme-crystal .candy,
 body.theme-cosmic .candy{
  filter:saturate(1.25);
 }
+
 body.theme-gem .candy,
 body.theme-magic .candy{
  border-radius:13px 7px 13px 7px;
 }
+
 body.theme-rainbow .candy{
  border-radius:50%;
 }
+
+/* FULLSCREEN */
 
 .game-shell:fullscreen,
 .game-shell.expanded{
@@ -379,19 +550,23 @@ body.theme-rainbow .candy{
  display:flex;
  flex-direction:column;
  justify-content:center;
- background:radial-gradient(ellipse at top,#54258a,#100824 70%);
+ background:radial-gradient(ellipse at top,#164B46,#071B1B 70%);
  overflow:hidden;
 }
+
 .game-shell:fullscreen .board-frame,
 .game-shell.expanded .board-frame{
- width:min( min(92vw,70vh),520px);
+ width:min(min(92vw,70vh),520px);
  max-width:100%;
  margin:0 auto;
 }
+
 .game-shell:fullscreen .board,
 .game-shell.expanded .board{gap:4px}
+
 .game-shell:fullscreen .candy,
 .game-shell.expanded .candy{font-size:clamp(18px,4.5vh,38px)}
+
 .game-shell:fullscreen .game-topline,
 .game-shell:fullscreen .level-line,
 .game-shell:fullscreen .level-progress,
@@ -410,13 +585,59 @@ body.theme-rainbow .candy{
  margin-left:auto;
  margin-right:auto;
 }
+
 .game-shell:fullscreen .message,
 .game-shell.expanded .message{min-height:18px}
+
 .game-shell:fullscreen .stat strong,
 .game-shell.expanded .stat strong{font-size:22px}
 
+/* SEO INTRO */
+
+.seo-intro{
+ width:min(100% - 28px,510px);
+ margin:0 auto 22px;
+ padding:14px 16px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:var(--surface);
+}
+
+.seo-intro h1{
+ margin:0 0 7px;
+ font-size:16px;
+ color:var(--accent-soft);
+}
+
+.seo-intro p{
+ margin:0;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+}
+
+.page-footer{
+ text-align:center;
+ padding:14px 12px 22px;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.page-footer nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:16px;
+ margin-bottom:9px;
+}
+
+.page-footer a{color:var(--accent-soft)}
+.page-footer a:hover{color:white}
+
+/* RESPONSIVE */
+
 @media(max-width:600px){
- .header{height:49px;padding:0 12px}
+ .header{min-height:49px;padding:7px 12px}
  .logo{font-size:17px}
  .main{min-height:calc(100dvh - 49px);padding:7px 8px 10px}
  .game-shell{padding:9px;border-radius:17px}
@@ -429,6 +650,7 @@ body.theme-rainbow .candy{
  .control{padding:10px 5px;font-size:11px}
  .bottom-actions{margin-top:7px}
 }
+
 @media(max-height:720px){
  .main{padding-top:4px;padding-bottom:4px}
  .game-shell{padding:8px}
@@ -440,12 +662,14 @@ body.theme-rainbow .candy{
  .controls{margin-top:7px}
  .control{padding:9px 5px}
 }
+
 @media(max-width:360px){
  .game-title{font-size:10px}
  .iconbtn{min-width:33px;padding:5px}
  .board{gap:2px}
  .candy{border-radius:5px}
 }
+
 @media(orientation:landscape) and (max-height:520px){
  .game-shell:fullscreen,
  .game-shell.expanded{
@@ -454,15 +678,18 @@ body.theme-rainbow .candy{
   align-content:center;
   gap:8px;
  }
+
  .game-shell:fullscreen .board-frame,
  .game-shell.expanded .board-frame{
   width:min(68vh,48vw);
   margin:0;
  }
+
  .game-shell:fullscreen .game-topline,
  .game-shell.expanded .game-topline{
   width:45%;
  }
+
  .game-shell:fullscreen .level-line,
  .game-shell:fullscreen .level-progress,
  .game-shell:fullscreen .stats,
@@ -478,13 +705,21 @@ body.theme-rainbow .candy{
   width:45%;
  }
 }
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+}
 </style>
 </head>
 
 <body>
 
 <header class="header">
- <a class="logo" href="/">
+ <a class="logo" href="/" aria-label="PlayNova home">
   PLAYNOVA
   <small>A NEW WORLD OF PLAY</small>
  </a>
@@ -492,14 +727,14 @@ body.theme-rainbow .candy{
 </header>
 
 <main class="main">
-<section class="game-shell" id="gameShell">
+<section class="game-shell" id="gameShell" aria-label="Candy Pop Mania game">
 
  <div class="game-topline">
   <span class="game-title">🍬 CANDY POP MANIA</span>
   <div class="top-actions">
-   <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+   <button class="iconbtn" id="soundBtn" aria-label="Mute sound">🔊</button>
    <button class="iconbtn" id="helpBtn" aria-label="How to play">?</button>
-   <button class="iconbtn" id="fullscreenBtn" aria-label="Expand game">⛶</button>
+   <button class="iconbtn" id="fullscreenBtn" aria-label="Expand game" aria-pressed="false">⛶</button>
   </div>
  </div>
 
@@ -510,11 +745,11 @@ body.theme-rainbow .candy{
 
  <div class="theme-name" id="themeName">🍓 CLASSIC CANDIES</div>
 
- <div class="level-progress">
+ <div class="level-progress" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
   <div class="level-progress-fill" id="progress"></div>
  </div>
 
- <div class="stats">
+ <div class="stats" aria-label="Game statistics">
   <div class="stat">
    <small>SCORE</small>
    <strong id="score">0</strong>
@@ -532,7 +767,7 @@ body.theme-rainbow .candy{
  <div class="message" id="message" aria-live="polite">Match 3 or more candies!</div>
 
  <div class="board-frame">
-  <div class="board" id="board" aria-label="Candy game board"></div>
+  <div class="board" id="board" role="group" aria-label="Candy game board"></div>
  </div>
 
  <div class="controls">
@@ -548,17 +783,37 @@ body.theme-rainbow .candy{
 </section>
 </main>
 
-<div class="modal show" id="startModal">
+<section class="seo-intro" aria-labelledby="seo-title">
+ <h1 id="seo-title">Free Online Candy Match 3 Puzzle Game</h1>
+ <p>
+  Play Candy Pop Mania, a free online match-3 puzzle game by PlayNova.
+  Swap neighboring candies, match three or more identical pieces, earn points
+  and complete progressively challenging levels. Discover seven colorful
+  candy themes and continue your saved game on mobile or desktop.
+ </p>
+</section>
+
+<footer class="page-footer">
+ <nav aria-label="Footer navigation">
+  <a href="/">Home</a>
+  <a href="/#games">All Games</a>
+  <a href="/privacy-policy.html">Privacy Policy</a>
+  <a href="/contact.html">Contact</a>
+ </nav>
+ © 2026 PlayNova. All rights reserved.
+</footer>
+
+<div class="modal show" id="startModal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
  <div class="modal-box">
   <div class="big-candy">🍬🍭🍬</div>
-  <h2>CANDY POP MANIA</h2>
+  <h2 id="startTitle">CANDY POP MANIA</h2>
   <p>Welcome to the candy world!<br>Match candies, earn points and unlock new candy themes.</p>
   <p>Your saved progress: <strong id="savedLevelText">Level 1</strong></p>
   <button class="primary" id="startBtn">LET'S PLAY!</button>
  </div>
 </div>
 
-<div class="modal" id="endModal">
+<div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle">
  <div class="modal-box">
   <div class="big-candy" id="endIcon">🏆</div>
   <h2 id="endTitle">LEVEL COMPLETE!</h2>
@@ -567,42 +822,54 @@ body.theme-rainbow .candy{
  </div>
 </div>
 
-<div class="modal" id="helpModal">
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
  <div class="modal-box help-box">
-  <h2>🍭 HOW TO PLAY</h2>
+  <h2 id="helpTitle">🍭 HOW TO PLAY</h2>
+
   <h3>1. Select a Candy</h3>
   <p>Tap any candy on the board.</p>
+
   <h3>2. Swap Candies</h3>
   <p>Tap a neighboring candy to swap. Only horizontal and vertical swaps are allowed.</p>
+
   <h3>3. Match Three</h3>
   <p>Match three or more candies of the same type to earn points.</p>
+
   <h3>4. Complete Levels</h3>
   <p>Reach the target score before your moves run out to unlock the next level.</p>
+
   <h3>5. Discover New Themes</h3>
   <p>Every five levels, discover a new candy design and colour theme!</p>
+
   <button class="primary" id="closeHelpBtn">GOT IT!</button>
  </div>
 </div>
 
-<div class="modal" id="aboutModal">
+<div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
  <div class="modal-box help-box">
-  <h2>🍬 ABOUT THE GAME</h2>
+  <h2 id="aboutTitle">🍬 ABOUT THE GAME</h2>
+
   <p>Candy Pop Mania is an original PlayNova match-3 puzzle game. Swap neighboring candies, create matches, trigger cascading reactions and reach your target score.</p>
+
   <h3>GAME FEATURES</h3>
-  <p>• 8 × 8 candy puzzle board<br>
-  • Six candy theme families<br>
-  • Unlimited progressive levels<br>
-  • New candy looks every 5 levels<br>
-  • Combo and chain reactions<br>
-  • Sound controls<br>
-  • Saved level progress<br>
-  • Mobile and desktop support</p>
+  <p>
+   • 8 × 8 candy puzzle board<br>
+   • Seven candy theme families<br>
+   • Progressive puzzle levels<br>
+   • New candy looks every 5 levels<br>
+   • Combo and chain reactions<br>
+   • Sound controls<br>
+   • Saved level progress<br>
+   • Mobile and desktop support
+  </p>
+
   <button class="primary" id="closeAboutBtn">BACK TO GAME</button>
  </div>
 </div>
 
 <script>
 "use strict";
+
 (()=>{
 const SIZE=8;
 
@@ -739,9 +1006,7 @@ function updateTheme(){
  currentTheme=getThemeIndex();
  const theme=getTheme();
 
- document.body.classList.remove(
-  ...THEMES.map(t=>t.css)
- );
+ document.body.classList.remove(...THEMES.map(t=>t.css));
  document.body.classList.add(theme.css);
 
  $("themeName").textContent=theme.icon+" "+theme.name;
@@ -760,15 +1025,18 @@ function createPlayableBoard(){
   for(let r=0;r<SIZE;r++){
    for(let c=0;c<SIZE;c++){
     let candy;
+
     do{
      candy=randomColor();
     }while(
      (c>=2&&grid[r][c-1]===candy&&grid[r][c-2]===candy)||
      (r>=2&&grid[r-1][c]===candy&&grid[r-2][c]===candy)
     );
+
     grid[r][c]=candy;
    }
   }
+
   attempts++;
  }while((findMatches().length||!hasPossibleMove())&&attempts<500);
 }
@@ -789,10 +1057,15 @@ function render(){
 
    if(selected&&selected.r===r&&selected.c===c){
     btn.classList.add("selected");
+    btn.setAttribute("aria-pressed","true");
+   }else{
+    btn.setAttribute("aria-pressed","false");
    }
+
    board.appendChild(btn);
   }
  }
+
  updateHUD();
 }
 
@@ -802,7 +1075,10 @@ function updateHUD(){
  $("levelTarget").textContent=target.toLocaleString();
  $("moves").textContent=moves;
  $("levelDisplay").textContent=level;
- $("progress").style.width=Math.min(100,score/target*100)+"%";
+
+ const percentage=Math.min(100,score/target*100);
+ $("progress").style.width=percentage+"%";
+ $("progressBar").setAttribute("aria-valuenow",Math.round(percentage));
 }
 
 function say(message){
@@ -814,27 +1090,36 @@ function findMatches(){
 
  for(let r=0;r<SIZE;r++){
   let start=0;
+
   while(start<SIZE){
    let end=start+1;
+
    while(end<SIZE&&grid[r][end]===grid[r][start])end++;
+
    if(end-start>=3){
     for(let c=start;c<end;c++)matched.add(r+","+c);
    }
+
    start=end;
   }
  }
 
  for(let c=0;c<SIZE;c++){
   let start=0;
+
   while(start<SIZE){
    let end=start+1;
+
    while(end<SIZE&&grid[end][c]===grid[start][c])end++;
+
    if(end-start>=3){
     for(let r=start;r<end;r++)matched.add(r+","+c);
    }
+
    start=end;
   }
  }
+
  return [...matched].map(key=>key.split(",").map(Number));
 }
 
@@ -883,6 +1168,7 @@ async function handleTap(r,c){
  swapCells(first,position);
  render();
  playTone(520,.07);
+
  await sleep(130);
 
  const matches=findMatches();
@@ -907,6 +1193,7 @@ async function resolveBoard(matches){
 
  while(matches.length){
   combo++;
+
   const count=matches.length;
   score+=count*60*combo;
 
@@ -916,11 +1203,13 @@ async function resolveBoard(matches){
    const cell=board.querySelector(
     '.candy[data-row="'+r+'"][data-col="'+c+'"]'
    );
+
    if(cell)cell.classList.add("pop");
   }
 
   playTone(650+combo*90,.12);
   updateHUD();
+
   await sleep(230);
 
   for(const [r,c] of matches)grid[r][c]=null;
@@ -943,8 +1232,10 @@ async function resolveBoard(matches){
 
   render();
   await sleep(160);
+
   matches=findMatches();
  }
+
  say("Great! Keep popping candies!");
 }
 
@@ -971,17 +1262,22 @@ function hasPossibleMove(){
  for(let r=0;r<SIZE;r++){
   for(let c=0;c<SIZE;c++){
    for(const [dr,dc] of [[0,1],[1,0]]){
-    const nr=r+dr,nc=c+dc;
+    const nr=r+dr;
+    const nc=c+dc;
+
     if(nr>=SIZE||nc>=SIZE)continue;
 
     swapCells({r,c},{r:nr,c:nc});
+
     const found=findMatches().length>0;
+
     swapCells({r,c},{r:nr,c:nc});
 
     if(found)return true;
    }
   }
  }
+
  return false;
 }
 
@@ -1001,7 +1297,7 @@ function showEnd(won){
   ?"Amazing! You completed Level "+level+". Your next candy theme unlocks at Level "+(Math.floor(level/5)*5+1)+"."
   :"You ran out of moves. Try again to complete Level "+level+"!";
 
- $("nextBtn").textContent=won?"UNLOCK NEXT LEVEL":"RETRY LEVEL";
+ $("nextBtn").textContent=won?"NEXT LEVEL":"RETRY LEVEL";
  $("endModal").classList.add("show");
 
  playTone(won?950:180,.25);
@@ -1042,7 +1338,9 @@ function startLevel(){
 
 function restart(){
  if(busy)return;
+
  $("endModal").classList.remove("show");
+
  startLevel();
  started=true;
  say("Level restarted!");
@@ -1056,6 +1354,7 @@ function playTone(frequency,duration){
   if(!AudioContextClass)return;
 
   if(!audio)audio=new AudioContextClass();
+
   if(audio.state==="suspended")audio.resume();
 
   const oscillator=audio.createOscillator();
@@ -1075,6 +1374,8 @@ function playTone(frequency,duration){
  }catch(e){}
 }
 
+/* BOARD INPUT */
+
 board.addEventListener("click",event=>{
  const candy=event.target.closest(".candy");
  if(!candy)return;
@@ -1085,8 +1386,11 @@ board.addEventListener("click",event=>{
  );
 });
 
+/* START GAME */
+
 $("startBtn").addEventListener("click",()=>{
  $("startModal").classList.remove("show");
+
  started=true;
  say("Let's pop some candy!");
  playTone(600,.1);
@@ -1096,6 +1400,7 @@ $("restartBtn").addEventListener("click",restart);
 
 $("shuffleBtn").addEventListener("click",()=>{
  if(!started||busy)return;
+
  shuffle();
  say("Board shuffled!");
  playTone(480,.1);
@@ -1109,9 +1414,13 @@ $("nextBtn").addEventListener("click",()=>{
  }
 });
 
+/* SOUND */
+
 $("soundBtn").addEventListener("click",()=>{
  soundEnabled=!soundEnabled;
+
  $("soundBtn").textContent=soundEnabled?"🔊":"🔇";
+
  $("soundBtn").setAttribute(
   "aria-label",
   soundEnabled?"Mute sound":"Enable sound"
@@ -1123,9 +1432,10 @@ $("soundBtn").addEventListener("click",()=>{
  }
 });
 
+/* FULLSCREEN */
+
 async function toggleFullscreen(){
  const game=$("gameShell");
- const button=$("fullscreenBtn");
 
  try{
   if(!document.fullscreenElement&&!game.classList.contains("expanded")){
@@ -1140,10 +1450,12 @@ async function toggleFullscreen(){
    if(document.fullscreenElement){
     await document.exitFullscreen();
    }
+
    game.classList.remove("expanded");
   }
  }catch(error){
-  game.classList.toggle("expanded");
+  const expanded=!game.classList.contains("expanded");
+  game.classList.toggle("expanded",expanded);
  }
 
  updateFullscreenButton();
@@ -1154,9 +1466,15 @@ function updateFullscreenButton(){
  $("gameShell").classList.contains("expanded");
 
  $("fullscreenBtn").textContent=expanded?"⤢":"⛶";
+
  $("fullscreenBtn").setAttribute(
   "aria-label",
   expanded?"Exit fullscreen":"Expand game"
+ );
+
+ $("fullscreenBtn").setAttribute(
+  "aria-pressed",
+  String(expanded)
  );
 }
 
@@ -1165,17 +1483,15 @@ $("fullscreenBtn").addEventListener("click",toggleFullscreen);
 document.addEventListener("fullscreenchange",updateFullscreenButton);
 document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  $("gameShell").classList.remove("expanded");
-  closeModal("helpModal");
-  closeModal("aboutModal");
-  updateFullscreenButton();
- }
-});
+/* HELP AND GAME INFO */
 
-function openModal(id){$(id).classList.add("show")}
-function closeModal(id){$(id).classList.remove("show")}
+function openModal(id){
+ $(id).classList.add("show");
+}
+
+function closeModal(id){
+ $(id).classList.remove("show");
+}
 
 $("helpBtn").addEventListener("click",()=>openModal("helpModal"));
 $("howBtn").addEventListener("click",()=>openModal("helpModal"));
@@ -1183,9 +1499,26 @@ $("closeHelpBtn").addEventListener("click",()=>closeModal("helpModal"));
 
 $("aboutBtn").addEventListener("click",()=>openModal("aboutModal"));
 $("closeAboutBtn").addEventListener("click",()=>closeModal("aboutModal"));
+ 
+/* CLOSE INFORMATION MODALS WITH ESCAPE */
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeModal("helpModal");
+  closeModal("aboutModal");
+
+  if($("gameShell").classList.contains("expanded")){
+   $("gameShell").classList.remove("expanded");
+  }
+
+  updateFullscreenButton();
+ }
+});
 
 /* LOAD SAVED PROGRESS */
+
 level=getSavedLevel();
+
 $("savedLevelText").textContent="Level "+level;
 
 startLevel();
