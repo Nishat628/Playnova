@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101210">
-<meta name="robots" content="index, follow, max-image-preview:large">
-
-<title>Nova Match 3 – Free Online Gem Matching Puzzle Game | PlayNova</title>
-<meta name="description" content="Play Nova Match 3 free online on PlayNova. Swap colorful gems on a 7x7 puzzle board, create combos, earn points and beat your best score in this fun browser puzzle game.">
+<meta name="theme-color" content="#071B1B">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PlayNova">
+
+<title>Nova Match 3 – Free Online Match 3 Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Nova Match 3 free online on PlayNova. Swap colorful gems on a 7x7 board, match three or more, trigger chain reactions and beat your best score in this free browser puzzle game.">
 <meta name="application-name" content="PlayNova">
 
 <link rel="canonical" href="https://playnovagames.online/match-3.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nova Match 3 – Free Online Gem Puzzle Game | PlayNova">
-<meta property="og:description" content="Swap colorful gems, create matching lines and build your highest score in this free online match-three puzzle game.">
+<meta property="og:title" content="Nova Match 3 – Free Online Match 3 Puzzle Game | PlayNova">
+<meta property="og:description" content="Swap colorful gems, create matching lines and trigger combos in this free online match-three puzzle game.">
 <meta property="og:url" content="https://playnovagames.online/match-3.html">
 <meta property="og:site_name" content="PlayNova">
 <meta property="og:locale" content="en_US">
@@ -33,7 +33,7 @@
   "url": "https://playnovagames.online/match-3.html",
   "description": "Nova Match 3 is a free browser-based gem matching puzzle game. Swap neighboring gems on a 7 by 7 board, match three or more identical gems, create chain reactions and earn points.",
   "genre": ["Puzzle", "Match Three", "Casual"],
-  "gamePlatform": ["Web Browser", "Mobile", "Desktop", "Tablet"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop", "Tablet"],
   "applicationCategory": "Game",
   "operatingSystem": "Any",
   "isAccessibleForFree": true,
@@ -61,17 +61,20 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  --bg: #101210;
-  --surface: #1A201A;
-  --card: #1A201A;
-  --board: #151B15;
-  --panel: #273027;
-  --accent: #B5F52A;
-  --accent-soft: #D9FF82;
-  --text: #FFFFFF;
-  --muted: #A6B09F;
-  --border: rgba(181,245,42,.15);
-  --shadow: rgba(0,0,0,.4);
+  --bg: #071B1B;
+  --surface: #0D2928;
+  --card: #0D2928;
+  --board: #092221;
+  --panel: #123735;
+  --panel-light: #17413F;
+  --accent: #35D6C5;
+  --accent-soft: #8AF5E8;
+  --text: #F1FFFC;
+  --muted: #9BBDB8;
+  --border: rgba(53,214,197,.18);
+  --shadow: rgba(0,0,0,.42);
+  --accent-gradient: linear-gradient(135deg,#35D6C5,#8AF5E8);
+  --danger: #FB7185;
 }
 
 * {
@@ -93,9 +96,9 @@ body {
   padding: 14px;
   color: var(--text);
   background:
-    radial-gradient(circle at 50% 0%, rgba(181,245,42,.07), transparent 38%),
+    radial-gradient(circle at 50% 0%,rgba(53,214,197,.09),transparent 40%),
     var(--bg);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
 button {
@@ -136,13 +139,13 @@ a:focus-visible {
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: linear-gradient(135deg,#B5F52A,#D9FF82);
-  color: #101210;
+  background: var(--accent-gradient);
+  color: #06201E;
   display: grid;
   place-items: center;
   font-weight: 950;
   font-size: 18px;
-  box-shadow: 0 5px 18px rgba(181,245,42,.2);
+  box-shadow: 0 5px 18px rgba(53,214,197,.2);
 }
 
 .brand-title {
@@ -197,7 +200,7 @@ a:focus-visible {
 }
 
 .game-heading h1 {
-  font-size: clamp(20px, 5vw, 26px);
+  font-size: clamp(20px,5vw,26px);
   margin: 0 0 5px;
   font-weight: 900;
   letter-spacing: -.5px;
@@ -252,7 +255,7 @@ a:focus-visible {
   font-size: 13px;
   font-weight: 850;
   cursor: pointer;
-  transition: transform .14s ease, opacity .14s ease, background .2s ease;
+  transition: transform .14s ease,opacity .14s ease,background .2s ease;
 }
 
 .btn:active {
@@ -265,13 +268,13 @@ a:focus-visible {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg,#B5F52A,#D9FF82);
-  color: #101210;
-  box-shadow: 0 5px 16px rgba(181,245,42,.15);
+  background: var(--accent-gradient);
+  color: #06201E;
+  box-shadow: 0 5px 16px rgba(53,214,197,.15);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg,#D9FF82,#B5F52A);
+  filter: brightness(1.07);
 }
 
 .btn-secondary {
@@ -317,7 +320,7 @@ a:focus-visible {
   line-height: 1;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
+  transition: transform .15s ease,box-shadow .15s ease,opacity .2s ease;
   position: relative;
   user-select: none;
   overflow: hidden;
@@ -326,7 +329,7 @@ a:focus-visible {
 .tile.selected {
   transform: scale(1.07);
   border-color: var(--accent-soft);
-  box-shadow: 0 0 15px rgba(181,245,42,.75);
+  box-shadow: 0 0 15px rgba(53,214,197,.65);
   z-index: 2;
 }
 
@@ -345,7 +348,7 @@ a:focus-visible {
   z-index: 3;
 }
 
-/* Original gem colours are intentionally preserved. */
+/* Original game gem colours are preserved. */
 .gem-0 { background: linear-gradient(145deg,#ef4444,#991b1b); }
 .gem-1 { background: linear-gradient(145deg,#3b82f6,#1d4ed8); }
 .gem-2 { background: linear-gradient(145deg,#10b981,#047857); }
@@ -356,7 +359,7 @@ a:focus-visible {
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(16,18,16,.96);
+  background: rgba(7,27,27,.97);
   backdrop-filter: blur(6px);
   border-radius: 17px;
   display: none;
@@ -404,6 +407,35 @@ a:focus-visible {
   color: var(--accent);
 }
 
+/* Visible SEO content */
+
+.seo-intro {
+  width: 100%;
+  max-width: 740px;
+  margin: 20px auto 0;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  line-height: 1.7;
+}
+
+.seo-intro h2 {
+  color: var(--accent-soft);
+  font-size: 18px;
+  margin: 0 0 9px;
+}
+
+.seo-intro p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+
+.seo-intro p:last-child {
+  margin-bottom: 0;
+}
+
 .site-footer {
   text-align: center;
   color: var(--muted);
@@ -448,7 +480,7 @@ a:focus-visible {
 }
 
 .guide-hero {
-  background: linear-gradient(135deg,#273027,#151B15);
+  background: linear-gradient(135deg,#123735,#092221);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 25px 18px;
@@ -458,9 +490,9 @@ a:focus-visible {
 
 .guide-tag {
   display: inline-block;
-  background: rgba(181,245,42,.1);
+  background: rgba(53,214,197,.1);
   color: var(--accent-soft);
-  border: 1px solid rgba(181,245,42,.3);
+  border: 1px solid rgba(53,214,197,.3);
   padding: 6px 12px;
   border-radius: 30px;
   font-size: 10px;
@@ -475,7 +507,7 @@ a:focus-visible {
 }
 
 .guide-hero p {
-  color: #C4CEC0;
+  color: #B9D8D2;
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
@@ -505,7 +537,7 @@ a:focus-visible {
 .guide-card p,
 .guide-card li {
   font-size: 13px;
-  color: #C4CEC0;
+  color: #B9D8D2;
 }
 
 .guide-card p {
@@ -523,7 +555,7 @@ a:focus-visible {
 }
 
 .guide-card strong {
-  color: #FFFFFF;
+  color: #F1FFFC;
 }
 
 .guide-card a {
@@ -539,7 +571,7 @@ a:focus-visible {
 
 .related-games a {
   color: var(--accent-soft);
-  background: rgba(181,245,42,.07);
+  background: rgba(53,214,197,.07);
   border: 1px solid var(--border);
   text-decoration: none;
   border-radius: 10px;
@@ -547,11 +579,11 @@ a:focus-visible {
   font-size: 12px;
   font-weight: 750;
   text-align: center;
-  transition: background .15s ease, border-color .15s ease;
+  transition: background .15s ease,border-color .15s ease;
 }
 
 .related-games a:hover {
-  background: rgba(181,245,42,.15);
+  background: rgba(53,214,197,.15);
   border-color: var(--accent);
 }
 
@@ -572,7 +604,7 @@ a:focus-visible {
 .guide-cta {
   text-align: center;
   padding: 23px 16px;
-  background: linear-gradient(135deg,#273027,#151B15);
+  background: linear-gradient(135deg,#123735,#092221);
   border: 1px solid var(--border);
   border-radius: 17px;
   margin-bottom: 20px;
@@ -728,6 +760,38 @@ a:focus-visible {
   </footer>
 
 </div>
+
+<!-- VISIBLE, ORIGINAL PAGE CONTENT FOR VISITORS AND SEARCH ENGINES -->
+<section class="seo-intro" aria-labelledby="seo-heading">
+  <h2 id="seo-heading">Play Nova Match 3 – Free Online Gem Matching Puzzle</h2>
+
+  <p>
+    Nova Match 3 is a free online match-three puzzle game where you swap
+    neighboring gems to create rows or columns of three or more matching
+    symbols. Each successful match clears gems from the board and adds
+    points to your score.
+  </p>
+
+  <p>
+    Every round takes place on a 7×7 board and starts with 25 moves.
+    When matched gems disappear, new pieces fall into the empty spaces.
+    These falling gems can create extra matches and chain reactions,
+    giving you more opportunities to increase your score.
+  </p>
+
+  <p>
+    Play with taps or swipes on a mobile device, or use your mouse on a
+    computer. Use the Shuffle button to rearrange the board when you want
+    a fresh layout. Your best score is saved in your browser on the device
+    you use to play.
+  </p>
+
+  <p>
+    Plan your swaps, look for larger matches and make the most of every
+    move. Start a new round whenever you are ready to challenge your
+    previous best score.
+  </p>
+</section>
 
 <!-- FULL GAME GUIDE -->
 <section class="guide-page" id="guidePage" hidden>
