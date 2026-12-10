@@ -1,15 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080b18">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071B1B">
 
 <title>Nova Snake Dash – Play Free Online | PlayNova</title>
-<meta name="description" content="Play Nova Snake Dash free online on PlayNova. Guide your glowing neon snake, collect energy orbs and bonus gems, unlock faster levels and beat your high score.">
+<meta name="description" content="Play Nova Snake Dash free online on PlayNova. Guide your neon snake, collect energy orbs and bonus gems, unlock faster levels and beat your high score.">
 <link rel="canonical" href="https://playnovagames.online/snake-dash.html">
-<meta property="og:title" content="Nova Snake Dash – PlayNova Arcade">
-<meta property="og:description" content="A glowing neon snake adventure. Collect energy, grab bonus gems and beat your best score.">
+
+<meta property="og:title" content="Nova Snake Dash – PlayNova">
+<meta property="og:description" content="Guide your glowing neon snake, collect energy orbs and bonus gems, and beat your best score.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/snake-dash.html">
 <meta property="og:image" content="https://playnovagames.online/nova-snake-dash-thumb.svg">
@@ -26,23 +28,31 @@
   "operatingSystem":"Any",
   "description":"Guide a glowing neon snake, collect energy orbs and bonus gems, and beat your high score.",
   "url":"https://playnovagames.online/snake-dash.html",
-  "author":{"@type":"Organization","name":"PlayNova","url":"https://playnovagames.online/"}
+  "author":{
+    "@type":"Organization",
+    "name":"PlayNova",
+    "url":"https://playnovagames.online/"
+  }
 }
 </script>
 
 <style>
 :root{
-  --bg:#080b18;
-  --panel:#11182b;
-  --panel2:#18223a;
-  --border:rgba(148,163,184,.17);
-  --text:#f4f7ff;
-  --muted:#9ba9c5;
-  --cyan:#36e5ff;
-  --green:#42f5a7;
-  --purple:#a78bfa;
-  --gold:#ffd166;
-  --red:#fb7185;
+  --bg:#071B1B;
+  --surface:#0D2928;
+  --surface2:#10302F;
+  --panel:#123735;
+  --panel2:#17413F;
+  --board:#092221;
+  --border:rgba(53,214,197,.18);
+  --text:#F1FFFC;
+  --muted:#9BBDB8;
+  --aqua:#35D6C5;
+  --soft:#8AF5E8;
+  --green:#B5F52A;
+  --gold:#FFD166;
+  --red:#FB7185;
+  --shadow:rgba(0,0,0,.42);
 }
 
 *{
@@ -60,8 +70,8 @@ html,body{
 
 body{
   background:
-    radial-gradient(ellipse at 15% 0%,rgba(34,211,238,.12),transparent 38%),
-    radial-gradient(ellipse at 90% 20%,rgba(139,92,246,.15),transparent 40%),
+    radial-gradient(ellipse at 12% 0%,rgba(53,214,197,.10),transparent 38%),
+    radial-gradient(ellipse at 95% 20%,rgba(138,245,232,.06),transparent 38%),
     var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -70,6 +80,10 @@ body{
 
 button,a{font:inherit}
 button{cursor:pointer}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--soft);
+  outline-offset:3px;
+}
 
 .app{
   width:100%;
@@ -86,9 +100,10 @@ button{cursor:pointer}
   justify-content:space-between;
   gap:10px;
   padding:12px 14px;
-  background:rgba(17,24,43,.92);
+  background:rgba(13,41,40,.96);
   border:1px solid var(--border);
   border-radius:17px;
+  box-shadow:0 10px 30px var(--shadow);
 }
 
 .brand{
@@ -106,9 +121,9 @@ button{cursor:pointer}
   display:grid;
   place-items:center;
   font-size:22px;
-  color:#07121c;
-  background:linear-gradient(135deg,var(--green),var(--cyan));
-  box-shadow:0 0 22px rgba(54,229,255,.2);
+  color:#06201E;
+  background:linear-gradient(135deg,var(--aqua),var(--soft));
+  box-shadow:0 0 22px rgba(53,214,197,.2);
 }
 
 .brand h1{
@@ -142,9 +157,7 @@ button{cursor:pointer}
   white-space:nowrap;
 }
 
-.small-btn:active,
-.action-btn:active,
-.dpad button:active{
+.small-btn:active,.action-btn:active,.dpad button:active{
   transform:scale(.96);
 }
 
@@ -155,7 +168,7 @@ button{cursor:pointer}
 }
 
 .stat{
-  background:linear-gradient(145deg,#151e34,#101629);
+  background:linear-gradient(145deg,#123735,#0D2928);
   border:1px solid var(--border);
   border-radius:14px;
   padding:11px 5px;
@@ -179,23 +192,23 @@ button{cursor:pointer}
 
 .score-color{color:var(--green)}
 .best-color{color:var(--gold)}
-.length-color{color:var(--cyan)}
-.level-color{color:var(--purple)}
+.length-color{color:var(--aqua)}
+.level-color{color:var(--soft)}
 
 .game-shell{
   position:relative;
   padding:9px;
   border-radius:20px;
-  border:1px solid rgba(54,229,255,.25);
-  background:linear-gradient(145deg,rgba(54,229,255,.09),rgba(167,139,250,.08));
-  box-shadow:0 15px 45px rgba(0,0,0,.32),0 0 35px rgba(34,211,238,.06);
+  border:1px solid rgba(53,214,197,.3);
+  background:linear-gradient(145deg,rgba(53,214,197,.12),rgba(138,245,232,.05));
+  box-shadow:0 15px 45px var(--shadow),0 0 35px rgba(53,214,197,.06);
 }
 
 .game-inner{
   position:relative;
   overflow:hidden;
   border-radius:13px;
-  background:#080e1b;
+  background:var(--board);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -221,7 +234,7 @@ canvas{
   flex-direction:column;
   text-align:center;
   padding:18px;
-  background:rgba(5,9,22,.92);
+  background:rgba(5,25,24,.94);
   backdrop-filter:blur(9px);
   overflow-y:auto;
 }
@@ -237,9 +250,9 @@ canvas{
   place-items:center;
   font-size:32px;
   margin-bottom:10px;
-  background:linear-gradient(145deg,rgba(54,229,255,.18),rgba(167,139,250,.2));
-  border:1px solid rgba(54,229,255,.3);
-  box-shadow:0 0 35px rgba(54,229,255,.13);
+  background:linear-gradient(145deg,rgba(53,214,197,.18),rgba(138,245,232,.12));
+  border:1px solid rgba(53,214,197,.3);
+  box-shadow:0 0 35px rgba(53,214,197,.13);
 }
 
 .overlay h2{
@@ -251,7 +264,7 @@ canvas{
 .overlay p{
   font-size:13px;
   line-height:1.55;
-  color:#b7c5dc;
+  color:#B9D6D1;
   max-width:320px;
 }
 
@@ -267,11 +280,11 @@ canvas{
   border-radius:12px;
   padding:11px 22px;
   margin-top:10px;
-  color:#06121a;
-  background:linear-gradient(110deg,var(--green),var(--cyan));
+  color:#06201E;
+  background:linear-gradient(135deg,var(--aqua),var(--soft));
   font-size:13px;
   font-weight:950;
-  box-shadow:0 7px 25px rgba(54,229,255,.17);
+  box-shadow:0 7px 25px rgba(53,214,197,.17);
 }
 
 .secondary-btn{
@@ -288,7 +301,7 @@ canvas{
   margin-top:10px;
   background:transparent;
   border:0;
-  color:#a5eaff;
+  color:var(--soft);
   font-size:12px;
   font-weight:800;
 }
@@ -300,7 +313,7 @@ canvas{
 }
 
 .action-btn{
-  background:var(--panel);
+  background:var(--surface);
   border:1px solid var(--border);
   border-radius:12px;
   color:var(--text);
@@ -316,12 +329,12 @@ canvas{
 }
 
 .action-btn.guide{
-  border-color:rgba(54,229,255,.25);
-  color:#9deeff;
+  border-color:rgba(53,214,197,.3);
+  color:var(--soft);
 }
 
 .controls-panel{
-  background:rgba(17,24,43,.85);
+  background:rgba(13,41,40,.92);
   border:1px solid var(--border);
   border-radius:17px;
   padding:13px;
@@ -347,9 +360,9 @@ canvas{
 
 .dpad button{
   height:47px;
-  border:1px solid rgba(148,163,184,.2);
-  background:linear-gradient(145deg,#202d48,#141d32);
-  color:#effaff;
+  border:1px solid rgba(53,214,197,.2);
+  background:linear-gradient(145deg,#17413F,#10302F);
+  color:var(--text);
   border-radius:12px;
   font-size:19px;
   font-weight:900;
@@ -358,8 +371,8 @@ canvas{
 }
 
 .dpad button:active{
-  background:#174258;
-  border-color:var(--cyan);
+  background:#20534F;
+  border-color:var(--aqua);
 }
 
 .dpad .empty{visibility:hidden}
@@ -372,6 +385,25 @@ canvas{
   margin-top:11px;
 }
 
+.seo-intro{
+  padding:13px 15px;
+  background:rgba(13,41,40,.72);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.seo-intro h2{
+  font-size:14px;
+  margin-bottom:5px;
+  color:var(--soft);
+}
+
+.seo-intro p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.65;
+}
+
 .guide-page{
   display:none;
   flex-direction:column;
@@ -381,14 +413,14 @@ canvas{
 .guide-page.show{display:flex}
 
 .guide-header{
-  background:linear-gradient(130deg,#14243b,#1d1740);
+  background:linear-gradient(130deg,#123735,#10302F);
   border:1px solid var(--border);
   border-radius:17px;
   padding:19px;
 }
 
 .guide-header .eyebrow{
-  color:var(--cyan);
+  color:var(--aqua);
   font-size:10px;
   font-weight:900;
   letter-spacing:2px;
@@ -402,11 +434,11 @@ canvas{
 .guide-header p{
   font-size:13px;
   line-height:1.7;
-  color:#bdc9df;
+  color:#BDD7D2;
 }
 
 .guide-card{
-  background:var(--panel);
+  background:var(--surface);
   border:1px solid var(--border);
   border-radius:15px;
   padding:16px;
@@ -414,23 +446,23 @@ canvas{
 
 .guide-card h3{
   font-size:15px;
-  color:#a5eaff;
+  color:var(--soft);
   margin-bottom:9px;
 }
 
 .guide-card p,.guide-card li{
   font-size:13px;
   line-height:1.75;
-  color:#c2cde0;
+  color:#C2DCD7;
 }
 
-.guide-card ul,.guide-card ol{padding-left:19px}
+.guide-card ul{padding-left:19px}
 .guide-card li{margin:5px 0}
 
 .key{
   display:inline-block;
-  background:#263550;
-  border:1px solid #40516e;
+  background:#20534F;
+  border:1px solid rgba(53,214,197,.3);
   padding:3px 7px;
   border-radius:6px;
   font-size:11px;
@@ -445,7 +477,7 @@ canvas{
 }
 
 .guide-mini{
-  background:#18243b;
+  background:#123735;
   border:1px solid var(--border);
   padding:12px;
   border-radius:12px;
@@ -470,9 +502,9 @@ canvas{
 }
 
 .guide-links a{
-  color:#dceaff;
+  color:var(--text);
   text-decoration:none;
-  background:#1b2943;
+  background:#17413F;
   border:1px solid var(--border);
   border-radius:9px;
   padding:8px 11px;
@@ -482,20 +514,20 @@ canvas{
 
 .footer{
   text-align:center;
-  color:#71809d;
+  color:#83A8A2;
   font-size:10px;
   padding:8px;
 }
 
 .footer a{
-  color:#a5b4fc;
+  color:var(--soft);
   text-decoration:none;
   margin:0 5px;
 }
 
-/* ===== FULLSCREEN PORTRAIT LAYOUT ===== */
-
-#gamePage:fullscreen{
+/* Fullscreen */
+#gamePage:fullscreen,
+#gamePage.expanded{
   width:100vw;
   max-width:none;
   height:100vh;
@@ -504,7 +536,7 @@ canvas{
   margin:0;
   gap:8px;
   overflow:hidden;
-  background:#080b18;
+  background:var(--bg);
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -514,39 +546,47 @@ canvas{
 #gamePage:fullscreen .topbar,
 #gamePage:fullscreen .stats,
 #gamePage:fullscreen .game-actions,
-#gamePage:fullscreen .controls-panel{
+#gamePage:fullscreen .controls-panel,
+#gamePage.expanded .topbar,
+#gamePage.expanded .stats,
+#gamePage.expanded .game-actions,
+#gamePage.expanded .controls-panel{
   width:100%;
   max-width:520px;
 }
 
-#gamePage:fullscreen .topbar{
+#gamePage:fullscreen .topbar,
+#gamePage.expanded .topbar{
   flex-shrink:0;
   padding:8px 12px;
 }
 
-#gamePage:fullscreen .brand-mark{
+#gamePage:fullscreen .brand-mark,
+#gamePage.expanded .brand-mark{
   width:36px;
   height:36px;
   font-size:20px;
 }
 
-#gamePage:fullscreen .stats{
+#gamePage:fullscreen .stats,
+#gamePage.expanded .stats{
   flex-shrink:0;
   gap:6px;
 }
 
-#gamePage:fullscreen .stat{
-  padding:7px 4px;
-}
+#gamePage:fullscreen .stat,
+#gamePage.expanded .stat{padding:7px 4px}
 
-#gamePage:fullscreen .stat-value{
+#gamePage:fullscreen .stat-value,
+#gamePage.expanded .stat-value{
   font-size:17px;
   margin-top:2px;
 }
 
-#gamePage:fullscreen .game-shell{
+#gamePage:fullscreen .game-shell,
+#gamePage.expanded .game-shell{
   flex:0 1 auto;
-  width:min(88vw, 44dvh, 460px);
+  width:min(88vw,44dvh,460px);
   max-width:100%;
   aspect-ratio:1/1;
   padding:7px;
@@ -555,85 +595,59 @@ canvas{
   justify-content:center;
 }
 
-#gamePage:fullscreen .game-inner{
+#gamePage:fullscreen .game-inner,
+#gamePage.expanded .game-inner{
   width:100%;
   height:100%;
   aspect-ratio:1/1;
 }
 
-#gamePage:fullscreen .overlay{
-  padding:14px;
-}
-
-#gamePage:fullscreen .overlay-icon{
-  width:52px;
-  height:52px;
-  font-size:26px;
-  border-radius:16px;
-  margin-bottom:8px;
-}
-
-#gamePage:fullscreen .overlay h2{
-  font-size:22px;
-  margin-bottom:4px;
-}
-
-#gamePage:fullscreen .overlay p{
-  font-size:12px;
-  line-height:1.45;
-}
-
-#gamePage:fullscreen .primary-btn{
-  padding:10px 20px;
-  margin-top:10px;
-  font-size:13px;
-}
-
-#gamePage:fullscreen .overlay-guide{
-  margin-top:8px;
-}
-
-#gamePage:fullscreen .game-actions{
+#gamePage:fullscreen .game-actions,
+#gamePage.expanded .game-actions{
   flex-shrink:0;
   gap:6px;
 }
 
-#gamePage:fullscreen .action-btn{
-  padding:8px 4px;
-}
+#gamePage:fullscreen .action-btn,
+#gamePage.expanded .action-btn{padding:8px 4px}
 
-#gamePage:fullscreen .action-btn span{
+#gamePage:fullscreen .action-btn span,
+#gamePage.expanded .action-btn span{
   font-size:15px;
   margin-bottom:2px;
 }
 
-#gamePage:fullscreen .controls-panel{
+#gamePage:fullscreen .controls-panel,
+#gamePage.expanded .controls-panel{
   flex-shrink:0;
   padding:9px 11px;
 }
 
-#gamePage:fullscreen .controls-heading{
-  margin-bottom:6px;
-}
+#gamePage:fullscreen .controls-heading,
+#gamePage.expanded .controls-heading{margin-bottom:6px}
 
-#gamePage:fullscreen .dpad{
+#gamePage:fullscreen .dpad,
+#gamePage.expanded .dpad{
   width:176px;
   gap:5px;
 }
 
-#gamePage:fullscreen .dpad button{
+#gamePage:fullscreen .dpad button,
+#gamePage.expanded .dpad button{
   height:40px;
   font-size:18px;
 }
 
-#gamePage:fullscreen .control-hint{
+#gamePage:fullscreen .control-hint,
+#gamePage.expanded .control-hint{
   margin-top:6px;
   font-size:9px;
 }
 
-#gamePage:fullscreen .footer{
-  display:none;
-}
+#gamePage:fullscreen .footer,
+#gamePage.expanded .footer,
+#gamePage:fullscreen .seo-intro,
+#gamePage.expanded .seo-intro{display:none}
 
 @media(max-width:390px){
   body{padding:9px}
@@ -641,12 +655,30 @@ canvas{
   .dpad{width:172px;gap:6px}
   .dpad button{height:43px;font-size:17px}
   .guide-grid{grid-template-columns:1fr}
+  .small-btn,.back-btn{padding:8px;font-size:11px}
+}
+
+@media(max-height:650px) and (orientation:landscape){
+  #gamePage:fullscreen .game-shell,
+  #gamePage.expanded .game-shell{
+    width:min(42vh,44vw,390px);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="app" id="gamePage">
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">🐍</div>
@@ -655,16 +687,17 @@ canvas{
         <p>PLAYNOVA ARCADE</p>
       </div>
     </div>
+
     <div class="top-actions">
-      <button type="button" class="small-btn" id="soundToggle" aria-label="Toggle sound">🔊 Sound</button>
-      <a href="index.html" class="back-btn">← Games</a>
+      <button type="button" class="small-btn" id="soundToggle" aria-label="Toggle sound" aria-pressed="true">🔊 Sound</button>
+      <a href="https://playnovagames.online/" class="back-btn">← Games</a>
     </div>
   </header>
 
-  <section class="stats" aria-label="Game stats">
+  <section class="stats" aria-label="Game statistics">
     <div class="stat">
       <div class="stat-label">Score</div>
-      <div class="stat-value score-color" id="scoreVal">0</div>
+      <div class="stat-value score-color" id="scoreVal" aria-live="polite">0</div>
     </div>
     <div class="stat">
       <div class="stat-label">Best</div>
@@ -682,9 +715,9 @@ canvas{
 
   <section class="game-shell" aria-label="Snake game board">
     <div class="game-inner">
-      <canvas id="snakeCanvas" width="480" height="480"></canvas>
+      <canvas id="snakeCanvas" width="480" height="480" role="img" aria-label="Snake game arena. Use arrow keys, WASD, swipe or direction buttons to move."></canvas>
 
-      <div class="overlay show" id="overlay">
+      <div class="overlay show" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
         <div class="overlay-icon" id="overlayIcon">🐍</div>
         <h2 id="overlayTitle">Nova Snake Dash</h2>
         <p id="overlayDesc">Collect glowing energy orbs and bonus gems to grow longer and reach higher levels.</p>
@@ -698,7 +731,7 @@ canvas{
   <section class="game-actions" aria-label="Game controls">
     <button type="button" class="action-btn" id="pauseBtn"><span>⏸</span>Pause</button>
     <button type="button" class="action-btn" id="restartBtn"><span>↻</span>Restart</button>
-    <button type="button" class="action-btn" id="fsBtn"><span>⛶</span>Fullscreen</button>
+    <button type="button" class="action-btn" id="fsBtn" aria-pressed="false"><span>⛶</span>Fullscreen</button>
     <button type="button" class="action-btn guide" id="openGuideBtn"><span>📖</span>Guide</button>
   </section>
 
@@ -707,6 +740,7 @@ canvas{
       <strong>Touch Controls</strong>
       <small>Swipe arena or tap D-Pad</small>
     </div>
+
     <div class="dpad">
       <div class="empty"></div>
       <button type="button" data-dir="up" aria-label="Move up">▲</button>
@@ -715,19 +749,27 @@ canvas{
       <button type="button" data-dir="down" aria-label="Move down">▼</button>
       <button type="button" data-dir="right" aria-label="Move right">▶</button>
     </div>
+
     <p class="control-hint">Desktop: Arrow keys or WASD · P to Pause · R to Restart</p>
+  </section>
+
+  <section class="seo-intro">
+    <h2>Play Nova Snake Dash Online</h2>
+    <p>Enjoy this free online snake arcade game on PlayNova. Collect energy orbs, grab bonus gems, grow your snake and challenge your personal best on desktop and mobile.</p>
   </section>
 
   <footer class="footer">
     © 2026 PlayNova ·
-    <a href="index.html">Games</a> ·
+    <a href="https://playnovagames.online/">Games</a> ·
     <a href="about.html">About</a> ·
     <a href="privacy-policy.html">Privacy</a> ·
     <a href="contact.html">Contact</a>
   </footer>
+
 </div>
 
 <div class="app guide-page" id="guidePage">
+
   <div class="guide-header">
     <div class="eyebrow">NOVA SNAKE DASH GUIDE</div>
     <h2>How to Play &amp; Pro Tips</h2>
@@ -748,19 +790,19 @@ canvas{
     <h3>Orbs, Gems &amp; Levels</h3>
     <div class="guide-grid">
       <div class="guide-mini">
-        <strong>🟢 Energy Orb (+10)</strong>
-        <span>Grows your snake by 1 segment and builds progress toward the next speed level.</span>
+        <strong>Energy Orb (+10)</strong>
+        <span>Grows your snake by one segment and builds progress toward the next speed level.</span>
       </div>
       <div class="guide-mini">
-        <strong>💎 Bonus Gem (+25)</strong>
-        <span>Timed golden/cyan bonus gem that boosts score fast when collected in time.</span>
+        <strong>Bonus Gem (+25)</strong>
+        <span>Collect the temporary bonus gem before it disappears to boost your score.</span>
       </div>
       <div class="guide-mini">
-        <strong>⚡ Speed Levels</strong>
+        <strong>Speed Levels</strong>
         <span>Every 60 points increases your level and movement speed slightly.</span>
       </div>
       <div class="guide-mini">
-        <strong>💥 Collision Rules</strong>
+        <strong>Collision Rules</strong>
         <span>Hitting the outer walls or your own tail ends the current run.</span>
       </div>
     </div>
@@ -769,7 +811,7 @@ canvas{
   <div class="guide-card">
     <h3>More PlayNova Games</h3>
     <div class="guide-links">
-      <a href="index.html">All Games</a>
+      <a href="https://playnovagames.online/">All Games</a>
       <a href="swarm-surge.html">Swarm Surge</a>
       <a href="city-tycoon.html">City Tycoon</a>
       <a href="nova-2048.html">Nova 2048</a>
@@ -777,436 +819,606 @@ canvas{
       <a href="stack-tower.html">Stack Tower</a>
     </div>
   </div>
+
+  <footer class="footer">
+    © 2026 PlayNova · <a href="https://playnovagames.online/">Home</a>
+  </footer>
+
 </div>
 
 <script>
-(function () {
-  "use strict";
+(function(){
+"use strict";
 
-  const BEST_KEY = "playnova_snake_dash_best_v1";
-  const GRID_COUNT = 20;
-  const canvas = document.getElementById("snakeCanvas");
-  const ctx = canvas.getContext("2d");
-  const gamePage = document.getElementById("gamePage");
-  const guidePage = document.getElementById("guidePage");
+const BEST_KEY="playnova_snake_dash_best_v1";
+const GRID_COUNT=20;
 
-  const scoreEl = document.getElementById("scoreVal");
-  const bestEl = document.getElementById("bestVal");
-  const lenEl = document.getElementById("lenVal");
-  const lvlEl = document.getElementById("lvlVal");
+const canvas=document.getElementById("snakeCanvas");
+const ctx=canvas.getContext("2d");
+const gamePage=document.getElementById("gamePage");
+const guidePage=document.getElementById("guidePage");
 
-  const overlay = document.getElementById("overlay");
-  const overlayIcon = document.getElementById("overlayIcon");
-  const overlayTitle = document.getElementById("overlayTitle");
-  const overlayDesc = document.getElementById("overlayDesc");
-  const overlayScore = document.getElementById("overlayScore");
-  const startBtn = document.getElementById("startBtn");
+const scoreEl=document.getElementById("scoreVal");
+const bestEl=document.getElementById("bestVal");
+const lenEl=document.getElementById("lenVal");
+const lvlEl=document.getElementById("lvlVal");
 
-  const pauseBtn = document.getElementById("pauseBtn");
-  const restartBtn = document.getElementById("restartBtn");
-  const fsBtn = document.getElementById("fsBtn");
-  const soundToggle = document.getElementById("soundToggle");
+const overlay=document.getElementById("overlay");
+const overlayIcon=document.getElementById("overlayIcon");
+const overlayTitle=document.getElementById("overlayTitle");
+const overlayDesc=document.getElementById("overlayDesc");
+const overlayScore=document.getElementById("overlayScore");
+const startBtn=document.getElementById("startBtn");
 
-  let snake = [];
-  let dir = { x: 1, y: 0 };
-  let dirQueue = [];
-  let orb = { x: 14, y: 10 };
-  let gem = null;
-  let gemTimer = 0;
+const pauseBtn=document.getElementById("pauseBtn");
+const restartBtn=document.getElementById("restartBtn");
+const fsBtn=document.getElementById("fsBtn");
+const soundToggle=document.getElementById("soundToggle");
 
-  let score = 0;
-  let best = 0;
-  let level = 1;
-  let running = false;
-  let paused = false;
-  let soundOn = true;
-  let audioCtx = null;
-  let moveAccumulator = 0;
-  let lastFrame = 0;
-  let rafId = null;
+let snake=[];
+let dir={x:1,y:0};
+let dirQueue=[];
+let orb={x:14,y:10};
+let gem=null;
+let gemTimer=0;
 
-  function loadBest() {
-    try {
-      best = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0);
-    } catch (e) {
-      best = 0;
-    }
-    bestEl.textContent = String(best);
+let score=0;
+let best=0;
+let level=1;
+let running=false;
+let paused=false;
+let soundOn=true;
+let audioCtx=null;
+let moveAccumulator=0;
+let lastFrame=0;
+let rafId=null;
+let touchStartX=0;
+let touchStartY=0;
+
+function loadBest(){
+  try{
+    best=Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);
+  }catch(e){best=0;}
+  bestEl.textContent=String(best);
+}
+
+function saveBest(){
+  if(score>best){
+    best=score;
+    bestEl.textContent=String(best);
+    try{
+      localStorage.setItem(BEST_KEY,String(best));
+    }catch(e){}
   }
+}
 
-  function saveBest() {
-    if (score > best) {
-      best = score;
-      bestEl.textContent = String(best);
-      try {
-        localStorage.setItem(BEST_KEY, String(best));
-      } catch (e) {}
-    }
-  }
+function playTone(freq,dur,type){
+  if(!soundOn)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume();
 
-  function playTone(freq, dur, type) {
-    if (!soundOn) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type || "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    } catch (e) {}
-  }
+    const now=audioCtx.currentTime;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
 
-  function updateStats() {
-    scoreEl.textContent = String(score);
-    lenEl.textContent = String(snake.length);
-    level = 1 + Math.floor(score / 60);
-    lvlEl.textContent = String(level);
-  }
+    osc.type=type||"sine";
+    osc.frequency.setValueAtTime(freq,now);
+    gain.gain.setValueAtTime(.001,now);
+    gain.gain.exponentialRampToValueAtTime(.06,now+.01);
+    gain.gain.exponentialRampToValueAtTime(.0008,now+dur);
 
-  function isOccupied(x, y) {
-    if (orb && orb.x === x && orb.y === y) return true;
-    if (gem && gem.x === x && gem.y === y) return true;
-    return snake.some((seg) => seg.x === x && seg.y === y);
-  }
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now+dur+.02);
+  }catch(e){}
+}
 
-  function randomFreeCell() {
-    const free = [];
-    for (let y = 0; y < GRID_COUNT; y++) {
-      for (let x = 0; x < GRID_COUNT; x++) {
-        if (!isOccupied(x, y)) free.push({ x, y });
-      }
-    }
-    if (!free.length) return null;
-    return free[Math.floor(Math.random() * free.length)];
-  }
+function updateStats(){
+  scoreEl.textContent=String(score);
+  lenEl.textContent=String(snake.length);
+  level=1+Math.floor(score/60);
+  lvlEl.textContent=String(level);
+}
 
-  function spawnOrb() {
-    const cell = randomFreeCell();
-    if (cell) orb = cell;
-  }
+function isOccupied(x,y){
+  if(orb&&orb.x===x&&orb.y===y)return true;
+  if(gem&&gem.x===x&&gem.y===y)return true;
+  return snake.some(seg=>seg.x===x&&seg.y===y);
+}
 
-  function maybeSpawnGem() {
-    if (gem) return;
-    if (Math.random() < 0.28) {
-      const cell = randomFreeCell();
-      if (cell) {
-        gem = { x: cell.x, y: cell.y };
-        gemTimer = 8.5;
-      }
+function randomFreeCell(){
+  const free=[];
+  for(let y=0;y<GRID_COUNT;y++){
+    for(let x=0;x<GRID_COUNT;x++){
+      if(!isOccupied(x,y))free.push({x,y});
     }
   }
+  if(!free.length)return null;
+  return free[Math.floor(Math.random()*free.length)];
+}
 
-  function resetState() {
-    snake = [
-      { x: 7, y: 10 },
-      { x: 6, y: 10 },
-      { x: 5, y: 10 }
-    ];
-    dir = { x: 1, y: 0 };
-    dirQueue = [];
-    score = 0;
-    level = 1;
-    paused = false;
-    gem = null;
-    gemTimer = 0;
-    moveAccumulator = 0;
-    pauseBtn.innerHTML = "<span>⏸</span>Pause";
-    spawnOrb();
-    updateStats();
-    draw();
-  }
+function spawnOrb(){
+  const cell=randomFreeCell();
+  if(cell)orb=cell;
+}
 
-  function showOverlay(icon, title, desc, scoreText, btnText) {
-    overlayIcon.textContent = icon;
-    overlayTitle.textContent = title;
-    overlayDesc.textContent = desc;
-    if (scoreText) {
-      overlayScore.textContent = scoreText;
-      overlayScore.hidden = false;
-    } else {
-      overlayScore.hidden = true;
-    }
-    startBtn.textContent = btnText;
-    overlay.classList.add("show");
-  }
-
-  function startGame() {
-    resetState();
-    overlay.classList.remove("show");
-    running = true;
-    paused = false;
-    lastFrame = performance.now();
-    playTone(520, 0.07, "triangle");
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function togglePause() {
-    if (!running) return;
-    paused = !paused;
-    if (paused) {
-      pauseBtn.innerHTML = "<span>▶</span>Resume";
-      showOverlay("⏸", "Game Paused", "Take a quick breather and resume whenever you are ready.", "", "▶ Resume");
-    } else {
-      pauseBtn.innerHTML = "<span>⏸</span>Pause";
-      overlay.classList.remove("show");
-      lastFrame = performance.now();
-      rafId = requestAnimationFrame(loop);
+function maybeSpawnGem(){
+  if(gem)return;
+  if(Math.random()<.28){
+    const cell=randomFreeCell();
+    if(cell){
+      gem={x:cell.x,y:cell.y};
+      gemTimer=8.5;
     }
   }
+}
 
-  function endGame() {
-    running = false;
-    paused = false;
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    saveBest();
-    playTone(160, 0.25, "sawtooth");
-    showOverlay(
-      "💥",
-      "Game Over",
-      "Watch out for the arena walls and your own glowing tail!",
-      "Final Score: " + score + " · Best: " + best + " · Level " + level,
-      "↻ Play Again"
-    );
+function resetState(){
+  snake=[
+    {x:7,y:10},
+    {x:6,y:10},
+    {x:5,y:10}
+  ];
+
+  dir={x:1,y:0};
+  dirQueue=[];
+  score=0;
+  level=1;
+  paused=false;
+  gem=null;
+  gemTimer=0;
+  moveAccumulator=0;
+
+  pauseBtn.innerHTML="<span>⏸</span>Pause";
+
+  spawnOrb();
+  updateStats();
+  draw();
+}
+
+function showOverlay(icon,title,desc,scoreText,btnText){
+  overlayIcon.textContent=icon;
+  overlayTitle.textContent=title;
+  overlayDesc.textContent=desc;
+
+  if(scoreText){
+    overlayScore.textContent=scoreText;
+    overlayScore.hidden=false;
+  }else{
+    overlayScore.hidden=true;
   }
 
-  function queueDirection(next) {
-    const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
-    if (next.x === -last.x && next.y === -last.y) return;
-    if (next.x === last.x && next.y === last.y) return;
-    if (dirQueue.length < 2) dirQueue.push(next);
-  }
+  startBtn.textContent=btnText;
+  overlay.classList.add("show");
+}
 
-  function stepSnake() {
-    if (dirQueue.length) {
-      dir = dirQueue.shift();
-    }
-
-    const head = snake[0];
-    const nextX = head.x + dir.x;
-    const nextY = head.y + dir.y;
-
-    if (nextX < 0 || nextX >= GRID_COUNT || nextY < 0 || nextY >= GRID_COUNT) {
-      endGame();
-      return;
-    }
-
-    const willEatOrb = nextX === orb.x && nextY === orb.y;
-    const willEatGem = gem && nextX === gem.x && nextY === gem.y;
-    const bodyToCheck = willEatOrb || willEatGem ? snake : snake.slice(0, -1);
-
-    if (bodyToCheck.some((seg) => seg.x === nextX && seg.y === nextY)) {
-      endGame();
-      return;
-    }
-
-    snake.unshift({ x: nextX, y: nextY });
-
-    if (willEatOrb) {
-      score += 10;
-      playTone(680, 0.08, "sine");
-      spawnOrb();
-      maybeSpawnGem();
-      saveBest();
-      updateStats();
-    } else if (willEatGem) {
-      score += 25;
-      gem = null;
-      gemTimer = 0;
-      playTone(880, 0.11, "triangle");
-      saveBest();
-      updateStats();
-    } else {
-      snake.pop();
-    }
-  }
-
-  function update(dt) {
-    if (!running || paused) return;
-
-    if (gem) {
-      gemTimer -= dt;
-      if (gemTimer <= 0) {
-        gem = null;
-        gemTimer = 0;
-      }
-    }
-
-    const stepInterval = Math.max(0.068, 0.165 - (level - 1) * 0.011);
-    moveAccumulator += dt;
-    while (moveAccumulator >= stepInterval && running && !paused) {
-      moveAccumulator -= stepInterval;
-      stepSnake();
-    }
-  }
-
-  function draw() {
-    const w = canvas.width;
-    const h = canvas.height;
-    const cell = w / GRID_COUNT;
-
-    ctx.fillStyle = "#080e1b";
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = "rgba(148,163,184,0.06)";
-    ctx.lineWidth = 1;
-    for (let i = 1; i < GRID_COUNT; i++) {
-      const p = i * cell;
-      ctx.beginPath();
-      ctx.moveTo(p, 0);
-      ctx.lineTo(p, h);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0, p);
-      ctx.lineTo(w, p);
-      ctx.stroke();
-    }
-
-    // Energy orb
-    const ox = (orb.x + 0.5) * cell;
-    const oy = (orb.y + 0.5) * cell;
-    ctx.beginPath();
-    ctx.arc(ox, oy, cell * 0.36, 0, Math.PI * 2);
-    ctx.fillStyle = "#42f5a7";
-    ctx.fill();
-
-    // Bonus gem
-    if (gem) {
-      const gx = (gem.x + 0.5) * cell;
-      const gy = (gem.y + 0.5) * cell;
-      ctx.save();
-      ctx.translate(gx, gy);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = "#ffd166";
-      ctx.fillRect(-cell * 0.32, -cell * 0.32, cell * 0.64, cell * 0.64);
-      ctx.restore();
-    }
-
-    // Snake segments
-    for (let i = snake.length - 1; i >= 0; i--) {
-      const seg = snake[i];
-      const pad = i === 0 ? 1.5 : 2.5;
-      ctx.fillStyle = i === 0 ? "#36e5ff" : i % 2 === 0 ? "#22d3ee" : "#818cf8";
-      ctx.beginPath();
-      ctx.roundRect(seg.x * cell + pad, seg.y * cell + pad, cell - pad * 2, cell - pad * 2, 5);
-      ctx.fill();
-    }
-  }
-
-  function loop(now) {
-    if (!running || paused) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
-    lastFrame = now;
-    update(dt);
-    draw();
-    if (running && !paused) {
-      rafId = requestAnimationFrame(loop);
-    }
-  }
-
-  // Controls
-  startBtn.addEventListener("click", () => {
-    if (paused && running) {
-      togglePause();
-    } else {
-      startGame();
-    }
-  });
-
-  pauseBtn.addEventListener("click", togglePause);
-  restartBtn.addEventListener("click", startGame);
-
-  soundToggle.addEventListener("click", () => {
-    soundOn = !soundOn;
-    soundToggle.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
-  });
-
-  fsBtn.addEventListener("click", async () => {
-    try {
-      if (!document.fullscreenElement) {
-        if (gamePage.requestFullscreen) await gamePage.requestFullscreen();
-        else if (gamePage.webkitRequestFullscreen) gamePage.webkitRequestFullscreen();
-      } else {
-        if (document.exitFullscreen) await document.exitFullscreen();
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-      }
-    } catch (e) {}
-  });
-
-  document.querySelectorAll(".dpad button[data-dir]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const d = btn.getAttribute("data-dir");
-      if (d === "up") queueDirection({ x: 0, y: -1 });
-      else if (d === "down") queueDirection({ x: 0, y: 1 });
-      else if (d === "left") queueDirection({ x: -1, y: 0 });
-      else if (d === "right") queueDirection({ x: 1, y: 0 });
-    });
-  });
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  canvas.addEventListener("touchstart", (e) => {
-    if (!e.touches.length) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  canvas.addEventListener("touchend", (e) => {
-    if (!e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      queueDirection({ x: dx > 0 ? 1 : -1, y: 0 });
-    } else {
-      queueDirection({ x: 0, y: dy > 0 ? 1 : -1 });
-    }
-  }, { passive: true });
-
-  window.addEventListener("keydown", (e) => {
-    const k = e.key;
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(k)) {
-      e.preventDefault();
-    }
-    if (k === "ArrowUp" || k === "w" || k === "W") queueDirection({ x: 0, y: -1 });
-    else if (k === "ArrowDown" || k === "s" || k === "S") queueDirection({ x: 0, y: 1 });
-    else if (k === "ArrowLeft" || k === "a" || k === "A") queueDirection({ x: -1, y: 0 });
-    else if (k === "ArrowRight" || k === "d" || k === "D") queueDirection({ x: 1, y: 0 });
-    else if (k === "p" || k === "P") togglePause();
-    else if (k === "r" || k === "R") startGame();
-  });
-
-  function openGuide() {
-    if (running && !paused) togglePause();
-    gamePage.style.display = "none";
-    guidePage.classList.add("show");
-  }
-
-  function closeGuide() {
-    guidePage.classList.remove("show");
-    gamePage.style.display = "flex";
-  }
-
-  document.getElementById("openGuideBtn").addEventListener("click", openGuide);
-  document.getElementById("openGuideOverlay").addEventListener("click", openGuide);
-  document.getElementById("backToGameBtn").addEventListener("click", closeGuide);
-
-  loadBest();
+function startGame(){
   resetState();
+  overlay.classList.remove("show");
+  running=true;
+  paused=false;
+  lastFrame=performance.now();
+
+  playTone(520,.07,"triangle");
+
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+
+function togglePause(){
+  if(!running)return;
+
+  paused=!paused;
+
+  if(paused){
+    pauseBtn.innerHTML="<span>▶</span>Resume";
+    showOverlay(
+      "⏸",
+      "Game Paused",
+      "Take a quick breather and resume whenever you are ready.",
+      "",
+      "▶ Resume"
+    );
+  }else{
+    pauseBtn.innerHTML="<span>⏸</span>Pause";
+    overlay.classList.remove("show");
+    lastFrame=performance.now();
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=requestAnimationFrame(loop);
+  }
+}
+
+function endGame(){
+  running=false;
+  paused=false;
+
+  if(rafId){
+    cancelAnimationFrame(rafId);
+    rafId=null;
+  }
+
+  saveBest();
+  playTone(160,.25,"sawtooth");
+
+  showOverlay(
+    "💥",
+    "Game Over",
+    "Watch out for the arena walls and your own glowing tail!",
+    "Final Score: "+score+" · Best: "+best+" · Level "+level,
+    "↻ Play Again"
+  );
+}
+
+function queueDirection(next){
+  const last=dirQueue.length?dirQueue[dirQueue.length-1]:dir;
+
+  if(next.x===-last.x&&next.y===-last.y)return;
+  if(next.x===last.x&&next.y===last.y)return;
+
+  if(dirQueue.length<2)dirQueue.push(next);
+}
+
+function stepSnake(){
+  if(dirQueue.length)dir=dirQueue.shift();
+
+  const head=snake[0];
+  const nextX=head.x+dir.x;
+  const nextY=head.y+dir.y;
+
+  if(
+    nextX<0||
+    nextX>=GRID_COUNT||
+    nextY<0||
+    nextY>=GRID_COUNT
+  ){
+    endGame();
+    return;
+  }
+
+  const willEatOrb=nextX===orb.x&&nextY===orb.y;
+  const willEatGem=gem&&nextX===gem.x&&nextY===gem.y;
+
+  const bodyToCheck=willEatOrb||willEatGem?snake:snake.slice(0,-1);
+
+  if(bodyToCheck.some(seg=>seg.x===nextX&&seg.y===nextY)){
+    endGame();
+    return;
+  }
+
+  snake.unshift({x:nextX,y:nextY});
+
+  if(willEatOrb){
+    score+=10;
+    playTone(680,.08,"sine");
+    spawnOrb();
+    maybeSpawnGem();
+    saveBest();
+    updateStats();
+  }else if(willEatGem){
+    score+=25;
+    gem=null;
+    gemTimer=0;
+    playTone(880,.11,"triangle");
+    saveBest();
+    updateStats();
+  }else{
+    snake.pop();
+  }
+}
+
+function update(dt){
+  if(!running||paused)return;
+
+  if(gem){
+    gemTimer-=dt;
+    if(gemTimer<=0){
+      gem=null;
+      gemTimer=0;
+    }
+  }
+
+  const stepInterval=Math.max(.068,.165-(level-1)*.011);
+
+  moveAccumulator+=dt;
+
+  while(moveAccumulator>=stepInterval&&running&&!paused){
+    moveAccumulator-=stepInterval;
+    stepSnake();
+  }
+}
+
+function draw(){
+  const w=canvas.width;
+  const h=canvas.height;
+  const cell=w/GRID_COUNT;
+
+  ctx.fillStyle="#092221";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle="rgba(53,214,197,.075)";
+  ctx.lineWidth=1;
+
+  for(let i=1;i<GRID_COUNT;i++){
+    const p=i*cell;
+
+    ctx.beginPath();
+    ctx.moveTo(p,0);
+    ctx.lineTo(p,h);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0,p);
+    ctx.lineTo(w,p);
+    ctx.stroke();
+  }
+
+  // Energy orb
+  const ox=(orb.x+.5)*cell;
+  const oy=(orb.y+.5)*cell;
+
+  ctx.save();
+  ctx.shadowColor="#B5F52A";
+  ctx.shadowBlur=16;
+  ctx.beginPath();
+  ctx.arc(ox,oy,cell*.34,0,Math.PI*2);
+  ctx.fillStyle="#B5F52A";
+  ctx.fill();
+  ctx.restore();
+
+  // Bonus gem
+  if(gem){
+    const gx=(gem.x+.5)*cell;
+    const gy=(gem.y+.5)*cell;
+
+    ctx.save();
+    ctx.translate(gx,gy);
+    ctx.rotate(Math.PI/4);
+    ctx.shadowColor="#FFD166";
+    ctx.shadowBlur=15;
+    ctx.fillStyle="#FFD166";
+    ctx.fillRect(-cell*.30,-cell*.30,cell*.60,cell*.60);
+    ctx.restore();
+  }
+
+  // Snake segments
+  for(let i=snake.length-1;i>=0;i--){
+    const seg=snake[i];
+    const pad=i===0?1.5:2.5;
+
+    ctx.save();
+    ctx.shadowColor=i===0?"#35D6C5":"transparent";
+    ctx.shadowBlur=i===0?13:0;
+
+    ctx.fillStyle=i===0?"#8AF5E8":i%2===0?"#35D6C5":"#2AA99E";
+
+    ctx.beginPath();
+    ctx.roundRect(
+      seg.x*cell+pad,
+      seg.y*cell+pad,
+      cell-pad*2,
+      cell-pad*2,
+      5
+    );
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Eyes on the snake head
+  if(snake.length){
+    const head=snake[0];
+    const cx=(head.x+.5)*cell;
+    const cy=(head.y+.5)*cell;
+
+    ctx.fillStyle="#06201E";
+
+    const eyeOffset=cell*.18;
+    const eyeRadius=cell*.055;
+
+    let ex1=cx,ey1=cy,ex2=cx,ey2=cy;
+
+    if(dir.x!==0){
+      ex1=cx+dir.x*eyeOffset;
+      ex2=ex1;
+      ey1=cy-eyeOffset;
+      ey2=cy+eyeOffset;
+    }else{
+      ey1=cy+dir.y*eyeOffset;
+      ey2=ey1;
+      ex1=cx-eyeOffset;
+      ex2=cx+eyeOffset;
+    }
+
+    ctx.beginPath();
+    ctx.arc(ex1,ey1,eyeRadius,0,Math.PI*2);
+    ctx.arc(ex2,ey2,eyeRadius,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function loop(now){
+  if(!running||paused)return;
+
+  const dt=Math.min(.05,Math.max(.001,(now-lastFrame)/1000));
+  lastFrame=now;
+
+  update(dt);
+  draw();
+
+  if(running&&!paused){
+    rafId=requestAnimationFrame(loop);
+  }
+}
+
+// Start / pause / restart
+startBtn.addEventListener("click",()=>{
+  if(paused&&running){
+    togglePause();
+  }else{
+    startGame();
+  }
+});
+
+pauseBtn.addEventListener("click",togglePause);
+restartBtn.addEventListener("click",startGame);
+
+// Sound
+soundToggle.addEventListener("click",()=>{
+  soundOn=!soundOn;
+  soundToggle.textContent=soundOn?"🔊 Sound":"🔇 Muted";
+  soundToggle.setAttribute("aria-pressed",String(soundOn));
+  if(soundOn)playTone(520,.07,"triangle");
+});
+
+// Fullscreen with fallback
+async function toggleFullscreen(){
+  const isNative=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const isFallback=gamePage.classList.contains("expanded");
+
+  try{
+    if(isNative){
+      if(document.exitFullscreen){
+        await document.exitFullscreen();
+      }else if(document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
+      }
+      return;
+    }
+
+    if(isFallback){
+      gamePage.classList.remove("expanded");
+      return;
+    }
+
+    if(gamePage.requestFullscreen){
+      await gamePage.requestFullscreen();
+    }else if(gamePage.webkitRequestFullscreen){
+      gamePage.webkitRequestFullscreen();
+    }else{
+      gamePage.classList.add("expanded");
+    }
+  }catch(e){
+    gamePage.classList.toggle("expanded");
+  }
+}
+
+function updateFullscreenButton(){
+  const active=!!(
+    document.fullscreenElement||
+    document.webkitFullscreenElement||
+    gamePage.classList.contains("expanded")
+  );
+
+  fsBtn.innerHTML=active
+    ?"<span>⛶</span>Exit Fullscreen"
+    :"<span>⛶</span>Fullscreen";
+
+  fsBtn.setAttribute("aria-pressed",String(active));
+}
+
+fsBtn.addEventListener("click",toggleFullscreen);
+
+document.addEventListener("fullscreenchange",updateFullscreenButton);
+document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
+
+// Direction pad
+document.querySelectorAll(".dpad button[data-dir]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const d=btn.getAttribute("data-dir");
+
+    if(d==="up")queueDirection({x:0,y:-1});
+    else if(d==="down")queueDirection({x:0,y:1});
+    else if(d==="left")queueDirection({x:-1,y:0});
+    else if(d==="right")queueDirection({x:1,y:0});
+  });
+});
+
+// Swipe controls
+canvas.addEventListener("touchstart",e=>{
+  if(!e.touches.length)return;
+  touchStartX=e.touches[0].clientX;
+  touchStartY=e.touches[0].clientY;
+},{passive:true});
+
+canvas.addEventListener("touchend",e=>{
+  if(!e.changedTouches.length)return;
+
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=e.changedTouches[0].clientY-touchStartY;
+
+  if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+    queueDirection({x:dx>0?1:-1,y:0});
+  }else{
+    queueDirection({x:0,y:dy>0?1:-1});
+  }
+},{passive:true});
+
+// Keyboard controls
+window.addEventListener("keydown",e=>{
+  if(guidePage.classList.contains("show"))return;
+
+  const k=e.key;
+
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k)){
+    e.preventDefault();
+  }
+
+  if(k==="ArrowUp"||k==="w"||k==="W"){
+    queueDirection({x:0,y:-1});
+  }else if(k==="ArrowDown"||k==="s"||k==="S"){
+    queueDirection({x:0,y:1});
+  }else if(k==="ArrowLeft"||k==="a"||k==="A"){
+    queueDirection({x:-1,y:0});
+  }else if(k==="ArrowRight"||k==="d"||k==="D"){
+    queueDirection({x:1,y:0});
+  }else if(k==="p"||k==="P"){
+    togglePause();
+  }else if(k==="r"||k==="R"){
+    startGame();
+  }else if(k==="Escape"&&gamePage.classList.contains("expanded")){
+    gamePage.classList.remove("expanded");
+    updateFullscreenButton();
+  }
+});
+
+// Guide navigation
+function openGuide(){
+  if(running&&!paused)togglePause();
+
+  gamePage.style.display="none";
+  guidePage.classList.add("show");
+  window.scrollTo(0,0);
+}
+
+function closeGuide(){
+  guidePage.classList.remove("show");
+  gamePage.style.display="flex";
+  window.scrollTo(0,0);
+}
+
+document.getElementById("openGuideBtn").addEventListener("click",openGuide);
+document.getElementById("openGuideOverlay").addEventListener("click",openGuide);
+document.getElementById("backToGameBtn").addEventListener("click",closeGuide);
+
+// Pause automatically when the tab is hidden
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&running&&!paused){
+    togglePause();
+  }
+});
+
+// Initial state
+loadBest();
+resetState();
+updateFullscreenButton();
+
 })();
 </script>
+
 </body>
 </html>
