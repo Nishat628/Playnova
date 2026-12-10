@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +6,8 @@
 <meta name="theme-color" content="#0b0914">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<title>Play Nova Match 3 Online – Free Gem Matching Puzzle Game | PlayNova</title>
-<meta name="description" content="Play Nova Match 3 free online on PlayNova. Swap colorful gems on a 7x7 puzzle board, create combos, earn points and beat your best score in this fun browser game.">
+<title>Nova Match 3 – Free Online Gem Matching Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Nova Match 3 free online on PlayNova. Swap colorful gems on a 7x7 puzzle board, create combos, earn points and beat your best score in this fun browser puzzle game.">
 <meta name="author" content="PlayNova">
 <meta name="application-name" content="PlayNova">
 
@@ -16,7 +15,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nova Match 3 – Free Online Gem Puzzle Game | PlayNova">
-<meta property="og:description" content="Swap colorful gems, create matching lines and build your highest score in this free 7x7 puzzle game.">
+<meta property="og:description" content="Swap colorful gems, create matching lines and build your highest score in this free online match-three puzzle game.">
 <meta property="og:url" content="https://playnovagames.online/match-3.html">
 <meta property="og:site_name" content="PlayNova">
 <meta property="og:locale" content="en_US">
@@ -32,17 +31,8 @@
   "name": "Nova Match 3",
   "url": "https://playnovagames.online/match-3.html",
   "description": "Nova Match 3 is a free browser-based gem matching puzzle game. Swap neighboring gems on a 7 by 7 board, match three or more identical gems, create chain reactions and earn points.",
-  "genre": [
-    "Puzzle",
-    "Match Three",
-    "Casual"
-  ],
-  "gamePlatform": [
-    "Web Browser",
-    "Mobile",
-    "Desktop",
-    "Tablet"
-  ],
+  "genre": ["Puzzle", "Match Three", "Casual"],
+  "gamePlatform": ["Web Browser", "Mobile", "Desktop", "Tablet"],
   "applicationCategory": "Game",
   "operatingSystem": "Any",
   "isAccessibleForFree": true,
@@ -78,12 +68,15 @@ gtag('config', 'G-T97V3MGW7D');
   --text: #f8fafc;
   --muted: #94a3b8;
   --border: rgba(255,255,255,.09);
-  --success: #34d399;
 }
 
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -106,8 +99,7 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible,
-.tile:focus-visible {
+a:focus-visible {
   outline: 3px solid #d8b4fe;
   outline-offset: 3px;
 }
@@ -291,12 +283,17 @@ a:focus-visible,
 }
 
 .tile {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  width: 100%;
   aspect-ratio: 1;
   min-width: 0;
   border-radius: 10px;
   display: grid;
   place-items: center;
   font-size: clamp(17px,5.2vw,28px);
+  line-height: 1;
   cursor: pointer;
   border: 2px solid transparent;
   transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
@@ -319,6 +316,12 @@ a:focus-visible,
 
 .tile:active {
   filter: brightness(1.15);
+}
+
+.tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  z-index: 3;
 }
 
 .gem-0 { background: linear-gradient(145deg,#ef4444,#991b1b); }
@@ -378,50 +381,6 @@ a:focus-visible,
   color: #d8b4fe;
 }
 
-.game-info {
-  width: 100%;
-  margin-top: 5px;
-  padding: 17px;
-  background: rgba(22,18,41,.78);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.game-info h2 {
-  color: #d8b4fe;
-  font-size: 17px;
-  margin: 0 0 8px;
-}
-
-.game-info p {
-  color: #cbd5e1;
-  font-size: 13px;
-  line-height: 1.75;
-  margin: 0 0 10px;
-}
-
-.game-info p:last-child {
-  margin-bottom: 0;
-}
-
-.related-games {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.related-games a {
-  color: #d8b4fe;
-  background: rgba(139,92,246,.12);
-  border: 1px solid rgba(168,85,247,.2);
-  text-decoration: none;
-  border-radius: 9px;
-  padding: 8px 10px;
-  font-size: 12px;
-  font-weight: 750;
-}
-
 .site-footer {
   text-align: center;
   color: var(--muted);
@@ -430,7 +389,8 @@ a:focus-visible,
   padding: 5px 0 15px;
 }
 
-.site-footer a {
+.site-footer a,
+.guide-footer a {
   color: #c4b5fd;
   text-decoration: none;
   margin: 0 6px;
@@ -442,10 +402,6 @@ a:focus-visible,
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
-}
-
-.guide-page[hidden] {
-  display: none !important;
 }
 
 .guide-header {
@@ -541,6 +497,30 @@ a:focus-visible,
   color: #c4b5fd;
 }
 
+.related-games {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.related-games a {
+  color: #e9d5ff;
+  background: rgba(139,92,246,.12);
+  border: 1px solid rgba(168,85,247,.25);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  transition: background .15s ease;
+}
+
+.related-games a:hover {
+  background: rgba(139,92,246,.25);
+}
+
 .guide-faq {
   border-top: 1px solid var(--border);
   padding: 12px 0;
@@ -584,12 +564,6 @@ a:focus-visible,
   padding: 10px 0 20px;
 }
 
-.guide-footer a {
-  color: #c4b5fd;
-  text-decoration: none;
-  margin: 0 7px;
-}
-
 @media(max-width:360px) {
   body {
     padding: 10px;
@@ -618,6 +592,10 @@ a:focus-visible,
 
   .stat-value {
     font-size: 19px;
+  }
+
+  .related-games {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -664,7 +642,7 @@ a:focus-visible,
   </header>
 
   <section class="game-heading">
-    <h1>Nova Match 3 – Free Online Gem Puzzle</h1>
+    <h1>Nova Match 3</h1>
     <p>Match colorful gems, create combos and beat your highest score.</p>
   </section>
 
@@ -701,41 +679,10 @@ a:focus-visible,
   </main>
 
   <div class="help">
-    <strong>How to play:</strong>
-    Tap two neighboring gems or swipe to swap them.<br>
-    Match 3 or more identical gems horizontally or vertically to score points.
+    <strong>Quick controls:</strong>
+    Tap two neighboring gems or swipe to swap them.
+    Match 3 or more identical gems to score points.
   </div>
-
-  <!-- VISIBLE ORIGINAL GAME INFORMATION -->
-  <section class="game-info" aria-labelledby="aboutGameHeading">
-    <h2 id="aboutGameHeading">About Nova Match 3</h2>
-
-    <p>
-      Nova Match 3 is a free online match-three puzzle game by PlayNova.
-      Play on a colorful 7×7 board, swap neighboring gems and create lines
-      of three or more matching symbols to earn points.
-    </p>
-
-    <p>
-      Each round starts with 25 moves. Every successful match clears gems
-      from the board, while falling gems can create extra matches and
-      chain reactions. Plan your swaps carefully, use Shuffle when you
-      need a fresh arrangement and try to beat your personal best score.
-    </p>
-
-    <p>
-      The game runs directly in your browser and supports touch controls
-      on phones and tablets as well as mouse controls on desktop.
-      Your best score is stored locally in your browser.
-    </p>
-
-    <h2>Explore More Free Games</h2>
-    <div class="related-games">
-      <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
-      <a href="bubble-shooter.html">Bubble Shooter</a>
-      <a href="block-blast.html">Block Blast</a>
-    </div>
-  </section>
 
   <footer class="site-footer">
     <p>© 2026 PlayNova. All rights reserved.</p>
@@ -768,20 +715,20 @@ a:focus-visible,
     <h2>About Nova Match 3</h2>
 
     <p>
-      Nova Match 3 is a browser-based gem matching puzzle game.
-      The objective is to swap neighboring gems and form horizontal
-      or vertical lines containing at least three identical symbols.
+      Nova Match 3 is a free online gem matching puzzle game by PlayNova.
+      Swap neighboring gems and form horizontal or vertical lines
+      containing at least three identical symbols.
     </p>
 
     <p>
-      The board has seven rows and seven columns. Every round starts
-      with 25 moves. Successful matches earn points, and new gems
-      fall into empty spaces after matching groups disappear.
+      The game features a seven-by-seven board and 25 moves per round.
+      Successful matches earn points, while falling gems can create
+      extra matches and chain reactions.
     </p>
 
     <p>
-      The game is designed for short puzzle sessions on mobile,
-      tablet and desktop browsers.
+      Play directly in your browser on a mobile phone, tablet or desktop.
+      Your best score is saved locally in your browser on your device.
     </p>
   </article>
 
@@ -950,6 +897,23 @@ a:focus-visible,
     </div>
   </article>
 
+  <article class="guide-card">
+    <h2>Explore More Free Online Games</h2>
+    <p>
+      Discover more free browser games from the PlayNova puzzle and arcade collection.
+    </p>
+
+    <div class="related-games">
+      <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
+      <a href="bubble-shooter.html">Bubble Shooter</a>
+      <a href="block-blast.html">Block Blast</a>
+      <a href="nova-2048.html">Nova 2048</a>
+      <a href="neon-dash.html">Neon Dash</a>
+      <a href="typing-challenge.html">Typing Challenge</a>
+      <a href="index.html">Explore All Games</a>
+    </div>
+  </article>
+
   <div class="guide-cta">
     <h2>Ready to Play?</h2>
     <p>Return to the puzzle board and start matching colorful gems.</p>
@@ -1005,7 +969,8 @@ document.getElementById("backToGameBtn").addEventListener("click", showGame);
 document.getElementById("guidePlayBtn").addEventListener("click", showGame);
 
 if (location.hash === "#full-guide") {
-  showGuide();
+  gamePage.hidden = true;
+  guidePage.hidden = false;
 }
 
 /* ==========================================
@@ -1054,12 +1019,12 @@ function saveBestScore(value) {
   try {
     localStorage.setItem(BEST_KEY, String(value));
   } catch (error) {
-    /* Game remains playable if browser storage is unavailable. */
+    /* Game remains playable if storage is unavailable. */
   }
 }
 
 /* ==========================================
-   BASIC GAME HELPERS
+   BASIC HELPERS
 ========================================== */
 
 function randomGem() {
@@ -1071,10 +1036,7 @@ function wait(ms) {
 }
 
 function copyPosition(position) {
-  return {
-    r: position.r,
-    c: position.c
-  };
+  return { r: position.r, c: position.c };
 }
 
 function isInsideBoard(r, c) {
@@ -1098,7 +1060,6 @@ function swapValues(a, b) {
 function findMatches() {
   const matched = new Set();
 
-  /* Horizontal matches */
   for (let r = 0; r < SIZE; r++) {
     let count = 1;
 
@@ -1111,13 +1072,11 @@ function findMatches() {
             matched.add(`${r},${k}`);
           }
         }
-
         count = 1;
       }
     }
   }
 
-  /* Vertical matches */
   for (let c = 0; c < SIZE; c++) {
     let count = 1;
 
@@ -1130,7 +1089,6 @@ function findMatches() {
             matched.add(`${k},${c}`);
           }
         }
-
         count = 1;
       }
     }
@@ -1143,36 +1101,24 @@ function hasPossibleMove() {
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
 
-      /* Check right */
       if (c + 1 < SIZE) {
-        swapValues(
-          { r, c },
-          { r, c: c + 1 }
-        );
+        const a = { r, c };
+        const b = { r, c: c + 1 };
 
+        swapValues(a, b);
         const valid = findMatches().size > 0;
-
-        swapValues(
-          { r, c },
-          { r, c: c + 1 }
-        );
+        swapValues(a, b);
 
         if (valid) return true;
       }
 
-      /* Check down */
       if (r + 1 < SIZE) {
-        swapValues(
-          { r, c },
-          { r: r + 1, c }
-        );
+        const a = { r, c };
+        const b = { r: r + 1, c };
 
+        swapValues(a, b);
         const valid = findMatches().size > 0;
-
-        swapValues(
-          { r, c },
-          { r: r + 1, c }
-        );
+        swapValues(a, b);
 
         if (valid) return true;
       }
@@ -1231,19 +1177,16 @@ function generateCleanBoard() {
 }
 
 function initBoard() {
-  let attempts = 0;
-
-  do {
+  for (let attempt = 0; attempt < 150; attempt++) {
     generateCleanBoard();
-    attempts++;
-  } while (
-    (!hasPossibleMove() || findMatches().size > 0) &&
-    attempts < 100
-  );
 
-  if (attempts >= 100) {
-    generateCleanBoard();
+    if (findMatches().size === 0 && hasPossibleMove()) {
+      return;
+    }
   }
+
+  /* Safe fallback: generate another clean board. */
+  generateCleanBoard();
 }
 
 /* ==========================================
@@ -1268,22 +1211,23 @@ function updateHud() {
 
 function renderBoard(matchedSet = new Set()) {
   const fragment = document.createDocumentFragment();
-
   gridEl.innerHTML = "";
 
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const val = board[r][c];
-      const tile = document.createElement("div");
+      const tile = document.createElement("button");
 
+      tile.type = "button";
       tile.className = `tile gem-${val}`;
       tile.dataset.r = r;
       tile.dataset.c = c;
       tile.textContent = GEMS[val];
 
-      tile.setAttribute("role", "button");
-      tile.setAttribute("tabindex", "0");
-      tile.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}, ${GEMS[val]}`);
+      tile.setAttribute(
+        "aria-label",
+        `Row ${r + 1}, column ${c + 1}, ${GEMS[val]}`
+      );
 
       if (selected && selected.r === r && selected.c === c) {
         tile.classList.add("selected");
@@ -1299,13 +1243,6 @@ function renderBoard(matchedSet = new Set()) {
       tile.addEventListener("click", () => {
         if (Date.now() < suppressClickUntil) return;
         onTileClick(r, c);
-      });
-
-      tile.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onTileClick(r, c);
-        }
       });
 
       tile.addEventListener("pointerdown", event => {
@@ -1360,6 +1297,13 @@ function renderBoard(matchedSet = new Set()) {
         touchStart = null;
       });
 
+      tile.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onTileClick(r, c);
+        }
+      });
+
       fragment.appendChild(tile);
     }
   }
@@ -1380,12 +1324,8 @@ function shuffleArray(array) {
   return array;
 }
 
-function shuffleBoard(silent = false) {
-  if (locked || moves <= 0) return;
-
-  let success = false;
-
-  for (let attempt = 0; attempt < 100; attempt++) {
+function reshuffleBoard() {
+  for (let attempt = 0; attempt < 150; attempt++) {
     const flat = shuffleArray(board.flat());
 
     board = Array.from(
@@ -1393,24 +1333,22 @@ function shuffleBoard(silent = false) {
       (_, r) => flat.slice(r * SIZE, (r + 1) * SIZE)
     );
 
-    if (
-      findMatches().size === 0 &&
-      hasPossibleMove()
-    ) {
-      success = true;
-      break;
+    if (findMatches().size === 0 && hasPossibleMove()) {
+      selected = null;
+      return true;
     }
   }
 
-  if (!success) {
-    initBoard();
-  }
-
+  initBoard();
   selected = null;
+  return false;
+}
 
-  if (!silent) {
-    renderBoard();
-  }
+function shuffleBoard() {
+  if (locked || moves <= 0) return;
+
+  reshuffleBoard();
+  renderBoard();
 }
 
 /* ==========================================
@@ -1443,12 +1381,10 @@ function collapseAndRefill(matchedSet) {
 
 function showGameOver() {
   overlayTitleEl.textContent = "Out of Moves!";
-
   overlayTextEl.textContent =
     `Final Score: ${score} | Best Score: ${best}`;
 
   overlayEl.classList.add("show");
-
   document.getElementById("playAgainBtn").focus();
 }
 
@@ -1460,8 +1396,7 @@ async function resolveMatches(combo = 1) {
   let matches = findMatches();
 
   while (matches.size > 0) {
-    const pointsEarned =
-      matches.size * POINTS_PER_GEM * combo;
+    const pointsEarned = matches.size * POINTS_PER_GEM * combo;
 
     score += pointsEarned;
     updateHud();
@@ -1478,8 +1413,8 @@ async function resolveMatches(combo = 1) {
     matches = findMatches();
   }
 
-  if (!hasPossibleMove() && moves > 0) {
-    shuffleBoard(true);
+  if (moves > 0 && !hasPossibleMove()) {
+    reshuffleBoard();
     renderBoard();
   }
 
@@ -1503,7 +1438,6 @@ async function trySwap(a, b) {
 
   const matches = findMatches();
 
-  /* Invalid swap */
   if (matches.size === 0) {
     renderBoard();
     await wait(160);
@@ -1515,7 +1449,6 @@ async function trySwap(a, b) {
     return;
   }
 
-  /* Valid swap */
   moves = Math.max(0, moves - 1);
   updateHud();
 
@@ -1545,9 +1478,7 @@ function onTileClick(r, c) {
 
   if (isAdjacent(selected, { r, c })) {
     const first = copyPosition(selected);
-
     selected = null;
-
     trySwap(first, { r, c });
   } else {
     selected = { r, c };
@@ -1578,17 +1509,9 @@ function startNewGame() {
    BUTTON EVENTS
 ========================================== */
 
-document.getElementById("newGameBtn").addEventListener("click", () => {
-  startNewGame();
-});
-
-document.getElementById("playAgainBtn").addEventListener("click", () => {
-  startNewGame();
-});
-
-document.getElementById("shuffleBtn").addEventListener("click", () => {
-  shuffleBoard(false);
-});
+document.getElementById("newGameBtn").addEventListener("click", startNewGame);
+document.getElementById("playAgainBtn").addEventListener("click", startNewGame);
+document.getElementById("shuffleBtn").addEventListener("click", shuffleBoard);
 
 /* ==========================================
    INITIALIZE GAME
