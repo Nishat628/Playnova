@@ -1,40 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#10091f">
-
-<title>Fruit Merge Mania - Free Online Puzzle Game | PlayNova</title>
-<meta name="description" content="Play Fruit Merge Mania free online! Drop colorful fruits, merge matching fruits, unlock bigger fruits and beat your highest score in this fun mobile-friendly puzzle game.">
-<meta name="keywords" content="Fruit Merge Mania, fruit merge game, free online puzzle game, fruit puzzle, merge games, browser games, PlayNova">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
 <meta name="author" content="PlayNova">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="application-name" content="PlayNova">
+
+<title>Fruit Merge Mania – Free Online Fruit Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Fruit Merge Mania free on PlayNova. Drop colorful fruits, merge matching pairs into bigger fruits, earn points and beat your best score in this fun browser puzzle game.">
+
 <link rel="canonical" href="https://playnovagames.online/fruit-merge-mania.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fruit Merge Mania | PlayNova">
-<meta property="og:description" content="Drop, merge and grow! Play this colorful free fruit puzzle game on PlayNova.">
+<meta property="og:title" content="Fruit Merge Mania – Free Online Puzzle Game | PlayNova">
+<meta property="og:description" content="Drop colorful fruits, merge matching pairs and create bigger fruits in this free browser puzzle game.">
 <meta property="og:url" content="https://playnovagames.online/fruit-merge-mania.html">
 <meta property="og:site_name" content="PlayNova">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Fruit Merge Mania | PlayNova">
-<meta name="twitter:description" content="Merge colorful fruits and beat your high score. Play free on PlayNova!">
+<meta name="twitter:description" content="Drop, merge and grow! Play Fruit Merge Mania free on PlayNova.">
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Fruit Merge Mania",
- "description":"A free browser puzzle game where players drop and merge matching fruits to create bigger fruits and earn points.",
- "genre":["Puzzle","Casual"],
- "gamePlatform":"Web Browser",
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "url":"https://playnovagames.online/fruit-merge-mania.html",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
- "publisher":{"@type":"Organization","name":"PlayNova","url":"https://playnovagames.online/"}
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Fruit Merge Mania",
+  "description": "A free browser-based fruit merging puzzle game. Drop fruits, combine matching pairs, create bigger fruits and earn points while keeping the board from overflowing.",
+  "genre": ["Puzzle", "Casual", "Merge"],
+  "gamePlatform": "Web Browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "url": "https://playnovagames.online/fruit-merge-mania.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
+  }
 }
 </script>
 
@@ -47,17 +59,42 @@ gtag('config','G-T97V3MGW7D');
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090711;
+ --surface:#100d1b;
+ --surface2:#171126;
+ --purple:#a855f7;
+ --purple-light:#d8b4fe;
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --footer:#080610;
+ --border:#38274d;
+ --border-light:#49315f;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{scroll-behavior:smooth}
 
 body{
- background:#10091f;
- color:#fff;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,sans-serif;
  min-height:100vh;
  overflow-x:hidden;
 }
 
 button{font:inherit;cursor:pointer}
+
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--purple-light);
+ outline-offset:3px;
+}
 
 .page{
  max-width:760px;
@@ -70,25 +107,28 @@ header{
  justify-content:space-between;
  align-items:center;
  margin-bottom:20px;
+ gap:10px;
 }
 
 .logo{
  font-size:23px;
  font-weight:900;
- color:white;
+ color:var(--text);
  text-decoration:none;
 }
 
-.logo span{color:#c084fc}
+.logo span{color:var(--purple)}
 
 .back{
- color:#e9d5ff;
+ color:var(--purple-light);
  text-decoration:none;
- border:1px solid #56356d;
+ border:1px solid var(--border-light);
  padding:9px 12px;
  border-radius:9px;
  font-size:12px;
 }
+
+.back:hover{background:var(--surface2)}
 
 .heading{
  text-align:center;
@@ -100,10 +140,10 @@ header{
  font-weight:900;
 }
 
-.heading h1 span{color:#f9a8d4}
+.heading h1 span{color:var(--purple-light)}
 
 .heading p{
- color:#bcaecb;
+ color:var(--muted);
  font-size:13px;
  margin-top:8px;
 }
@@ -116,8 +156,8 @@ header{
 }
 
 .stat{
- background:#211432;
- border:1px solid #54316e;
+ background:var(--surface2);
+ border:1px solid var(--border);
  border-radius:12px;
  padding:12px;
  text-align:center;
@@ -125,29 +165,30 @@ header{
 
 .stat small{
  display:block;
- color:#bcaecb;
+ color:var(--muted);
  font-size:10px;
  margin-bottom:6px;
 }
 
 .stat strong{
  font-size:21px;
- color:#f9a8d4;
+ color:var(--purple-light);
+ font-variant-numeric:tabular-nums;
 }
 
 .game-box{
  max-width:440px;
  margin:auto;
- background:#211432;
+ background:var(--surface2);
  border:2px solid #75449b;
  border-radius:18px;
  padding:12px;
- box-shadow:0 0 30px #c026d333;
+ box-shadow:0 0 30px #a855f733;
 }
 
 .next-box{
  text-align:center;
- color:#d8b4fe;
+ color:var(--purple-light);
  font-size:12px;
  margin-bottom:9px;
 }
@@ -177,24 +218,26 @@ canvas{
 }
 
 .btn{
- border:1px solid #674183;
- background:#251637;
- color:#f3d9ff;
+ border:1px solid var(--border-light);
+ background:var(--surface2);
+ color:var(--purple-light);
  border-radius:10px;
  padding:11px 15px;
  font-size:12px;
 }
 
+.btn:hover{background:#241735}
+
 .btn.primary{
- background:linear-gradient(100deg,#a21caf,#db2777);
+ background:linear-gradient(100deg,#812bd1,#a855f7);
  border:0;
  color:white;
  font-weight:900;
 }
 
 .btn.guide{
- background:linear-gradient(100deg,#6b21a8,#a21caf);
- color:#fff;
+ background:linear-gradient(100deg,#6b21a8,#812bd1);
+ color:white;
  border:0;
  font-weight:800;
 }
@@ -202,7 +245,7 @@ canvas{
 .overlay{
  position:fixed;
  inset:0;
- background:#080414ef;
+ background:#080610ef;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -215,7 +258,7 @@ canvas{
 .panel{
  max-width:330px;
  width:100%;
- background:#211432;
+ background:var(--surface2);
  border:1px solid #8751a6;
  border-radius:18px;
  padding:28px 20px;
@@ -225,7 +268,7 @@ canvas{
 
 .panel h2{
  font-size:27px;
- color:#f9a8d4;
+ color:var(--purple-light);
  margin-bottom:12px;
 }
 
@@ -236,7 +279,7 @@ canvas{
  margin-bottom:18px;
 }
 
-/* HOW TO PLAY MODAL */
+/* GUIDE MODAL */
 
 .guide-overlay{
  position:fixed;
@@ -259,7 +302,7 @@ canvas{
  overflow:hidden;
  display:flex;
  flex-direction:column;
- background:#1b1029;
+ background:var(--surface);
  border:1px solid #75449b;
  border-radius:18px;
  box-shadow:0 0 45px #a855f733;
@@ -276,16 +319,16 @@ canvas{
 
 .guide-header h2{
  font-size:19px;
- color:#f9a8d4;
+ color:var(--purple-light);
 }
 
 .guide-close{
  width:34px;
  height:34px;
- border:1px solid #674183;
+ border:1px solid var(--border-light);
  border-radius:9px;
  background:#29183b;
- color:#fff;
+ color:white;
  font-size:21px;
 }
 
@@ -301,7 +344,7 @@ canvas{
 .guide-tab{
  border:1px solid #513466;
  border-radius:9px;
- background:#251637;
+ background:var(--surface2);
  color:#cbbbd5;
  padding:10px 5px;
  font-size:12px;
@@ -309,7 +352,7 @@ canvas{
 }
 
 .guide-tab.active{
- background:linear-gradient(100deg,#8619a9,#be267b);
+ background:linear-gradient(100deg,#7430b7,#9b4bd7);
  border-color:#d16be5;
  color:white;
 }
@@ -324,7 +367,7 @@ canvas{
 .guide-panel.active{display:block}
 
 .guide-panel h3{
- color:#f9a8d4;
+ color:var(--purple-light);
  font-size:17px;
  margin:0 0 10px;
 }
@@ -351,7 +394,7 @@ canvas{
 .guide-panel li{margin-bottom:5px}
 
 .guide-tip{
- background:#29183b;
+ background:var(--surface2);
  border:1px solid #57366d;
  border-radius:11px;
  padding:12px;
@@ -359,7 +402,7 @@ canvas{
 }
 
 .guide-tip strong{
- color:#f9a8d4;
+ color:var(--purple-light);
  font-size:13px;
 }
 
@@ -378,9 +421,7 @@ canvas{
  flex-shrink:0;
 }
 
-.guide-footer button{
- width:100%;
-}
+.guide-footer button{width:100%}
 
 .site-links{
  display:flex;
@@ -391,16 +432,19 @@ canvas{
 }
 
 .site-links a{
- color:#d8b4fe;
+ color:var(--purple-light);
  font-size:12px;
  text-decoration:none;
 }
+
+.site-links a:hover{text-decoration:underline}
 
 footer{
  text-align:center;
  color:#8b7898;
  font-size:11px;
  padding:20px;
+ background:var(--footer);
 }
 
 @media(max-width:420px){
@@ -416,6 +460,16 @@ footer{
 @media(min-width:600px){
  .page{padding:24px}
 }
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,
+ *::before,
+ *::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
 </style>
 </head>
 
@@ -424,19 +478,20 @@ footer{
 <div class="page">
 
 <header>
-<a href="index.html" class="logo">PLAY<span>NOVA</span></a>
-<a href="index.html" class="back">← Back to Games</a>
+<a href="/index.html" class="logo">PLAY<span>NOVA</span></a>
+<a href="/index.html" class="back">← Back to Games</a>
 </header>
 
+<main>
 <div class="heading">
 <h1>FRUIT <span>MERGE MANIA</span></h1>
 <p>Drop fruits. Merge them. Create something bigger!</p>
 </div>
 
-<div class="stats">
+<div class="stats" aria-label="Game statistics">
 <div class="stat">
 <small>SCORE</small>
-<strong id="score">0</strong>
+<strong id="score" aria-live="polite">0</strong>
 </div>
 <div class="stat">
 <small>BEST SCORE</small>
@@ -455,25 +510,25 @@ NEXT FRUIT
 <span id="nextFruit">🍇</span>
 </div>
 
-<canvas id="game" width="400" height="540"></canvas>
+<canvas id="game" width="400" height="540" aria-label="Fruit Merge Mania game board. Drop fruits and merge matching fruits.">
+Your browser does not support HTML canvas.
+</canvas>
 
 <div class="game-buttons">
-<button class="btn" id="soundBtn">♫ Sound: On</button>
-<button class="btn" id="restartBtn">↻ Restart</button>
-<button class="btn guide" id="howToBtn">ⓘ How to Play</button>
+<button class="btn" id="soundBtn" type="button" aria-pressed="true">♫ Sound: On</button>
+<button class="btn" id="restartBtn" type="button">↻ Restart</button>
+<button class="btn guide" id="howToBtn" type="button">ⓘ How to Play</button>
 </div>
 
 </div>
 
 <div class="site-links">
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact Us</a>
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms &amp; Conditions</a>
-<a href="disclaimer.html">Disclaimer</a>
+<a href="/index.html">All Games</a>
+<a href="/nova-2048.html">Nova 2048</a>
+<a href="/match-3.html">Match 3</a>
+<a href="/stack-tower.html">Stack Tower</a>
 </div>
-
+</main>
 </div>
 
 <footer>© 2026 PlayNova. All rights reserved.</footer>
@@ -484,130 +539,162 @@ NEXT FRUIT
 <div class="panel">
 <h2 id="overlayTitle">FRUIT MERGE MANIA</h2>
 <p id="overlayText">Drop matching fruits, merge them into bigger fruits and aim for the highest score!</p>
-<button class="btn primary" id="startBtn">START GAME</button>
+<button class="btn primary" id="startBtn" type="button">START GAME</button>
 </div>
 </div>
 
 <!-- HOW TO PLAY MODAL -->
 
-<div class="guide-overlay hidden" id="guideModal">
-<div class="guide-modal">
+<div class="guide-overlay hidden" id="guideModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="guideHeading">
+<div class="guide-modal" tabindex="-1">
 
 <div class="guide-header">
-<h2>🍉 Fruit Merge Mania Guide</h2>
-<button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+<h2 id="guideHeading">Fruit Merge Mania Guide</h2>
+<button class="guide-close" id="guideClose" type="button" aria-label="Close guide">×</button>
 </div>
 
-<div class="guide-tabs">
-<button class="guide-tab active" data-tab="how">How to Play</button>
-<button class="guide-tab" data-tab="about">About Game</button>
-<button class="guide-tab" data-tab="faq">FAQs</button>
+<div class="guide-tabs" role="tablist" aria-label="Game guide sections">
+<button class="guide-tab active" id="guideTabHow" data-tab="how" type="button" role="tab" aria-selected="true" aria-controls="tab-how">How to Play</button>
+<button class="guide-tab" id="guideTabAbout" data-tab="about" type="button" role="tab" aria-selected="false" aria-controls="tab-about">About Game</button>
+<button class="guide-tab" id="guideTabFaq" data-tab="faq" type="button" role="tab" aria-selected="false" aria-controls="tab-faq">FAQs</button>
 </div>
 
 <div class="guide-body">
 
-<!-- HOW TO PLAY TAB -->
+<section class="guide-panel active" id="tab-how" role="tabpanel" aria-labelledby="guideTabHow">
+<h3>How to Play Fruit Merge Mania</h3>
+<p>Fruit Merge Mania is a fruit-merging puzzle. Drop fruits into the board and combine two fruits of the same type when they touch. Each successful merge creates the next fruit in the sequence and adds points to your score.</p>
 
-<section class="guide-panel active" id="tab-how">
-<h3>How to Play</h3>
-<p>Welcome to Fruit Merge Mania! Drop fruits into the board, combine matching fruits and create bigger fruits to earn points.</p>
-
+<h4>Game Instructions</h4>
 <ol>
-<li>Tap or click anywhere inside the game board to drop your current fruit.</li>
-<li>Two fruits of the same type touching each other will merge automatically.</li>
-<li>Every successful merge creates a bigger fruit and gives you points.</li>
-<li>Continue merging fruits to unlock all 10 fruit levels.</li>
-<li>Keep the fruits below the top of the board.</li>
-<li>Try to beat your personal best score!</li>
+<li>Press <strong>Start Game</strong> to begin.</li>
+<li>Check the Next Fruit preview before choosing where to drop.</li>
+<li>Move your pointer across the board to select a horizontal drop position.</li>
+<li>Click or tap the board to release the current fruit.</li>
+<li>When two matching fruits touch, they merge into one bigger fruit.</li>
+<li>Continue merging fruits and try to create the highest-level fruit.</li>
+<li>Keep the fruit pile from reaching the top danger area.</li>
 </ol>
 
 <h4>Controls</h4>
 <ul>
-<li><strong>Mouse:</strong> Move your mouse to choose a drop position, then click to drop.</li>
-<li><strong>Mobile:</strong> Tap the game board to drop a fruit at your chosen position.</li>
-<li><strong>Sound:</strong> Use the Sound button to turn game audio on or off.</li>
+<li><strong>Desktop:</strong> Move your mouse to choose a drop position, then click to drop.</li>
+<li><strong>Mobile:</strong> Tap the game board to drop a fruit at the selected position.</li>
+<li><strong>Sound:</strong> Use the Sound button to turn audio on or off.</li>
 <li><strong>Restart:</strong> Press Restart to begin a fresh challenge.</li>
 </ul>
 
 <div class="guide-tip">
-<strong>💡 Pro Tips</strong>
-<p>Try to keep similar fruits close together. Plan your drops carefully and avoid building a tall fruit pile in the middle of the board.</p>
+<strong>Pro Tips</strong>
+<p>Keep similar fruits close together so they can merge. Avoid creating a tall pile in one area, and check the next fruit before choosing your next move.</p>
 </div>
 </section>
 
-<!-- ABOUT GAME TAB -->
-
-<section class="guide-panel" id="tab-about">
+<section class="guide-panel" id="tab-about" role="tabpanel" aria-labelledby="guideTabAbout" hidden>
 <h3>About Fruit Merge Mania</h3>
-<p>Fruit Merge Mania is a colorful and relaxing puzzle game on PlayNova. Drop fruits into the game board and combine matching fruits to create bigger ones. Every successful merge earns points and helps you build an impressive fruit collection.</p>
+<p>Fruit Merge Mania is a casual puzzle game on PlayNova. Drop colorful fruits into a container, combine matching pairs and create bigger fruits as you build your score.</p>
 
-<p>Plan your moves carefully, avoid filling the board and try to reach the biggest fruit possible. Can you beat your highest score?</p>
+<p>The challenge is to manage the available space. Every drop changes the arrangement of the board, so planning where to place each fruit can help you create more merging opportunities.</p>
 
 <h4>Game Features</h4>
 <ul>
-<li>10 fruit evolution levels.</li>
-<li>Colorful fruit graphics and smooth animations.</li>
+<li>Ten fruit evolution levels.</li>
+<li>Colorful fruit graphics and animations.</li>
+<li>Next-fruit preview before each drop.</li>
+<li>Automatic matching-fruit merges.</li>
 <li>Score and best-score tracking.</li>
-<li>Merge combos and bonus points.</li>
-<li>Simple mouse and mobile touch controls.</li>
-<li>Sound effects and restart option.</li>
-<li>Free browser gameplay without downloads.</li>
+<li>Merge counter and sound effects.</li>
+<li>Mouse and mobile touch controls.</li>
+<li>Restart option for a fresh challenge.</li>
+<li>Free browser gameplay without a download.</li>
 </ul>
 
 <h4>Game Objective</h4>
-<p>Combine matching fruits to create higher-level fruits, earn points and keep the board from overflowing. Your goal is to achieve the highest score you can.</p>
+<p>Combine matching fruits to create higher-level fruits, earn points and keep the fruit pile from overflowing. Aim for the highest score you can achieve.</p>
+
+<h4>Explore More PlayNova Games</h4>
+<p>Enjoy more free browser games from PlayNova:</p>
+<ul>
+<li><a href="/nova-2048.html">Nova 2048 – Number Puzzle</a></li>
+<li><a href="/match-3.html">Match 3 – Puzzle Game</a></li>
+<li><a href="/stack-tower.html">Stack Tower – Skill Game</a></li>
+<li><a href="/index.html">Explore All PlayNova Games</a></li>
+</ul>
 </section>
 
-<!-- FAQ TAB -->
-
-<section class="guide-panel" id="tab-faq">
+<section class="guide-panel" id="tab-faq" role="tabpanel" aria-labelledby="guideTabFaq" hidden>
 <h3>Frequently Asked Questions</h3>
 
 <div class="guide-faq">
-<h4>Is Fruit Merge Mania free?</h4>
-<p>Yes. You can play Fruit Merge Mania free on PlayNova.</p>
+<h4>1. Is Fruit Merge Mania free to play?</h4>
+<p>Yes. Fruit Merge Mania is free to play directly in your browser on PlayNova.</p>
 </div>
 
 <div class="guide-faq">
-<h4>Can I play on my phone?</h4>
-<p>Yes. The game supports touch controls on compatible mobile devices.</p>
+<h4>2. Can I play Fruit Merge Mania on my phone?</h4>
+<p>Yes. The game supports touch input on compatible smartphones and tablets. Tap the board to drop a fruit.</p>
 </div>
 
 <div class="guide-faq">
-<h4>How do I merge fruits?</h4>
-<p>Drop two fruits of the same type close together. They will combine automatically into a bigger fruit.</p>
+<h4>3. How do fruits merge?</h4>
+<p>When two fruits of the same level touch, they combine into one fruit of the next level.</p>
 </div>
 
 <div class="guide-faq">
-<h4>Does the game need downloading?</h4>
-<p>No. Play directly in your browser without installing an app.</p>
+<h4>4. How many fruit levels are available?</h4>
+<p>The game includes ten fruit levels, from the starting fruits to the largest fruit in the sequence.</p>
 </div>
 
 <div class="guide-faq">
-<h4>How can I improve my score?</h4>
-<p>Plan your drops, combine matching fruits efficiently and create higher-level fruits to earn more points.</p>
+<h4>5. What does the Next Fruit preview show?</h4>
+<p>The preview shows the type of fruit that will be available for your next drop, helping you plan where to place it.</p>
 </div>
 
 <div class="guide-faq">
-<h4>Can I restart the game?</h4>
-<p>Yes. Press the Restart button whenever you want to begin a new challenge.</p>
+<h4>6. How can I get a higher score?</h4>
+<p>Plan your drops, combine matching fruits and create higher-level fruits. Try to make multiple useful merges while keeping the board clear.</p>
 </div>
 
+<div class="guide-faq">
+<h4>7. Does the game save my best score?</h4>
+<p>Yes. Your best score is stored locally in your browser on the same device. Clearing browser storage may remove the saved record.</p>
+</div>
+
+<div class="guide-faq">
+<h4>8. Can I turn off the sound?</h4>
+<p>Yes. Use the Sound button below the game to switch sound effects on or off.</p>
+</div>
+
+<div class="guide-faq">
+<h4>9. Do I need to download the game?</h4>
+<p>No. You can play directly on the PlayNova website without installing a separate application.</p>
+</div>
+
+<div class="guide-faq">
+<h4>10. How do I restart the game?</h4>
+<p>Press the Restart button below the game to return to the start screen and begin a new challenge.</p>
+</div>
 </section>
 
 </div>
 
 <div class="guide-footer">
-<button class="btn primary" id="guideDone">GOT IT — LET'S PLAY</button>
+<button class="btn primary" id="guideDone" type="button">GOT IT — LET'S PLAY</button>
 </div>
 
 </div>
 </div>
 
 <script>
+"use strict";
+
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
-const W=400,H=540;
+
+const W=400;
+const H=540;
+const floorY=495;
+const dangerY=55;
 
 const scoreEl=document.getElementById("score");
 const bestEl=document.getElementById("best");
@@ -615,37 +702,64 @@ const mergesEl=document.getElementById("merges");
 const nextEl=document.getElementById("nextFruit");
 const overlay=document.getElementById("overlay");
 
-const fruits=["🍇","🍒","🍓","🍊","🍋","🍏","🍐","🍑","🍍","🍉"];
+const fruits=[
+ "🍇","🍒","🍓","🍊","🍋",
+ "🍏","🍐","🍑","🍍","🍉"
+];
+
 const radii=[17,20,23,26,29,32,35,38,42,47];
 const points=[2,4,8,16,32,64,128,256,512,1024];
-const floorY=495;
 
-let items=[],score=0,merges=0,best=0;
-let current=0,dropX=200,gameActive=false,gameEnded=false;
-let soundOn=true,audio=null,lastTime=0;
+let items=[];
 let particles=[];
+
+let score=0;
+let merges=0;
+let best=0;
+let current=0;
+let dropX=200;
+
+let gameActive=false;
+let gameEnded=false;
+let soundOn=true;
+let audio=null;
+let lastTime=0;
+
+let previousFocus=null;
 
 try{
  best=Number(localStorage.getItem("fruitMergeBest"))||0;
-}catch(e){}
+}catch(e){
+ best=0;
+}
 
 bestEl.textContent=best;
+
+/* SOUND */
 
 function sound(freq=500){
  if(!soundOn)return;
 
  try{
-  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  audio=audio||(window.AudioContext||window.webkitAudioContext)
+   ?(audio||new (window.AudioContext||window.webkitAudioContext)())
+   :null;
 
-  if(audio.state==="suspended")audio.resume();
+  if(!audio)return;
 
-  let osc=audio.createOscillator();
-  let gain=audio.createGain();
+  if(audio.state==="suspended"){
+   audio.resume();
+  }
+
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
 
   osc.connect(gain);
   gain.connect(audio.destination);
 
+  osc.type="sine";
   osc.frequency.value=freq;
+
   gain.gain.setValueAtTime(.06,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
 
@@ -653,6 +767,8 @@ function sound(freq=500){
   osc.stop(audio.currentTime+.12);
  }catch(e){}
 }
+
+/* FRUIT SELECTION */
 
 function randomFruit(){
  return Math.floor(Math.random()*4);
@@ -663,12 +779,16 @@ function nextFruit(){
  nextEl.textContent=fruits[current];
 }
 
+/* RESET */
+
 function reset(){
  items=[];
  particles=[];
+
  score=0;
  merges=0;
- dropX=200;
+ dropX=W/2;
+
  gameEnded=false;
 
  scoreEl.textContent=0;
@@ -678,22 +798,41 @@ function reset(){
  draw();
 }
 
+/* START */
+
 function start(){
  reset();
+
  gameActive=true;
+ gameEnded=false;
+
  overlay.classList.add("hidden");
+
  lastTime=performance.now();
+
  requestAnimationFrame(loop);
 }
+
+/* ADD FRUIT */
 
 function addFruit(x){
  if(!gameActive||gameEnded)return;
 
- let r=radii[current];
+ const r=radii[current];
 
- x=Math.max(30+r,Math.min(W-30-r,x));
+ x=Math.max(r+5,Math.min(W-r-5,x));
 
- if(items.some(a=>Math.abs(a.x-x)<r+a.r*.7&&a.y<75)){
+ /*
+  Prevent a new fruit from spawning directly
+  inside a fruit already occupying the drop area.
+ */
+
+ const blocked=items.some(a=>{
+  return Math.abs(a.x-x)<r+a.r*.7&&a.y<75;
+ });
+
+ if(blocked){
+  sound(180);
   return;
  }
 
@@ -708,41 +847,60 @@ function addFruit(x){
  });
 
  sound(350);
+
  nextFruit();
 }
 
-function createParticles(x,y,color){
+/* PARTICLES */
+
+function createParticles(x,y){
  for(let i=0;i<9;i++){
   particles.push({
    x:x,
    y:y,
    vx:(Math.random()-.5)*5,
    vy:(Math.random()-.5)*5,
-   life:1,
-   color:color
+   life:1
   });
  }
 }
+
+/* SCORE SAVE */
+
+function updateBest(){
+ if(score>best){
+  best=score;
+  bestEl.textContent=best;
+
+  try{
+   localStorage.setItem("fruitMergeBest",String(best));
+  }catch(e){}
+ }
+}
+
+/* MERGE LOGIC */
 
 function mergeCheck(){
  for(let i=0;i<items.length;i++){
   for(let j=i+1;j<items.length;j++){
 
-   let a=items[i],b=items[j];
+   const a=items[i];
+   const b=items[j];
 
-   if(a.level!==b.level||a.level>=fruits.length-1)continue;
+   if(a.level!==b.level)continue;
+   if(a.level>=fruits.length-1)continue;
 
-   let dx=b.x-a.x;
-   let dy=b.y-a.y;
-   let distance=Math.sqrt(dx*dx+dy*dy);
+   const dx=b.x-a.x;
+   const dy=b.y-a.y;
+   const distance=Math.sqrt(dx*dx+dy*dy);
 
    if(distance<a.r+b.r-3){
 
-    let x=(a.x+b.x)/2;
-    let y=(a.y+b.y)/2;
-    let level=a.level+1;
+    const x=(a.x+b.x)/2;
+    const y=(a.y+b.y)/2;
+    const level=a.level+1;
 
-    createParticles(x,y,"#f9a8d4");
+    createParticles(x,y);
 
     items.splice(j,1);
     items.splice(i,1);
@@ -752,7 +910,7 @@ function mergeCheck(){
      y:y,
      r:radii[level],
      level:level,
-     vy:-2,
+     vy:-1.5,
      vx:0,
      settled:false
     });
@@ -763,16 +921,9 @@ function mergeCheck(){
     scoreEl.textContent=score;
     mergesEl.textContent=merges;
 
+    updateBest();
+
     sound(500+level*70);
-
-    if(score>best){
-     best=score;
-     bestEl.textContent=best;
-
-     try{
-      localStorage.setItem("fruitMergeBest",best);
-     }catch(e){}
-    }
 
     return true;
    }
@@ -782,14 +933,22 @@ function mergeCheck(){
  return false;
 }
 
+/* PHYSICS */
+
 function update(dt){
- let f=dt/16.67;
+ const f=Math.min(2,dt/16.67);
+
+ /*
+  Gravity and wall/floor collisions.
+ */
 
  items.forEach(a=>{
   a.vy+=.38*f;
+
   a.x+=a.vx*f;
   a.y+=a.vy*f;
-  a.vx*=.98;
+
+  a.vx*=.985;
 
   if(a.x-a.r<0){
    a.x=a.r;
@@ -809,80 +968,154 @@ function update(dt){
   }
  });
 
- for(let k=0;k<3;k++){
+ /*
+  Resolve overlaps between fruits.
+  Repeated short passes help fruits settle naturally.
+ */
+
+ for(let k=0;k<4;k++){
   for(let i=0;i<items.length;i++){
    for(let j=i+1;j<items.length;j++){
 
-    let a=items[i],b=items[j];
+    const a=items[i];
+    const b=items[j];
 
-    let dx=b.x-a.x;
-    let dy=b.y-a.y;
-    let d=Math.sqrt(dx*dx+dy*dy);
-    let min=a.r+b.r;
+    const dx=b.x-a.x;
+    const dy=b.y-a.y;
+    const d=Math.sqrt(dx*dx+dy*dy);
+    const min=a.r+b.r;
 
     if(d<min&&d>0){
-     let overlap=(min-d)/2;
-     let nx=dx/d;
-     let ny=dy/d;
 
-     a.x-=nx*overlap*.5;
-     a.y-=ny*overlap*.5;
-     b.x+=nx*overlap*.5;
-     b.y+=ny*overlap*.5;
+     const overlap=min-d;
+     const nx=dx/d;
+     const ny=dy/d;
 
-     if(a.y+a.r>floorY)a.y=floorY-a.r;
-     if(b.y+b.r>floorY)b.y=floorY-b.r;
+     const push=overlap*.5;
+
+     a.x-=nx*push;
+     a.y-=ny*push;
+
+     b.x+=nx*push;
+     b.y+=ny*push;
+
+     if(a.y+a.r>floorY){
+      a.y=floorY-a.r;
+      a.vy=0;
+     }
+
+     if(b.y+b.r>floorY){
+      b.y=floorY-b.r;
+      b.vy=0;
+     }
+
+     if(Math.abs(a.vy)<.3)a.settled=true;
+     if(Math.abs(b.vy)<.3)b.settled=true;
     }
    }
   }
  }
 
- for(let i=0;i<particles.length;i++){
-  let p=particles[i];
+ /*
+  Update merge particles.
+ */
+
+ particles.forEach(p=>{
   p.x+=p.vx*f;
   p.y+=p.vy*f;
   p.life-=.035*f;
- }
+ });
 
  particles=particles.filter(p=>p.life>0);
 
- for(let a of items){
-  if(a.y-a.r<0&&a.settled){
+ /*
+  Game over if a settled fruit remains
+  inside the top danger area.
+ */
+
+ for(const a of items){
+  if(a.settled&&a.y-a.r<dangerY){
    endGame();
    return;
   }
  }
 
+ /*
+  Process one merge per update.
+  Further possible merges are checked on
+  the following animation frame.
+ */
+
  mergeCheck();
 }
+
+/* DRAW */
 
 function draw(){
  ctx.clearRect(0,0,W,H);
 
- ctx.fillStyle="#180e29";
+ ctx.fillStyle="#100d1b";
  ctx.fillRect(0,0,W,H);
 
  ctx.strokeStyle="#5b3475";
  ctx.lineWidth=3;
  ctx.strokeRect(2,2,W-4,H-4);
 
- ctx.strokeStyle="#4c3560";
+ /*
+  Top danger line.
+ */
+
+ ctx.strokeStyle="#a855f7";
+ ctx.globalAlpha=.65;
  ctx.setLineDash([6,7]);
+
+ ctx.beginPath();
+ ctx.moveTo(0,dangerY);
+ ctx.lineTo(W,dangerY);
+ ctx.stroke();
+
+ ctx.setLineDash([]);
+ ctx.globalAlpha=1;
+
+ /*
+  Floor line.
+ */
+
+ ctx.strokeStyle="#4c3560";
+ ctx.lineWidth=2;
+
  ctx.beginPath();
  ctx.moveTo(0,floorY+2);
  ctx.lineTo(W,floorY+2);
  ctx.stroke();
- ctx.setLineDash([]);
 
- ctx.fillStyle="#c084fc";
- ctx.font="12px Arial";
- ctx.fillText("DROP HERE",dropX-29,24);
+ /*
+  Drop position marker.
+ */
+
+ if(gameActive&&!gameEnded){
+  ctx.strokeStyle="#d8b4fe";
+  ctx.globalAlpha=.55;
+  ctx.setLineDash([4,5]);
+
+  ctx.beginPath();
+  ctx.moveTo(dropX,35);
+  ctx.lineTo(dropX,floorY);
+  ctx.stroke();
+
+  ctx.setLineDash([]);
+  ctx.globalAlpha=1;
+ }
+
+ /*
+  Draw fruits.
+ */
 
  items.forEach(a=>{
   ctx.save();
 
   ctx.shadowBlur=15;
-  ctx.shadowColor="#c084fc";
+  ctx.shadowColor="#a855f7";
   ctx.fillStyle="#30203e";
 
   ctx.beginPath();
@@ -890,30 +1123,40 @@ function draw(){
   ctx.fill();
 
   ctx.shadowBlur=0;
+
   ctx.font=(a.r*1.45)+"px Arial";
   ctx.textAlign="center";
   ctx.textBaseline="middle";
+
   ctx.fillText(fruits[a.level],a.x,a.y+2);
 
   ctx.restore();
  });
 
+ /*
+  Draw merge particles.
+ */
+
  particles.forEach(p=>{
-  ctx.globalAlpha=p.life;
-  ctx.fillStyle=p.color;
+  ctx.save();
+
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle="#d8b4fe";
 
   ctx.beginPath();
   ctx.arc(p.x,p.y,3,0,Math.PI*2);
   ctx.fill();
 
-  ctx.globalAlpha=1;
+  ctx.restore();
  });
 }
+
+/* GAME LOOP */
 
 function loop(time){
  if(!gameActive||gameEnded)return;
 
- let dt=Math.min(time-lastTime,35);
+ const dt=Math.min(time-lastTime,35);
  lastTime=time;
 
  update(dt);
@@ -924,28 +1167,41 @@ function loop(time){
  }
 }
 
+/* GAME OVER */
+
 function endGame(){
  gameActive=false;
  gameEnded=true;
 
+ updateBest();
+
  document.getElementById("overlayTitle").textContent="GAME OVER!";
 
  document.getElementById("overlayText").textContent=
- "Your score: "+score+" | Merges: "+merges+". Try again and beat your best score!";
+  "Your score: "+score+
+  " | Merges: "+merges+
+  ". Try again and beat your best score!";
 
  document.getElementById("startBtn").textContent="PLAY AGAIN";
 
  overlay.classList.remove("hidden");
+
  sound(180);
 }
 
+/* POINTER POSITION */
+
 function pointerX(e){
  const rect=canvas.getBoundingClientRect();
+
  return (e.clientX-rect.left)*(W/rect.width);
 }
 
+/* MOUSE AND TOUCH */
+
 canvas.addEventListener("pointermove",e=>{
  if(!gameActive)return;
+
  dropX=pointerX(e);
 });
 
@@ -953,52 +1209,80 @@ canvas.addEventListener("pointerdown",e=>{
  if(!gameActive)return;
 
  e.preventDefault();
- addFruit(pointerX(e));
+
+ dropX=pointerX(e);
+
+ addFruit(dropX);
 });
+
+/* START BUTTON */
 
 document.getElementById("startBtn").addEventListener("click",()=>{
  document.getElementById("overlayTitle").textContent="FRUIT MERGE MANIA";
 
  document.getElementById("overlayText").textContent=
- "Drop matching fruits, merge them into bigger fruits and aim for the highest score!";
+  "Drop matching fruits, merge them into bigger fruits and aim for the highest score!";
 
  document.getElementById("startBtn").textContent="START GAME";
 
  start();
 });
 
+/* RESTART */
+
 document.getElementById("restartBtn").addEventListener("click",()=>{
+ gameActive=false;
+ gameEnded=false;
+
  document.getElementById("overlayTitle").textContent="FRUIT MERGE MANIA";
 
  document.getElementById("overlayText").textContent=
- "Start a fresh fruit merging challenge!";
+  "Start a fresh fruit merging challenge!";
 
  document.getElementById("startBtn").textContent="START GAME";
 
- gameActive=false;
  overlay.classList.remove("hidden");
 });
+
+/* SOUND BUTTON */
 
 document.getElementById("soundBtn").addEventListener("click",e=>{
  soundOn=!soundOn;
 
- e.target.textContent=soundOn?"♫ Sound: On":"♫ Sound: Off";
+ e.currentTarget.textContent=
+  soundOn?"♫ Sound: On":"♫ Sound: Off";
+
+ e.currentTarget.setAttribute("aria-pressed",String(soundOn));
 
  if(soundOn)sound();
 });
 
-/* HOW TO PLAY MODAL CONTROLS */
+/* GUIDE MODAL */
 
 const guideModal=document.getElementById("guideModal");
+const guideTabs=document.querySelectorAll(".guide-tab");
+const guidePanels=document.querySelectorAll(".guide-panel");
 
 function openGuide(){
+ previousFocus=document.activeElement;
+
  guideModal.classList.remove("hidden");
+ guideModal.setAttribute("aria-hidden","false");
+
  document.body.style.overflow="hidden";
+
+ document.getElementById("guideClose").focus();
 }
 
 function closeGuide(){
  guideModal.classList.add("hidden");
+ guideModal.setAttribute("aria-hidden","true");
+
  document.body.style.overflow="";
+
+ if(previousFocus&&typeof previousFocus.focus==="function"){
+  previousFocus.focus();
+ }
 }
 
 document.getElementById("howToBtn").addEventListener("click",openGuide);
@@ -1013,32 +1297,67 @@ guideModal.addEventListener("click",e=>{
  }
 });
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!guideModal.classList.contains("hidden")){
+/* GUIDE TABS */
+
+function switchGuideTab(name){
+ guideTabs.forEach(tab=>{
+  const active=tab.dataset.tab===name;
+
+  tab.classList.toggle("active",active);
+  tab.setAttribute("aria-selected",String(active));
+  tab.tabIndex=active?0:-1;
+ });
+
+ guidePanels.forEach(panel=>{
+  const active=panel.id==="tab-"+name;
+
+  panel.classList.toggle("active",active);
+  panel.hidden=!active;
+ });
+
+ document.querySelector(".guide-body").scrollTop=0;
+}
+
+guideTabs.forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  switchGuideTab(tab.dataset.tab);
+ });
+});
+
+/* GUIDE KEYBOARD ACCESSIBILITY */
+
+guideModal.addEventListener("keydown",e=>{
+ if(guideModal.classList.contains("hidden"))return;
+
+ if(e.key==="Escape"){
+  e.preventDefault();
   closeGuide();
+  return;
+ }
+
+ if(e.key==="Tab"){
+  const focusable=Array.from(
+   guideModal.querySelectorAll(
+    'button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'
+   )
+  ).filter(el=>el.offsetParent!==null);
+
+  if(!focusable.length)return;
+
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+
+  if(e.shiftKey&&document.activeElement===first){
+   e.preventDefault();
+   last.focus();
+  }else if(!e.shiftKey&&document.activeElement===last){
+   e.preventDefault();
+   first.focus();
+  }
  }
 });
 
-/* GUIDE TABS */
-
-document.querySelectorAll(".guide-tab").forEach(tab=>{
- tab.addEventListener("click",()=>{
-
-  document.querySelectorAll(".guide-tab").forEach(t=>{
-   t.classList.remove("active");
-  });
-
-  document.querySelectorAll(".guide-panel").forEach(panel=>{
-   panel.classList.remove("active");
-  });
-
-  tab.classList.add("active");
-
-  const target=document.getElementById("tab-"+tab.dataset.tab);
-
-  if(target)target.classList.add("active");
- });
-});
+/* INITIAL SCREEN */
 
 reset();
 draw();
