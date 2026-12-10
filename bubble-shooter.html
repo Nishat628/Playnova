@@ -2,67 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#10091f">
-
-<title>Bubble Shooter - Free Online Arcade Game | PlayNova</title>
-<meta name="description" content="Play Bubble Shooter free online on PlayNova! Aim, shoot and match 3 or more colorful bubbles. Enjoy this fun mobile-friendly bubble popping arcade game.">
-<meta name="keywords" content="Bubble Shooter, free bubble shooter game, bubble pop game, online arcade games, match 3 bubbles, PlayNova">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Play Bubble Shooter free online on PlayNova. Aim, shoot and match 3 or more colorful bubbles, clear the board, unlock new levels and beat your high score.">
 <meta name="author" content="PlayNova">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Bubble Shooter, free bubble shooter game, bubble pop game, online arcade games, match 3 bubbles, PlayNova">
+
+<title>Bubble Shooter - Free Online Bubble Pop Game | PlayNova</title>
+
 <link rel="canonical" href="https://playnovagames.online/bubble-shooter.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bubble Shooter | PlayNova">
-<meta property="og:description" content="Aim, shoot and pop colorful bubbles in this free online arcade game.">
+<meta property="og:title" content="Bubble Shooter - Free Online Game | PlayNova">
+<meta property="og:description" content="Aim, shoot and pop colorful bubbles. Clear the board and progress through levels in this free online arcade game.">
 <meta property="og:url" content="https://playnovagames.online/bubble-shooter.html">
 <meta property="og:site_name" content="PlayNova">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Bubble Shooter | PlayNova">
-<meta name="twitter:description" content="Match colorful bubbles and clear the board. Play free on PlayNova!">
+<meta name="twitter:description" content="Match colorful bubbles, clear the board and beat your best score. Play free on PlayNova!">
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Bubble Shooter",
- "description":"A free online bubble shooter game. Aim and shoot colorful bubbles to match three or more of the same color.",
- "genre":["Arcade","Puzzle"],
- "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "url":"https://playnovagames.online/bubble-shooter.html",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
- "publisher":{
-   "@type":"Organization",
-   "name":"PlayNova",
-   "url":"https://playnovagames.online/"
- }
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Bubble Shooter",
+  "description": "A free browser-based bubble shooter game. Aim and shoot colorful bubbles, match groups of three or more, clear floating bubbles and progress through increasingly challenging levels.",
+  "genre": ["Arcade", "Puzzle"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "url": "https://playnovagames.online/bubble-shooter.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
+  }
 }
 </script>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>
-window.dataLayer=window.dataLayer||[];
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-T97V3MGW7D');
+gtag('js', new Date());
+gtag('config', 'G-T97V3MGW7D');
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090711;
+ --surface:#100d1b;
+ --surface2:#171126;
+ --purple:#a855f7;
+ --light-purple:#d8b4fe;
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --footer:#080610;
+ --border:#39264e;
+ --danger:#fb7185;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ background:var(--bg);
+}
 
 body{
- background:#10091f;
- color:#fff;
- font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
  min-height:100vh;
  overflow-x:hidden;
 }
 
-button{font:inherit;cursor:pointer}
+button{
+ font:inherit;
+ cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--light-purple);
+ outline-offset:3px;
+}
 
 .page{
+ width:100%;
  max-width:760px;
  margin:auto;
  padding:16px;
@@ -72,25 +111,33 @@ header{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:12px;
  margin-bottom:20px;
 }
 
 .logo{
  font-size:23px;
  font-weight:900;
- color:white;
+ color:var(--text);
  text-decoration:none;
+ letter-spacing:-1px;
 }
 
-.logo span{color:#c084fc}
+.logo span{
+ color:var(--purple);
+}
 
 .back{
- color:#e9d5ff;
+ color:var(--light-purple);
  text-decoration:none;
- border:1px solid #56356d;
+ border:1px solid var(--border);
  padding:9px 12px;
  border-radius:9px;
  font-size:12px;
+}
+
+.back:hover{
+ background:var(--surface2);
 }
 
 .heading{
@@ -101,12 +148,15 @@ header{
 .heading h1{
  font-size:clamp(27px,6vw,42px);
  font-weight:900;
+ letter-spacing:-1px;
 }
 
-.heading h1 span{color:#67e8f9}
+.heading h1 span{
+ color:var(--light-purple);
+}
 
 .heading p{
- color:#bcaecb;
+ color:var(--muted);
  font-size:13px;
  margin-top:8px;
 }
@@ -119,8 +169,8 @@ header{
 }
 
 .stat{
- background:#211432;
- border:1px solid #54316e;
+ background:var(--surface2);
+ border:1px solid var(--border);
  border-radius:12px;
  padding:12px;
  text-align:center;
@@ -128,51 +178,88 @@ header{
 
 .stat small{
  display:block;
- color:#bcaecb;
+ color:var(--muted);
  font-size:10px;
  margin-bottom:6px;
+ letter-spacing:1px;
 }
 
 .stat strong{
  font-size:21px;
- color:#67e8f9;
+ color:var(--light-purple);
+ font-variant-numeric:tabular-nums;
+}
+
+.level-progress{
+ max-width:440px;
+ margin:0 auto 13px;
+}
+
+.progress-info{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+
+.progress-track{
+ width:100%;
+ height:6px;
+ border-radius:20px;
+ background:#241a32;
+ overflow:hidden;
+}
+
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#7e22ce,var(--light-purple));
+ border-radius:20px;
+ transition:width .25s ease;
 }
 
 .game-box{
  max-width:440px;
  margin:auto;
- background:#211432;
- border:2px solid #75449b;
+ background:var(--surface);
+ border:2px solid #58377a;
  border-radius:18px;
  padding:12px;
- box-shadow:0 0 30px #22d3ee22;
+ box-shadow:0 0 30px #a855f722;
 }
 
 .game-top{
  display:flex;
  justify-content:space-between;
  align-items:center;
- color:#d8b4fe;
- font-size:12px;
+ gap:8px;
+ color:var(--light-purple);
+ font-size:11px;
  margin-bottom:10px;
 }
 
 .next-bubble{
  display:flex;
  align-items:center;
- gap:7px;
+ gap:6px;
+ white-space:nowrap;
 }
 
-.next-bubble span{font-size:25px}
+.next-bubble span{
+ font-size:25px;
+}
 
 canvas{
  display:block;
  width:100%;
  height:auto;
  border-radius:12px;
- background:#180e29;
+ background:var(--surface2);
  touch-action:none;
  cursor:crosshair;
+ user-select:none;
+ -webkit-user-select:none;
 }
 
 .game-buttons{
@@ -184,23 +271,29 @@ canvas{
 }
 
 .btn{
- border:1px solid #674183;
- background:#251637;
- color:#f3d9ff;
+ border:1px solid #49305f;
+ background:#21172e;
+ color:var(--light-purple);
  border-radius:10px;
  padding:11px 13px;
  font-size:12px;
+ transition:transform .15s ease,background .15s ease;
+}
+
+.btn:hover{
+ background:#30203f;
+ transform:translateY(-1px);
 }
 
 .btn.primary{
- background:linear-gradient(100deg,#0891b2,#7c3aed);
+ background:linear-gradient(110deg,#7e22ce,#a855f7);
  border:0;
  color:white;
  font-weight:900;
 }
 
 .btn.guide{
- background:linear-gradient(100deg,#0e7490,#6d28d9);
+ background:linear-gradient(110deg,#581c87,#9333ea);
  border:0;
  color:white;
  font-weight:900;
@@ -209,7 +302,7 @@ canvas{
 .overlay{
  position:fixed;
  inset:0;
- background:#080414ed;
+ background:#080610ed;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -217,38 +310,44 @@ canvas{
  z-index:10;
 }
 
-.overlay.hidden{display:none}
+.overlay.hidden{
+ display:none;
+}
 
 .panel{
- max-width:340px;
+ max-width:350px;
  width:100%;
- background:#211432;
- border:1px solid #8751a6;
+ background:var(--surface2);
+ border:1px solid #75449b;
  border-radius:18px;
  padding:28px 20px;
  text-align:center;
- box-shadow:0 0 40px #a855f755;
+ box-shadow:0 0 40px #a855f733;
 }
 
 .panel h2{
  font-size:27px;
- color:#67e8f9;
+ color:var(--light-purple);
  margin-bottom:12px;
 }
 
 .panel p{
  font-size:13px;
- color:#cbbbd5;
+ color:#c9bdd7;
  line-height:1.7;
  margin-bottom:18px;
 }
 
-/* HOW TO PLAY GUIDE */
+.panel .btn{
+ min-width:150px;
+}
+
+/* GUIDE MODAL */
 
 .guide-overlay{
  position:fixed;
  inset:0;
- background:rgba(5,2,13,.88);
+ background:rgba(5,2,13,.90);
  backdrop-filter:blur(7px);
  display:flex;
  align-items:center;
@@ -257,7 +356,9 @@ canvas{
  z-index:100;
 }
 
-.guide-overlay.hidden{display:none}
+.guide-overlay.hidden{
+ display:none;
+}
 
 .guide-modal{
  width:100%;
@@ -266,10 +367,10 @@ canvas{
  overflow:hidden;
  display:flex;
  flex-direction:column;
- background:#1b1029;
+ background:var(--surface);
  border:1px solid #75449b;
  border-radius:18px;
- box-shadow:0 0 45px #22d3ee22;
+ box-shadow:0 0 45px #a855f722;
 }
 
 .guide-header{
@@ -277,22 +378,22 @@ canvas{
  align-items:center;
  justify-content:space-between;
  padding:17px 18px;
- border-bottom:1px solid #422957;
+ border-bottom:1px solid var(--border);
  flex-shrink:0;
 }
 
 .guide-header h2{
  font-size:19px;
- color:#67e8f9;
+ color:var(--light-purple);
 }
 
 .guide-close{
  width:34px;
  height:34px;
- border:1px solid #674183;
+ border:1px solid #49305f;
  border-radius:9px;
- background:#29183b;
- color:#fff;
+ background:var(--surface2);
+ color:white;
  font-size:21px;
 }
 
@@ -301,14 +402,14 @@ canvas{
  grid-template-columns:repeat(3,1fr);
  gap:7px;
  padding:12px 14px;
- border-bottom:1px solid #422957;
+ border-bottom:1px solid var(--border);
  flex-shrink:0;
 }
 
 .guide-tab{
- border:1px solid #513466;
+ border:1px solid #49305f;
  border-radius:9px;
- background:#251637;
+ background:var(--surface2);
  color:#cbbbd5;
  padding:10px 5px;
  font-size:12px;
@@ -316,8 +417,8 @@ canvas{
 }
 
 .guide-tab.active{
- background:linear-gradient(100deg,#087e9e,#6d28d9);
- border-color:#67e8f9;
+ background:linear-gradient(100deg,#6b21a8,#9333ea);
+ border-color:var(--purple);
  color:white;
 }
 
@@ -327,11 +428,16 @@ canvas{
  overscroll-behavior:contain;
 }
 
-.guide-panel{display:none}
-.guide-panel.active{display:block}
+.guide-panel{
+ display:none;
+}
+
+.guide-panel.active{
+ display:block;
+}
 
 .guide-panel h3{
- color:#67e8f9;
+ color:var(--light-purple);
  font-size:17px;
  margin:0 0 10px;
 }
@@ -355,10 +461,12 @@ canvas{
  margin:8px 0;
 }
 
-.guide-panel li{margin-bottom:5px}
+.guide-panel li{
+ margin-bottom:5px;
+}
 
 .guide-tip{
- background:#29183b;
+ background:#21172e;
  border:1px solid #57366d;
  border-radius:11px;
  padding:12px;
@@ -366,26 +474,32 @@ canvas{
 }
 
 .guide-tip strong{
- color:#67e8f9;
+ color:var(--light-purple);
  font-size:13px;
 }
 
 .guide-faq{
  padding:12px 0;
- border-bottom:1px solid #422957;
+ border-bottom:1px solid var(--border);
 }
 
-.guide-faq:last-child{border-bottom:0}
+.guide-faq:last-child{
+ border-bottom:0;
+}
 
-.guide-faq h4{margin:0 0 5px}
+.guide-faq h4{
+ margin:0 0 5px;
+}
 
 .guide-footer{
  padding:12px 18px;
- border-top:1px solid #422957;
+ border-top:1px solid var(--border);
  flex-shrink:0;
 }
 
-.guide-footer button{width:100%}
+.guide-footer button{
+ width:100%;
+}
 
 .site-links{
  display:flex;
@@ -396,9 +510,13 @@ canvas{
 }
 
 .site-links a{
- color:#d8b4fe;
+ color:var(--light-purple);
  font-size:12px;
  text-decoration:none;
+}
+
+.site-links a:hover{
+ text-decoration:underline;
 }
 
 footer{
@@ -406,6 +524,7 @@ footer{
  color:#8b7898;
  font-size:11px;
  padding:20px;
+ background:var(--footer);
 }
 
 /* FULLSCREEN */
@@ -420,14 +539,14 @@ footer{
  display:flex;
  flex-direction:column;
  justify-content:center;
- background:#10091f;
+ background:var(--bg);
 }
 
 .game-box:fullscreen canvas{
  width:auto;
  height:auto;
  max-width:100%;
- max-height:calc(100vh - 145px);
+ max-height:calc(100dvh - 170px);
  object-fit:contain;
  margin:auto;
 }
@@ -438,17 +557,52 @@ footer{
 }
 
 @media(max-width:420px){
- .page{padding:12px}
- .game-box{padding:8px}
- .stats{gap:6px}
- .stat{padding:10px 5px}
- .stat strong{font-size:19px}
- .btn{padding:10px 11px}
- .guide-body{padding:15px}
+ .page{
+  padding:12px;
+ }
+
+ .game-box{
+  padding:8px;
+ }
+
+ .stats{
+  gap:6px;
+ }
+
+ .stat{
+  padding:10px 5px;
+ }
+
+ .stat strong{
+  font-size:19px;
+ }
+
+ .btn{
+  padding:10px 11px;
+ }
+
+ .guide-body{
+  padding:15px;
+ }
+
+ .game-top{
+  font-size:10px;
+ }
 }
 
 @media(min-width:600px){
- .page{padding:24px}
+ .page{
+  padding:24px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,
+ *::before,
+ *::after{
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
 }
 </style>
 </head>
@@ -472,13 +626,25 @@ footer{
 <small>SCORE</small>
 <strong id="score">0</strong>
 </div>
+
 <div class="stat">
 <small>BEST SCORE</small>
 <strong id="best">0</strong>
 </div>
+
 <div class="stat">
 <small>LEVEL</small>
 <strong id="level">1</strong>
+</div>
+</div>
+
+<div class="level-progress">
+<div class="progress-info">
+<span>LEVEL PROGRESS</span>
+<span id="progressText">0 / 12 shots</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
 </div>
 </div>
 
@@ -486,18 +652,24 @@ footer{
 
 <div class="game-top">
 <span>POP 3 OR MORE MATCHING BUBBLES</span>
+
 <div class="next-bubble">
 NEXT <span id="nextBubble">🔵</span>
 </div>
 </div>
 
-<canvas id="game" width="400" height="540"></canvas>
+<canvas
+ id="game"
+ width="400"
+ height="540"
+ aria-label="Bubble Shooter game board. Move to aim and tap or click to shoot."
+></canvas>
 
 <div class="game-buttons">
-<button class="btn" id="soundBtn">♫ Sound: On</button>
-<button class="btn" id="restartBtn">↻ Restart</button>
-<button class="btn primary" id="fullscreenBtn">⛶ Full Screen</button>
-<button class="btn guide" id="howToBtn">ⓘ How to Play</button>
+<button type="button" class="btn" id="soundBtn">♫ Sound: On</button>
+<button type="button" class="btn" id="restartBtn">↻ Restart</button>
+<button type="button" class="btn primary" id="fullscreenBtn">⛶ Full Screen</button>
+<button type="button" class="btn guide" id="howToBtn">ⓘ How to Play</button>
 </div>
 
 </div>
@@ -515,83 +687,122 @@ NEXT <span id="nextBubble">🔵</span>
 
 <footer>© 2026 PlayNova. All rights reserved.</footer>
 
-<!-- GAME START / GAME OVER -->
+<!-- START / GAME OVER -->
 
 <div class="overlay" id="overlay">
 <div class="panel">
 <h2 id="overlayTitle">BUBBLE SHOOTER</h2>
-<p id="overlayText">Aim, shoot and match three or more bubbles of the same color. Clear the board and get the highest score!</p>
-<button class="btn primary" id="startBtn">START GAME</button>
+<p id="overlayText">
+Aim, shoot and match three or more bubbles of the same color.
+Clear the board and progress through new levels!
+</p>
+<button type="button" class="btn primary" id="startBtn">START GAME</button>
 </div>
 </div>
 
-<!-- HOW TO PLAY MODAL -->
+<!-- GUIDE MODAL -->
 
-<div class="guide-overlay hidden" id="guideModal">
+<div
+ class="guide-overlay hidden"
+ id="guideModal"
+ role="dialog"
+ aria-modal="true"
+ aria-labelledby="guideTitle"
+>
 <div class="guide-modal">
 
 <div class="guide-header">
-<h2>🫧 Bubble Shooter Guide</h2>
-<button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+<h2 id="guideTitle">Bubble Shooter Guide</h2>
+<button type="button" class="guide-close" id="guideClose" aria-label="Close guide">×</button>
 </div>
 
-<div class="guide-tabs">
-<button class="guide-tab active" data-tab="how">How to Play</button>
-<button class="guide-tab" data-tab="about">About Game</button>
-<button class="guide-tab" data-tab="faq">FAQs</button>
+<div class="guide-tabs" role="tablist">
+<button type="button" class="guide-tab active" data-tab="how" role="tab" aria-selected="true">How to Play</button>
+<button type="button" class="guide-tab" data-tab="about" role="tab" aria-selected="false">About Game</button>
+<button type="button" class="guide-tab" data-tab="faq" role="tab" aria-selected="false">FAQs</button>
 </div>
 
 <div class="guide-body">
 
 <section class="guide-panel active" id="tab-how">
 <h3>How to Play</h3>
-<p>Welcome to Bubble Shooter! Aim your bubble launcher, shoot colorful bubbles and match three or more bubbles of the same color to clear them.</p>
+
+<p>
+Welcome to Bubble Shooter! Aim your launcher and shoot colorful bubbles.
+Match three or more bubbles of the same color to pop them.
+</p>
 
 <ol>
 <li>Move your mouse or finger to aim the launcher.</li>
-<li>Tap or click to shoot the current bubble.</li>
-<li>Match three or more bubbles of the same color to pop them.</li>
-<li>Use wall rebounds to reach difficult places.</li>
-<li>Clear bubbles and earn points.</li>
-<li>Keep the bubbles from reaching the bottom danger line.</li>
-<li>Try to achieve your highest score!</li>
+<li>Click or tap to shoot the current bubble.</li>
+<li>Connect three or more bubbles of the same color to pop them.</li>
+<li>Use the side walls to bounce shots into difficult areas.</li>
+<li>Pop connected groups to earn points.</li>
+<li>Remove unsupported bubbles to earn bonus points.</li>
+<li>Keep bubbles above the danger line near the bottom.</li>
 </ol>
+
+<h4>Level System</h4>
+<p>
+Every 12 shots, you advance to the next level. A new row of bubbles
+is added at the top, making the challenge harder. Continue clearing
+groups to keep the board under control.
+</p>
 
 <h4>Controls</h4>
 <ul>
-<li><strong>Mouse:</strong> Move the mouse to aim and click to shoot.</li>
-<li><strong>Mobile:</strong> Touch or drag to aim, then tap to shoot.</li>
-<li><strong>Sound:</strong> Use the Sound button to switch sound effects on or off.</li>
-<li><strong>Restart:</strong> Press Restart to start a fresh game.</li>
-<li><strong>Fullscreen:</strong> Press Full Screen for an expanded game view.</li>
+<li><strong>Desktop:</strong> Move your mouse to aim and click to shoot.</li>
+<li><strong>Mobile:</strong> Drag or touch to aim, then tap to shoot.</li>
+<li><strong>Sound:</strong> Turn sound effects on or off.</li>
+<li><strong>Restart:</strong> Start a new game from Level 1.</li>
+<li><strong>Fullscreen:</strong> Expand the game view where supported.</li>
 </ul>
 
 <div class="guide-tip">
-<strong>💡 Pro Tips</strong>
-<p>Look at the next bubble preview before shooting. Plan your shots and use the side walls to reach bubbles that are difficult to hit directly.</p>
+<strong>Pro Tips</strong>
+<p>
+Check the next bubble preview before shooting. Try to remove bubbles
+that support large groups. A well-planned shot can clear several
+bubbles at once!
+</p>
 </div>
 </section>
 
 <section class="guide-panel" id="tab-about">
 <h3>About Bubble Shooter</h3>
-<p>Bubble Shooter is a fun and colorful free online arcade game on PlayNova. Aim your bubble launcher, shoot colorful bubbles and match three or more bubbles of the same color to pop them.</p>
 
-<p>Plan your shots carefully, use the walls to reach difficult places and clear the board before the bubbles reach the bottom. Challenge yourself to earn a high score!</p>
+<p>
+Bubble Shooter is a free online arcade puzzle game on PlayNova.
+Use your aim and strategy to connect matching bubbles, clear the board
+and achieve a high score.
+</p>
+
+<p>
+As you play, the challenge increases. Every 12 shots brings a new level
+and adds another row of bubbles to the board.
+</p>
 
 <h4>Game Features</h4>
 <ul>
 <li>Colorful glossy bubble graphics.</li>
 <li>Match three or more bubbles to pop them.</li>
-<li>Mouse and mobile touch controls.</li>
+<li>Floating bubble removal and bonus points.</li>
+<li>Progressive levels with increasing challenge.</li>
 <li>Score and best-score tracking.</li>
 <li>Next bubble preview.</li>
+<li>Mouse and mobile touch controls.</li>
 <li>Sound effects and restart option.</li>
-<li>Full screen gameplay.</li>
+<li>Fullscreen gameplay on supported browsers.</li>
 <li>Free browser game with no download required.</li>
 </ul>
 
-<h4>Game Objective</h4>
-<p>Clear the bubble board by matching groups of the same color. Earn points, progress through levels and try to beat your best score.</p>
+<h4>Explore More PlayNova Games</h4>
+<ul>
+<li><a href="nova-2048.html" style="color:#d8b4fe">Nova 2048</a></li>
+<li><a href="match-3.html" style="color:#d8b4fe">Match 3</a></li>
+<li><a href="stack-tower.html" style="color:#d8b4fe">Stack Tower</a></li>
+<li><a href="index.html" style="color:#d8b4fe">Explore All Games</a></li>
+</ul>
 </section>
 
 <section class="guide-panel" id="tab-faq">
@@ -599,7 +810,7 @@ NEXT <span id="nextBubble">🔵</span>
 
 <div class="guide-faq">
 <h4>Is Bubble Shooter free?</h4>
-<p>Yes. Bubble Shooter is free to play on PlayNova.</p>
+<p>Yes. You can play Bubble Shooter for free on PlayNova.</p>
 </div>
 
 <div class="guide-faq">
@@ -609,35 +820,47 @@ NEXT <span id="nextBubble">🔵</span>
 
 <div class="guide-faq">
 <h4>How do I pop bubbles?</h4>
-<p>Connect three or more bubbles of the same color to pop them.</p>
+<p>Connect three or more bubbles of the same color to pop the group.</p>
 </div>
 
 <div class="guide-faq">
-<h4>Can I play without downloading?</h4>
-<p>Yes. Open the game in your browser and start playing.</p>
+<h4>How do I reach the next level?</h4>
+<p>Every 12 shots advance you to the next level and add a new row of bubbles.</p>
 </div>
 
 <div class="guide-faq">
 <h4>How can I get a higher score?</h4>
-<p>Make larger matches, plan your shots carefully and clear groups of bubbles efficiently.</p>
+<p>Make larger matches and remove floating bubbles to earn bonus points.</p>
 </div>
 
 <div class="guide-faq">
-<h4>What happens when bubbles reach the bottom?</h4>
-<p>The game ends when the bubbles reach the danger line near the bottom of the board.</p>
+<h4>What happens when bubbles reach the danger line?</h4>
+<p>The game ends when a bubble reaches the danger area near the bottom of the board.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Is my best score saved?</h4>
+<p>Your best score is saved locally in your browser on the same device.</p>
+</div>
+
+<div class="guide-faq">
+<h4>Do I need to download anything?</h4>
+<p>No. Open the game page in a compatible browser and start playing.</p>
 </div>
 </section>
 
 </div>
 
 <div class="guide-footer">
-<button class="btn primary" id="guideDone">GOT IT — LET'S PLAY</button>
+<button type="button" class="btn primary" id="guideDone">GOT IT — LET'S PLAY</button>
 </div>
 
 </div>
 </div>
 
 <script>
+"use strict";
+
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
@@ -646,6 +869,9 @@ const H = 540;
 const R = 17;
 const STEP_X = 36;
 const STEP_Y = 31;
+const ROWS = 16;
+const COLS = 10;
+const SHOTS_PER_LEVEL = 12;
 
 const COLORS = [
  "#22d3ee",
@@ -662,36 +888,46 @@ const bestEl = document.getElementById("best");
 const levelEl = document.getElementById("level");
 const nextEl = document.getElementById("nextBubble");
 const overlay = document.getElementById("overlay");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+const shooterX = 200;
+const shooterY = 485;
 
 let grid = [];
 let score = 0;
 let best = 0;
 let level = 1;
+let shotsInLevel = 0;
+
 let currentColor = 0;
 let nextColor = 0;
 let angle = -Math.PI / 2;
+
 let projectile = null;
 let particles = [];
+
 let gameActive = false;
 let gameEnded = false;
 let soundOn = true;
 let audio = null;
 let lastTime = 0;
-let shotCount = 0;
+let animationId = null;
 
-const shooterX = 200;
-const shooterY = 485;
-
-try {
+try{
  best = Number(localStorage.getItem("bubbleShooterBest")) || 0;
-} catch(e) {}
+}catch(e){
+ best = 0;
+}
 
 bestEl.textContent = best;
 
+/* GRID */
+
 function center(row,col){
  return {
-  x: 20 + col * STEP_X + (row % 2 ? STEP_X / 2 : 0),
-  y: 28 + row * STEP_Y
+  x:20 + col * STEP_X + (row % 2 ? STEP_X / 2 : 0),
+  y:28 + row * STEP_Y
  };
 }
 
@@ -699,13 +935,35 @@ function randomColor(){
  return Math.floor(Math.random() * COLORS.length);
 }
 
-function sound(freq=500){
+function makeGrid(){
+ grid = Array.from(
+  {length:ROWS},
+  ()=>Array(COLS).fill(null)
+ );
+
+ for(let r=0;r<7;r++){
+  for(let c=0;c<COLS;c++){
+   grid[r][c] = randomColor();
+  }
+ }
+}
+
+/* AUDIO */
+
+function playSound(freq=500){
  if(!soundOn) return;
 
  try{
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const AudioContextClass =
+   window.AudioContext || window.webkitAudioContext;
 
-  if(audio.state === "suspended") audio.resume();
+  if(!AudioContextClass) return;
+
+  audio = audio || new AudioContextClass();
+
+  if(audio.state === "suspended"){
+   audio.resume();
+  }
 
   const osc = audio.createOscillator();
   const gain = audio.createGain();
@@ -714,33 +972,34 @@ function sound(freq=500){
   gain.connect(audio.destination);
 
   osc.frequency.value = freq;
-  gain.gain.setValueAtTime(.07,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.14);
+  gain.gain.setValueAtTime(.06,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audio.currentTime + .13
+  );
 
   osc.start();
-  osc.stop(audio.currentTime+.14);
+  osc.stop(audio.currentTime + .13);
  }catch(e){}
 }
 
-function makeGrid(){
- grid = [];
-
- for(let r=0;r<7;r++){
-  grid[r] = [];
-
-  for(let c=0;c<10;c++){
-   grid[r][c] = randomColor();
-  }
- }
-}
+/* GAME RESET */
 
 function reset(){
+ if(animationId){
+  cancelAnimationFrame(animationId);
+  animationId = null;
+ }
+
  score = 0;
  level = 1;
- shotCount = 0;
+ shotsInLevel = 0;
+
  particles = [];
  projectile = null;
+
  gameEnded = false;
+ angle = -Math.PI / 2;
 
  makeGrid();
 
@@ -756,43 +1015,65 @@ function updateUI(){
  bestEl.textContent = best;
  levelEl.textContent = level;
  nextEl.textContent = EMOJIS[nextColor];
+
+ const percent = (shotsInLevel / SHOTS_PER_LEVEL) * 100;
+
+ progressFill.style.width = percent + "%";
+ progressText.textContent =
+  shotsInLevel + " / " + SHOTS_PER_LEVEL + " shots";
 }
 
 function start(){
  reset();
+
  gameActive = true;
+ gameEnded = false;
+
  overlay.classList.add("hidden");
+
  lastTime = performance.now();
- requestAnimationFrame(loop);
+ animationId = requestAnimationFrame(loop);
 }
+
+/* POINTER POSITION */
 
 function getPosition(e){
  const rect = canvas.getBoundingClientRect();
 
  return {
-  x: (e.clientX - rect.left) * W / rect.width,
-  y: (e.clientY - rect.top) * H / rect.height
+  x:(e.clientX - rect.left) * W / rect.width,
+  y:(e.clientY - rect.top) * H / rect.height
  };
 }
 
 function setAim(x,y){
- let dx = x - shooterX;
- let dy = y - shooterY;
+ const dx = x - shooterX;
+ const dy = y - shooterY;
 
  angle = Math.atan2(dy,dx);
 
- if(angle > -0.12) angle = -0.12;
- if(angle < -Math.PI + 0.12) angle = -Math.PI + 0.12;
+ if(angle > -0.12){
+  angle = -0.12;
+ }
+
+ if(angle < -Math.PI + 0.12){
+  angle = -Math.PI + 0.12;
+ }
 }
+
+/* BUBBLE CONNECTIONS */
 
 function getNeighbors(row,col){
  const odd = row % 2 === 1;
 
  const offsets = odd
- ? [[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]
- : [[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];
+  ? [[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]
+  : [[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];
 
- return offsets.map(([dr,dc])=>[row+dr,col+dc]);
+ return offsets.map(([dr,dc])=>[
+  row + dr,
+  col + dc
+ ]);
 }
 
 function findGroup(row,col,color){
@@ -802,13 +1083,19 @@ function findGroup(row,col,color){
 
  while(stack.length){
   const [r,c] = stack.pop();
-  const key = r+","+c;
+  const key = r + "," + c;
 
   if(visited.has(key)) continue;
+
   visited.add(key);
 
-  if(r<0 || r>=16 || c<0 || c>=10) continue;
-  if(!grid[r] || grid[r][c] !== color) continue;
+  if(r < 0 || r >= ROWS || c < 0 || c >= COLS){
+   continue;
+  }
+
+  if(!grid[r] || grid[r][c] !== color){
+   continue;
+  }
 
   group.push([r,c]);
 
@@ -820,11 +1107,13 @@ function findGroup(row,col,color){
  return group;
 }
 
+/* FLOATING BUBBLES */
+
 function findFloating(){
  const connected = new Set();
  const stack = [];
 
- for(let c=0;c<10;c++){
+ for(let c=0;c<COLS;c++){
   if(grid[0] && grid[0][c] !== null){
    stack.push([0,c]);
   }
@@ -832,11 +1121,17 @@ function findFloating(){
 
  while(stack.length){
   const [r,c] = stack.pop();
-  const key = r+","+c;
+  const key = r + "," + c;
 
   if(connected.has(key)) continue;
-  if(r<0 || r>=16 || c<0 || c>=10) continue;
-  if(!grid[r] || grid[r][c] === null) continue;
+
+  if(r < 0 || r >= ROWS || c < 0 || c >= COLS){
+   continue;
+  }
+
+  if(!grid[r] || grid[r][c] === null){
+   continue;
+  }
 
   connected.add(key);
 
@@ -847,10 +1142,12 @@ function findFloating(){
 
  const floating = [];
 
- for(let r=0;r<16;r++){
-  for(let c=0;c<10;c++){
-   if(grid[r] && grid[r][c] !== null &&
-      !connected.has(r+","+c)){
+ for(let r=0;r<ROWS;r++){
+  for(let c=0;c<COLS;c++){
+   if(
+    grid[r][c] !== null &&
+    !connected.has(r + "," + c)
+   ){
     floating.push([r,c]);
    }
   }
@@ -859,11 +1156,13 @@ function findFloating(){
  return floating;
 }
 
+/* PARTICLES */
+
 function addParticles(x,y,color){
  for(let i=0;i<12;i++){
   particles.push({
-   x:x,
-   y:y,
+   x,
+   y,
    vx:(Math.random()-.5)*5,
    vy:(Math.random()-.5)*5,
    life:1,
@@ -872,28 +1171,30 @@ function addParticles(x,y,color){
  }
 }
 
+/* FIND EMPTY POSITION */
+
 function findNearestCell(x,y){
- let bestCell = null;
- let bestDistance = Infinity;
+ let nearest = null;
+ let nearestDistance = Infinity;
 
- for(let r=0;r<16;r++){
-  for(let c=0;c<10;c++){
-   if(!grid[r]) grid[r] = [];
-
-   if(grid[r][c] !== null && grid[r][c] !== undefined) continue;
+ for(let r=0;r<ROWS;r++){
+  for(let c=0;c<COLS;c++){
+   if(grid[r][c] !== null) continue;
 
    const p = center(r,c);
-   const d = Math.hypot(p.x-x,p.y-y);
+   const distance = Math.hypot(p.x-x,p.y-y);
 
-   if(d<bestDistance){
-    bestDistance = d;
-    bestCell = [r,c];
+   if(distance < nearestDistance){
+    nearestDistance = distance;
+    nearest = [r,c];
    }
   }
  }
 
- return bestCell;
+ return nearest;
 }
+
+/* PLACE SHOT BUBBLE */
 
 function placeBubble(x,y,color){
  const cell = findNearestCell(x,y);
@@ -904,66 +1205,97 @@ function placeBubble(x,y,color){
  }
 
  const [r,c] = cell;
+
  grid[r][c] = color;
 
  const group = findGroup(r,c,color);
 
  if(group.length >= 3){
+
   group.forEach(([gr,gc])=>{
    const pos = center(gr,gc);
+
    addParticles(pos.x,pos.y,color);
    grid[gr][gc] = null;
   });
 
   score += group.length * 10;
-  sound(700);
+
+  playSound(700);
 
   const floating = findFloating();
 
   floating.forEach(([fr,fc])=>{
    const pos = center(fr,fc);
-   addParticles(pos.x,pos.y,grid[fr][fc]);
+   const floatingColor = grid[fr][fc];
+
+   addParticles(pos.x,pos.y,floatingColor);
    grid[fr][fc] = null;
   });
 
   score += floating.length * 15;
+
+  if(floating.length > 0){
+   playSound(850);
+  }
+
  }else{
-  sound(350);
+  playSound(350);
  }
 
  if(score > best){
   best = score;
 
   try{
-   localStorage.setItem("bubbleShooterBest",best);
+   localStorage.setItem("bubbleShooterBest",String(best));
   }catch(e){}
  }
 
- shotCount++;
+ shotsInLevel++;
 
- if(shotCount % 12 === 0){
-  level++;
-  addNewRow();
+ if(shotsInLevel >= SHOTS_PER_LEVEL){
+  advanceLevel();
  }
 
  updateUI();
  checkGameEnd();
 }
 
+/* LEVEL PROGRESSION */
+
+function advanceLevel(){
+ level++;
+ shotsInLevel = 0;
+
+ addNewRow();
+
+ updateUI();
+
+ playSound(950);
+}
+
+/* ADD NEW ROW */
+
 function addNewRow(){
- for(let r=14;r>0;r--){
-  grid[r] = grid[r-1] ? [...grid[r-1]] : Array(10).fill(null);
+
+ for(let r=ROWS-1;r>0;r--){
+  grid[r] = [...grid[r-1]];
  }
 
  grid[0] = [];
 
- for(let c=0;c<10;c++){
+ for(let c=0;c<COLS;c++){
   grid[0][c] = randomColor();
  }
+
 }
 
+/* SHOOT */
+
 function shoot(){
- if(!gameActive || gameEnded || projectile) return;
+ if(!gameActive || gameEnded || projectile){
+  return;
+ }
 
  projectile = {
   x:shooterX,
@@ -977,8 +1309,10 @@ function shoot(){
  nextColor = randomColor();
 
  updateUI();
- sound(450);
+ playSound(450);
 }
+
+/* PROJECTILE MOVEMENT */
 
 function updateProjectile(){
  if(!projectile) return;
@@ -986,20 +1320,35 @@ function updateProjectile(){
  projectile.x += projectile.vx;
  projectile.y += projectile.vy;
 
- if(projectile.x < R || projectile.x > W-R){
+ /* WALL BOUNCE */
+
+ if(projectile.x < R){
+  projectile.x = R;
   projectile.vx *= -1;
-  projectile.x = Math.max(R,Math.min(W-R,projectile.x));
+ }
+
+ if(projectile.x > W-R){
+  projectile.x = W-R;
+  projectile.vx *= -1;
  }
 
  let hit = projectile.y < 20;
 
- for(let r=0;r<16 && !hit;r++){
-  for(let c=0;c<10;c++){
-   if(!grid[r] || grid[r][c] === null || grid[r][c] === undefined) continue;
+ /* COLLISION CHECK */
+
+ for(let r=0;r<ROWS && !hit;r++){
+  for(let c=0;c<COLS;c++){
+
+   if(grid[r][c] === null) continue;
 
    const p = center(r,c);
 
-   if(Math.hypot(projectile.x-p.x,projectile.y-p.y) < R*2-2){
+   if(
+    Math.hypot(
+     projectile.x-p.x,
+     projectile.y-p.y
+    ) < R*2-2
+   ){
     hit = true;
     break;
    }
@@ -1008,57 +1357,80 @@ function updateProjectile(){
 
  if(hit){
   const p = projectile;
+
   projectile = null;
+
   placeBubble(p.x,p.y,p.color);
  }
 }
 
+/* CHECK GAME STATUS */
+
 function checkGameEnd(){
  let remaining = 0;
 
- for(let r=0;r<16;r++){
-  if(!grid[r]) continue;
+ for(let r=0;r<ROWS;r++){
+  for(let c=0;c<COLS;c++){
 
-  for(let c=0;c<10;c++){
-   if(grid[r][c] !== null && grid[r][c] !== undefined){
-    remaining++;
+   if(grid[r][c] === null) continue;
 
-    const p = center(r,c);
+   remaining++;
 
-    if(p.y > 415){
-     endGame();
-     return;
-    }
+   const p = center(r,c);
+
+   if(p.y > 415){
+    endGame();
+    return;
    }
   }
  }
+
+ /* BOARD CLEARED */
 
  if(remaining === 0){
   gameActive = false;
   gameEnded = true;
 
-  document.getElementById("overlayTitle").textContent = "LEVEL CLEARED!";
-  document.getElementById("overlayText").textContent =
-   "Amazing! You cleared the board with "+score+" points. Start again for another challenge.";
+  showOverlay(
+   "LEVEL CLEARED!",
+   "Amazing! You cleared the board with " +
+   score +
+   " points. Start another game and challenge yourself again.",
+   "PLAY AGAIN"
+  );
 
-  document.getElementById("startBtn").textContent = "PLAY AGAIN";
-  overlay.classList.remove("hidden");
-  sound(850);
+  playSound(850);
  }
 }
 
+/* GAME OVER */
+
 function endGame(){
+ if(gameEnded) return;
+
  gameActive = false;
  gameEnded = true;
 
- document.getElementById("overlayTitle").textContent = "GAME OVER!";
- document.getElementById("overlayText").textContent =
-  "Your score: "+score+". Keep practicing and beat your best score!";
+ showOverlay(
+  "GAME OVER!",
+  "Your score: " + score +
+  ". You reached Level " + level +
+  ". Keep practicing and beat your best score!",
+  "PLAY AGAIN"
+ );
 
- document.getElementById("startBtn").textContent = "PLAY AGAIN";
- overlay.classList.remove("hidden");
- sound(180);
+ playSound(180);
 }
+
+function showOverlay(title,message,buttonText){
+ document.getElementById("overlayTitle").textContent = title;
+ document.getElementById("overlayText").textContent = message;
+ document.getElementById("startBtn").textContent = buttonText;
+
+ overlay.classList.remove("hidden");
+}
+
+/* DRAW BUBBLE */
 
 function drawBubble(x,y,color,r=R){
  ctx.save();
@@ -1067,8 +1439,12 @@ function drawBubble(x,y,color,r=R){
  ctx.shadowColor = COLORS[color];
 
  const gradient = ctx.createRadialGradient(
-  x-r*.35,y-r*.4,2,
-  x,y,r
+  x-r*.35,
+  y-r*.4,
+  2,
+  x,
+  y,
+  r
  );
 
  gradient.addColorStop(0,"#ffffff");
@@ -1076,30 +1452,44 @@ function drawBubble(x,y,color,r=R){
  gradient.addColorStop(1,"#241432");
 
  ctx.fillStyle = gradient;
+
  ctx.beginPath();
  ctx.arc(x,y,r,0,Math.PI*2);
  ctx.fill();
 
  ctx.shadowBlur = 0;
+
  ctx.fillStyle = "#ffffff88";
+
  ctx.beginPath();
- ctx.arc(x-r*.32,y-r*.35,r*.23,0,Math.PI*2);
+ ctx.arc(
+  x-r*.32,
+  y-r*.35,
+  r*.23,
+  0,
+  Math.PI*2
+ );
  ctx.fill();
 
  ctx.restore();
 }
 
+/* DRAW GAME */
+
 function draw(){
  ctx.clearRect(0,0,W,H);
 
  const bg = ctx.createLinearGradient(0,0,0,H);
- bg.addColorStop(0,"#211234");
- bg.addColorStop(1,"#10091f");
+
+ bg.addColorStop(0,"#171126");
+ bg.addColorStop(1,"#090711");
 
  ctx.fillStyle = bg;
  ctx.fillRect(0,0,W,H);
 
- ctx.strokeStyle = "#ffffff12";
+ /* BACKGROUND GRID */
+
+ ctx.strokeStyle = "#ffffff0c";
  ctx.lineWidth = 1;
 
  for(let x=20;x<W;x+=40){
@@ -1109,49 +1499,59 @@ function draw(){
   ctx.stroke();
  }
 
- ctx.strokeStyle = "#f43f5e";
+ /* DANGER LINE */
+
+ ctx.strokeStyle = "#fb7185";
  ctx.setLineDash([6,6]);
+ ctx.lineWidth = 1.5;
+
  ctx.beginPath();
  ctx.moveTo(0,425);
  ctx.lineTo(W,425);
  ctx.stroke();
+
  ctx.setLineDash([]);
 
- for(let r=0;r<16;r++){
-  if(!grid[r]) continue;
+ /* BOARD BUBBLES */
 
-  for(let c=0;c<10;c++){
+ for(let r=0;r<ROWS;r++){
+  for(let c=0;c<COLS;c++){
+
    const color = grid[r][c];
 
-   if(color === null || color === undefined) continue;
+   if(color === null) continue;
 
    const p = center(r,c);
+
    drawBubble(p.x,p.y,color);
   }
  }
 
- if(gameActive && !projectile){
-  let x=shooterX;
-  let y=shooterY;
-  let dx=Math.cos(angle);
-  let dy=Math.sin(angle);
+ /* AIM GUIDE */
 
-  ctx.strokeStyle="#ffffff99";
+ if(gameActive && !projectile){
+  let x = shooterX;
+  let y = shooterY;
+
+  let dx = Math.cos(angle);
+  let dy = Math.sin(angle);
+
+  ctx.strokeStyle = "#ffffff99";
   ctx.setLineDash([5,7]);
-  ctx.lineWidth=2;
+  ctx.lineWidth = 2;
 
   ctx.beginPath();
   ctx.moveTo(x,y);
 
   for(let i=0;i<45;i++){
-   x+=dx*7;
-   y+=dy*7;
+   x += dx*7;
+   y += dy*7;
 
-   if(x<R || x>W-R){
+   if(x < R || x > W-R){
     dx *= -1;
    }
 
-   if(y<20) break;
+   if(y < 20) break;
 
    ctx.lineTo(x,y);
   }
@@ -1160,49 +1560,69 @@ function draw(){
   ctx.setLineDash([]);
  }
 
- ctx.fillStyle="#ffffff18";
+ /* SHOOTER */
+
+ ctx.fillStyle = "#ffffff18";
+
  ctx.beginPath();
  ctx.arc(shooterX,shooterY,27,0,Math.PI*2);
  ctx.fill();
 
- ctx.strokeStyle="#c084fc";
- ctx.lineWidth=4;
+ ctx.strokeStyle = "#a855f7";
+ ctx.lineWidth = 4;
+
  ctx.beginPath();
  ctx.arc(shooterX,shooterY,27,0,Math.PI*2);
  ctx.stroke();
 
  drawBubble(shooterX,shooterY,currentColor,18);
 
+ /* PROJECTILE */
+
  if(projectile){
-  drawBubble(projectile.x,projectile.y,projectile.color);
+  drawBubble(
+   projectile.x,
+   projectile.y,
+   projectile.color
+  );
  }
 
+ /* PARTICLES */
+
  particles.forEach(p=>{
-  ctx.globalAlpha=p.life;
-  ctx.fillStyle=p.color;
+  ctx.globalAlpha = Math.max(0,p.life);
+  ctx.fillStyle = p.color;
+
   ctx.beginPath();
   ctx.arc(p.x,p.y,3,0,Math.PI*2);
   ctx.fill();
-  ctx.globalAlpha=1;
+
+  ctx.globalAlpha = 1;
  });
 
- ctx.fillStyle="#c4b5fd";
- ctx.font="11px Arial";
- ctx.textAlign="center";
+ /* BOTTOM LABEL */
+
+ ctx.fillStyle = "#d8b4fe";
+ ctx.font = "11px Arial";
+ ctx.textAlign = "center";
  ctx.fillText("AIM & SHOOT",200,525);
 }
 
+/* PARTICLE ANIMATION */
+
 function updateParticles(dt){
- const f=dt/16.67;
+ const factor = dt / 16.67;
 
  particles.forEach(p=>{
-  p.x += p.vx*f;
-  p.y += p.vy*f;
-  p.life -= .035*f;
+  p.x += p.vx * factor;
+  p.y += p.vy * factor;
+  p.life -= .035 * factor;
  });
 
- particles = particles.filter(p=>p.life>0);
+ particles = particles.filter(p=>p.life > 0);
 }
+
+/* MAIN LOOP */
 
 function loop(time){
  if(!gameActive) return;
@@ -1215,14 +1635,17 @@ function loop(time){
  draw();
 
  if(gameActive){
-  requestAnimationFrame(loop);
+  animationId = requestAnimationFrame(loop);
  }
 }
+
+/* AIM WITH MOUSE OR TOUCH */
 
 canvas.addEventListener("pointermove",e=>{
  if(!gameActive || projectile) return;
 
  const p = getPosition(e);
+
  setAim(p.x,p.y);
  draw();
 });
@@ -1233,35 +1656,48 @@ canvas.addEventListener("pointerdown",e=>{
  e.preventDefault();
 
  const p = getPosition(e);
+
  setAim(p.x,p.y);
  shoot();
 });
 
-document.getElementById("startBtn").addEventListener("click",()=>{
- document.getElementById("overlayTitle").textContent = "BUBBLE SHOOTER";
- document.getElementById("overlayText").textContent =
-  "Aim, shoot and match three or more bubbles of the same color. Clear the board and get the highest score!";
+/* START BUTTON */
 
- document.getElementById("startBtn").textContent = "START GAME";
+document.getElementById("startBtn").addEventListener("click",()=>{
  start();
 });
+
+/* RESTART BUTTON */
 
 document.getElementById("restartBtn").addEventListener("click",()=>{
  gameActive = false;
 
- document.getElementById("overlayTitle").textContent = "BUBBLE SHOOTER";
- document.getElementById("overlayText").textContent =
-  "Ready for a fresh challenge? Start shooting bubbles again!";
+ if(animationId){
+  cancelAnimationFrame(animationId);
+  animationId = null;
+ }
 
- document.getElementById("startBtn").textContent = "START GAME";
- overlay.classList.remove("hidden");
+ showOverlay(
+  "BUBBLE SHOOTER",
+  "Ready for a fresh challenge? Start again from Level 1!",
+  "START GAME"
+ );
 });
 
-document.getElementById("soundBtn").addEventListener("click",e=>{
- soundOn = !soundOn;
- e.target.textContent = soundOn ? "♫ Sound: On" : "♫ Sound: Off";
+/* SOUND BUTTON */
 
- if(soundOn) sound();
+document.getElementById("soundBtn").addEventListener("click",()=>{
+ soundOn = !soundOn;
+
+ const btn = document.getElementById("soundBtn");
+
+ btn.textContent = soundOn
+  ? "♫ Sound: On"
+  : "♫ Sound: Off";
+
+ if(soundOn){
+  playSound(550);
+ }
 });
 
 /* FULLSCREEN */
@@ -1272,12 +1708,16 @@ const fullscreenBtn = document.getElementById("fullscreenBtn");
 fullscreenBtn.addEventListener("click",async()=>{
  try{
   if(!document.fullscreenElement){
-   await gameBox.requestFullscreen();
+   if(gameBox.requestFullscreen){
+    await gameBox.requestFullscreen();
+   }else{
+    alert("Fullscreen is not supported by this browser.");
+   }
   }else{
    await document.exitFullscreen();
   }
  }catch(e){
-  alert("Full Screen is not supported on this device.");
+  alert("Fullscreen is not supported on this device.");
  }
 });
 
@@ -1287,18 +1727,20 @@ document.addEventListener("fullscreenchange",()=>{
   : "⛶ Full Screen";
 });
 
-/* HOW TO PLAY MODAL */
+/* GUIDE MODAL */
 
 const guideModal = document.getElementById("guideModal");
 
 function openGuide(){
  guideModal.classList.remove("hidden");
- document.body.style.overflow="hidden";
+ document.body.style.overflow = "hidden";
+ document.getElementById("guideClose").focus();
 }
 
 function closeGuide(){
  guideModal.classList.add("hidden");
- document.body.style.overflow="";
+ document.body.style.overflow = "";
+ document.getElementById("howToBtn").focus();
 }
 
 document.getElementById("howToBtn").addEventListener("click",openGuide);
@@ -1308,13 +1750,16 @@ document.getElementById("guideClose").addEventListener("click",closeGuide);
 document.getElementById("guideDone").addEventListener("click",closeGuide);
 
 guideModal.addEventListener("click",e=>{
- if(e.target===guideModal){
+ if(e.target === guideModal){
   closeGuide();
  }
 });
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!guideModal.classList.contains("hidden")){
+ if(
+  e.key === "Escape" &&
+  !guideModal.classList.contains("hidden")
+ ){
   closeGuide();
  }
 });
@@ -1326,6 +1771,7 @@ document.querySelectorAll(".guide-tab").forEach(tab=>{
 
   document.querySelectorAll(".guide-tab").forEach(t=>{
    t.classList.remove("active");
+   t.setAttribute("aria-selected","false");
   });
 
   document.querySelectorAll(".guide-panel").forEach(panel=>{
@@ -1333,15 +1779,28 @@ document.querySelectorAll(".guide-tab").forEach(tab=>{
   });
 
   tab.classList.add("active");
+  tab.setAttribute("aria-selected","true");
 
-  const target=document.getElementById("tab-"+tab.dataset.tab);
+  const target = document.getElementById(
+   "tab-" + tab.dataset.tab
+  );
 
-  if(target)target.classList.add("active");
+  if(target){
+   target.classList.add("active");
+  }
  });
 });
 
-reset();
+/* INITIAL SCREEN */
+
+makeGrid();
+
+currentColor = randomColor();
+nextColor = randomColor();
+
+updateUI();
 draw();
+
 </script>
 
 </body>
