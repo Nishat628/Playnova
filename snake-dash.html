@@ -1,37 +1,101 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090711">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="PlayNova">
+<meta name="description" content="Play Nova Snake Dash, a free online snake game. Collect energy orbs, grab bonus gems, grow your neon snake and survive as movement speed increases. Play on mobile or desktop.">
 
-<title>Nova Snake Dash – Play Free Online | PlayNova</title>
-<meta name="description" content="Play Nova Snake Dash free online on PlayNova. Guide your neon snake, collect energy orbs and bonus gems, unlock faster levels and beat your high score.">
+<title>Nova Snake Dash – Free Online Snake Game | PlayNova</title>
 <link rel="canonical" href="https://playnovagames.online/snake-dash.html">
 
-<meta property="og:title" content="Nova Snake Dash – PlayNova">
-<meta property="og:description" content="Guide your glowing neon snake, collect energy orbs and bonus gems, and beat your best score.">
+<meta property="og:title" content="Nova Snake Dash – Free Online Snake Game | PlayNova">
+<meta property="og:description" content="Play a neon snake arcade game. Collect energy orbs, catch bonus gems, avoid collisions and beat your high score.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/snake-dash.html">
 <meta property="og:image" content="https://playnovagames.online/nova-snake-dash-thumb.svg">
+<meta property="og:image:alt" content="Nova Snake Dash neon snake arcade game">
+<meta property="og:site_name" content="PlayNova">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nova Snake Dash – PlayNova">
+<meta name="twitter:description" content="Collect energy orbs and bonus gems in this free online snake game.">
+<meta name="twitter:image" content="https://playnovagames.online/nova-snake-dash-thumb.svg">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"VideoGame",
-  "name":"Nova Snake Dash",
-  "genre":["Arcade","Snake","Casual"],
-  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
-  "applicationCategory":"Game",
-  "operatingSystem":"Any",
-  "description":"Guide a glowing neon snake, collect energy orbs and bonus gems, and beat your high score.",
-  "url":"https://playnovagames.online/snake-dash.html",
-  "author":{
-    "@type":"Organization",
-    "name":"PlayNova",
-    "url":"https://playnovagames.online/"
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Nova Snake Dash",
+  "url": "https://playnovagames.online/snake-dash.html",
+  "description": "Nova Snake Dash is a free browser-based snake arcade game. Guide a neon snake around a grid, collect energy orbs worth 10 points, catch temporary bonus gems worth 25 points and avoid the walls and your own tail as movement speed increases.",
+  "genre": ["Arcade", "Snake", "Casual"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
   }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Nova Snake Dash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Move the snake around the grid using arrow keys, WASD, mobile swipes or the on-screen direction pad. Collect energy orbs and bonus gems while avoiding the walls and your own body."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many points do energy orbs and bonus gems give?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each energy orb gives 10 points and increases the snake's length. Each temporary bonus gem gives 25 points."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you increase the level in Nova Snake Dash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The level increases for every 60 points earned. Each new level makes the snake move slightly faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you play Nova Snake Dash on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The game supports mobile browsers with swipe controls and on-screen direction buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What ends a game round?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A round ends when the snake hits the outer wall or collides with its own body."
+      }
+    }
+  ]
 }
 </script>
 
@@ -46,608 +110,187 @@
   --border:rgba(168,85,247,.22);
   --text:#f7f3ff;
   --muted:#a49ab5;
-  --aqua:#a855f7;
+  --purple:#a855f7;
   --soft:#d8b4fe;
   --green:#B5F52A;
   --gold:#FFD166;
   --red:#FB7185;
   --shadow:rgba(0,0,0,.42);
 }
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  -webkit-tap-highlight-color:transparent;
-}
-
-html,body{
-  min-height:100%;
-  width:100%;
-  overflow-x:hidden;
-}
-
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;width:100%;overflow-x:hidden}
 body{
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(168,85,247,.12),transparent 38%),
-    radial-gradient(ellipse at 95% 20%,rgba(216,180,254,.07),transparent 38%),
-    var(--bg);
+  background:radial-gradient(ellipse at 12% 0%,rgba(168,85,247,.12),transparent 38%),
+  radial-gradient(ellipse at 95% 20%,rgba(216,180,254,.07),transparent 38%),var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   padding:12px;
 }
-
 button,a{font:inherit}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible{
-  outline:3px solid var(--soft);
-  outline-offset:3px;
-}
-
-.app{
-  width:100%;
-  max-width:620px;
-  margin:auto;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
+button:focus-visible,a:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.app{width:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;gap:12px}
 .topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px 14px;
-  background:rgba(16,13,27,.96);
-  border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:0 10px 30px var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;background:rgba(16,13,27,.96);
+  border:1px solid var(--border);border-radius:17px;
+  box-shadow:0 10px 30px var(--shadow)
 }
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:0;
-}
-
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand-mark{
-  width:42px;
-  height:42px;
-  flex-shrink:0;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  color:#090711;
-  background:linear-gradient(135deg,var(--aqua),var(--soft));
-  box-shadow:0 0 22px rgba(168,85,247,.25);
+  width:42px;height:42px;flex-shrink:0;border-radius:13px;
+  display:grid;place-items:center;font-size:22px;color:#090711;
+  background:linear-gradient(135deg,var(--purple),var(--soft));
+  box-shadow:0 0 22px rgba(168,85,247,.25)
 }
-
-.brand h1{
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:.2px;
-}
-
-.brand p{
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1.7px;
-  margin-top:3px;
-}
-
-.top-actions{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
+.brand h1{font-size:15px;font-weight:900;letter-spacing:.2px}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:1.7px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:7px}
 .small-btn,.back-btn{
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--text);
-  border-radius:10px;
-  padding:9px 11px;
-  font-size:12px;
-  font-weight:800;
-  text-decoration:none;
-  white-space:nowrap;
+  border:1px solid var(--border);background:var(--panel2);color:var(--text);
+  border-radius:10px;padding:9px 11px;font-size:12px;font-weight:800;
+  text-decoration:none;white-space:nowrap
 }
-
-.small-btn:active,.action-btn:active,.dpad button:active{
-  transform:scale(.96);
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-}
-
+.small-btn:active,.action-btn:active,.dpad button:active{transform:scale(.96)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{
   background:linear-gradient(145deg,#211633,#100d1b);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:11px 5px;
-  text-align:center;
-  min-width:0;
+  border:1px solid var(--border);border-radius:14px;
+  padding:11px 5px;text-align:center;min-width:0
 }
-
-.stat-label{
-  font-size:9px;
-  letter-spacing:1.1px;
-  color:var(--muted);
-  text-transform:uppercase;
-}
-
-.stat-value{
-  font-size:20px;
-  font-weight:900;
-  margin-top:4px;
-  font-variant-numeric:tabular-nums;
-}
-
+.stat-label{font-size:9px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase}
+.stat-value{font-size:20px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
 .score-color{color:var(--green)}
 .best-color{color:var(--gold)}
-.length-color{color:var(--aqua)}
+.length-color{color:var(--purple)}
 .level-color{color:var(--soft)}
-
 .game-shell{
-  position:relative;
-  padding:9px;
-  border-radius:20px;
+  position:relative;padding:9px;border-radius:20px;
   border:1px solid rgba(168,85,247,.35);
   background:linear-gradient(145deg,rgba(168,85,247,.15),rgba(216,180,254,.06));
-  box-shadow:0 15px 45px var(--shadow),0 0 35px rgba(168,85,247,.08);
+  box-shadow:0 15px 45px var(--shadow),0 0 35px rgba(168,85,247,.08)
 }
-
 .game-inner{
-  position:relative;
-  overflow:hidden;
-  border-radius:13px;
-  background:var(--board);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  aspect-ratio:1/1;
+  position:relative;overflow:hidden;border-radius:13px;background:var(--board);
+  display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1
 }
-
-canvas{
-  display:block;
-  width:100%;
-  height:100%;
-  aspect-ratio:1/1;
-  touch-action:none;
-}
-
+canvas{display:block;width:100%;height:100%;aspect-ratio:1/1;touch-action:none}
 .overlay{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:18px;
-  background:rgba(9,7,17,.95);
-  backdrop-filter:blur(9px);
-  overflow-y:auto;
+  position:absolute;inset:0;z-index:5;display:none;
+  align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;padding:18px;background:rgba(9,7,17,.95);
+  backdrop-filter:blur(9px);overflow-y:auto
 }
-
 .overlay.show{display:flex}
-
 .overlay-icon{
-  width:64px;
-  height:64px;
-  flex-shrink:0;
-  border-radius:20px;
-  display:grid;
-  place-items:center;
-  font-size:32px;
-  margin-bottom:10px;
+  width:64px;height:64px;flex-shrink:0;border-radius:20px;
+  display:grid;place-items:center;font-size:32px;margin-bottom:10px;
   background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(216,180,254,.12));
   border:1px solid rgba(168,85,247,.35);
-  box-shadow:0 0 35px rgba(168,85,247,.16);
+  box-shadow:0 0 35px rgba(168,85,247,.16)
 }
-
-.overlay h2{
-  font-size:clamp(20px,5vw,28px);
-  font-weight:950;
-  margin-bottom:6px;
-}
-
-.overlay p{
-  font-size:13px;
-  line-height:1.55;
-  color:#d8cce8;
-  max-width:320px;
-}
-
-.overlay-score{
-  font-size:14px;
-  font-weight:800;
-  color:var(--green);
-  margin:8px 0 2px;
-}
-
+.overlay h2{font-size:clamp(20px,5vw,28px);font-weight:950;margin-bottom:6px}
+.overlay p{font-size:13px;line-height:1.55;color:#d8cce8;max-width:320px}
+.overlay-score{font-size:14px;font-weight:800;color:var(--green);margin:8px 0 2px}
 .primary-btn{
-  border:0;
-  border-radius:12px;
-  padding:11px 22px;
-  margin-top:10px;
-  color:#090711;
-  background:linear-gradient(135deg,var(--aqua),var(--soft));
-  font-size:13px;
-  font-weight:950;
-  box-shadow:0 7px 25px rgba(168,85,247,.22);
+  border:0;border-radius:12px;padding:11px 22px;margin-top:10px;color:#090711;
+  background:linear-gradient(135deg,var(--purple),var(--soft));
+  font-size:13px;font-weight:950;box-shadow:0 7px 25px rgba(168,85,247,.22)
 }
-
 .secondary-btn{
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:11px 18px;
-  color:var(--text);
-  background:var(--panel2);
-  font-size:13px;
-  font-weight:800;
+  border:1px solid var(--border);border-radius:11px;padding:11px 18px;
+  color:var(--text);background:var(--panel2);font-size:13px;font-weight:800
 }
-
-.overlay-guide{
-  margin-top:10px;
-  background:transparent;
-  border:0;
-  color:var(--soft);
-  font-size:12px;
-  font-weight:800;
-}
-
-.game-actions{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-}
-
+.overlay-guide{margin-top:10px;background:transparent;border:0;color:var(--soft);font-size:12px;font-weight:800}
+.game-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .action-btn{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  color:var(--text);
-  padding:11px 5px;
-  font-size:11px;
-  font-weight:850;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);padding:11px 5px;font-size:11px;font-weight:850
 }
-
-.action-btn span{
-  display:block;
-  font-size:17px;
-  margin-bottom:4px;
-}
-
-.action-btn.guide{
-  border-color:rgba(168,85,247,.35);
-  color:var(--soft);
-}
-
+.action-btn span{display:block;font-size:17px;margin-bottom:4px}
+.action-btn.guide{border-color:rgba(168,85,247,.35);color:var(--soft)}
 .controls-panel{
-  background:rgba(16,13,27,.94);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:13px;
+  background:rgba(16,13,27,.94);border:1px solid var(--border);
+  border-radius:17px;padding:13px
 }
-
-.controls-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-
+.controls-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .controls-heading strong{font-size:12px}
 .controls-heading small{font-size:10px;color:var(--muted)}
-
-.dpad{
-  width:190px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-}
-
+.dpad{width:190px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .dpad button{
-  height:47px;
-  border:1px solid rgba(168,85,247,.28);
-  background:linear-gradient(145deg,#291b40,#171126);
-  color:var(--text);
-  border-radius:12px;
-  font-size:19px;
-  font-weight:900;
-  touch-action:manipulation;
-  user-select:none;
+  height:47px;border:1px solid rgba(168,85,247,.28);
+  background:linear-gradient(145deg,#291b40,#171126);color:var(--text);
+  border-radius:12px;font-size:19px;font-weight:900;
+  touch-action:manipulation;user-select:none
 }
-
-.dpad button:active{
-  background:#4c1d75;
-  border-color:var(--aqua);
-}
-
+.dpad button:active{background:#4c1d75;border-color:var(--purple)}
 .dpad .empty{visibility:hidden}
-
-.control-hint{
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-  margin-top:11px;
-}
-
-.seo-intro{
-  padding:13px 15px;
-  background:rgba(16,13,27,.78);
-  border:1px solid var(--border);
-  border-radius:14px;
-}
-
-.seo-intro h2{
-  font-size:14px;
-  margin-bottom:5px;
-  color:var(--soft);
-}
-
-.seo-intro p{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.65;
-}
-
-.guide-page{
-  display:none;
-  flex-direction:column;
-  gap:13px;
-}
-
+.control-hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.6;margin-top:11px}
+.seo-intro{padding:13px 15px;background:rgba(16,13,27,.78);border:1px solid var(--border);border-radius:14px}
+.seo-intro h2{font-size:14px;margin-bottom:5px;color:var(--soft)}
+.seo-intro p{color:var(--muted);font-size:11px;line-height:1.7}
+.guide-page{display:none;flex-direction:column;gap:13px}
 .guide-page.show{display:flex}
-
 .guide-header{
   background:linear-gradient(130deg,#211633,#171126);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:19px;
+  border:1px solid var(--border);border-radius:17px;padding:19px
 }
-
-.guide-header .eyebrow{
-  color:var(--aqua);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.guide-header h2{
-  font-size:24px;
-  margin:8px 0;
-}
-
-.guide-header p{
-  font-size:13px;
-  line-height:1.7;
-  color:#d8cce8;
-}
-
-.guide-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:16px;
-}
-
-.guide-card h3{
-  font-size:15px;
-  color:var(--soft);
-  margin-bottom:9px;
-}
-
-.guide-card p,.guide-card li{
-  font-size:13px;
-  line-height:1.75;
-  color:#e0d6ed;
-}
-
+.guide-header .eyebrow{color:var(--purple);font-size:10px;font-weight:900;letter-spacing:2px}
+.guide-header h2{font-size:24px;margin:8px 0}
+.guide-header p{font-size:13px;line-height:1.7;color:#d8cce8}
+.guide-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:16px}
+.guide-card h3{font-size:15px;color:var(--soft);margin-bottom:9px}
+.guide-card p,.guide-card li{font-size:13px;line-height:1.75;color:#e0d6ed}
 .guide-card ul{padding-left:19px}
 .guide-card li{margin:5px 0}
-
 .key{
-  display:inline-block;
-  background:#4c1d75;
-  border:1px solid rgba(168,85,247,.35);
-  padding:3px 7px;
-  border-radius:6px;
-  font-size:11px;
-  color:#fff;
-  font-weight:800;
+  display:inline-block;background:#4c1d75;border:1px solid rgba(168,85,247,.35);
+  padding:3px 7px;border-radius:6px;font-size:11px;color:#fff;font-weight:800
 }
-
-.guide-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-
-.guide-mini{
-  background:#211633;
-  border:1px solid var(--border);
-  padding:12px;
-  border-radius:12px;
-}
-
-.guide-mini strong{
-  display:block;
-  font-size:13px;
-  margin-bottom:5px;
-}
-
-.guide-mini span{
-  font-size:11px;
-  line-height:1.5;
-  color:var(--muted);
-}
-
-.guide-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.guide-mini{background:#211633;border:1px solid var(--border);padding:12px;border-radius:12px}
+.guide-mini strong{display:block;font-size:13px;margin-bottom:5px}
+.guide-mini span{font-size:11px;line-height:1.5;color:var(--muted)}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px}
 .guide-links a{
-  color:var(--text);
-  text-decoration:none;
-  background:#291b40;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:8px 11px;
-  font-size:11px;
-  font-weight:800;
+  color:var(--text);text-decoration:none;background:#291b40;
+  border:1px solid var(--border);border-radius:9px;
+  padding:8px 11px;font-size:11px;font-weight:800
 }
-
-.footer{
-  text-align:center;
-  color:#a49ab5;
-  font-size:10px;
-  padding:8px;
+.guide-links a:hover{border-color:var(--purple);color:var(--soft)}
+.footer{text-align:center;color:#a49ab5;font-size:10px;padding:8px}
+.footer a{color:var(--soft);text-decoration:none;margin:0 5px}
+#gamePage:fullscreen,#gamePage.expanded{
+  width:100vw;max-width:none;height:100vh;height:100dvh;
+  padding:10px;margin:0;gap:8px;overflow:hidden;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between
 }
-
-.footer a{
-  color:var(--soft);
-  text-decoration:none;
-  margin:0 5px;
+#gamePage:fullscreen .topbar,#gamePage:fullscreen .stats,
+#gamePage:fullscreen .game-actions,#gamePage:fullscreen .controls-panel,
+#gamePage.expanded .topbar,#gamePage.expanded .stats,
+#gamePage.expanded .game-actions,#gamePage.expanded .controls-panel{
+  width:100%;max-width:520px
 }
-
-/* Fullscreen */
-#gamePage:fullscreen,
-#gamePage.expanded{
-  width:100vw;
-  max-width:none;
-  height:100vh;
-  height:100dvh;
-  padding:10px;
-  margin:0;
-  gap:8px;
-  overflow:hidden;
-  background:var(--bg);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-between;
+#gamePage:fullscreen .topbar,#gamePage.expanded .topbar{flex-shrink:0;padding:8px 12px}
+#gamePage:fullscreen .brand-mark,#gamePage.expanded .brand-mark{width:36px;height:36px;font-size:20px}
+#gamePage:fullscreen .stats,#gamePage.expanded .stats{flex-shrink:0;gap:6px}
+#gamePage:fullscreen .stat,#gamePage.expanded .stat{padding:7px 4px}
+#gamePage:fullscreen .stat-value,#gamePage.expanded .stat-value{font-size:17px;margin-top:2px}
+#gamePage:fullscreen .game-shell,#gamePage.expanded .game-shell{
+  flex:0 1 auto;width:min(88vw,44dvh,460px);max-width:100%;
+  aspect-ratio:1/1;padding:7px;display:flex;align-items:center;justify-content:center
 }
-
-#gamePage:fullscreen .topbar,
-#gamePage:fullscreen .stats,
-#gamePage:fullscreen .game-actions,
-#gamePage:fullscreen .controls-panel,
-#gamePage.expanded .topbar,
-#gamePage.expanded .stats,
-#gamePage.expanded .game-actions,
-#gamePage.expanded .controls-panel{
-  width:100%;
-  max-width:520px;
-}
-
-#gamePage:fullscreen .topbar,
-#gamePage.expanded .topbar{
-  flex-shrink:0;
-  padding:8px 12px;
-}
-
-#gamePage:fullscreen .brand-mark,
-#gamePage.expanded .brand-mark{
-  width:36px;
-  height:36px;
-  font-size:20px;
-}
-
-#gamePage:fullscreen .stats,
-#gamePage.expanded .stats{
-  flex-shrink:0;
-  gap:6px;
-}
-
-#gamePage:fullscreen .stat,
-#gamePage.expanded .stat{padding:7px 4px}
-
-#gamePage:fullscreen .stat-value,
-#gamePage.expanded .stat-value{
-  font-size:17px;
-  margin-top:2px;
-}
-
-#gamePage:fullscreen .game-shell,
-#gamePage.expanded .game-shell{
-  flex:0 1 auto;
-  width:min(88vw,44dvh,460px);
-  max-width:100%;
-  aspect-ratio:1/1;
-  padding:7px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-#gamePage:fullscreen .game-inner,
-#gamePage.expanded .game-inner{
-  width:100%;
-  height:100%;
-  aspect-ratio:1/1;
-}
-
-#gamePage:fullscreen .game-actions,
-#gamePage.expanded .game-actions{
-  flex-shrink:0;
-  gap:6px;
-}
-
-#gamePage:fullscreen .action-btn,
-#gamePage.expanded .action-btn{padding:8px 4px}
-
-#gamePage:fullscreen .action-btn span,
-#gamePage.expanded .action-btn span{
-  font-size:15px;
-  margin-bottom:2px;
-}
-
-#gamePage:fullscreen .controls-panel,
-#gamePage.expanded .controls-panel{
-  flex-shrink:0;
-  padding:9px 11px;
-}
-
-#gamePage:fullscreen .controls-heading,
-#gamePage.expanded .controls-heading{margin-bottom:6px}
-
-#gamePage:fullscreen .dpad,
-#gamePage.expanded .dpad{
-  width:176px;
-  gap:5px;
-}
-
-#gamePage:fullscreen .dpad button,
-#gamePage.expanded .dpad button{
-  height:40px;
-  font-size:18px;
-}
-
-#gamePage:fullscreen .control-hint,
-#gamePage.expanded .control-hint{
-  margin-top:6px;
-  font-size:9px;
-}
-
-#gamePage:fullscreen .footer,
-#gamePage.expanded .footer,
-#gamePage:fullscreen .seo-intro,
-#gamePage.expanded .seo-intro{display:none}
-
+#gamePage:fullscreen .game-inner,#gamePage.expanded .game-inner{width:100%;height:100%;aspect-ratio:1/1}
+#gamePage:fullscreen .game-actions,#gamePage.expanded .game-actions{flex-shrink:0;gap:6px}
+#gamePage:fullscreen .action-btn,#gamePage.expanded .action-btn{padding:8px 4px}
+#gamePage:fullscreen .action-btn span,#gamePage.expanded .action-btn span{font-size:15px;margin-bottom:2px}
+#gamePage:fullscreen .controls-panel,#gamePage.expanded .controls-panel{flex-shrink:0;padding:9px 11px}
+#gamePage:fullscreen .controls-heading,#gamePage.expanded .controls-heading{margin-bottom:6px}
+#gamePage:fullscreen .dpad,#gamePage.expanded .dpad{width:176px;gap:5px}
+#gamePage:fullscreen .dpad button,#gamePage.expanded .dpad button{height:40px;font-size:18px}
+#gamePage:fullscreen .control-hint,#gamePage.expanded .control-hint{margin-top:6px;font-size:9px}
+#gamePage:fullscreen .footer,#gamePage.expanded .footer,
+#gamePage:fullscreen .seo-intro,#gamePage.expanded .seo-intro{display:none}
 @media(max-width:390px){
   body{padding:9px}
   .stat-value{font-size:17px}
@@ -656,27 +299,18 @@ canvas{
   .guide-grid{grid-template-columns:1fr}
   .small-btn,.back-btn{padding:8px;font-size:11px}
 }
-
 @media(max-height:650px) and (orientation:landscape){
-  #gamePage:fullscreen .game-shell,
-  #gamePage.expanded .game-shell{
-    width:min(42vh,44vw,390px);
-  }
+  #gamePage:fullscreen .game-shell,#gamePage.expanded .game-shell{width:min(42vh,44vw,390px)}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
 
-<div class="app" id="gamePage">
+<main class="app" id="gamePage">
 
   <header class="topbar">
     <div class="brand">
@@ -686,7 +320,6 @@ canvas{
         <p>PLAYNOVA ARCADE</p>
       </div>
     </div>
-
     <div class="top-actions">
       <button type="button" class="small-btn" id="soundToggle" aria-label="Toggle sound" aria-pressed="true">🔊 Sound</button>
       <a href="https://playnovagames.online/" class="back-btn">← Games</a>
@@ -694,32 +327,21 @@ canvas{
   </header>
 
   <section class="stats" aria-label="Game statistics">
-    <div class="stat">
-      <div class="stat-label">Score</div>
-      <div class="stat-value score-color" id="scoreVal" aria-live="polite">0</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Best</div>
-      <div class="stat-value best-color" id="bestVal">0</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Length</div>
-      <div class="stat-value length-color" id="lenVal">3</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Level</div>
-      <div class="stat-value level-color" id="lvlVal">1</div>
-    </div>
+    <div class="stat"><div class="stat-label">Score</div><div class="stat-value score-color" id="scoreVal" aria-live="polite">0</div></div>
+    <div class="stat"><div class="stat-label">Best</div><div class="stat-value best-color" id="bestVal">0</div></div>
+    <div class="stat"><div class="stat-label">Length</div><div class="stat-value length-color" id="lenVal">3</div></div>
+    <div class="stat"><div class="stat-label">Level</div><div class="stat-value level-color" id="lvlVal">1</div></div>
   </section>
 
   <section class="game-shell" aria-label="Snake game board">
     <div class="game-inner">
-      <canvas id="snakeCanvas" width="480" height="480" role="img" aria-label="Snake game arena. Use arrow keys, WASD, swipe or direction buttons to move."></canvas>
-
+      <canvas id="snakeCanvas" width="480" height="480" role="img" aria-label="Nova Snake Dash game arena. Move using arrow keys, WASD, swipe controls or the direction buttons.">
+        Your browser does not support the HTML canvas element required to display this game.
+      </canvas>
       <div class="overlay show" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
         <div class="overlay-icon" id="overlayIcon">🐍</div>
         <h2 id="overlayTitle">Nova Snake Dash</h2>
-        <p id="overlayDesc">Collect glowing energy orbs and bonus gems to grow longer and reach higher levels.</p>
+        <p id="overlayDesc">Collect glowing energy orbs and bonus gems to grow longer, increase your score and reach higher speed levels.</p>
         <div class="overlay-score" id="overlayScore" hidden></div>
         <button type="button" class="primary-btn" id="startBtn">▶ Start Game</button>
         <button type="button" class="overlay-guide" id="openGuideOverlay">How to Play &amp; Guide →</button>
@@ -739,7 +361,6 @@ canvas{
       <strong>Touch Controls</strong>
       <small>Swipe arena or tap D-Pad</small>
     </div>
-
     <div class="dpad">
       <div class="empty"></div>
       <button type="button" data-dir="up" aria-label="Move up">▲</button>
@@ -748,13 +369,12 @@ canvas{
       <button type="button" data-dir="down" aria-label="Move down">▼</button>
       <button type="button" data-dir="right" aria-label="Move right">▶</button>
     </div>
-
     <p class="control-hint">Desktop: Arrow keys or WASD · P to Pause · R to Restart</p>
   </section>
 
   <section class="seo-intro">
-    <h2>Play Nova Snake Dash Online</h2>
-    <p>Enjoy this free online snake arcade game on PlayNova. Collect energy orbs, grab bonus gems, grow your snake and challenge your personal best on desktop and mobile.</p>
+    <h2>Play Nova Snake Dash – Free Online Snake Game</h2>
+    <p>Nova Snake Dash is a free browser-based arcade game where you guide a growing neon snake across a grid. Collect energy orbs for 10 points, catch temporary bonus gems for 25 points and avoid hitting the arena walls or your own tail. The game gets faster as your score increases, so plan your turns carefully and try to beat your personal best on desktop or mobile.</p>
   </section>
 
   <footer class="footer">
@@ -764,51 +384,107 @@ canvas{
     <a href="privacy-policy.html">Privacy</a> ·
     <a href="contact.html">Contact</a>
   </footer>
+</main>
 
-</div>
+<section class="app guide-page" id="guidePage" aria-label="Nova Snake Dash game guide">
 
-<div class="app guide-page" id="guidePage">
-
-  <div class="guide-header">
+  <header class="guide-header">
     <div class="eyebrow">NOVA SNAKE DASH GUIDE</div>
-    <h2>How to Play &amp; Pro Tips</h2>
-    <p>Guide your neon snake through the grid, collect energy orbs for +10 points, grab bonus gems for +25 points, and survive faster waves.</p>
+    <h2>How to Play Nova Snake Dash</h2>
+    <p>Learn the controls, scoring system and survival rules. Collect energy orbs, catch bonus gems and stay alert as your snake moves faster with every level.</p>
     <button type="button" class="primary-btn" id="backToGameBtn">← Back to Game</button>
-  </div>
+  </header>
 
-  <div class="guide-card">
+  <article class="guide-card">
+    <h3>Game Objective</h3>
+    <p>Your goal is to collect as many points as possible without crashing. Guide the snake around the 20 × 20 grid, collect energy orbs to increase its length and catch bonus gems when they appear. Each successful collection adds to your score and helps you reach the next speed level.</p>
+  </article>
+
+  <article class="guide-card">
     <h3>Controls</h3>
     <ul>
-      <li><strong>Mobile:</strong> Swipe anywhere inside the game arena or tap the D-Pad buttons.</li>
+      <li><strong>Mobile:</strong> Swipe up, down, left or right inside the game arena. You can also use the on-screen D-Pad.</li>
       <li><strong>Keyboard:</strong> Use <span class="key">↑</span> <span class="key">↓</span> <span class="key">←</span> <span class="key">→</span> or <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span>.</li>
-      <li><strong>Shortcuts:</strong> Press <span class="key">P</span> to pause/resume and <span class="key">R</span> to restart.</li>
+      <li><strong>Pause or resume:</strong> Press <span class="key">P</span> or use the Pause button.</li>
+      <li><strong>Restart:</strong> Press <span class="key">R</span> or select Restart to begin a new run.</li>
+      <li><strong>Sound:</strong> Use the Sound button to turn game audio on or off.</li>
+      <li><strong>Fullscreen:</strong> Select Fullscreen to expand the game view where your browser supports it.</li>
     </ul>
-  </div>
+  </article>
 
-  <div class="guide-card">
-    <h3>Orbs, Gems &amp; Levels</h3>
+  <article class="guide-card">
+    <h3>Scoring, Collectibles &amp; Levels</h3>
     <div class="guide-grid">
       <div class="guide-mini">
-        <strong>Energy Orb (+10)</strong>
-        <span>Grows your snake by one segment and builds progress toward the next speed level.</span>
+        <strong>Energy Orb · +10</strong>
+        <span>Collect the glowing green orb to earn 10 points and grow your snake by one segment.</span>
       </div>
       <div class="guide-mini">
-        <strong>Bonus Gem (+25)</strong>
-        <span>Collect the temporary bonus gem before it disappears to boost your score.</span>
+        <strong>Bonus Gem · +25</strong>
+        <span>The gold bonus gem appears temporarily. Collect it before its timer expires to earn 25 points.</span>
       </div>
       <div class="guide-mini">
         <strong>Speed Levels</strong>
-        <span>Every 60 points increases your level and movement speed slightly.</span>
+        <span>Your level increases for every 60 points. Each new level makes the snake move slightly faster.</span>
       </div>
       <div class="guide-mini">
-        <strong>Collision Rules</strong>
-        <span>Hitting the outer walls or your own tail ends the current run.</span>
+        <strong>Personal Best</strong>
+        <span>Your best score is saved in your browser when local storage is available. It is separate for this browser and device.</span>
       </div>
     </div>
-  </div>
+  </article>
 
-  <div class="guide-card">
-    <h3>More PlayNova Games</h3>
+  <article class="guide-card">
+    <h3>Rules – How Does a Run End?</h3>
+    <ul>
+      <li>Do not let the snake's head hit the outer edge of the grid.</li>
+      <li>A collision with the snake's own body ends the current run.</li>
+      <li>Collecting an energy orb makes the snake longer, so turning space becomes more important.</li>
+      <li>Bonus gems disappear if you do not collect them before their timer runs out.</li>
+      <li>There is no need to rush toward every gem. Staying alive is the key to building a higher score.</li>
+    </ul>
+  </article>
+
+  <article class="guide-card">
+    <h3>Tips for a Higher Score</h3>
+    <ul>
+      <li><strong>Look ahead:</strong> Check the open space in front of your snake before changing direction.</li>
+      <li><strong>Plan your turns:</strong> Avoid tight loops that leave you with no safe route.</li>
+      <li><strong>Leave room:</strong> A longer snake needs more space to move safely.</li>
+      <li><strong>Watch the speed:</strong> Each 60-point milestone increases movement speed, so make decisions earlier.</li>
+      <li><strong>Choose safe gems:</strong> Only chase a bonus gem when you can reach it without trapping yourself.</li>
+      <li><strong>Use pause:</strong> Pause the game when you need time to think or take a break.</li>
+    </ul>
+  </article>
+
+  <article class="guide-card">
+    <h3>Frequently Asked Questions</h3>
+
+    <h4>1. How do you play Nova Snake Dash?</h4>
+    <p>Move the snake around the grid using arrow keys, WASD, mobile swipes or the on-screen direction pad. Collect energy orbs and bonus gems while avoiding the walls and your own body.</p>
+
+    <h4>2. How many points does each collectible give?</h4>
+    <p>Each energy orb gives 10 points and increases your snake's length. Each temporary bonus gem gives 25 points.</p>
+
+    <h4>3. How do you reach the next level?</h4>
+    <p>Your level increases for every 60 points earned. The snake moves slightly faster at each new level.</p>
+
+    <h4>4. Can I play on a mobile phone?</h4>
+    <p>Yes. Nova Snake Dash runs in supported mobile browsers and includes swipe gestures and on-screen direction buttons.</p>
+
+    <h4>5. Why does the game end?</h4>
+    <p>The run ends when the snake hits the outer wall or collides with its own body.</p>
+
+    <h4>6. Is my best score saved?</h4>
+    <p>The game saves your best score in your browser using local storage when that feature is available. Clearing browser data or switching devices may remove or change the saved score.</p>
+
+    <h4>7. Can I pause and restart the game?</h4>
+    <p>Yes. Use the Pause button or press P to pause or resume. Use Restart or press R to start a new run.</p>
+  </article>
+
+  <article class="guide-card">
+    <h3>Discover More PlayNova Games</h3>
+    <p>Try another free browser game from PlayNova after your snake run.</p>
     <div class="guide-links">
       <a href="https://playnovagames.online/">All Games</a>
       <a href="swarm-surge.html">Swarm Surge</a>
@@ -817,13 +493,20 @@ canvas{
       <a href="match-3.html">Match 3</a>
       <a href="stack-tower.html">Stack Tower</a>
     </div>
-  </div>
+  </article>
 
   <footer class="footer">
-    © 2026 PlayNova · <a href="https://playnovagames.online/">Home</a>
+    © 2026 PlayNova · <a href="https://playnovagames.online/">Home</a> ·
+    <a href="about.html">About</a> ·
+    <a href="privacy-policy.html">Privacy</a>
   </footer>
+</section>
 
-</div>
+<noscript>
+  <p style="max-width:620px;margin:20px auto;padding:16px;color:#f7f3ff;background:#100d1b;border:1px solid #a855f7;border-radius:12px">
+    Nova Snake Dash needs JavaScript to run. Please enable JavaScript in your browser to play this free online snake game.
+  </p>
+</noscript>
 
 <script>
 (function(){
@@ -885,9 +568,7 @@ function saveBest(){
   if(score>best){
     best=score;
     bestEl.textContent=String(best);
-    try{
-      localStorage.setItem(BEST_KEY,String(best));
-    }catch(e){}
+    try{localStorage.setItem(BEST_KEY,String(best));}catch(e){}
   }
 }
 
@@ -1143,7 +824,6 @@ function draw(){
 
   for(let i=1;i<GRID_COUNT;i++){
     const p=i*cell;
-
     ctx.beginPath();
     ctx.moveTo(p,0);
     ctx.lineTo(p,h);
@@ -1168,7 +848,7 @@ function draw(){
   ctx.fill();
   ctx.restore();
 
-  // Bonus gem
+  // Temporary bonus gem
   if(gem){
     const gx=(gem.x+.5)*cell;
     const gy=(gem.y+.5)*cell;
@@ -1191,7 +871,6 @@ function draw(){
     ctx.save();
     ctx.shadowColor=i===0?"#a855f7":"transparent";
     ctx.shadowBlur=i===0?13:0;
-
     ctx.fillStyle=i===0?"#d8b4fe":i%2===0?"#a855f7":"#7e22ce";
 
     ctx.beginPath();
@@ -1206,7 +885,7 @@ function draw(){
     ctx.restore();
   }
 
-  // Eyes on the snake head
+  // Snake eyes
   if(snake.length){
     const head=snake[0];
     const cx=(head.x+.5)*cell;
@@ -1252,7 +931,7 @@ function loop(now){
   }
 }
 
-// Start / pause / restart
+// Start, pause and restart
 startBtn.addEventListener("click",()=>{
   if(paused&&running){
     togglePause();
@@ -1264,7 +943,7 @@ startBtn.addEventListener("click",()=>{
 pauseBtn.addEventListener("click",togglePause);
 restartBtn.addEventListener("click",startGame);
 
-// Sound
+// Sound toggle
 soundToggle.addEventListener("click",()=>{
   soundOn=!soundOn;
   soundToggle.textContent=soundOn?"🔊 Sound":"🔇 Muted";
@@ -1289,6 +968,7 @@ async function toggleFullscreen(){
 
     if(isFallback){
       gamePage.classList.remove("expanded");
+      updateFullscreenButton();
       return;
     }
 
@@ -1302,6 +982,8 @@ async function toggleFullscreen(){
   }catch(e){
     gamePage.classList.toggle("expanded");
   }
+
+  updateFullscreenButton();
 }
 
 function updateFullscreenButton(){
@@ -1319,7 +1001,6 @@ function updateFullscreenButton(){
 }
 
 fsBtn.addEventListener("click",toggleFullscreen);
-
 document.addEventListener("fullscreenchange",updateFullscreenButton);
 document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 
@@ -1389,6 +1070,12 @@ window.addEventListener("keydown",e=>{
 function openGuide(){
   if(running&&!paused)togglePause();
 
+  if(document.fullscreenElement&&document.exitFullscreen){
+    document.exitFullscreen().catch(()=>{});
+  }
+
+  gamePage.classList.remove("expanded");
+  updateFullscreenButton();
   gamePage.style.display="none";
   guidePage.classList.add("show");
   window.scrollTo(0,0);
@@ -1404,7 +1091,7 @@ document.getElementById("openGuideBtn").addEventListener("click",openGuide);
 document.getElementById("openGuideOverlay").addEventListener("click",openGuide);
 document.getElementById("backToGameBtn").addEventListener("click",closeGuide);
 
-// Pause automatically when the tab is hidden
+// Automatically pause when the browser tab is hidden
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden&&running&&!paused){
     togglePause();
