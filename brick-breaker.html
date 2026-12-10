@@ -1,15 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090712">
-<meta name="description" content="Play Neon Brick Breaker free online on PlayNova. Smash neon bricks, collect power-ups and beat your high score in this arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071B1B">
+<meta name="description" content="Play Neon Brick Breaker free online on PlayNova. Smash neon bricks, collect power-ups, clear challenging levels and beat your high score in this arcade game.">
 <title>Neon Brick Breaker – Play Free Online | PlayNova</title>
 <link rel="canonical" href="https://playnovagames.online/neon-brick-breaker.html">
 
 <meta property="og:title" content="Neon Brick Breaker – Play Free Online | PlayNova">
-<meta property="og:description" content="Play Neon Brick Breaker free online on PlayNova. Smash neon bricks, collect power-ups and beat your high score in this arcade game.">
+<meta property="og:description" content="Smash neon bricks, collect power-ups and beat your best score in this free online arcade game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/neon-brick-breaker.html">
 <meta property="og:site_name" content="PlayNova">
@@ -27,9 +28,13 @@
   "applicationCategory":"Game",
   "operatingSystem":"Any",
   "url":"https://playnovagames.online/neon-brick-breaker.html",
-  "description":"A neon arcade brick breaker game with levels, combos and power-ups.",
+  "description":"A neon arcade brick breaker game with progressive levels, combos and power-ups.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "publisher":{"@type":"Organization","name":"PlayNova","url":"https://playnovagames.online/"}
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayNova",
+    "url":"https://playnovagames.online/"
+  }
 }
 </script>
 
@@ -43,798 +48,1739 @@ gtag('config','G-T97V3MGW7D');
 
 <style>
 :root{
-  --bg:#090712;
-  --panel:#151126;
-  --panel2:#20183a;
-  --border:rgba(255,255,255,.11);
-  --text:#f5f3ff;
-  --muted:#aaa2c5;
-  --purple:#9b6cff;
-  --pink:#ec4899;
-  --cyan:#22d3ee;
-  --green:#34d399;
-  --yellow:#fbbf24;
+  --bg:#071B1B;
+  --felt:#0B2927;
+  --felt2:#103532;
+  --felt3:#092321;
+  --surface:#0D2928;
+  --panel:#123735;
+  --panel2:#17413F;
+  --aqua:#35D6C5;
+  --aqua-soft:#8AF5E8;
+  --text:#F1FFFC;
+  --muted:#9BBDB8;
+  --border:rgba(53,214,197,.20);
+  --shadow:rgba(0,0,0,.42);
+  --gold:#F6D36B;
+  --gradient:linear-gradient(135deg,#35D6C5,#8AF5E8);
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-html,body{width:100%;min-height:100%;overflow-x:hidden}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html{
+  scroll-behavior:smooth;
+  background:var(--bg);
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
 body{
   background:
-    radial-gradient(ellipse at 15% 0%,rgba(139,92,246,.17),transparent 38%),
-    radial-gradient(ellipse at 90% 15%,rgba(236,72,153,.11),transparent 35%),
+    radial-gradient(ellipse at 15% 0%,rgba(53,214,197,.12),transparent 38%),
+    radial-gradient(ellipse at 90% 15%,rgba(138,245,232,.055),transparent 35%),
     var(--bg);
   color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   padding:12px;
 }
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-.app{width:100%;max-width:760px;margin:auto;display:flex;flex-direction:column;gap:13px}
+
+button,a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--aqua);
+  outline-offset:3px;
+}
+
+.app{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
 
 /* HEADER */
+
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:12px 14px;background:rgba(21,17,38,.94);
-  border:1px solid var(--border);border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  background:rgba(13,41,40,.96);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 8px 25px var(--shadow);
 }
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  text-decoration:none;
+  color:var(--text);
+}
+
 .logo{
-  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-  color:#fff;font-size:15px;font-weight:900;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  box-shadow:0 4px 18px rgba(168,85,247,.25);flex-shrink:0;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#071B1B;
+  font-size:15px;
+  font-weight:1000;
+  background:var(--gradient);
+  box-shadow:0 4px 18px rgba(53,214,197,.22);
+  flex-shrink:0;
 }
-.brand-name{font-size:16px;font-weight:900;letter-spacing:.5px}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-.header-links{display:flex;align-items:center;gap:7px}
+
+.brand-name{
+  font-size:16px;
+  font-weight:950;
+  letter-spacing:.7px;
+}
+
+.brand-sub{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+}
+
+.header-links{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
 .header-links a{
-  text-decoration:none;color:#e9e2ff;background:var(--panel2);
-  border:1px solid var(--border);padding:8px 10px;border-radius:9px;
-  font-size:11px;font-weight:750;white-space:nowrap;
+  text-decoration:none;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:8px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:.2s;
 }
-.header-links a:hover{border-color:var(--purple);color:#fff}
+
+.header-links a:hover{
+  border-color:var(--aqua);
+  color:var(--aqua-soft);
+}
 
 /* GAME TITLE */
-.game-heading{text-align:center;padding:5px 0 0}
-.game-heading h1{font-size:clamp(21px,4vw,29px);font-weight:950;letter-spacing:-.6px}
-.game-heading p{font-size:12px;color:var(--muted);margin-top:4px}
+
+.game-heading{
+  text-align:center;
+  padding:5px 0 0;
+}
+
+.game-heading h1{
+  font-size:clamp(21px,4vw,29px);
+  font-weight:950;
+  letter-spacing:-.6px;
+}
+
+.game-heading p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.5;
+}
 
 /* HUD */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.stat{
-  background:linear-gradient(145deg,#19132c,#120e20);
-  border:1px solid var(--border);border-radius:13px;
-  text-align:center;padding:10px 5px;
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
 }
-.stat-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-.stat-value{font-size:20px;font-weight:950;margin-top:3px;font-variant-numeric:tabular-nums}
-.score-color{color:var(--green)}
-.best-color{color:var(--yellow)}
-.level-color{color:var(--cyan)}
-.lives-color{color:#fb7185}
+
+.stat{
+  background:linear-gradient(145deg,#17413F,#0D2928);
+  border:1px solid var(--border);
+  border-radius:13px;
+  text-align:center;
+  padding:10px 5px;
+}
+
+.stat-label{
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.stat-value{
+  font-size:20px;
+  font-weight:950;
+  margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+
+.score-color{color:var(--aqua)}
+.best-color{color:var(--aqua-soft)}
+.level-color{color:var(--gold)}
+.lives-color{color:#FFB4A7}
 
 /* GAME STAGE */
-#game-stage{width:100%;display:flex;flex-direction:column;gap:10px}
+
+#game-stage{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
 .game-box{
-  width:100%;position:relative;overflow:hidden;
-  background:#080512;border:1px solid rgba(155,108,255,.42);
-  border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.38);
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  background:var(--felt3);
+  border:1px solid rgba(53,214,197,.38);
+  border-radius:18px;
+  box-shadow:0 12px 35px var(--shadow),0 0 22px rgba(53,214,197,.06);
   line-height:0;
 }
+
 canvas{
-  display:block;width:100%;height:auto;aspect-ratio:440/550;
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:440/550;
   touch-action:none;
+  cursor:crosshair;
 }
+
 .overlay{
-  position:absolute;inset:0;z-index:5;
-  display:none;align-items:center;justify-content:center;
-  flex-direction:column;text-align:center;gap:12px;padding:22px;
-  line-height:normal;background:rgba(8,5,18,.88);
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  gap:12px;
+  padding:22px;
+  line-height:normal;
+  background:rgba(7,27,27,.90);
   backdrop-filter:blur(7px);
 }
+
 .overlay.show{display:flex}
-.overlay-icon{font-size:42px;filter:drop-shadow(0 0 15px #a855f7)}
-.overlay h2{font-size:25px;font-weight:950}
-.overlay p{max-width:310px;color:#c8c0df;font-size:13px;line-height:1.6}
-.primary-btn{
-  border:0;border-radius:12px;padding:12px 25px;
-  background:linear-gradient(135deg,#8b5cf6,#ec4899);
-  color:white;font-weight:900;font-size:14px;
-  box-shadow:0 5px 20px rgba(139,92,246,.24);
+
+.overlay-icon{
+  font-size:42px;
+  filter:drop-shadow(0 0 15px rgba(53,214,197,.45));
 }
+
+.overlay h2{
+  font-size:25px;
+  font-weight:950;
+  color:var(--aqua-soft);
+}
+
+.overlay p{
+  max-width:310px;
+  color:#C5E5DF;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.primary-btn{
+  border:0;
+  border-radius:12px;
+  padding:12px 25px;
+  background:var(--gradient);
+  color:#071B1B;
+  font-weight:950;
+  font-size:14px;
+  box-shadow:0 5px 20px rgba(53,214,197,.19);
+}
+
 .primary-btn:active{transform:scale(.97)}
 
-/* GAME CONTROLS */
+/* CONTROLS */
+
 .control-panel{
-  display:flex;flex-direction:column;gap:9px;
-  background:rgba(21,17,38,.85);border:1px solid var(--border);
-  border-radius:15px;padding:11px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  background:rgba(13,41,40,.92);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:11px;
 }
-.action-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+
+.action-row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+
 .action-btn{
-  min-width:0;border:1px solid var(--border);
-  background:var(--panel2);color:#f5f3ff;
-  padding:10px 5px;border-radius:10px;
-  font-size:11px;font-weight:850;
+  min-width:0;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:10px 5px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:850;
+  transition:.2s;
 }
-.action-btn:active,.action-btn.active{border-color:var(--cyan);background:#302052}
-.action-btn.primary{background:linear-gradient(135deg,#7144d9,#a33eae);border:0}
-.move-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.action-btn:active,
+.action-btn.active{
+  border-color:var(--aqua);
+  background:#20534E;
+  color:var(--aqua-soft);
+}
+
+.action-btn.primary{
+  background:var(--gradient);
+  border:0;
+  color:#071B1B;
+}
+
+.move-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
 .move-btn{
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:11px;padding:13px 8px;
-  background:#211938;color:white;font-size:14px;
-  font-weight:900;touch-action:none;user-select:none;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px 8px;
+  background:var(--panel2);
+  color:var(--text);
+  font-size:14px;
+  font-weight:900;
+  touch-action:none;
+  user-select:none;
 }
-.move-btn:active,.move-btn.active{background:#3b2865;border-color:var(--cyan)}
-.control-hint{text-align:center;font-size:10px;color:var(--muted);line-height:1.5}
-.game-status{text-align:center;color:#c4b5fd;font-size:11px;min-height:16px;font-weight:700}
-.guide-shortcut{text-align:center;padding:3px}
+
+.move-btn:active,
+.move-btn.active{
+  background:#20534E;
+  border-color:var(--aqua);
+  color:var(--aqua-soft);
+}
+
+.control-hint{
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.game-status{
+  text-align:center;
+  color:var(--aqua-soft);
+  font-size:11px;
+  min-height:16px;
+  font-weight:750;
+}
+
+.guide-shortcut{
+  text-align:center;
+  padding:3px;
+}
+
 .guide-shortcut button{
-  border:1px solid rgba(196,181,253,.3);
-  background:rgba(139,92,246,.13);
-  color:#d8b4fe;text-decoration:none;font-size:12px;
-  font-weight:850;padding:9px 18px;border-radius:10px;
+  border:1px solid rgba(53,214,197,.30);
+  background:rgba(53,214,197,.08);
+  color:var(--aqua-soft);
+  font-size:12px;
+  font-weight:850;
+  padding:9px 18px;
+  border-radius:10px;
 }
-.guide-shortcut button:hover{background:rgba(139,92,246,.25);color:#fff}
 
-/* GUIDE AND FAQ MODAL */
+.guide-shortcut button:hover{
+  background:rgba(53,214,197,.16);
+  color:#fff;
+}
+
+/* SEO INTRO */
+
+.seo-intro{
+  background:rgba(13,41,40,.75);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+}
+
+.seo-intro h2{
+  font-size:14px;
+  color:var(--aqua-soft);
+  margin-bottom:6px;
+}
+
+.seo-intro p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* MODAL */
+
 .modal-backdrop{
-  position:fixed;inset:0;z-index:50;display:none;
-  align-items:center;justify-content:center;padding:14px;
-  background:rgba(5,3,13,.84);backdrop-filter:blur(7px);
-}
-.modal-backdrop.show{display:flex}
-.modal-card{
-  width:100%;max-width:560px;max-height:86vh;overflow-y:auto;
-  background:#151126;border:1px solid rgba(155,108,255,.35);
-  border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;
-}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.modal-head h2{font-size:18px;font-weight:900}
-.close-btn{
-  border:1px solid var(--border);background:var(--panel2);color:var(--text);
-  border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800;
-}
-.modal-card h3{font-size:14px;color:var(--cyan);margin-bottom:5px}
-.modal-card p,.modal-card li{font-size:12.5px;color:#ccc4e4;line-height:1.6}
-.modal-card ul,.modal-card ol{padding-left:18px;display:flex;flex-direction:column;gap:5px}
-.modal-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.modal-links a{
-  text-decoration:none;color:#f5f3ff;background:var(--panel2);
-  border:1px solid var(--border);padding:7px 11px;border-radius:9px;
-  font-size:11.5px;font-weight:750;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(3,15,14,.88);
+  backdrop-filter:blur(7px);
 }
 
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}
-.footer a{color:#c4b5fd;text-decoration:none;margin:0 6px}
+.modal-backdrop.show{display:flex}
+
+.modal-card{
+  width:100%;
+  max-width:560px;
+  max-height:86vh;
+  overflow-y:auto;
+  background:#0D2928;
+  border:1px solid rgba(53,214,197,.28);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  overscroll-behavior:contain;
+}
+
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.modal-head h2{
+  font-size:18px;
+  font-weight:900;
+  color:var(--aqua-soft);
+}
+
+.close-btn{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:9px;
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.modal-card h3{
+  font-size:14px;
+  color:var(--aqua);
+  margin-bottom:5px;
+}
+
+.modal-card p,
+.modal-card li{
+  font-size:12.5px;
+  color:#C5E5DF;
+  line-height:1.7;
+}
+
+.modal-card ul,
+.modal-card ol{
+  padding-left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.modal-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:4px;
+}
+
+.modal-links a{
+  text-decoration:none;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:7px 11px;
+  border-radius:9px;
+  font-size:11.5px;
+  font-weight:750;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:8px 0;
+  line-height:2;
+}
+
+.footer a{
+  color:var(--aqua-soft);
+  text-decoration:none;
+  margin:0 5px;
+}
+
+/* FULLSCREEN */
+
+.app.expanded{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  padding:10px;
+  overflow-y:auto;
+  background:var(--bg);
+}
+
+.app.expanded .game-box{
+  max-width:700px;
+  margin:0 auto;
+}
+
+.app.expanded .topbar,
+.app.expanded .game-heading,
+.app.expanded .stats,
+.app.expanded .control-panel,
+.app.expanded .guide-shortcut{
+  width:100%;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.app.expanded .game-box{width:100%}
+
+body.fullscreen-active{overflow:hidden}
+
+/* RESPONSIVE */
+
+@media(max-width:480px){
+  body{padding:8px}
+  .app{gap:10px}
+  .topbar{padding:10px}
+  .brand-name{font-size:14px}
+  .brand-sub{font-size:9px}
+  .logo{width:36px;height:36px}
+  .header-links{gap:5px}
+  .header-links a{font-size:10px;padding:7px 8px}
+  .stats{gap:6px}
+  .stat{padding:9px 3px}
+  .stat-label{font-size:8px}
+  .stat-value{font-size:18px}
+  .game-box{border-radius:14px}
+  .control-panel{padding:9px}
+  .action-row{gap:5px}
+  .action-btn{font-size:10px;padding:10px 2px}
+  .move-btn{padding:12px 5px}
+  .overlay h2{font-size:22px}
+}
+
+@media(max-width:350px){
+  .header-links a:nth-child(2){display:none}
+  .brand-sub{letter-spacing:1px}
+  .action-btn{font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
-<body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">NB</div>
-      <div>
-        <div class="brand-name">PLAYNOVA</div>
-        <div class="brand-sub">ARCADE SERIES</div>
-      </div>
-    </div>
-    <div class="header-links">
-      <a href="index.html">← Games</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </header>
 
-  <div class="game-heading">
-    <h1>Neon Brick Breaker</h1>
-    <p>Smash neon bricks, catch power-ups and clear every wave.</p>
+<body>
+<div class="app" id="app">
+
+<header class="topbar">
+  <a class="brand" href="https://playnovagames.online/" aria-label="PlayNova home">
+    <div class="logo" aria-hidden="true">PN</div>
+    <div>
+      <div class="brand-name">PLAYNOVA</div>
+      <div class="brand-sub">FREE ONLINE GAMES</div>
+    </div>
+  </a>
+
+  <nav class="header-links" aria-label="Main navigation">
+    <a href="https://playnovagames.online/">← Games</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="game-heading">
+  <h1>Neon Brick Breaker</h1>
+  <p>Smash neon bricks, catch power-ups and clear every wave.</p>
+</div>
+
+<section class="stats" aria-label="Scoreboard">
+  <div class="stat">
+    <div class="stat-label">Score</div>
+    <div class="stat-value score-color" id="scoreEl" aria-live="polite">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Best</div>
+    <div class="stat-value best-color" id="bestEl">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Level</div>
+    <div class="stat-value level-color" id="levelEl">1</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Lives</div>
+    <div class="stat-value lives-color" id="livesEl">3</div>
+  </div>
+</section>
+
+<section id="game-stage">
+
+<div class="game-box" id="gameBox">
+  <canvas
+    id="gameCanvas"
+    width="440"
+    height="550"
+    aria-label="Neon Brick Breaker game. Move the paddle to bounce the ball and break the bricks."
+    role="img">
+  </canvas>
+
+  <div class="overlay show" id="overlay">
+    <div class="overlay-icon" id="overlayIcon">🧱</div>
+    <h2 id="overlayTitle">Neon Brick Breaker</h2>
+    <p id="overlayDesc">Move the paddle to bounce the energy ball, break neon bricks, and collect power-ups.</p>
+    <button type="button" class="primary-btn" id="startBtn">▶ Start Game</button>
+  </div>
+</div>
+
+<div class="control-panel">
+  <div class="action-row">
+    <button type="button" class="action-btn primary" id="launchBtn">🚀 Launch</button>
+    <button type="button" class="action-btn" id="pauseBtn">⏸ Pause</button>
+    <button type="button" class="action-btn" id="soundBtn" aria-pressed="true">🔊 Sound</button>
+    <button type="button" class="action-btn" id="fsBtn" aria-label="Toggle fullscreen">⛶ Full</button>
   </div>
 
-  <section class="stats" aria-label="Scoreboard">
-    <div class="stat">
-      <div class="stat-label">Score</div>
-      <div class="stat-value score-color" id="scoreEl">0</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Best</div>
-      <div class="stat-value best-color" id="bestEl">0</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Level</div>
-      <div class="stat-value level-color" id="levelEl">1</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Lives</div>
-      <div class="stat-value lives-color" id="livesEl">3</div>
-    </div>
-  </section>
+  <div class="move-row">
+    <button type="button" class="move-btn" id="leftBtn" aria-label="Move paddle left">◀ Left</button>
+    <button type="button" class="move-btn" id="rightBtn" aria-label="Move paddle right">Right ▶</button>
+  </div>
 
-  <section id="game-stage">
-    <div class="game-box" id="gameBox">
-      <canvas id="gameCanvas" width="440" height="550" aria-label="Neon Brick Breaker game canvas"></canvas>
-      <div class="overlay show" id="overlay">
-        <div class="overlay-icon" id="overlayIcon">🧱</div>
-        <h2 id="overlayTitle">Neon Brick Breaker</h2>
-        <p id="overlayDesc">Move the paddle to bounce the energy ball, break neon bricks, and collect power-ups.</p>
-        <button type="button" class="primary-btn" id="startBtn">▶ Start Game</button>
-      </div>
-    </div>
+  <div class="control-hint">
+    Drag across the game area or use Left / Right buttons.<br>
+    Keyboard: Arrow Keys or A / D · Space to launch · P to pause.
+  </div>
 
-    <div class="control-panel">
-      <div class="action-row">
-        <button type="button" class="action-btn primary" id="launchBtn">🚀 Launch</button>
-        <button type="button" class="action-btn" id="pauseBtn">⏸ Pause</button>
-        <button type="button" class="action-btn" id="soundBtn">🔊 Sound</button>
-        <button type="button" class="action-btn" id="fsBtn">⛶ Full</button>
-      </div>
-      <div class="move-row">
-        <button type="button" class="move-btn" id="leftBtn">◀ Left</button>
-        <button type="button" class="move-btn" id="rightBtn">Right ▶</button>
-      </div>
-      <div class="control-hint">Drag/Touch canvas or use Left/Right buttons · Arrow keys or A/D on keyboard · Space to launch</div>
-      <div class="game-status" id="statusEl">Press Start Game to begin!</div>
-    </div>
+  <div class="game-status" id="statusEl" role="status" aria-live="polite">
+    Press Start Game to begin!
+  </div>
+</div>
 
-    <div class="guide-shortcut">
-      <button type="button" id="openGuideBtn">📖 How to Play, Power-Ups &amp; FAQs</button>
-    </div>
-  </section>
+<div class="guide-shortcut">
+  <button type="button" id="openGuideBtn">📖 How to Play, Power-Ups &amp; FAQs</button>
+</div>
 
-  <footer class="footer">
-    © 2026 PlayNova ·
-    <a href="index.html">Games</a> ·
-    <a href="privacy-policy.html">Privacy</a> ·
-    <a href="terms.html">Terms</a> ·
-    <a href="contact.html">Contact</a>
-  </footer>
+</section>
+
+<section class="seo-intro">
+  <h2>Play Neon Brick Breaker Online</h2>
+  <p>
+    Enjoy this free arcade brick breaker game on PlayNova. Control your paddle,
+    bounce the energy ball, smash colorful neon bricks and collect helpful
+    power-ups. Progress through increasingly challenging levels and try to
+    beat your personal best score on desktop or mobile.
+  </p>
+</section>
+
+<footer class="footer">
+  © 2026 PlayNova ·
+  <a href="https://playnovagames.online/">Games</a> ·
+  <a href="privacy-policy.html">Privacy</a> ·
+  <a href="terms.html">Terms</a> ·
+  <a href="contact.html">Contact</a>
+</footer>
+
 </div>
 
 <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideHeading">
   <div class="modal-card">
+
     <div class="modal-head">
       <h2 id="guideHeading">Neon Brick Breaker — Guide &amp; FAQs</h2>
       <button type="button" class="close-btn" id="closeGuideBtn">✕ Close</button>
     </div>
+
     <div>
       <h3>How to Play</h3>
       <ol>
-        <li>Press <strong>Start Game</strong> and launch the ball with <strong>Launch</strong>, <strong>Space</strong>, or tapping the canvas.</li>
-        <li>Keep the ball inside the arena using your neon paddle.</li>
-        <li>Break all bricks to advance to the next level with faster action.</li>
-        <li>Catch falling power-ups: <strong>W</strong> widens your paddle, <strong>+1</strong> grants an extra life.</li>
+        <li>Press <strong>Start Game</strong> to begin.</li>
+        <li>Launch the ball using the <strong>Launch</strong> button, Space key or by tapping the game area.</li>
+        <li>Move your paddle to bounce the ball and keep it inside the arena.</li>
+        <li>Break every brick to clear the level and unlock the next wave.</li>
+        <li>Try to collect falling power-ups to improve your chances.</li>
       </ol>
     </div>
+
+    <div>
+      <h3>Power-Ups</h3>
+      <ul>
+        <li><strong>W — Wide Paddle:</strong> Increases your paddle width temporarily for easier ball control.</li>
+        <li><strong>+1 — Extra Life:</strong> Gives you an additional life.</li>
+        <li><strong>Strong Bricks:</strong> Some later levels contain bricks that need more than one hit.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Controls</h3>
+      <ul>
+        <li><strong>Mouse:</strong> Move your mouse across the game area.</li>
+        <li><strong>Touch:</strong> Drag your finger across the canvas.</li>
+        <li><strong>Arrow Keys / A and D:</strong> Move the paddle left and right.</li>
+        <li><strong>Space:</strong> Launch the ball.</li>
+        <li><strong>P:</strong> Pause or resume the game.</li>
+      </ul>
+    </div>
+
     <div>
       <h3>Frequently Asked Questions</h3>
       <ul>
-        <li><strong>Is it free?</strong> Yes, play directly in your browser on PlayNova.</li>
-        <li><strong>Is my high score saved?</strong> Yes, your best score saves automatically in local browser storage.</li>
-        <li><strong>Can I play on mobile?</strong> Yes, drag across the game box or use the Left and Right buttons.</li>
+        <li><strong>Is Neon Brick Breaker free?</strong> Yes. You can play directly in your browser on PlayNova.</li>
+        <li><strong>Is my high score saved?</strong> Yes. Your best score is automatically saved in your browser.</li>
+        <li><strong>Can I play on mobile?</strong> Yes. Use touch controls or the on-screen Left and Right buttons.</li>
+        <li><strong>How do I advance to the next level?</strong> Break all the bricks in the current level.</li>
+        <li><strong>What happens when I lose all lives?</strong> The game ends and you can start a new game.</li>
       </ul>
     </div>
+
     <div>
       <h3>More PlayNova Games</h3>
       <div class="modal-links">
-        <a href="index.html">All Games</a>
+        <a href="https://playnovagames.online/">All Games</a>
         <a href="swarm-surge.html">Swarm Surge</a>
         <a href="snake-dash.html">Nova Snake Dash</a>
         <a href="city-tycoon.html">City Tycoon</a>
         <a href="nova-2048.html">Nova 2048</a>
       </div>
     </div>
+
   </div>
 </div>
 
 <script>
 (function(){
-  "use strict";
-  const BEST_KEY = "playnova_brick_breaker_best_v1";
-  const canvas = document.getElementById("gameCanvas");
-  const ctx = canvas.getContext("2d");
-  const gameBox = document.getElementById("gameBox");
+"use strict";
 
-  const scoreEl = document.getElementById("scoreEl");
-  const bestEl = document.getElementById("bestEl");
-  const levelEl = document.getElementById("levelEl");
-  const livesEl = document.getElementById("livesEl");
-  const statusEl = document.getElementById("statusEl");
+/* ELEMENTS */
 
-  const overlay = document.getElementById("overlay");
-  const overlayIcon = document.getElementById("overlayIcon");
-  const overlayTitle = document.getElementById("overlayTitle");
-  const overlayDesc = document.getElementById("overlayDesc");
-  const startBtn = document.getElementById("startBtn");
+const BEST_KEY = "playnova_brick_breaker_best_v1";
 
-  const launchBtn = document.getElementById("launchBtn");
-  const pauseBtn = document.getElementById("pauseBtn");
-  const soundBtn = document.getElementById("soundBtn");
-  const fsBtn = document.getElementById("fsBtn");
-  const leftBtn = document.getElementById("leftBtn");
-  const rightBtn = document.getElementById("rightBtn");
+const app = document.getElementById("app");
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const gameBox = document.getElementById("gameBox");
 
-  const guideModal = document.getElementById("guideModal");
-  const openGuideBtn = document.getElementById("openGuideBtn");
-  const closeGuideBtn = document.getElementById("closeGuideBtn");
+const scoreEl = document.getElementById("scoreEl");
+const bestEl = document.getElementById("bestEl");
+const levelEl = document.getElementById("levelEl");
+const livesEl = document.getElementById("livesEl");
+const statusEl = document.getElementById("statusEl");
 
-  const W = canvas.width;
-  const H = canvas.height;
-  const BRICK_COLORS = ["#ec4899", "#9b6cff", "#22d3ee", "#34d399", "#fbbf24"];
+const overlay = document.getElementById("overlay");
+const overlayIcon = document.getElementById("overlayIcon");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayDesc = document.getElementById("overlayDesc");
+const startBtn = document.getElementById("startBtn");
 
-  let score = 0;
-  let best = 0;
-  let level = 1;
-  let lives = 3;
-  let running = false;
-  let paused = false;
-  let soundOn = true;
-  let audioCtx = null;
+const launchBtn = document.getElementById("launchBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const soundBtn = document.getElementById("soundBtn");
+const fsBtn = document.getElementById("fsBtn");
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
 
-  let moveLeft = false;
-  let moveRight = false;
-  let rafId = null;
-  let lastTime = 0;
+const guideModal = document.getElementById("guideModal");
+const openGuideBtn = document.getElementById("openGuideBtn");
+const closeGuideBtn = document.getElementById("closeGuideBtn");
 
-  let paddle = { w: 84, h: 14, x: (W - 84) / 2, y: H - 36, speed: 390 };
-  let ball = { x: W / 2, y: H - 52, r: 8, vx: 210, vy: -260, attached: true };
-  let bricks = [];
-  let powerups = [];
+const W = canvas.width;
+const H = canvas.height;
 
-  function loadBest(){
-    try{ best = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0); }
-    catch(e){ best = 0; }
+/* DARK TEAL + AQUA BRICK COLORS */
+
+const BRICK_COLORS = [
+  "#35D6C5",
+  "#8AF5E8",
+  "#2BB6A8",
+  "#1D8F86",
+  "#B4FFF5"
+];
+
+/* GAME STATE */
+
+let score = 0;
+let best = 0;
+let level = 1;
+let lives = 3;
+
+let running = false;
+let paused = false;
+let soundOn = true;
+let audioCtx = null;
+
+let moveLeft = false;
+let moveRight = false;
+
+let rafId = null;
+let lastTime = 0;
+
+let paddle = {
+  w:84,
+  h:14,
+  x:(W-84)/2,
+  y:H-36,
+  speed:390
+};
+
+let ball = {
+  x:W/2,
+  y:H-52,
+  r:8,
+  vx:210,
+  vy:-260,
+  attached:true
+};
+
+let bricks = [];
+let powerups = [];
+
+/* STORAGE */
+
+function loadBest(){
+  try{
+    best = Math.max(
+      0,
+      parseInt(localStorage.getItem(BEST_KEY) || "0",10) || 0
+    );
+  }catch(e){
+    best = 0;
+  }
+
+  bestEl.textContent = String(best);
+}
+
+function saveBest(){
+  if(score > best){
+    best = score;
     bestEl.textContent = String(best);
-  }
 
-  function saveBest(){
-    if(score > best){
-      best = score;
-      bestEl.textContent = String(best);
-      try{ localStorage.setItem(BEST_KEY, String(best)); }catch(e){}
-    }
-  }
-
-  function beep(freq, dur, type){
-    if(!soundOn) return;
     try{
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return;
-      if(!audioCtx) audioCtx = new AC();
-      if(audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type || "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+      localStorage.setItem(BEST_KEY,String(best));
     }catch(e){}
   }
+}
 
-  function updateHud(){
-    scoreEl.textContent = String(score);
-    levelEl.textContent = String(level);
-    livesEl.textContent = String(lives);
-  }
+/* SOUND */
 
-  function buildBricks(lvl){
-    bricks = [];
-    const rows = Math.min(7, 4 + Math.floor((lvl - 1) / 2));
-    const cols = 7;
-    const gap = 6;
-    const marginX = 18;
-    const topOffset = 54;
-    const bw = (W - marginX * 2 - gap * (cols - 1)) / cols;
-    const bh = 20;
+function beep(freq,dur,type){
+  if(!soundOn) return;
 
-    for(let r = 0; r < rows; r++){
-      for(let c = 0; c < cols; c++){
-        const hp = (lvl >= 3 && r === 0) ? 2 : 1;
-        bricks.push({
-          x: marginX + c * (bw + gap),
-          y: topOffset + r * (bh + gap),
-          w: bw,
-          h: bh,
-          hp: hp,
-          color: BRICK_COLORS[r % BRICK_COLORS.length]
-        });
-      }
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+
+    if(!audioCtx) audioCtx = new AC();
+
+    if(audioCtx.state === "suspended"){
+      audioCtx.resume();
+    }
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type || "triangle";
+    osc.frequency.setValueAtTime(freq,now);
+
+    gain.gain.setValueAtTime(0.001,now);
+    gain.gain.exponentialRampToValueAtTime(0.06,now+0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0008,now+dur);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now+dur+0.02);
+  }catch(e){}
+}
+
+/* HUD */
+
+function updateHud(){
+  scoreEl.textContent = String(score);
+  levelEl.textContent = String(level);
+  livesEl.textContent = String(lives);
+}
+
+/* BRICKS */
+
+function buildBricks(lvl){
+  bricks = [];
+
+  const rows = Math.min(7,4+Math.floor((lvl-1)/2));
+  const cols = 7;
+  const gap = 6;
+  const marginX = 18;
+  const topOffset = 54;
+
+  const bw = (W-marginX*2-gap*(cols-1))/cols;
+  const bh = 20;
+
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+
+      const hp = (lvl>=3 && r===0) ? 2 : 1;
+
+      bricks.push({
+        x:marginX+c*(bw+gap),
+        y:topOffset+r*(bh+gap),
+        w:bw,
+        h:bh,
+        hp:hp,
+        color:BRICK_COLORS[r%BRICK_COLORS.length]
+      });
     }
   }
+}
 
-  function resetBallOnPaddle(){
-    paddle.w = 84;
-    paddle.x = (W - paddle.w) / 2;
-    ball.r = 8;
-    ball.x = paddle.x + paddle.w / 2;
-    ball.y = paddle.y - ball.r - 1;
-    const baseSpeed = 250 + (level - 1) * 28;
-    const angle = -Math.PI / 2 + (Math.random() * 0.5 - 0.25);
-    ball.vx = Math.cos(angle) * baseSpeed;
-    ball.vy = Math.sin(angle) * baseSpeed;
-    ball.attached = true;
+/* BALL */
+
+function resetBallOnPaddle(){
+  paddle.w = 84;
+  paddle.x = (W-paddle.w)/2;
+
+  ball.r = 8;
+  ball.x = paddle.x+paddle.w/2;
+  ball.y = paddle.y-ball.r-1;
+
+  const baseSpeed = 250+(level-1)*28;
+  const angle = -Math.PI/2+(Math.random()*0.5-0.25);
+
+  ball.vx = Math.cos(angle)*baseSpeed;
+  ball.vy = Math.sin(angle)*baseSpeed;
+
+  ball.attached = true;
+}
+
+function launchBall(){
+  if(!running || paused) return;
+
+  if(ball.attached){
+    ball.attached = false;
+    beep(540,0.07,"sine");
+    statusEl.textContent = "Ball launched! Break all bricks.";
+  }
+}
+
+/* GAME RESET */
+
+function resetGame(){
+  score = 0;
+  level = 1;
+  lives = 3;
+
+  paused = false;
+  powerups = [];
+
+  moveLeft = false;
+  moveRight = false;
+
+  pauseBtn.textContent = "⏸ Pause";
+
+  buildBricks(level);
+  resetBallOnPaddle();
+
+  updateHud();
+  statusEl.textContent = "Tap Launch or Space to release the ball.";
+
+  draw();
+}
+
+/* OVERLAY */
+
+function showOverlay(icon,title,desc,btnText){
+  overlayIcon.textContent = icon;
+  overlayTitle.textContent = title;
+  overlayDesc.textContent = desc;
+  startBtn.textContent = btnText;
+
+  overlay.classList.add("show");
+}
+
+/* START */
+
+function startGame(){
+  if(rafId){
+    cancelAnimationFrame(rafId);
+    rafId = null;
   }
 
-  function launchBall(){
-    if(!running || paused) return;
-    if(ball.attached){
-      ball.attached = false;
-      beep(540, 0.07, "sine");
-      statusEl.textContent = "Ball launched! Break all bricks.";
+  resetGame();
+
+  overlay.classList.remove("show");
+
+  running = true;
+  paused = false;
+
+  lastTime = performance.now();
+
+  beep(600,0.08,"triangle");
+
+  rafId = requestAnimationFrame(loop);
+}
+
+/* PAUSE */
+
+function togglePause(){
+  if(!running) return;
+
+  paused = !paused;
+
+  if(paused){
+    pauseBtn.textContent = "▶ Resume";
+
+    showOverlay(
+      "⏸",
+      "Game Paused",
+      "Take a break and resume whenever you are ready.",
+      "▶ Resume"
+    );
+
+    statusEl.textContent = "Game paused.";
+
+    if(rafId){
+      cancelAnimationFrame(rafId);
+      rafId = null;
     }
-  }
 
-  function resetGame(){
-    score = 0;
-    level = 1;
-    lives = 3;
-    paused = false;
-    powerups = [];
+  }else{
     pauseBtn.textContent = "⏸ Pause";
-    buildBricks(level);
-    resetBallOnPaddle();
-    updateHud();
-    statusEl.textContent = "Tap Launch or Space to release the ball.";
-    draw();
-  }
-
-  function showOverlay(icon, title, desc, btnText){
-    overlayIcon.textContent = icon;
-    overlayTitle.textContent = title;
-    overlayDesc.textContent = desc;
-    startBtn.textContent = btnText;
-    overlay.classList.add("show");
-  }
-
-  function startGame(){
-    resetGame();
     overlay.classList.remove("show");
-    running = true;
-    paused = false;
+
     lastTime = performance.now();
-    beep(600, 0.08, "triangle");
-    if(rafId) cancelAnimationFrame(rafId);
+    statusEl.textContent = "Game resumed.";
+
     rafId = requestAnimationFrame(loop);
   }
+}
 
-  function togglePause(){
-    if(!running) return;
-    paused = !paused;
-    if(paused){
-      pauseBtn.textContent = "▶ Resume";
-      showOverlay("⏸", "Game Paused", "Take a break and resume whenever you are ready.", "▶ Resume");
-      statusEl.textContent = "Game paused.";
-    }else{
-      pauseBtn.textContent = "⏸ Pause";
-      overlay.classList.remove("show");
-      lastTime = performance.now();
-      statusEl.textContent = "Game resumed.";
-      rafId = requestAnimationFrame(loop);
-    }
+/* GAME OVER */
+
+function endGame(won){
+  running = false;
+  paused = false;
+
+  if(rafId){
+    cancelAnimationFrame(rafId);
+    rafId = null;
   }
 
-  function endGame(won){
-    running = false;
-    paused = false;
-    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
-    saveBest();
-    beep(won ? 820 : 170, won ? 0.2 : 0.26, won ? "triangle" : "sawtooth");
-    showOverlay(
-      won ? "🏆" : "💥",
-      won ? "Victory!" : "Game Over",
-      "Score: " + score + " · Best: " + best + " · Level " + level,
-      "↻ Play Again"
+  moveLeft = false;
+  moveRight = false;
+
+  saveBest();
+
+  beep(
+    won?820:170,
+    won?0.2:0.26,
+    won?"triangle":"sawtooth"
+  );
+
+  showOverlay(
+    won?"🏆":"💥",
+    won?"Victory!":"Game Over",
+    "Score: "+score+" · Best: "+best+" · Level "+level,
+    "↻ Play Again"
+  );
+
+  pauseBtn.textContent = "⏸ Pause";
+  statusEl.textContent = "Final Score: "+score;
+}
+
+/* POWER-UPS */
+
+function spawnPowerup(x,y){
+  if(Math.random()>0.24) return;
+
+  const kind = Math.random()<0.68?"wide":"life";
+
+  powerups.push({
+    x:x,
+    y:y,
+    r:11,
+    vy:135,
+    kind:kind
+  });
+}
+
+/* PADDLE POSITION */
+
+function movePaddleTo(clientX){
+  const rect = canvas.getBoundingClientRect();
+
+  if(!rect.width) return;
+
+  const relX = ((clientX-rect.left)/rect.width)*W;
+
+  paddle.x = Math.max(
+    6,
+    Math.min(W-paddle.w-6,relX-paddle.w/2)
+  );
+
+  if(ball.attached){
+    ball.x = paddle.x+paddle.w/2;
+  }
+}
+
+/* UPDATE */
+
+function update(dt){
+  if(!running || paused) return;
+
+  let dir = 0;
+
+  if(moveLeft) dir -= 1;
+  if(moveRight) dir += 1;
+
+  if(dir!==0){
+    paddle.x += dir*paddle.speed*dt;
+
+    paddle.x = Math.max(
+      6,
+      Math.min(W-paddle.w-6,paddle.x)
     );
-    statusEl.textContent = "Final Score: " + score;
   }
 
-  function spawnPowerup(x, y){
-    if(Math.random() > 0.24) return;
-    const kind = Math.random() < 0.68 ? "wide" : "life";
-    powerups.push({ x: x, y: y, r: 11, vy: 135, kind: kind });
+  if(ball.attached){
+    ball.x = paddle.x+paddle.w/2;
+    ball.y = paddle.y-ball.r-1;
+    return;
   }
 
-  function update(dt){
-    if(!running || paused) return;
+  ball.x += ball.vx*dt;
+  ball.y += ball.vy*dt;
 
-    let dir = 0;
-    if(moveLeft) dir -= 1;
-    if(moveRight) dir += 1;
-    if(dir !== 0){
-      paddle.x += dir * paddle.speed * dt;
-      paddle.x = Math.max(6, Math.min(W - paddle.w - 6, paddle.x));
+  /* WALL COLLISIONS */
+
+  if(ball.x-ball.r<0){
+    ball.x = ball.r;
+    ball.vx = Math.abs(ball.vx);
+    beep(380,0.04,"sine");
+
+  }else if(ball.x+ball.r>W){
+    ball.x = W-ball.r;
+    ball.vx = -Math.abs(ball.vx);
+    beep(380,0.04,"sine");
+  }
+
+  if(ball.y-ball.r<0){
+    ball.y = ball.r;
+    ball.vy = Math.abs(ball.vy);
+    beep(380,0.04,"sine");
+  }
+
+  /* PADDLE BOUNCE */
+
+  if(
+    ball.vy>0 &&
+    ball.y+ball.r>=paddle.y &&
+    ball.y-ball.r<=paddle.y+paddle.h &&
+    ball.x+ball.r>=paddle.x &&
+    ball.x-ball.r<=paddle.x+paddle.w
+  ){
+    const hitPos =
+      (ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+
+    const clamped = Math.max(-0.85,Math.min(0.85,hitPos));
+
+    const speed = Math.hypot(ball.vx,ball.vy);
+    const bounceAngle = clamped*(Math.PI/3);
+
+    ball.vx = Math.sin(bounceAngle)*speed;
+    ball.vy = -Math.cos(bounceAngle)*speed;
+
+    ball.y = paddle.y-ball.r-1;
+
+    beep(490,0.05,"triangle");
+  }
+
+  /* BRICK COLLISIONS */
+
+  for(let i=bricks.length-1;i>=0;i--){
+    const b = bricks[i];
+
+    if(
+      ball.x+ball.r>b.x &&
+      ball.x-ball.r<b.x+b.w &&
+      ball.y+ball.r>b.y &&
+      ball.y-ball.r<b.y+b.h
+    ){
+
+      const overlapLeft = (ball.x+ball.r)-b.x;
+      const overlapRight = (b.x+b.w)-(ball.x-ball.r);
+      const overlapTop = (ball.y+ball.r)-b.y;
+      const overlapBottom = (b.y+b.h)-(ball.y-ball.r);
+
+      const minOverlap = Math.min(
+        overlapLeft,
+        overlapRight,
+        overlapTop,
+        overlapBottom
+      );
+
+      if(
+        minOverlap===overlapLeft ||
+        minOverlap===overlapRight
+      ){
+        ball.vx = -ball.vx;
+      }else{
+        ball.vy = -ball.vy;
+      }
+
+      b.hp -= 1;
+
+      if(b.hp<=0){
+        bricks.splice(i,1);
+
+        score += 15*level;
+
+        spawnPowerup(
+          b.x+b.w/2,
+          b.y+b.h/2
+        );
+
+        beep(700,0.06,"triangle");
+
+      }else{
+        score += 5;
+        beep(440,0.05,"square");
+      }
+
+      saveBest();
+      updateHud();
+
+      break;
+    }
+  }
+
+  /* POWER-UP MOVEMENT */
+
+  for(let i=powerups.length-1;i>=0;i--){
+    const p = powerups[i];
+
+    p.y += p.vy*dt;
+
+    if(
+      Math.abs(p.x-(paddle.x+paddle.w/2))<=paddle.w/2+p.r &&
+      p.y+p.r>=paddle.y &&
+      p.y-p.r<=paddle.y+paddle.h
+    ){
+
+      if(p.kind==="wide"){
+        paddle.w = Math.min(138,paddle.w+26);
+
+        paddle.x = Math.max(
+          6,
+          Math.min(W-paddle.w-6,paddle.x)
+        );
+
+        statusEl.textContent = "Power-up: Wide Paddle!";
+
+      }else{
+        lives += 1;
+        updateHud();
+
+        statusEl.textContent = "Power-up: +1 Extra Life!";
+      }
+
+      beep(840,0.09,"sine");
+
+      powerups.splice(i,1);
+      continue;
     }
 
-    if(ball.attached){
-      ball.x = paddle.x + paddle.w / 2;
-      ball.y = paddle.y - ball.r - 1;
+    if(p.y-p.r>H){
+      powerups.splice(i,1);
+    }
+  }
+
+  /* MISSED BALL */
+
+  if(ball.y-ball.r>H){
+    lives -= 1;
+    updateHud();
+
+    if(lives<=0){
+      endGame(false);
       return;
     }
 
-    ball.x += ball.vx * dt;
-    ball.y += ball.vy * dt;
+    beep(210,0.18,"sawtooth");
 
-    if(ball.x - ball.r < 0){
-      ball.x = ball.r;
-      ball.vx = Math.abs(ball.vx);
-      beep(380, 0.04, "sine");
-    }else if(ball.x + ball.r > W){
-      ball.x = W - ball.r;
-      ball.vx = -Math.abs(ball.vx);
-      beep(380, 0.04, "sine");
-    }
+    resetBallOnPaddle();
 
-    if(ball.y - ball.r < 0){
-      ball.y = ball.r;
-      ball.vy = Math.abs(ball.vy);
-      beep(380, 0.04, "sine");
-    }
-
-    // Paddle bounce
-    if(
-      ball.vy > 0 &&
-      ball.y + ball.r >= paddle.y &&
-      ball.y - ball.r <= paddle.y + paddle.h &&
-      ball.x + ball.r >= paddle.x &&
-      ball.x - ball.r <= paddle.x + paddle.w
-    ){
-      const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
-      const clamped = Math.max(-0.85, Math.min(0.85, hitPos));
-      const speed = Math.hypot(ball.vx, ball.vy);
-      const bounceAngle = clamped * (Math.PI / 3);
-      ball.vx = Math.sin(bounceAngle) * speed;
-      ball.vy = -Math.cos(bounceAngle) * speed;
-      ball.y = paddle.y - ball.r - 1;
-      beep(490, 0.05, "triangle");
-    }
-
-    // Brick collisions
-    for(let i = bricks.length - 1; i >= 0; i--){
-      const b = bricks[i];
-      if(
-        ball.x + ball.r > b.x &&
-        ball.x - ball.r < b.x + b.w &&
-        ball.y + ball.r > b.y &&
-        ball.y - ball.r < b.y + b.h
-      ){
-        const overlapLeft = (ball.x + ball.r) - b.x;
-        const overlapRight = (b.x + b.w) - (ball.x - ball.r);
-        const overlapTop = (ball.y + ball.r) - b.y;
-        const overlapBottom = (b.y + b.h) - (ball.y - ball.r);
-        const minOverlap = Math.min(overlapLeft, overlapRight, overlapTop, overlapBottom);
-
-        if(minOverlap === overlapLeft || minOverlap === overlapRight){
-          ball.vx = -ball.vx;
-        }else{
-          ball.vy = -ball.vy;
-        }
-
-        b.hp -= 1;
-        if(b.hp <= 0){
-          bricks.splice(i, 1);
-          score += 15 * level;
-          spawnPowerup(b.x + b.w / 2, b.y + b.h / 2);
-          beep(700, 0.06, "triangle");
-        }else{
-          score += 5;
-          beep(440, 0.05, "square");
-        }
-        saveBest();
-        updateHud();
-        break;
-      }
-    }
-
-    // Powerups
-    for(let i = powerups.length - 1; i >= 0; i--){
-      const p = powerups[i];
-      p.y += p.vy * dt;
-      if(
-        Math.abs(p.x - (paddle.x + paddle.w / 2)) <= paddle.w / 2 + p.r &&
-        p.y + p.r >= paddle.y &&
-        p.y - p.r <= paddle.y + paddle.h
-      ){
-        if(p.kind === "wide"){
-          paddle.w = Math.min(138, paddle.w + 26);
-          paddle.x = Math.max(6, Math.min(W - paddle.w - 6, paddle.x));
-          statusEl.textContent = "Power-up: Wide Paddle!";
-        }else{
-          lives += 1;
-          updateHud();
-          statusEl.textContent = "Power-up: +1 Extra Life!";
-        }
-        beep(840, 0.09, "sine");
-        powerups.splice(i, 1);
-        continue;
-      }
-      if(p.y - p.r > H) powerups.splice(i, 1);
-    }
-
-    // Missed ball
-    if(ball.y - ball.r > H){
-      lives -= 1;
-      updateHud();
-      if(lives <= 0){
-        endGame(false);
-        return;
-      }
-      beep(210, 0.18, "sawtooth");
-      resetBallOnPaddle();
-      statusEl.textContent = "Life lost! Tap Launch to continue.";
-    }
-
-    // Next level
-    if(bricks.length === 0){
-      level += 1;
-      score += 100;
-      saveBest();
-      updateHud();
-      powerups = [];
-      buildBricks(level);
-      resetBallOnPaddle();
-      beep(780, 0.14, "triangle");
-      statusEl.textContent = "Level " + level + " cleared bonus +100!";
-    }
+    statusEl.textContent = "Life lost! Tap Launch to continue.";
   }
 
-  function draw(){
-    ctx.fillStyle = "#080512";
-    ctx.fillRect(0, 0, W, H);
+  /* NEXT LEVEL */
 
-    // Subtle grid
-    ctx.strokeStyle = "rgba(155,108,255,0.07)";
-    ctx.lineWidth = 1;
-    for(let x = 22; x < W; x += 22){
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for(let y = 22; y < H; y += 22){
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
+  if(bricks.length===0){
+    level += 1;
+    score += 100;
 
-    // Bricks
-    for(const b of bricks){
-      ctx.fillStyle = b.color;
-      ctx.beginPath();
-      ctx.roundRect(b.x, b.y, b.w, b.h, 5);
-      ctx.fill();
-      if(b.hp > 1){
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
+    saveBest();
+    updateHud();
 
-    // Powerups
-    for(const p of powerups){
-      ctx.fillStyle = p.kind === "wide" ? "#22d3ee" : "#34d399";
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#080512";
-      ctx.font = "bold 11px system-ui";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(p.kind === "wide" ? "W" : "+1", p.x, p.y + 0.5);
-    }
+    powerups = [];
 
-    // Paddle
-    const grad = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
-    grad.addColorStop(0, "#8b5cf6");
-    grad.addColorStop(1, "#22d3ee");
-    ctx.fillStyle = grad;
+    buildBricks(level);
+    resetBallOnPaddle();
+
+    beep(780,0.14,"triangle");
+
+    statusEl.textContent =
+      "Level "+level+" unlocked! Bonus +100!";
+  }
+}
+
+/* DRAW */
+
+function draw(){
+  ctx.fillStyle = "#092321";
+  ctx.fillRect(0,0,W,H);
+
+  /* AQUA GRID */
+
+  ctx.strokeStyle = "rgba(53,214,197,0.065)";
+  ctx.lineWidth = 1;
+
+  for(let x=22;x<W;x+=22){
     ctx.beginPath();
-    ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+    ctx.stroke();
+  }
+
+  for(let y=22;y<H;y+=22){
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+    ctx.stroke();
+  }
+
+  /* BRICKS */
+
+  for(const b of bricks){
+    ctx.fillStyle = b.color;
+
+    ctx.shadowColor = b.color;
+    ctx.shadowBlur = 7;
+
+    ctx.beginPath();
+    ctx.roundRect(b.x,b.y,b.w,b.h,5);
     ctx.fill();
 
-    // Ball
-    ctx.fillStyle = "#f5f3ff";
+    ctx.shadowBlur = 0;
+
+    if(b.hp>1){
+      ctx.strokeStyle = "#F1FFFC";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  /* POWER-UPS */
+
+  for(const p of powerups){
+    ctx.fillStyle =
+      p.kind==="wide"?"#8AF5E8":"#35D6C5";
+
+    ctx.shadowColor = ctx.fillStyle;
+    ctx.shadowBlur = 12;
+
     ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
     ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#071B1B";
+    ctx.font = "bold 11px system-ui";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillText(
+      p.kind==="wide"?"W":"+1",
+      p.x,
+      p.y+0.5
+    );
   }
 
-  function loop(now){
-    if(!running || paused) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-    lastTime = now;
-    update(dt);
-    draw();
-    if(running && !paused) rafId = requestAnimationFrame(loop);
+  /* PADDLE */
+
+  const grad = ctx.createLinearGradient(
+    paddle.x,
+    0,
+    paddle.x+paddle.w,
+    0
+  );
+
+  grad.addColorStop(0,"#35D6C5");
+  grad.addColorStop(1,"#8AF5E8");
+
+  ctx.fillStyle = grad;
+  ctx.shadowColor = "#35D6C5";
+  ctx.shadowBlur = 15;
+
+  ctx.beginPath();
+  ctx.roundRect(
+    paddle.x,
+    paddle.y,
+    paddle.w,
+    paddle.h,
+    7
+  );
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+
+  /* BALL */
+
+  ctx.fillStyle = "#F1FFFC";
+  ctx.shadowColor = "#8AF5E8";
+  ctx.shadowBlur = 16;
+
+  ctx.beginPath();
+  ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+}
+
+/* ANIMATION LOOP */
+
+function loop(now){
+  if(!running || paused) return;
+
+  const dt = Math.min(
+    0.05,
+    Math.max(0.001,(now-lastTime)/1000)
+  );
+
+  lastTime = now;
+
+  update(dt);
+  draw();
+
+  if(running && !paused){
+    rafId = requestAnimationFrame(loop);
   }
+}
 
-  // Events
-  startBtn.addEventListener("click", () => {
-    if(running && paused) togglePause();
-    else startGame();
-  });
+/* BUTTON EVENTS */
 
-  launchBtn.addEventListener("click", () => {
-    if(!running) startGame();
-    else launchBall();
-  });
+startBtn.addEventListener("click",function(){
+  if(running && paused){
+    togglePause();
+  }else{
+    startGame();
+  }
+});
 
-  pauseBtn.addEventListener("click", togglePause);
+launchBtn.addEventListener("click",function(){
+  if(!running){
+    startGame();
+  }else{
+    launchBall();
+  }
+});
 
-  soundBtn.addEventListener("click", () => {
-    soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? "🔊 Sound" : "🔇 Mute";
-  });
+pauseBtn.addEventListener("click",togglePause);
 
-  fsBtn.addEventListener("click", async () => {
+/* SOUND BUTTON */
+
+soundBtn.addEventListener("click",function(){
+  soundOn = !soundOn;
+
+  soundBtn.textContent =
+    soundOn?"🔊 Sound":"🔇 Mute";
+
+  soundBtn.setAttribute(
+    "aria-pressed",
+    String(soundOn)
+  );
+
+  if(soundOn){
+    beep(620,0.07,"sine");
+  }
+});
+
+/* FULLSCREEN */
+
+async function toggleFullscreen(){
+  const isNativeFullscreen =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement;
+
+  if(isNativeFullscreen){
     try{
-      if(!document.fullscreenElement){
-        if(gameBox.requestFullscreen) await gameBox.requestFullscreen();
-        else if(gameBox.webkitRequestFullscreen) gameBox.webkitRequestFullscreen();
-      }else{
-        if(document.exitFullscreen) await document.exitFullscreen();
-        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      if(document.exitFullscreen){
+        await document.exitFullscreen();
+      }else if(document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
       }
     }catch(e){}
-  });
 
-  function bindHold(btn, setFlag){
-    const down = (e) => { e.preventDefault(); setFlag(true); btn.classList.add("active"); };
-    const up = () => { setFlag(false); btn.classList.remove("active"); };
-    btn.addEventListener("pointerdown", down);
-    btn.addEventListener("pointerup", up);
-    btn.addEventListener("pointercancel", up);
-    btn.addEventListener("pointerleave", up);
+    return;
   }
-  bindHold(leftBtn, (v) => { moveLeft = v; });
-  bindHold(rightBtn, (v) => { moveRight = v; });
 
-  canvas.addEventListener("pointermove", (e) => {
-    if(!running || paused) return;
-    if(e.pointerType === "mouse" && e.buttons === 0 && !ball.attached) return;
-    const rect = canvas.getBoundingClientRect();
-    if(!rect.width) return;
-    const relX = ((e.clientX - rect.left) / rect.width) * W;
-    paddle.x = Math.max(6, Math.min(W - paddle.w - 6, relX - paddle.w / 2));
-    if(ball.attached) ball.x = paddle.x + paddle.w / 2;
-  });
+  try{
+    if(gameBox.requestFullscreen){
+      await gameBox.requestFullscreen();
 
-  canvas.addEventListener("pointerdown", (e) => {
-    if(!running || paused) return;
-    const rect = canvas.getBoundingClientRect();
-    if(rect.width){
-      const relX = ((e.clientX - rect.left) / rect.width) * W;
-      paddle.x = Math.max(6, Math.min(W - paddle.w - 6, relX - paddle.w / 2));
+    }else if(gameBox.webkitRequestFullscreen){
+      gameBox.webkitRequestFullscreen();
+
+    }else{
+      app.classList.toggle("expanded");
+      document.body.classList.toggle(
+        "fullscreen-active",
+        app.classList.contains("expanded")
+      );
     }
-    if(ball.attached) launchBall();
-  });
+  }catch(e){
+    app.classList.toggle("expanded");
 
-  window.addEventListener("keydown", (e) => {
-    if(["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
-    if(e.key === "ArrowLeft" || e.key === "a" || e.key === "A") moveLeft = true;
-    if(e.key === "ArrowRight" || e.key === "d" || e.key === "D") moveRight = true;
-    if(e.key === " ") launchBall();
-    if(e.key === "p" || e.key === "P") togglePause();
-  });
+    document.body.classList.toggle(
+      "fullscreen-active",
+      app.classList.contains("expanded")
+    );
+  }
+}
 
-  window.addEventListener("keyup", (e) => {
-    if(e.key === "ArrowLeft" || e.key === "a" || e.key === "A") moveLeft = false;
-    if(e.key === "ArrowRight" || e.key === "d" || e.key === "D") moveRight = false;
-  });
+fsBtn.addEventListener("click",toggleFullscreen);
 
-  openGuideBtn.addEventListener("click", () => {
-    if(running && !paused) togglePause();
-    guideModal.classList.add("show");
-  });
-  closeGuideBtn.addEventListener("click", () => {
-    guideModal.classList.remove("show");
-  });
-  guideModal.addEventListener("click", (e) => {
-    if(e.target === guideModal) guideModal.classList.remove("show");
-  });
+function updateFullscreenUI(){
+  const active =
+    !!document.fullscreenElement ||
+    !!document.webkitFullscreenElement ||
+    app.classList.contains("expanded");
 
-  loadBest();
-  resetGame();
+  document.body.classList.toggle(
+    "fullscreen-active",
+    active
+  );
+
+  fsBtn.textContent = active?"⛶ Exit":"⛶ Full";
+  fsBtn.setAttribute("aria-pressed",String(active));
+}
+
+document.addEventListener("fullscreenchange",updateFullscreenUI);
+document.addEventListener("webkitfullscreenchange",updateFullscreenUI);
+
+/* EXPANDED MODE ESCAPE */
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && app.classList.contains("expanded")){
+    app.classList.remove("expanded");
+    document.body.classList.remove("fullscreen-active");
+    updateFullscreenUI();
+  }
+});
+
+/* HOLD BUTTONS */
+
+function bindHold(btn,setFlag){
+  const down = function(e){
+    e.preventDefault();
+
+    setFlag(true);
+    btn.classList.add("active");
+
+    try{
+      btn.setPointerCapture(e.pointerId);
+    }catch(err){}
+  };
+
+  const up = function(){
+    setFlag(false);
+    btn.classList.remove("active");
+  };
+
+  btn.addEventListener("pointerdown",down);
+  btn.addEventListener("pointerup",up);
+  btn.addEventListener("pointercancel",up);
+  btn.addEventListener("lostpointercapture",up);
+}
+
+bindHold(leftBtn,function(v){
+  moveLeft = v;
+});
+
+bindHold(rightBtn,function(v){
+  moveRight = v;
+});
+
+/* CANVAS TOUCH AND MOUSE */
+
+canvas.addEventListener("pointermove",function(e){
+  if(!running || paused) return;
+
+  if(e.pointerType==="mouse" && e.buttons===0 && !ball.attached){
+    return;
+  }
+
+  movePaddleTo(e.clientX);
+});
+
+canvas.addEventListener("pointerdown",function(e){
+  if(!running || paused) return;
+
+  movePaddleTo(e.clientX);
+
+  if(ball.attached){
+    launchBall();
+  }
+});
+
+/* KEYBOARD */
+
+window.addEventListener("keydown",function(e){
+  if(guideModal.classList.contains("show")) return;
+
+  if(
+    ["ArrowLeft","ArrowRight"," "].includes(e.key)
+  ){
+    e.preventDefault();
+  }
+
+  if(e.key==="ArrowLeft" || e.key==="a" || e.key==="A"){
+    moveLeft = true;
+  }
+
+  if(e.key==="ArrowRight" || e.key==="d" || e.key==="D"){
+    moveRight = true;
+  }
+
+  if(e.key===" "){
+    launchBall();
+  }
+
+  if(e.key==="p" || e.key==="P"){
+    togglePause();
+  }
+});
+
+window.addEventListener("keyup",function(e){
+  if(e.key==="ArrowLeft" || e.key==="a" || e.key==="A"){
+    moveLeft = false;
+  }
+
+  if(e.key==="ArrowRight" || e.key==="d" || e.key==="D"){
+    moveRight = false;
+  }
+});
+
+window.addEventListener("blur",function(){
+  moveLeft = false;
+  moveRight = false;
+
+  if(running && !paused){
+    togglePause();
+  }
+});
+
+/* GUIDE MODAL */
+
+let previousFocus = null;
+
+function openGuide(){
+  previousFocus = document.activeElement;
+
+  if(running && !paused){
+    togglePause();
+  }
+
+  guideModal.classList.add("show");
+  closeGuideBtn.focus();
+}
+
+function closeGuide(){
+  guideModal.classList.remove("show");
+
+  if(previousFocus && previousFocus.focus){
+    previousFocus.focus();
+  }
+}
+
+openGuideBtn.addEventListener("click",openGuide);
+closeGuideBtn.addEventListener("click",closeGuide);
+
+guideModal.addEventListener("click",function(e){
+  if(e.target===guideModal){
+    closeGuide();
+  }
+});
+
+guideModal.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    closeGuide();
+  }
+});
+
+/* INITIALIZE */
+
+loadBest();
+resetGame();
+
 })();
 </script>
 </body>
