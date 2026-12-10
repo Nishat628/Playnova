@@ -1,31 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090712" />
-  <meta name="description" content="Play Stack Tower free online on PlayNova. Tap at the right moment to stack blocks higher, hit perfect combos, and beat your best score." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://playnovagames.online/stack-tower.html" />
-  <meta property="og:title" content="Stack Tower — PlayNova Arcade" />
-  <meta property="og:description" content="Tap at the right moment to stack blocks higher and beat your high score on PlayNova." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://playnovagames.online/stack-tower.html" />
-  <meta property="og:site_name" content="PlayNova" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Stack Tower — PlayNova Arcade" />
-  <meta name="twitter:description" content="Tap at the right moment to stack blocks higher and beat your high score on PlayNova." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="PlayNova">
+
+  <title>Stack Tower – Free Online Block Stacking Game | PlayNova</title>
+  <meta name="description" content="Play Stack Tower free on PlayNova. Time each moving block, make accurate drops, build perfect combos and stack your way to a new high score in this arcade game.">
+
+  <link rel="canonical" href="https://playnovagames.online/stack-tower.html">
+
+  <meta property="og:title" content="Stack Tower – Free Online Arcade Game | PlayNova">
+  <meta property="og:description" content="Test your timing in Stack Tower. Drop moving blocks, build a taller tower and beat your best score on PlayNova.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playnovagames.online/stack-tower.html">
+  <meta property="og:site_name" content="PlayNova">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stack Tower – PlayNova">
+  <meta name="twitter:description" content="Drop, stack and build perfect combos in this free online arcade game.">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "Stack Tower",
-    "description": "Tap at the right moment to stack blocks higher, hit perfect combos, and beat your best score on PlayNova.",
-    "genre": ["Arcade", "Timing Game"],
-    "gamePlatform": "Web Browser",
+    "description": "A timing-based block stacking arcade game. Drop moving blocks, make accurate placements, build combos and beat your highest score.",
+    "genre": ["Arcade", "Timing Game", "Casual Game"],
+    "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
     "applicationCategory": "Game",
     "operatingSystem": "Any",
     "url": "https://playnovagames.online/stack-tower.html",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
     "publisher": {
       "@type": "Organization",
       "name": "PlayNova",
@@ -38,27 +48,32 @@
     }
   }
   </script>
+
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
   <script>
-    window.dataLayer=window.dataLayer||[];
+    window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js',new Date());
-    gtag('config','G-T97V3MGW7D');
+    gtag('js', new Date());
+    gtag('config', 'G-T97V3MGW7D');
   </script>
-  <title>Stack Tower — PlayNova Arcade</title>
 
   <style>
     :root {
-      --bg: #090712;
-      --panel: #141024;
-      --panel-2: #1d1636;
-      --border: rgba(255,255,255,.12);
-      --text: #f5f3ff;
-      --muted: #a79ec7;
-      --accent: #8b5cf6;
+      --bg: #090711;
+      --surface: #100d1b;
+      --surface-2: #171126;
+      --panel: #100d1b;
+      --border: rgba(168, 85, 247, .22);
+      --text: #f7f3ff;
+      --muted: #a49ab5;
+      --purple: #a855f7;
+      --purple-light: #d8b4fe;
+      --footer: #080610;
       --cyan: #22d3ee;
       --good: #34d399;
       --warn: #fbbf24;
+      --danger: #fb7185;
     }
 
     * {
@@ -68,14 +83,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       max-width: 100%;
       min-height: 100%;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 20% 10%, rgba(34,211,238,.15), transparent 45%),
-        radial-gradient(circle at 85% 18%, rgba(139,92,246,.22), transparent 45%),
+        radial-gradient(circle at 18% 8%, rgba(168, 85, 247, .14), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(216, 180, 254, .08), transparent 38%),
         var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -83,11 +99,19 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       padding: 12px;
     }
 
     button {
       font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    canvas:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 3px;
     }
 
     .app {
@@ -105,10 +129,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
     }
 
     .brand {
@@ -122,13 +147,14 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--cyan), var(--accent));
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: .9rem;
-      color: #090712;
+      color: #160c25;
       flex: 0 0 auto;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, .25);
     }
 
     .brand h1 {
@@ -152,9 +178,10 @@
       gap: 6px;
     }
 
-    .icon-btn, .back-btn {
+    .icon-btn,
+    .back-btn {
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       padding: 8px 10px;
       border-radius: 10px;
@@ -165,6 +192,12 @@
       white-space: nowrap;
     }
 
+    .icon-btn:hover,
+    .back-btn:hover {
+      border-color: var(--purple);
+      background: #211632;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -172,7 +205,7 @@
     }
 
     .stat {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 8px 6px;
@@ -190,11 +223,12 @@
       font-size: .98rem;
       font-weight: 800;
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-val.good { color: var(--good); }
     .stat-val.warn { color: var(--warn); }
-    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.cyan { color: var(--purple-light); }
 
     /* Game and controls share one fullscreen wrapper */
     .play-area {
@@ -209,11 +243,13 @@
     .game-box {
       position: relative;
       width: 100%;
-      background: #080512;
-      border: 1px solid rgba(34,211,238,.38);
+      background: #080610;
+      border: 1px solid rgba(168, 85, 247, .42);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0,0,0,.45);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, .45),
+        0 0 24px rgba(168, 85, 247, .08);
     }
 
     canvas {
@@ -223,13 +259,14 @@
       aspect-ratio: 3 / 4;
       touch-action: manipulation;
       cursor: pointer;
+      outline: none;
     }
 
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9,6,20,.88);
-      backdrop-filter: blur(3px);
+      background: rgba(9, 7, 17, .9);
+      backdrop-filter: blur(5px);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -252,20 +289,25 @@
 
     .overlay p {
       font-size: .86rem;
-      color: #cbd5e1;
+      color: #d5cce5;
       max-width: 290px;
       line-height: 1.5;
     }
 
     .start-btn {
-      border: none;
+      border: 1px solid rgba(216, 180, 254, .35);
       border-radius: 12px;
       padding: 12px 24px;
       font-size: .92rem;
       font-weight: 800;
       cursor: pointer;
-      color: #090712;
-      background: linear-gradient(135deg, var(--cyan), var(--good));
+      color: #160c25;
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      box-shadow: 0 7px 22px rgba(168, 85, 247, .25);
+    }
+
+    .start-btn:hover {
+      filter: brightness(1.08);
     }
 
     .action-bar {
@@ -275,8 +317,8 @@
 
     .drop-btn {
       width: 100%;
-      border: 1px solid rgba(34,211,238,.4);
-      background: linear-gradient(135deg, #21183e, #17253a);
+      border: 1px solid rgba(168, 85, 247, .48);
+      background: linear-gradient(135deg, #28183d, #191127);
       color: var(--text);
       border-radius: 12px;
       padding: 14px;
@@ -285,11 +327,15 @@
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .drop-btn:hover {
+      background: linear-gradient(135deg, #38204f, #211532);
+      border-color: var(--purple-light);
     }
 
     .drop-btn:active {
-      background: #281b4d;
-      border-color: var(--cyan);
       transform: scale(.99);
     }
 
@@ -301,7 +347,7 @@
 
     .utility-btn {
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text);
       border-radius: 11px;
       padding: 11px 8px;
@@ -311,11 +357,11 @@
     }
 
     .utility-btn:hover {
-      border-color: var(--accent);
-      background: var(--panel-2);
+      border-color: var(--purple);
+      background: var(--surface-2);
     }
 
-    /* Fullscreen layout */
+    /* Native fullscreen */
     .play-area:fullscreen {
       width: 100%;
       height: 100%;
@@ -323,7 +369,7 @@
       max-width: none;
       padding: 10px;
       gap: 8px;
-      background: #090712;
+      background: var(--bg);
       justify-content: center;
       overflow: hidden;
     }
@@ -359,7 +405,59 @@
       padding: 9px;
     }
 
-    /* How to Play guide popup */
+    /* CSS fullscreen fallback for browsers without Fullscreen API */
+    .play-area.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      max-width: none;
+      padding: 10px;
+      gap: 8px;
+      background: var(--bg);
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .play-area.is-fullscreen .game-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+
+    .play-area.is-fullscreen canvas {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+    }
+
+    .play-area.is-fullscreen .action-bar,
+    .play-area.is-fullscreen .utility-bar {
+      flex: 0 0 auto;
+    }
+
+    .play-area.is-fullscreen .drop-btn {
+      padding: 12px;
+    }
+
+    .play-area.is-fullscreen .utility-btn {
+      padding: 9px;
+    }
+
+    body.fullscreen-active {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* Guide popup */
     .guide-modal {
       position: absolute;
       inset: 0;
@@ -368,7 +466,7 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      background: rgba(4,3,12,.88);
+      background: rgba(4, 3, 12, .9);
       backdrop-filter: blur(8px);
     }
 
@@ -383,10 +481,10 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #151126;
-      border: 1px solid rgba(167,139,250,.35);
+      background: var(--surface);
+      border: 1px solid rgba(168, 85, 247, .42);
       border-radius: 18px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
     }
 
     .guide-header {
@@ -396,7 +494,7 @@
       gap: 10px;
       padding: 15px 16px;
       border-bottom: 1px solid var(--border);
-      background: #1b1530;
+      background: var(--surface-2);
     }
 
     .guide-header h2 {
@@ -409,7 +507,7 @@
       height: 34px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      background: #2a2045;
+      background: #2a2040;
       color: white;
       font-size: 1.2rem;
       cursor: pointer;
@@ -420,15 +518,15 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       padding: 10px 12px;
-      background: #110d20;
+      background: #110d1b;
     }
 
     .guide-tab {
       padding: 9px 5px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      background: #1b1530;
-      color: #c4b5fd;
+      background: var(--surface-2);
+      color: var(--purple-light);
       font-size: .76rem;
       font-weight: 750;
       cursor: pointer;
@@ -436,8 +534,8 @@
 
     .guide-tab.active {
       color: #fff;
-      background: linear-gradient(135deg, #6d3bd1, #43328b);
-      border-color: #a78bfa;
+      background: linear-gradient(135deg, #7136aa, #49246f);
+      border-color: var(--purple-light);
     }
 
     .guide-content {
@@ -452,13 +550,13 @@
     }
 
     .guide-section h3 {
-      color: #c4b5fd;
+      color: var(--purple-light);
       font-size: .96rem;
       margin: 0 0 8px;
     }
 
     .guide-section h4 {
-      color: #a5f3fc;
+      color: #c4a5f5;
       font-size: .84rem;
       margin: 14px 0 5px;
     }
@@ -483,10 +581,10 @@
 
     .guide-note {
       padding: 11px 12px;
-      border: 1px solid rgba(34,211,238,.2);
-      background: rgba(34,211,238,.07);
+      border: 1px solid rgba(168, 85, 247, .28);
+      background: rgba(168, 85, 247, .09);
       border-radius: 10px;
-      color: #c8f7ff;
+      color: #e6d5ff;
       font-size: .8rem;
       margin-top: 12px;
     }
@@ -499,10 +597,10 @@
     }
 
     .game-links a {
-      color: #f5f3ff;
+      color: var(--text);
       text-decoration: none;
-      background: #241b40;
-      border: 1px solid rgba(255,255,255,.14);
+      background: #241832;
+      border: 1px solid rgba(168, 85, 247, .24);
       padding: 7px 10px;
       border-radius: 8px;
       font-size: .76rem;
@@ -510,51 +608,75 @@
     }
 
     .game-links a:hover {
-      border-color: var(--cyan);
+      border-color: var(--purple-light);
+      background: #302044;
     }
 
     .guide-footer {
       padding: 10px 15px;
       border-top: 1px solid var(--border);
-      color: #a79ec7;
+      background: var(--footer);
+      color: var(--muted);
       font-size: .72rem;
       text-align: center;
+      line-height: 1.9;
     }
 
     .guide-footer a {
-      color: #c4b5fd;
+      color: var(--purple-light);
       text-decoration: none;
       margin: 0 5px;
+    }
+
+    .guide-footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 380px) {
       body { padding: 8px; }
       .top-bar { padding: 9px; }
-      .icon-btn, .back-btn { padding: 7px 8px; font-size: .74rem; }
+      .icon-btn,
+      .back-btn { padding: 7px 8px; font-size: .74rem; }
       .guide-content { padding: 13px; }
     }
 
     @media (orientation: landscape) and (max-height: 500px) {
-      .play-area:fullscreen {
+      .play-area:fullscreen,
+      .play-area.is-fullscreen {
         flex-direction: row;
         align-items: stretch;
       }
 
-      .play-area:fullscreen .game-box {
+      .play-area:fullscreen .game-box,
+      .play-area.is-fullscreen .game-box {
         flex: 1 1 auto;
       }
 
-      .play-area:fullscreen canvas {
+      .play-area:fullscreen canvas,
+      .play-area.is-fullscreen canvas {
         height: 100%;
         width: auto;
       }
 
       .play-area:fullscreen .action-bar,
-      .play-area:fullscreen .utility-bar {
+      .play-area:fullscreen .utility-bar,
+      .play-area.is-fullscreen .action-bar,
+      .play-area.is-fullscreen .utility-bar {
         width: 150px;
         display: flex;
         flex-direction: column;
         justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -565,7 +687,7 @@
 
     <header class="top-bar">
       <div class="brand">
-        <div class="badge">ST</div>
+        <div class="badge" aria-hidden="true">ST</div>
         <div>
           <h1>Stack Tower</h1>
           <p>PlayNova Arcade</p>
@@ -573,7 +695,8 @@
       </div>
 
       <div class="top-actions">
-        <button id="soundBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
+        <button id="soundBtn" class="icon-btn" type="button"
+          title="Toggle Sound" aria-label="Turn sound off">🔊</button>
         <a href="index.html" class="back-btn">← Games</a>
       </div>
     </header>
@@ -593,15 +716,21 @@
       </div>
     </section>
 
-    <!-- Fullscreen wrapper includes game and all game controls -->
+    <!-- Fullscreen wrapper includes the game, controls and guide -->
     <section class="play-area" id="playArea">
 
       <div class="game-box">
-        <canvas id="towerCanvas" width="360" height="480" aria-label="Stack Tower game area"></canvas>
+        <canvas
+          id="towerCanvas"
+          width="360"
+          height="480"
+          tabindex="0"
+          aria-label="Stack Tower game. Tap or press Space to place the moving block.">
+        </canvas>
 
         <div id="overlay" class="overlay show">
           <h2 id="overlayTitle">Stack Tower</h2>
-          <p id="overlayDesc">Tap at the right moment to place each moving block neatly on the tower.</p>
+          <p id="overlayDesc">Time your drop carefully. Stack each moving block and build the tallest tower you can.</p>
           <button id="startBtn" class="start-btn" type="button">▶ Play Now</button>
         </div>
       </div>
@@ -611,83 +740,110 @@
       </div>
 
       <div class="utility-bar">
-        <button id="guideBtn" class="utility-btn" type="button">ⓘ How to Play</button>
+        <button id="guideBtn" class="utility-btn" type="button"
+          aria-haspopup="dialog" aria-expanded="false">ⓘ How to Play</button>
         <button id="fullscreenBtn" class="utility-btn" type="button">⛶ Fullscreen</button>
       </div>
 
-      <!-- Guide popup stays inside fullscreen wrapper -->
+      <!-- Guide remains inside the fullscreen element -->
       <div id="guideModal" class="guide-modal" hidden aria-hidden="true">
-        <div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="guide-panel" role="dialog" aria-modal="true"
+          aria-labelledby="guideTitle">
 
           <div class="guide-header">
             <h2 id="guideTitle">Stack Tower Guide</h2>
-            <button id="closeGuide" class="close-guide" type="button" aria-label="Close guide">×</button>
+            <button id="closeGuide" class="close-guide" type="button"
+              aria-label="Close guide">×</button>
           </div>
 
           <div class="guide-tabs" role="tablist" aria-label="Game guide sections">
-            <button class="guide-tab active" type="button" data-tab="how" role="tab" aria-selected="true">How to Play</button>
-            <button class="guide-tab" type="button" data-tab="about" role="tab" aria-selected="false">About Game</button>
-            <button class="guide-tab" type="button" data-tab="faq" role="tab" aria-selected="false">FAQs</button>
+            <button class="guide-tab active" type="button" data-tab="how"
+              role="tab" aria-selected="true">How to Play</button>
+            <button class="guide-tab" type="button" data-tab="about"
+              role="tab" aria-selected="false">About Game</button>
+            <button class="guide-tab" type="button" data-tab="faq"
+              role="tab" aria-selected="false">FAQs</button>
           </div>
 
           <div class="guide-content">
 
-            <section class="guide-section" id="tab-how">
+            <section class="guide-section" id="tab-how" role="tabpanel">
               <h3>How to Play Stack Tower</h3>
-              <p>Stack Tower is a timing-based arcade game. Move the active block over the tower and tap when it lines up with the layer below.</p>
+              <p>
+                Stack Tower is a timing-based arcade challenge. A block moves
+                from side to side above your tower. Drop it when it overlaps
+                the previous layer as closely as possible.
+              </p>
 
               <h4>Game Controls</h4>
               <ul>
-                <li><strong>Tap the game:</strong> Drop the moving block.</li>
-                <li><strong>Place Block button:</strong> Drop the current block using the button.</li>
-                <li><strong>Space / Enter:</strong> Drop a block when playing on a keyboard.</li>
-                <li><strong>Sound button:</strong> Turn game sound on or off.</li>
-                <li><strong>Fullscreen:</strong> Expand the game and its controls to fill your screen.</li>
+                <li><strong>Tap the game:</strong> Place the moving block.</li>
+                <li><strong>Place Block button:</strong> Drop the current block.</li>
+                <li><strong>Space or Enter:</strong> Place a block using your keyboard.</li>
+                <li><strong>Sound button:</strong> Turn sound effects on or off.</li>
+                <li><strong>Fullscreen:</strong> Expand the game and controls.</li>
               </ul>
 
               <h4>Rules</h4>
               <ol>
-                <li>Start the game using the Play Now button.</li>
-                <li>Wait for the moving block to line up with the tower.</li>
-                <li>Tap to place the block on the previous layer.</li>
-                <li>Any part that misses the tower is cut away.</li>
-                <li>If the block completely misses the tower, the game ends.</li>
-                <li>Build your tower as high as possible and beat your best score.</li>
+                <li>Press Play Now to begin a new tower.</li>
+                <li>Watch the moving block as it travels across the screen.</li>
+                <li>Tap when it overlaps the top layer of your tower.</li>
+                <li>The part that does not overlap is cut away.</li>
+                <li>A completely missed block ends the round.</li>
+                <li>Keep stacking to increase your score and reach a new best.</li>
               </ol>
 
               <h4>Perfect Drops and Combos</h4>
-              <p>When your block aligns very closely with the layer below, you earn a Perfect drop. Consecutive Perfect drops build your combo and award extra points.</p>
+              <p>
+                A placement with a very small alignment gap counts as a
+                Perfect drop. Consecutive Perfect drops increase your combo.
+                Higher combo streaks award extra points.
+              </p>
 
               <div class="guide-note">
-                Tip: Focus on the moving block's edges and wait for the best alignment. Accurate timing helps you keep your tower wide.
+                <strong>Tip:</strong> Watch both edges of the moving block.
+                Try to drop when its width lines up with the layer underneath.
+                A wider tower gives you more room for your next placement.
               </div>
             </section>
 
-            <section class="guide-section" id="tab-about" hidden>
+            <section class="guide-section" id="tab-about" role="tabpanel" hidden>
               <h3>About Stack Tower</h3>
-              <p>Stack Tower is a colourful, fast-paced block-stacking arcade game from PlayNova. Your goal is to build the tallest tower possible by dropping moving blocks with accurate timing.</p>
+              <p>
+                Stack Tower is an original PlayNova arcade game built around
+                timing, accuracy and steady decision-making. Each successful
+                placement adds another layer, while imperfect drops gradually
+                make the tower narrower.
+              </p>
 
               <h4>Game Features</h4>
               <ul>
-                <li>Simple one-tap gameplay.</li>
-                <li>Colourful neon-style stacking blocks.</li>
-                <li>Perfect drop and combo scoring system.</li>
-                <li>Increasing challenge as your tower grows.</li>
+                <li>Quick one-tap block placement.</li>
+                <li>Alternating block movement across the tower.</li>
+                <li>Perfect placement bonuses and combo streaks.</li>
+                <li>Increasing movement speed as your tower grows.</li>
                 <li>Personal best score saved on your device.</li>
-                <li>Sound controls and fullscreen gameplay.</li>
-                <li>Keyboard and mobile touch support.</li>
+                <li>Sound effects with an on/off control.</li>
+                <li>Touchscreen and keyboard support.</li>
+                <li>Fullscreen gameplay with on-screen controls.</li>
               </ul>
 
               <h4>Scoring</h4>
-              <p>Each successful placement adds to your score. Accurate Perfect drops build a combo streak and can award bonus points. Your best score is saved locally on your device.</p>
+              <p>
+                Each successful block placement adds to your score.
+                Very accurate drops award Perfect bonuses. Consecutive
+                Perfect drops build your combo multiplier and increase
+                the points earned from accurate placements.
+              </p>
 
               <h4>More Games on PlayNova</h4>
-              <p>Explore more arcade, puzzle and casual games:</p>
+              <p>Try another free game from the PlayNova collection:</p>
 
               <div class="game-links">
                 <a href="index.html">All Games</a>
                 <a href="nova-lane-hopper.html">Nova Lane Hopper</a>
-                <a href="snake-dash.html">Nova Snake Dash</a>
+                <a href="snake-dash.html">Snake Dash</a>
                 <a href="nova-2048.html">Nova 2048</a>
                 <a href="match-3.html">Match 3</a>
                 <a href="city-tycoon.html">City Tycoon</a>
@@ -696,32 +852,57 @@
               </div>
             </section>
 
-            <section class="guide-section" id="tab-faq" hidden>
+            <section class="guide-section" id="tab-faq" role="tabpanel" hidden>
               <h3>Frequently Asked Questions</h3>
 
               <h4>1. Is Stack Tower free to play?</h4>
-              <p>Yes. You can play Stack Tower online for free on PlayNova.</p>
+              <p>Yes. Stack Tower is free to play in your browser on PlayNova.</p>
 
               <h4>2. How do I place a block?</h4>
-              <p>Tap the game screen or press the Place Block button when the moving block reaches the position you want.</p>
+              <p>
+                Tap the game canvas, press the Place Block button, or use
+                Space or Enter on your keyboard.
+              </p>
 
-              <h4>3. Can I play on my mobile phone?</h4>
-              <p>Yes. The game supports touch controls and is designed to work on mobile screens.</p>
+              <h4>3. Can I play on a mobile phone?</h4>
+              <p>
+                Yes. The game supports touchscreen input and adapts to
+                mobile screen sizes.
+              </p>
 
-              <h4>4. How do I earn Perfect points?</h4>
-              <p>Try to align the moving block as closely as possible with the block directly below it. Very accurate placements trigger Perfect bonuses.</p>
+              <h4>4. How do I earn a Perfect bonus?</h4>
+              <p>
+                Drop the moving block when its starting edge is very close
+                to the edge of the layer underneath. Accurate alignment
+                triggers a Perfect placement.
+              </p>
 
               <h4>5. What happens when a block misses?</h4>
-              <p>If the moving block completely misses the tower, the game ends and your final score is displayed.</p>
+              <p>
+                If the moving block does not overlap the tower at all,
+                the current round ends.
+              </p>
 
-              <h4>6. Is my best score saved?</h4>
-              <p>Yes. Your best score is saved in your browser's local storage on the device you are using.</p>
+              <h4>6. Does the tower get harder to build?</h4>
+              <p>
+                Yes. The moving block travels faster as you build more layers.
+                Missed sections also make the remaining tower narrower.
+              </p>
 
-              <h4>7. Can I turn off the sound?</h4>
-              <p>Yes. Use the sound button in the top bar to turn sound effects on or off.</p>
+              <h4>7. Is my best score saved?</h4>
+              <p>
+                Your best score is stored in your browser's local storage
+                on the device you are using.
+              </p>
 
-              <h4>8. How do I restart the game?</h4>
-              <p>After the game ends, tap Play Again to start a new round.</p>
+              <h4>8. Can I turn off sound?</h4>
+              <p>Yes. Use the sound button in the top bar to mute sound effects.</p>
+
+              <h4>9. How do I play another round?</h4>
+              <p>
+                When a round ends, press Play Again to reset the tower
+                and start a fresh attempt.
+              </p>
             </section>
 
           </div>
@@ -750,6 +931,8 @@
       const canvas = document.getElementById("towerCanvas");
       const ctx = canvas.getContext("2d");
 
+      if (!ctx) return;
+
       const scoreEl = document.getElementById("scoreEl");
       const bestEl = document.getElementById("bestEl");
       const comboEl = document.getElementById("comboEl");
@@ -774,8 +957,14 @@
       const BASE_W = 190;
 
       const COLORS = [
-        "#22d3ee", "#38bdf8", "#818cf8", "#a855f7",
-        "#ec4899", "#f43f5e", "#fbbf24", "#34d399"
+        "#a855f7",
+        "#8b5cf6",
+        "#c084fc",
+        "#d8b4fe",
+        "#ec4899",
+        "#f472b6",
+        "#818cf8",
+        "#a78bfa"
       ];
 
       let stack = [];
@@ -795,7 +984,9 @@
       let audioCtx = null;
       let lastTime = 0;
       let rafId = null;
+      let previousGuideFocus = null;
 
+      /* Best score storage */
       function loadBest() {
         try {
           bestScore = Math.max(
@@ -816,10 +1007,13 @@
 
           try {
             localStorage.setItem(BEST_KEY, String(bestScore));
-          } catch (e) {}
+          } catch (e) {
+            /* Game remains playable if storage is unavailable. */
+          }
         }
       }
 
+      /* Small synthesized sound effects */
       function beep(freq, dur, type) {
         if (!soundOn) return;
 
@@ -849,7 +1043,9 @@
 
           osc.start(now);
           osc.stop(now + dur + 0.02);
-        } catch (e) {}
+        } catch (e) {
+          /* Audio is optional; gameplay does not depend on it. */
+        }
       }
 
       function updateHud() {
@@ -861,6 +1057,7 @@
         return COLORS[index % COLORS.length];
       }
 
+      /* Create the next moving block */
       function spawnNextBlock() {
         const top = stack[stack.length - 1];
         const level = stack.length;
@@ -879,6 +1076,7 @@
         };
       }
 
+      /* Reset the round without clearing the saved best score */
       function resetGame() {
         stack = [{
           x: (canvas.width - BASE_W) / 2,
@@ -888,6 +1086,7 @@
           color: layerColor(0)
         }];
 
+        active = null;
         debris = [];
         floatingText = null;
 
@@ -920,6 +1119,7 @@
         overlay.classList.add("show");
       }
 
+      /* Place the moving block and calculate the overlap */
       function placeBlock() {
         if (!running || !active) return;
 
@@ -927,6 +1127,7 @@
         const diff = active.x - top.x;
         const absDiff = Math.abs(diff);
 
+        /* No overlap: the round ends. */
         if (absDiff >= active.w) {
           debris.push({
             x: active.x,
@@ -940,10 +1141,12 @@
           });
 
           active = null;
+          draw();
           endGame();
           return;
         }
 
+        /* Very accurate placement: keep the full width. */
         if (absDiff <= 6) {
           combo += 1;
 
@@ -968,6 +1171,7 @@
           });
 
         } else {
+          /* Partial overlap: trim the part outside the previous layer. */
           combo = 0;
           score += 1;
 
@@ -1014,6 +1218,7 @@
         spawnNextBlock();
       }
 
+      /* Update block movement and visual effects */
       function update(dt) {
         if (dt <= 0) return;
 
@@ -1024,10 +1229,18 @@
 
           const margin = 24;
 
-          if (active.x + active.w > canvas.width - margin) {
+          /* Only bounce at the edge in the current direction.
+             This allows a new block to enter smoothly from off-screen. */
+          if (
+            active.dir > 0 &&
+            active.x + active.w >= canvas.width - margin
+          ) {
             active.x = canvas.width - margin - active.w;
             active.dir = -1;
-          } else if (active.x < margin) {
+          } else if (
+            active.dir < 0 &&
+            active.x <= margin
+          ) {
             active.x = margin;
             active.dir = 1;
           }
@@ -1056,27 +1269,70 @@
         }
       }
 
+      /* Render the tower and active block */
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        /* Subtle background */
+        const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bg.addColorStop(0, "#100b1c");
+        bg.addColorStop(1, "#080610");
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        /* Background grid */
+        ctx.save();
+        ctx.strokeStyle = "rgba(216,180,254,.045)";
+        ctx.lineWidth = 1;
+
+        for (let x = 20; x < canvas.width; x += 30) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+
+        for (let y = 20; y < canvas.height; y += 30) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+
+        ctx.restore();
 
         ctx.save();
         ctx.translate(0, cameraY);
 
+        /* Placed tower blocks */
         for (let i = 0; i < stack.length; i++) {
           const b = stack[i];
 
+          ctx.save();
+          ctx.shadowColor = b.color;
+          ctx.shadowBlur = 9;
           ctx.fillStyle = b.color;
           ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.restore();
 
-          ctx.fillStyle = "rgba(255,255,255,.22)";
+          ctx.fillStyle = "rgba(255,255,255,.24)";
           ctx.fillRect(b.x, b.y, b.w, 4);
+
+          ctx.fillStyle = "rgba(20,8,35,.13)";
+          ctx.fillRect(b.x, b.y + b.h - 3, b.w, 3);
         }
 
+        /* Moving block */
         if (active) {
+          ctx.save();
+          ctx.shadowColor = active.color;
+          ctx.shadowBlur = 14;
           ctx.fillStyle = active.color;
           ctx.fillRect(active.x, active.y, active.w, active.h);
+          ctx.restore();
 
-          ctx.strokeStyle = "#ffffff";
+          ctx.strokeStyle = "rgba(255,255,255,.9)";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(
             active.x + 0.5,
@@ -1086,6 +1342,7 @@
           );
         }
 
+        /* Falling trimmed pieces */
         debris.forEach(function (d) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, d.alpha);
@@ -1094,12 +1351,15 @@
           ctx.restore();
         });
 
+        /* Perfect and score messages */
         if (floatingText) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, floatingText.alpha);
           ctx.fillStyle = "#ffffff";
           ctx.font = "bold 13px system-ui, sans-serif";
           ctx.textAlign = "center";
+          ctx.shadowColor = "#a855f7";
+          ctx.shadowBlur = 10;
           ctx.fillText(
             floatingText.text,
             floatingText.x,
@@ -1109,8 +1369,17 @@
         }
 
         ctx.restore();
+
+        /* Small game hint */
+        if (!running && !overlay.classList.contains("show")) {
+          ctx.fillStyle = "rgba(216,180,254,.7)";
+          ctx.font = "11px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("TAP TO STACK", canvas.width / 2, canvas.height - 18);
+        }
       }
 
+      /* Main animation loop */
       function loop(now) {
         if (!running) return;
 
@@ -1130,22 +1399,27 @@
       }
 
       function startGame() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+
         resetGame();
 
         overlay.classList.remove("show");
+        overlayTitle.textContent = "Stack Tower";
+        overlayDesc.textContent = "Time your drop carefully.";
+
+        startBtn.textContent = "▶ Play Now";
+
         running = true;
-
         lastTime = performance.now();
+
         beep(520, 0.07, "sine");
-
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-        }
-
         rafId = requestAnimationFrame(loop);
       }
 
-      /* Gameplay input */
+      /* Touch and mouse input on the game canvas */
       canvas.addEventListener("pointerdown", function (e) {
         if (!running) return;
 
@@ -1153,19 +1427,28 @@
         placeBlock();
       });
 
-      /* Use click only to prevent accidental double placement on mobile */
+      /* On-screen drop button */
       dropBtn.addEventListener("click", function () {
         placeBlock();
       });
 
       startBtn.addEventListener("click", startGame);
 
+      /* Keyboard controls */
       document.addEventListener("keydown", function (e) {
-        const tag = document.activeElement
-          ? document.activeElement.tagName
+        const target = e.target;
+        const tag = target && target.tagName
+          ? target.tagName.toUpperCase()
           : "";
 
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        ) {
+          return;
+        }
 
         if (!guideModal.hidden) {
           if (e.key === "Escape") {
@@ -1173,6 +1456,9 @@
           }
           return;
         }
+
+        /* Let focused buttons and links handle their own keyboard clicks. */
+        if (tag === "BUTTON" || tag === "A") return;
 
         if (e.code === "Space" || e.key === "Enter") {
           if (running) {
@@ -1182,54 +1468,117 @@
         }
       });
 
-      /* Sound */
+      /* Sound toggle */
       soundBtn.addEventListener("click", function () {
         soundOn = !soundOn;
+
         soundBtn.textContent = soundOn ? "🔊" : "🔇";
         soundBtn.setAttribute(
           "aria-label",
           soundOn ? "Turn sound off" : "Turn sound on"
         );
+        soundBtn.title = soundOn ? "Turn sound off" : "Turn sound on";
 
         if (soundOn) {
           beep(520, 0.06, "sine");
         }
       });
 
-      /* Fullscreen */
+      /* Fullscreen support */
       async function toggleFullscreen() {
-        try {
-          if (!document.fullscreenElement) {
-            if (playArea.requestFullscreen) {
-              await playArea.requestFullscreen();
-            } else if (playArea.webkitRequestFullscreen) {
-              playArea.webkitRequestFullscreen();
+        const nativeFullscreen =
+          document.fullscreenElement ||
+          document.webkitFullscreenElement;
+
+        if (nativeFullscreen) {
+          try {
+            if (document.exitFullscreen) {
+              await document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
             }
-          } else if (document.exitFullscreen) {
-            await document.exitFullscreen();
+          } catch (e) {
+            playArea.classList.remove("is-fullscreen");
+            document.body.classList.remove("fullscreen-active");
+            updateFullscreenButton();
+          }
+          return;
+        }
+
+        try {
+          if (playArea.requestFullscreen) {
+            await playArea.requestFullscreen();
+          } else if (playArea.webkitRequestFullscreen) {
+            playArea.webkitRequestFullscreen();
+          } else {
+            playArea.classList.add("is-fullscreen");
+            document.body.classList.add("fullscreen-active");
           }
         } catch (e) {
-          fullscreenBtn.textContent = "Fullscreen unavailable";
+          /* Use CSS fullscreen if the native request is rejected. */
+          playArea.classList.add("is-fullscreen");
+          document.body.classList.add("fullscreen-active");
+        }
+
+        updateFullscreenButton();
+      }
+
+      function updateFullscreenButton() {
+        const isFullscreen =
+          !!document.fullscreenElement ||
+          !!document.webkitFullscreenElement ||
+          playArea.classList.contains("is-fullscreen");
+
+        fullscreenBtn.textContent = isFullscreen
+          ? "⛶ Exit Fullscreen"
+          : "⛶ Fullscreen";
+
+        if (
+          !document.fullscreenElement &&
+          !document.webkitFullscreenElement &&
+          !playArea.classList.contains("is-fullscreen")
+        ) {
+          document.body.classList.remove("fullscreen-active");
         }
       }
 
       fullscreenBtn.addEventListener("click", toggleFullscreen);
 
-      function updateFullscreenButton() {
-        const isFullscreen = !!document.fullscreenElement;
+      document.addEventListener("fullscreenchange", updateFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
 
-        fullscreenBtn.textContent = isFullscreen
-          ? "⛶ Exit Fullscreen"
-          : "⛶ Fullscreen";
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && playArea.classList.contains("is-fullscreen")) {
+          playArea.classList.remove("is-fullscreen");
+          document.body.classList.remove("fullscreen-active");
+          updateFullscreenButton();
+        }
+      });
+
+      /* Guide tabs */
+      function selectGuideTab(tabName) {
+        guideTabs.forEach(function (tab) {
+          const isActive = tab.dataset.tab === tabName;
+
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+          tab.setAttribute("tabindex", isActive ? "0" : "-1");
+        });
+
+        guideSections.forEach(function (section) {
+          section.hidden = section.id !== "tab-" + tabName;
+        });
       }
 
-      document.addEventListener("fullscreenchange", updateFullscreenButton);
-
-      /* Guide popup */
       function openGuideModal() {
+        previousGuideFocus = document.activeElement;
+
         guideModal.hidden = false;
         guideModal.setAttribute("aria-hidden", "false");
+        guideBtn.setAttribute("aria-expanded", "true");
+
         document.body.style.overflow = "hidden";
+
         selectGuideTab("how");
         closeGuide.focus();
       }
@@ -1237,21 +1586,15 @@
       function closeGuideModal() {
         guideModal.hidden = true;
         guideModal.setAttribute("aria-hidden", "true");
+        guideBtn.setAttribute("aria-expanded", "false");
+
         document.body.style.overflow = "";
-        guideBtn.focus();
-      }
 
-      function selectGuideTab(tabName) {
-        guideTabs.forEach(function (tab) {
-          const isActive = tab.dataset.tab === tabName;
-
-          tab.classList.toggle("active", isActive);
-          tab.setAttribute("aria-selected", isActive ? "true" : "false");
-        });
-
-        guideSections.forEach(function (section) {
-          section.hidden = section.id !== "tab-" + tabName;
-        });
+        if (previousGuideFocus && typeof previousGuideFocus.focus === "function") {
+          previousGuideFocus.focus();
+        } else {
+          guideBtn.focus();
+        }
       }
 
       guideBtn.addEventListener("click", openGuideModal);
@@ -1269,9 +1612,31 @@
         }
       });
 
+      /* Keyboard navigation between guide tabs */
+      document.querySelector(".guide-tabs").addEventListener("keydown", function (e) {
+        const currentIndex = Array.from(guideTabs).indexOf(document.activeElement);
+
+        if (currentIndex < 0) return;
+
+        let nextIndex = currentIndex;
+
+        if (e.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % guideTabs.length;
+        } else if (e.key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + guideTabs.length) % guideTabs.length;
+        } else {
+          return;
+        }
+
+        e.preventDefault();
+        guideTabs[nextIndex].focus();
+        selectGuideTab(guideTabs[nextIndex].dataset.tab);
+      });
+
       /* Initial setup */
       loadBest();
       resetGame();
+      updateFullscreenButton();
 
     })();
   </script>
