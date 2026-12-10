@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071B1B">
+<meta name="theme-color" content="#090711">
 
 <title>Nova Snake Dash – Play Free Online | PlayNova</title>
 <meta name="description" content="Play Nova Snake Dash free online on PlayNova. Guide your neon snake, collect energy orbs and bonus gems, unlock faster levels and beat your high score.">
@@ -38,17 +37,17 @@
 
 <style>
 :root{
-  --bg:#071B1B;
-  --surface:#0D2928;
-  --surface2:#10302F;
-  --panel:#123735;
-  --panel2:#17413F;
-  --board:#092221;
-  --border:rgba(53,214,197,.18);
-  --text:#F1FFFC;
-  --muted:#9BBDB8;
-  --aqua:#35D6C5;
-  --soft:#8AF5E8;
+  --bg:#090711;
+  --surface:#100d1b;
+  --surface2:#171126;
+  --panel:#211633;
+  --panel2:#291b40;
+  --board:#100d1b;
+  --border:rgba(168,85,247,.22);
+  --text:#f7f3ff;
+  --muted:#a49ab5;
+  --aqua:#a855f7;
+  --soft:#d8b4fe;
   --green:#B5F52A;
   --gold:#FFD166;
   --red:#FB7185;
@@ -70,8 +69,8 @@ html,body{
 
 body{
   background:
-    radial-gradient(ellipse at 12% 0%,rgba(53,214,197,.10),transparent 38%),
-    radial-gradient(ellipse at 95% 20%,rgba(138,245,232,.06),transparent 38%),
+    radial-gradient(ellipse at 12% 0%,rgba(168,85,247,.12),transparent 38%),
+    radial-gradient(ellipse at 95% 20%,rgba(216,180,254,.07),transparent 38%),
     var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -100,7 +99,7 @@ button:focus-visible,a:focus-visible{
   justify-content:space-between;
   gap:10px;
   padding:12px 14px;
-  background:rgba(13,41,40,.96);
+  background:rgba(16,13,27,.96);
   border:1px solid var(--border);
   border-radius:17px;
   box-shadow:0 10px 30px var(--shadow);
@@ -121,9 +120,9 @@ button:focus-visible,a:focus-visible{
   display:grid;
   place-items:center;
   font-size:22px;
-  color:#06201E;
+  color:#090711;
   background:linear-gradient(135deg,var(--aqua),var(--soft));
-  box-shadow:0 0 22px rgba(53,214,197,.2);
+  box-shadow:0 0 22px rgba(168,85,247,.25);
 }
 
 .brand h1{
@@ -168,7 +167,7 @@ button:focus-visible,a:focus-visible{
 }
 
 .stat{
-  background:linear-gradient(145deg,#123735,#0D2928);
+  background:linear-gradient(145deg,#211633,#100d1b);
   border:1px solid var(--border);
   border-radius:14px;
   padding:11px 5px;
@@ -199,9 +198,9 @@ button:focus-visible,a:focus-visible{
   position:relative;
   padding:9px;
   border-radius:20px;
-  border:1px solid rgba(53,214,197,.3);
-  background:linear-gradient(145deg,rgba(53,214,197,.12),rgba(138,245,232,.05));
-  box-shadow:0 15px 45px var(--shadow),0 0 35px rgba(53,214,197,.06);
+  border:1px solid rgba(168,85,247,.35);
+  background:linear-gradient(145deg,rgba(168,85,247,.15),rgba(216,180,254,.06));
+  box-shadow:0 15px 45px var(--shadow),0 0 35px rgba(168,85,247,.08);
 }
 
 .game-inner{
@@ -234,7 +233,7 @@ canvas{
   flex-direction:column;
   text-align:center;
   padding:18px;
-  background:rgba(5,25,24,.94);
+  background:rgba(9,7,17,.95);
   backdrop-filter:blur(9px);
   overflow-y:auto;
 }
@@ -250,9 +249,9 @@ canvas{
   place-items:center;
   font-size:32px;
   margin-bottom:10px;
-  background:linear-gradient(145deg,rgba(53,214,197,.18),rgba(138,245,232,.12));
-  border:1px solid rgba(53,214,197,.3);
-  box-shadow:0 0 35px rgba(53,214,197,.13);
+  background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(216,180,254,.12));
+  border:1px solid rgba(168,85,247,.35);
+  box-shadow:0 0 35px rgba(168,85,247,.16);
 }
 
 .overlay h2{
@@ -264,7 +263,7 @@ canvas{
 .overlay p{
   font-size:13px;
   line-height:1.55;
-  color:#B9D6D1;
+  color:#d8cce8;
   max-width:320px;
 }
 
@@ -280,11 +279,11 @@ canvas{
   border-radius:12px;
   padding:11px 22px;
   margin-top:10px;
-  color:#06201E;
+  color:#090711;
   background:linear-gradient(135deg,var(--aqua),var(--soft));
   font-size:13px;
   font-weight:950;
-  box-shadow:0 7px 25px rgba(53,214,197,.17);
+  box-shadow:0 7px 25px rgba(168,85,247,.22);
 }
 
 .secondary-btn{
@@ -329,12 +328,12 @@ canvas{
 }
 
 .action-btn.guide{
-  border-color:rgba(53,214,197,.3);
+  border-color:rgba(168,85,247,.35);
   color:var(--soft);
 }
 
 .controls-panel{
-  background:rgba(13,41,40,.92);
+  background:rgba(16,13,27,.94);
   border:1px solid var(--border);
   border-radius:17px;
   padding:13px;
@@ -360,8 +359,8 @@ canvas{
 
 .dpad button{
   height:47px;
-  border:1px solid rgba(53,214,197,.2);
-  background:linear-gradient(145deg,#17413F,#10302F);
+  border:1px solid rgba(168,85,247,.28);
+  background:linear-gradient(145deg,#291b40,#171126);
   color:var(--text);
   border-radius:12px;
   font-size:19px;
@@ -371,7 +370,7 @@ canvas{
 }
 
 .dpad button:active{
-  background:#20534F;
+  background:#4c1d75;
   border-color:var(--aqua);
 }
 
@@ -387,7 +386,7 @@ canvas{
 
 .seo-intro{
   padding:13px 15px;
-  background:rgba(13,41,40,.72);
+  background:rgba(16,13,27,.78);
   border:1px solid var(--border);
   border-radius:14px;
 }
@@ -413,7 +412,7 @@ canvas{
 .guide-page.show{display:flex}
 
 .guide-header{
-  background:linear-gradient(130deg,#123735,#10302F);
+  background:linear-gradient(130deg,#211633,#171126);
   border:1px solid var(--border);
   border-radius:17px;
   padding:19px;
@@ -434,7 +433,7 @@ canvas{
 .guide-header p{
   font-size:13px;
   line-height:1.7;
-  color:#BDD7D2;
+  color:#d8cce8;
 }
 
 .guide-card{
@@ -453,7 +452,7 @@ canvas{
 .guide-card p,.guide-card li{
   font-size:13px;
   line-height:1.75;
-  color:#C2DCD7;
+  color:#e0d6ed;
 }
 
 .guide-card ul{padding-left:19px}
@@ -461,8 +460,8 @@ canvas{
 
 .key{
   display:inline-block;
-  background:#20534F;
-  border:1px solid rgba(53,214,197,.3);
+  background:#4c1d75;
+  border:1px solid rgba(168,85,247,.35);
   padding:3px 7px;
   border-radius:6px;
   font-size:11px;
@@ -477,7 +476,7 @@ canvas{
 }
 
 .guide-mini{
-  background:#123735;
+  background:#211633;
   border:1px solid var(--border);
   padding:12px;
   border-radius:12px;
@@ -504,7 +503,7 @@ canvas{
 .guide-links a{
   color:var(--text);
   text-decoration:none;
-  background:#17413F;
+  background:#291b40;
   border:1px solid var(--border);
   border-radius:9px;
   padding:8px 11px;
@@ -514,7 +513,7 @@ canvas{
 
 .footer{
   text-align:center;
-  color:#83A8A2;
+  color:#a49ab5;
   font-size:10px;
   padding:8px;
 }
@@ -1080,7 +1079,7 @@ function stepSnake(){
   }
 
   const willEatOrb=nextX===orb.x&&nextY===orb.y;
-  const willEatGem=gem&&nextX===gem.x&&nextY===gem.y;
+  const willEatGem=gem&&gem.x===nextX&&gem.y===nextY;
 
   const bodyToCheck=willEatOrb||willEatGem?snake:snake.slice(0,-1);
 
@@ -1136,10 +1135,10 @@ function draw(){
   const h=canvas.height;
   const cell=w/GRID_COUNT;
 
-  ctx.fillStyle="#092221";
+  ctx.fillStyle="#100d1b";
   ctx.fillRect(0,0,w,h);
 
-  ctx.strokeStyle="rgba(53,214,197,.075)";
+  ctx.strokeStyle="rgba(168,85,247,.09)";
   ctx.lineWidth=1;
 
   for(let i=1;i<GRID_COUNT;i++){
@@ -1190,10 +1189,10 @@ function draw(){
     const pad=i===0?1.5:2.5;
 
     ctx.save();
-    ctx.shadowColor=i===0?"#35D6C5":"transparent";
+    ctx.shadowColor=i===0?"#a855f7":"transparent";
     ctx.shadowBlur=i===0?13:0;
 
-    ctx.fillStyle=i===0?"#8AF5E8":i%2===0?"#35D6C5":"#2AA99E";
+    ctx.fillStyle=i===0?"#d8b4fe":i%2===0?"#a855f7":"#7e22ce";
 
     ctx.beginPath();
     ctx.roundRect(
@@ -1213,7 +1212,7 @@ function draw(){
     const cx=(head.x+.5)*cell;
     const cy=(head.y+.5)*cell;
 
-    ctx.fillStyle="#06201E";
+    ctx.fillStyle="#090711";
 
     const eyeOffset=cell*.18;
     const eyeRadius=cell*.055;
