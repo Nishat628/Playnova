@@ -1,13 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071B1B">
+<meta name="theme-color" content="#090711">
 
-<title>PlayNova - Free Online Games | Puzzle, Arcade & Racing Games</title>
+<title>PlayNova - Free Online Games | Play Puzzle, Arcade & Racing Games</title>
+
 <meta name="description" content="Play free online games at PlayNova. Discover exciting puzzle, arcade, strategy, skill, racing and adventure games. Play instantly on desktop and mobile.">
+
 <meta name="keywords" content="free online games, browser games, puzzle games, arcade games, racing games, strategy games, PlayNova">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://playnovagames.online/">
@@ -36,19 +37,15 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  /* PLAYNOVA DARK TEAL + AQUA BRAND THEME */
-  --bg: #071B1B;
-  --surface: #0D2928;
-  --surface2: #10302F;
-  --panel: #17413F;
-  --accent: #35D6C5;
-  --accent-light: #8AF5E8;
-  --text: #F1FFFC;
-  --muted: #9BBDB8;
-  --border: rgba(53,214,197,.18);
+  --bg: #090711;
+  --surface: #100d1b;
+  --surface2: #171126;
+  --purple: #a855f7;
+  --purple-light: #d8b4fe;
+  --text: #f7f3ff;
+  --muted: #a49ab5;
+  --border: rgba(168,85,247,.20);
   --radius: 18px;
-  --shadow: rgba(0,0,0,.42);
-  --accent-gradient: linear-gradient(135deg,#35D6C5,#8AF5E8);
 }
 
 * {
@@ -59,7 +56,7 @@ gtag('config', 'G-T97V3MGW7D');
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 95px;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -80,10 +77,6 @@ input {
   font: inherit;
 }
 
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
 .container {
   width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
@@ -95,9 +88,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(7,27,27,.94);
+  background: rgba(9,7,17,.94);
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -113,47 +105,44 @@ button {
   font-size: 24px;
   font-weight: 900;
   letter-spacing: 1px;
-  color: var(--text);
+  color: white;
   white-space: nowrap;
 }
 
-.logo span,
-.footer-brand span {
-  color: var(--accent);
+.logo span {
+  color: var(--purple-light);
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 27px;
 }
 
 nav a {
   font-size: 13px;
   font-weight: 600;
-  color: #C0D8D3;
-  transition: color .2s ease;
+  color: #c8bfd6;
+  transition: .2s;
 }
 
 nav a:hover {
-  color: var(--accent);
+  color: var(--purple-light);
 }
 
 .nav-cta {
   padding: 11px 17px;
   border-radius: 10px;
-  background: var(--accent);
-  color: #06201E;
+  background: var(--purple);
+  color: white;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: .4px;
   white-space: nowrap;
-  transition: .2s;
 }
 
 .nav-cta:hover {
-  background: var(--accent-light);
-  transform: translateY(-2px);
+  background: #9333ea;
 }
 
 /* HERO */
@@ -163,8 +152,8 @@ nav a:hover {
   padding: 100px 0 85px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 80% 25%, rgba(53,214,197,.15), transparent 38%),
-    radial-gradient(ellipse at 15% 80%, rgba(53,214,197,.07), transparent 35%);
+    radial-gradient(ellipse at 80% 25%, rgba(126,34,206,.19), transparent 38%),
+    radial-gradient(ellipse at 15% 80%, rgba(88,28,135,.13), transparent 35%);
 }
 
 .hero-content {
@@ -180,12 +169,11 @@ nav a:hover {
   padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 50px;
-  color: var(--accent-light);
+  color: var(--purple-light);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 24px;
-  background: rgba(53,214,197,.06);
 }
 
 .hero h1 {
@@ -197,8 +185,8 @@ nav a:hover {
 }
 
 .hero h1 span {
-  color: var(--accent);
-  text-shadow: 0 0 35px rgba(53,214,197,.25);
+  color: var(--purple-light);
+  text-shadow: 0 0 35px rgba(168,85,247,.3);
 }
 
 .hero p {
@@ -221,8 +209,8 @@ nav a:hover {
   align-items: center;
   padding: 14px 23px;
   border-radius: 11px;
-  background: var(--accent-gradient);
-  color: #06201E;
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: white;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: .6px;
@@ -231,7 +219,7 @@ nav a:hover {
 
 .primary-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(53,214,197,.22);
+  box-shadow: 0 10px 30px rgba(168,85,247,.25);
 }
 
 /* INFO STRIP */
@@ -250,7 +238,7 @@ nav a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  color: #E6FFFA;
+  color: #ded4ed;
   font-size: 13px;
   font-weight: 800;
 }
@@ -261,7 +249,7 @@ nav a:hover {
   margin-bottom: 5px;
 }
 
-/* FEATURED GAME */
+/* FEATURED */
 
 .featured {
   display: grid;
@@ -270,7 +258,7 @@ nav a:hover {
   align-items: center;
   padding: 32px;
   margin-bottom: 90px;
-  background: linear-gradient(120deg,#17413F,#0D2928 65%);
+  background: linear-gradient(120deg, #171027, #100d1b 65%);
   border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
@@ -278,7 +266,7 @@ nav a:hover {
 
 .featured-label {
   display: inline-block;
-  color: var(--accent);
+  color: var(--purple-light);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -286,7 +274,7 @@ nav a:hover {
 }
 
 .featured-content h2 {
-  font-size: clamp(28px,4vw,42px);
+  font-size: clamp(28px, 4vw, 42px);
   font-weight: 900;
   margin-bottom: 14px;
 }
@@ -309,7 +297,7 @@ nav a:hover {
   object-fit: cover;
   display: block;
   border-radius: 17px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(216,180,254,.18);
 }
 
 /* SECTION HEADINGS */
@@ -320,7 +308,7 @@ nav a:hover {
 }
 
 .section-heading h2 {
-  font-size: clamp(27px,4vw,38px);
+  font-size: clamp(27px, 4vw, 38px);
   font-weight: 900;
   letter-spacing: -1px;
   margin-bottom: 8px;
@@ -331,7 +319,7 @@ nav a:hover {
   font-size: 14px;
 }
 
-/* SEARCH AND FILTERS */
+/* GAME CONTROLS */
 
 .game-controls {
   display: flex;
@@ -351,7 +339,7 @@ nav a:hover {
 .search-box input {
   width: 100%;
   background: var(--surface);
-  color: var(--text);
+  color: white;
   border: 1px solid var(--border);
   outline: none;
   border-radius: 11px;
@@ -359,13 +347,8 @@ nav a:hover {
   font-size: 13px;
 }
 
-.search-box input::placeholder {
-  color: #86A9A3;
-}
-
 .search-box input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(53,214,197,.10);
+  border-color: var(--purple);
 }
 
 .filter-list {
@@ -379,7 +362,7 @@ nav a:hover {
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: #C0D8D3;
+  color: #c7bdd5;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
@@ -388,16 +371,16 @@ nav a:hover {
 
 .filter-btn:hover,
 .filter-btn.active {
-  background: var(--accent);
-  color: #06201E;
-  border-color: var(--accent);
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
 }
 
 /* GAME GRID */
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -409,13 +392,13 @@ nav a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 15px;
-  transition: transform .22s,border-color .22s,box-shadow .22s;
+  transition: transform .22s, border-color .22s, box-shadow .22s;
 }
 
 .game-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(53,214,197,.75);
-  box-shadow: 0 12px 28px rgba(0,0,0,.32);
+  border-color: rgba(168,85,247,.7);
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
 }
 
 .game-thumb {
@@ -423,7 +406,7 @@ nav a:hover {
   aspect-ratio: 1/1;
   overflow: hidden;
   border-radius: 10px;
-  background: var(--surface2);
+  background: #1c1530;
   margin-bottom: 12px;
 }
 
@@ -440,7 +423,7 @@ nav a:hover {
 }
 
 .game-title {
-  color: #F1FFFC;
+  color: #f6f0ff;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
@@ -459,17 +442,16 @@ nav a:hover {
   padding: 9px 7px;
   text-align: center;
   border-radius: 8px;
-  background: rgba(53,214,197,.10);
-  color: var(--accent-light);
+  background: rgba(168,85,247,.13);
+  color: var(--purple-light);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: .5px;
-  transition: .2s;
 }
 
 .game-card:hover .play-now {
-  background: var(--accent);
-  color: #06201E;
+  background: var(--purple);
+  color: white;
 }
 
 .no-games {
@@ -483,7 +465,7 @@ nav a:hover {
   margin-top: 20px;
 }
 
-/* GAMING GEAR */
+/* GAMING GEAR CTA */
 
 .gear-section {
   margin-top: 95px;
@@ -495,7 +477,7 @@ nav a:hover {
   border-radius: 22px;
   border: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 90% 0%,rgba(53,214,197,.12),transparent 45%),
+    radial-gradient(ellipse at 90% 0%, rgba(126,34,206,.15), transparent 45%),
     var(--surface);
 }
 
@@ -508,7 +490,7 @@ nav a:hover {
 }
 
 .gear-head h2 {
-  font-size: clamp(23px,3vw,32px);
+  font-size: clamp(23px, 3vw, 32px);
   font-weight: 900;
   margin-bottom: 6px;
 }
@@ -525,9 +507,9 @@ nav a:hover {
   justify-content: center;
   padding: 13px 19px;
   border-radius: 9px;
-  background: var(--accent-gradient);
-  border: 1px solid rgba(53,214,197,.4);
-  color: #06201E;
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  border: 1px solid rgba(168,85,247,.4);
+  color: white;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .5px;
@@ -537,7 +519,7 @@ nav a:hover {
 
 .gear-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(53,214,197,.20);
+  box-shadow: 0 10px 25px rgba(168,85,247,.25);
 }
 
 /* ABOUT */
@@ -550,7 +532,7 @@ nav a:hover {
 }
 
 .about-section h2 {
-  font-size: clamp(25px,4vw,35px);
+  font-size: clamp(25px, 4vw, 35px);
   margin-bottom: 14px;
   font-weight: 900;
 }
@@ -565,7 +547,7 @@ nav a:hover {
 
 .site-footer {
   border-top: 1px solid var(--border);
-  background: #061515;
+  background: #080610;
   padding: 38px 0 25px;
 }
 
@@ -583,6 +565,10 @@ nav a:hover {
   letter-spacing: 1px;
 }
 
+.footer-brand span {
+  color: var(--purple-light);
+}
+
 .footer-tagline {
   color: var(--muted);
   font-size: 12px;
@@ -596,30 +582,29 @@ nav a:hover {
 }
 
 .footer-links a {
-  color: #B4D0CA;
+  color: #b8aec7;
   font-size: 11px;
   font-weight: 600;
-  transition: .2s;
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--purple-light);
 }
 
 .copyright {
   text-align: center;
-  color: #789891;
+  color: #81768f;
   font-size: 11px;
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.07);
+  border-top: 1px solid rgba(255,255,255,.06);
 }
 
 /* RESPONSIVE */
 
-@media (max-width:900px) {
+@media (max-width: 900px) {
   .games-grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .nav-wrap {
@@ -633,9 +618,9 @@ nav a:hover {
   }
 }
 
-@media (max-width:600px) {
+@media (max-width: 600px) {
   .container {
-    width: min(100% - 28px,1180px);
+    width: min(100% - 28px, 1180px);
   }
 
   .nav-wrap {
@@ -650,7 +635,7 @@ nav a:hover {
 
   nav {
     justify-content: center;
-    gap: 12px;
+    gap: 13px;
   }
 
   nav a {
@@ -717,7 +702,7 @@ nav a:hover {
   }
 
   .games-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 11px;
   }
 
@@ -757,13 +742,12 @@ nav a:hover {
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
   }
 }
 </style>
@@ -781,8 +765,11 @@ nav a:hover {
 
 <body>
 
+<!-- HEADER -->
+
 <header class="site-header">
   <div class="container nav-wrap">
+
     <a href="/" class="logo">PLAY<span>NOVA</span></a>
 
     <nav aria-label="Main navigation">
@@ -795,13 +782,17 @@ nav a:hover {
     </nav>
 
     <a href="#games" class="nav-cta">EXPLORE GAMES</a>
+
   </div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
   <div class="container hero-content">
+
     <div class="eyebrow">WELCOME TO PLAYNOVA</div>
 
     <h1>YOUR WORLD.<br>YOUR <span>GAME.</span></h1>
@@ -815,36 +806,51 @@ nav a:hover {
     <div class="hero-actions">
       <a href="#games" class="primary-btn">EXPLORE GAMES →</a>
     </div>
+
   </div>
 </section>
 
+<!-- INFO STRIP -->
+
 <div class="container info-strip">
+
   <div class="info-item">
     <span>🎮</span>
     Free to Play
   </div>
+
   <div class="info-item">
     <span>⚡</span>
     Instant Play
   </div>
+
   <div class="info-item">
     <span>◈</span>
     New Adventures
   </div>
+
 </div>
 
+<!-- FEATURED GAME -->
+
 <section class="container featured">
+
   <div class="featured-content">
+
     <div class="featured-label">✦ FEATURED GAME</div>
+
     <h2>Typing Challenge</h2>
+
     <p>
       Test your typing speed, improve your accuracy
       and challenge yourself to beat your best score.
       Are your fingers fast enough?
     </p>
+
     <a href="typing-challenge.html" class="primary-btn">
       PLAY NOW →
     </a>
+
   </div>
 
   <div class="featured-art">
@@ -855,7 +861,10 @@ nav a:hover {
       fetchpriority="high"
       decoding="async">
   </div>
+
 </section>
+
+<!-- EXPLORE GAMES -->
 
 <section class="container" id="games">
 
@@ -865,6 +874,7 @@ nav a:hover {
   </div>
 
   <div class="game-controls">
+
     <div class="search-box">
       <input
         type="search"
@@ -874,206 +884,285 @@ nav a:hover {
     </div>
 
     <div class="filter-list" aria-label="Game categories">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Games</button>
-      <button type="button" class="filter-btn" data-filter="puzzle" aria-pressed="false">Puzzle</button>
-      <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Strategy</button>
-      <button type="button" class="filter-btn" data-filter="skill" aria-pressed="false">Skill</button>
-      <button type="button" class="filter-btn" data-filter="arcade" aria-pressed="false">Arcade</button>
-      <button type="button" class="filter-btn" data-filter="racing" aria-pressed="false">Racing</button>
-      <button type="button" class="filter-btn" data-filter="adventure" aria-pressed="false">Adventure</button>
+
+      <button class="filter-btn active" data-filter="all">All Games</button>
+      <button class="filter-btn" data-filter="puzzle">Puzzle</button>
+      <button class="filter-btn" data-filter="strategy">Strategy</button>
+      <button class="filter-btn" data-filter="skill">Skill</button>
+      <button class="filter-btn" data-filter="arcade">Arcade</button>
+      <button class="filter-btn" data-filter="racing">Racing</button>
+      <button class="filter-btn" data-filter="adventure">Adventure</button>
+
     </div>
+
   </div>
 
   <div class="games-grid" id="gamesGrid">
 
     <a href="nova-2048.html" class="game-card" data-category="puzzle" data-name="nova 2048">
       <div class="game-thumb"><img src="1796035382570.jpg" alt="Nova 2048 game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Nova 2048</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Nova 2048</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="city-tycoon.html" class="game-card" data-category="strategy" data-name="city tycoon">
       <div class="game-thumb"><img src="1796035388565.jpg" alt="City Tycoon game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">City Tycoon</span><span class="game-category">Strategy</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">City Tycoon</span>
+      <span class="game-category">Strategy</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-dash.html" class="game-card" data-category="arcade" data-name="neon dash">
       <div class="game-thumb"><img src="1796035392419.jpg" alt="Neon Dash game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Dash</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Dash</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="typing-challenge.html" class="game-card" data-category="skill" data-name="typing challenge">
       <div class="game-thumb"><img src="1796046104914.jpg" alt="Typing Challenge game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Typing Challenge</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Typing Challenge</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="match-3.html" class="game-card" data-category="puzzle" data-name="match 3">
       <div class="game-thumb"><img src="1796035401464.jpg" alt="Match 3 game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Match 3</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Match 3</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="candy-pop-mania.html" class="game-card" data-category="puzzle" data-name="candy pop mania">
       <div class="game-thumb"><img src="1796555410795.jpg" alt="Candy Pop Mania game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Candy Pop Mania</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Candy Pop Mania</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="solitaire.html" class="game-card" data-category="puzzle" data-name="solitaire">
       <div class="game-thumb"><img src="1796035406780.jpg" alt="Solitaire game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Solitaire</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Solitaire</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="snake-dash.html" class="game-card" data-category="arcade" data-name="snake dash">
       <div class="game-thumb"><img src="1796035410470.jpg" alt="Snake Dash game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Snake Dash</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Snake Dash</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="brick-breaker.html" class="game-card" data-category="skill" data-name="neon brick breaker">
       <div class="game-thumb"><img src="1796035414593.jpg" alt="Neon Brick Breaker game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Brick Breaker</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Brick Breaker</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="color-reflex.html" class="game-card" data-category="skill" data-name="color reflex rush">
       <div class="game-thumb"><img src="1796035418284.jpg" alt="Color Reflex Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Color Reflex Rush</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Color Reflex Rush</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="hexa-stack-vs.html" class="game-card" data-category="puzzle" data-name="hexa stack vs">
       <div class="game-thumb"><img src="1796035422164.jpg" alt="Hexa Stack VS game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Hexa Stack VS</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Hexa Stack VS</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="block-blast.html" class="game-card" data-category="puzzle" data-name="block blast">
       <div class="game-thumb"><img src="1796035426727.jpg" alt="Block Blast game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Block Blast</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Block Blast</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-road-rush.html" class="game-card" data-category="arcade" data-name="neon road rush">
       <div class="game-thumb"><img src="1796035430501.jpg" alt="Neon Road Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Road Rush</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Road Rush</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="fruit-merge-mania.html" class="game-card" data-category="puzzle" data-name="fruit merge mania">
       <div class="game-thumb"><img src="1796035434912.jpg" alt="Fruit Merge Mania game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Fruit Merge Mania</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Fruit Merge Mania</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="bubble-shooter.html" class="game-card" data-category="arcade" data-name="bubble shooter">
       <div class="game-thumb"><img src="1796035438655.jpg" alt="Bubble Shooter game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Bubble Shooter</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Bubble Shooter</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-space-invaders.html" class="game-card" data-category="arcade" data-name="neon space invaders">
       <div class="game-thumb"><img src="file_000000007af08210995c4a7b2849a5ad.png" alt="Neon Space Invaders game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Space Invaders</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Space Invaders</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="lane-hopper.html" class="game-card" data-category="arcade" data-name="nova lane hopper">
       <div class="game-thumb"><img src="1796035451269.jpg" alt="Nova Lane Hopper game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Nova Lane Hopper</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Nova Lane Hopper</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="stack-tower.html" class="game-card" data-category="skill" data-name="stack tower">
       <div class="game-thumb"><img src="1796035452430.jpg" alt="Stack Tower game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Stack Tower</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Stack Tower</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="swarm-surge.html" class="game-card" data-category="skill" data-name="swarm surge">
       <div class="game-thumb"><img src="1796035458449.jpg" alt="Swarm Surge game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Swarm Surge</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Swarm Surge</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-space-shooter.html" class="game-card" data-category="arcade" data-name="neon space shooter">
       <div class="game-thumb"><img src="1796039231730.jpg" alt="Neon Space Shooter game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Space Shooter</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Space Shooter</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-tower-defense.html" class="game-card" data-category="strategy" data-name="neon tower defense">
       <div class="game-thumb"><img src="1796055906330.jpg" alt="Neon Tower Defense game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Tower Defense</span><span class="game-category">Strategy</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Tower Defense</span>
+      <span class="game-category">Strategy</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-drift-legends.html" class="game-card" data-category="racing" data-name="neon drift legends">
       <div class="game-thumb"><img src="1796059464893.jpg" alt="Neon Drift Legends game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Drift Legends</span><span class="game-category">Racing</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Drift Legends</span>
+      <span class="game-category">Racing</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-moto-rush.html" class="game-card" data-category="racing" data-name="neon moto rush">
       <div class="game-thumb"><img src="1796062325037.jpg" alt="Neon Moto Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Moto Rush</span><span class="game-category">Racing</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Moto Rush</span>
+      <span class="game-category">Racing</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="number-rush.html" class="game-card" data-category="puzzle" data-name="number rush">
       <div class="game-thumb"><img src="1796124209907.jpg" alt="Number Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Number Rush</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Number Rush</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-connect.html" class="game-card" data-category="puzzle" data-name="neon connect">
       <div class="game-thumb"><img src="1796127283855.jpg" alt="Neon Connect game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Connect</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Connect</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="typing-rush.html" class="game-card" data-category="skill" data-name="typing rush">
       <div class="game-thumb"><img src="1796129055550.jpg" alt="Typing Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Typing Rush</span><span class="game-category">Skill</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Typing Rush</span>
+      <span class="game-category">Skill</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="neon-highway.html" class="game-card" data-category="racing" data-name="neon highway">
       <div class="game-thumb"><img src="1796141696026.jpg" alt="Neon Highway game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Neon Highway</span><span class="game-category">Racing</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Neon Highway</span>
+      <span class="game-category">Racing</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="crystal-cave-escape.html" class="game-card" data-category="adventure" data-name="crystal cave escape">
       <div class="game-thumb"><img src="file_0000000012ec8207aeebd7383b248857.png" alt="Crystal Cave Escape game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Crystal Cave Escape</span><span class="game-category">Adventure</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Crystal Cave Escape</span>
+      <span class="game-category">Adventure</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="ludo.html" class="game-card" data-category="strategy" data-name="playnova ludo">
       <div class="game-thumb"><img src="file_0000000054e4820795c9c3058cf0d5ba.png" alt="PlayNova Ludo game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">PlayNova Ludo</span><span class="game-category">Strategy</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">PlayNova Ludo</span>
+      <span class="game-category">Strategy</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="arrow-rush.html" class="game-card" data-category="arcade" data-name="arrow rush">
       <div class="game-thumb"><img src="1796490265312.jpg" alt="Arrow Rush game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Arrow Rush</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Arrow Rush</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="jungle-escape-3d.html" class="game-card" data-category="arcade" data-name="jungle escape 3d">
       <div class="game-thumb"><img src="file_000000009d708211805370e95ddcb652.png" alt="Jungle Escape 3D game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Jungle Escape 3D</span><span class="game-category">Arcade</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Jungle Escape 3D</span>
+      <span class="game-category">Arcade</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="ocean-treasure-3d.html" class="game-card" data-category="adventure" data-name="ocean treasure 3d">
       <div class="game-thumb"><img src="file_00000000a5dc8207ad6a329953e46383.png" alt="Ocean Treasure 3D game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Ocean Treasure 3D</span><span class="game-category">Adventure</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Ocean Treasure 3D</span>
+      <span class="game-category">Adventure</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="mahjong.html" class="game-card" data-category="puzzle" data-name="jade harmony mahjong">
       <div class="game-thumb"><img src="file_00000000127c820d9204a57df83bfb6e.png" alt="Jade Harmony Mahjong game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Jade Harmony Mahjong</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Jade Harmony Mahjong</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="jewel-quest-3d.html" class="game-card" data-category="puzzle" data-name="jewel quest 3d">
       <div class="game-thumb"><img src="file_00000000c98c821198d0f4ae34023c5c.png" alt="Jewel Quest 3D game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Jewel Quest 3D</span><span class="game-category">Puzzle</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Jewel Quest 3D</span>
+      <span class="game-category">Puzzle</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
     <a href="escape-room-mystery.html" class="game-card" data-category="adventure" data-name="escape room mystery">
       <div class="game-thumb"><img src="1796639515415.jpg" alt="Escape Room Mystery game artwork" loading="lazy" decoding="async"></div>
-      <span class="game-title">Escape Room Mystery</span><span class="game-category">Adventure</span><span class="play-now">PLAY NOW →</span>
+      <span class="game-title">Escape Room Mystery</span>
+      <span class="game-category">Adventure</span>
+      <span class="play-now">PLAY NOW →</span>
     </a>
 
   </div>
 
-  <div class="no-games" id="noGames" role="status" aria-live="polite">
+  <div class="no-games" id="noGames">
     No games found. Try another search.
   </div>
 
 </section>
 
+<!-- GAMING GEAR: HOMEPAGE CTA ONLY -->
+
 <section class="container gear-section" id="gaming-gear">
+
   <div class="gear-box">
+
     <div class="gear-head">
+
       <div>
         <h2>Level Up Your Gaming Setup</h2>
+
         <p class="gear-disclosure">
           Explore gaming accessories and useful tech products
           selected for our gaming community.
@@ -1083,25 +1172,38 @@ nav a:hover {
       <a href="gaming-gear.html" class="gear-btn">
         EXPLORE ALL GEAR →
       </a>
+
     </div>
+
   </div>
+
 </section>
 
+<!-- ABOUT PLAYNOVA -->
+
 <section class="container about-section" id="about">
+
   <h2>A New World of Play</h2>
+
   <p>
     PlayNova is an online gaming destination for players
     who enjoy fun, creativity and exciting challenges.
     Explore original gaming experiences, discover new
     adventures and enjoy playing anytime.
   </p>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="site-footer">
+
   <div class="container">
+
     <div class="footer-inner">
+
       <div>
         <a href="/" class="footer-brand">PLAY<span>NOVA</span></a>
         <p class="footer-tagline">A New World of Play.</p>
@@ -1115,13 +1217,18 @@ nav a:hover {
         <a href="disclaimer.html">Disclaimer</a>
         <a href="gaming-gear.html">Gaming Gear</a>
       </div>
+
     </div>
 
     <div class="copyright">
       © 2026 PlayNova. All rights reserved.
     </div>
+
   </div>
+
 </footer>
+
+<!-- SEARCH AND CATEGORY FILTER SCRIPT -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -1134,14 +1241,20 @@ document.addEventListener("DOMContentLoaded", function () {
   let activeCategory = "all";
 
   function filterGames() {
-    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    const searchTerm = searchInput.value
+      .toLowerCase()
+      .trim();
+
     let visibleCount = 0;
 
     gameCards.forEach(function (card) {
+
       const gameName = (card.dataset.name || "").toLowerCase();
       const gameCategory = (card.dataset.category || "").toLowerCase();
 
       const matchesSearch = gameName.includes(searchTerm);
+
       const matchesCategory =
         activeCategory === "all" ||
         gameCategory === activeCategory;
@@ -1150,31 +1263,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
       card.style.display = shouldShow ? "flex" : "none";
 
-      if (shouldShow) visibleCount++;
+      if (shouldShow) {
+        visibleCount++;
+      }
+
     });
 
-    noGames.style.display = visibleCount === 0 ? "block" : "none";
+    noGames.style.display =
+      visibleCount === 0 ? "block" : "none";
   }
 
   searchInput.addEventListener("input", filterGames);
 
   filterButtons.forEach(function (button) {
+
     button.addEventListener("click", function () {
 
       filterButtons.forEach(function (item) {
         item.classList.remove("active");
-        item.setAttribute("aria-pressed", "false");
       });
 
       button.classList.add("active");
-      button.setAttribute("aria-pressed", "true");
 
       activeCategory = button.dataset.filter;
+
       filterGames();
+
     });
+
   });
 
   filterGames();
+
 });
 </script>
 
