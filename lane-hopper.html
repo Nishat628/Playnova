@@ -1,42 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090712">
-
-<title>Nova Lane Hopper — Play Free Online | PlayNova</title>
-<meta name="description" content="Play Nova Lane Hopper free online on PlayNova. Switch lanes, dodge neon barriers, collect gold orbs and beat your high score.">
-<meta name="keywords" content="Nova Lane Hopper, lane hopper game, neon arcade game, free online games, PlayNova">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PlayNova">
-<meta name="robots" content="index, follow">
+
+<title>Nova Lane Hopper – Free Online Arcade Game | PlayNova</title>
+<meta name="description" content="Play Nova Lane Hopper free online on PlayNova. Change lanes, dodge incoming barriers, collect gold orbs and beat your high score in this fast-paced three-lane arcade game.">
+<meta name="keywords" content="Nova Lane Hopper, lane hopper game, three lane arcade game, free online arcade game, PlayNova">
+
 <link rel="canonical" href="https://playnovagames.online/lane-hopper.html">
 
-<meta property="og:title" content="Nova Lane Hopper — PlayNova Arcade">
-<meta property="og:description" content="Switch lanes, dodge neon barriers and collect gold orbs in this free arcade game.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Nova Lane Hopper – Free Online Arcade Game | PlayNova">
+<meta property="og:description" content="Switch between three lanes, dodge barriers and collect gold orbs in Nova Lane Hopper. Play free on PlayNova.">
 <meta property="og:url" content="https://playnovagames.online/lane-hopper.html">
 <meta property="og:site_name" content="PlayNova">
+
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Nova Lane Hopper — PlayNova">
-<meta name="twitter:description" content="Switch lanes fast, dodge barriers and beat your high score.">
+<meta name="twitter:title" content="Nova Lane Hopper | PlayNova">
+<meta name="twitter:description" content="Dodge barriers, collect gold orbs and beat your best score in this free online arcade game.">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"VideoGame",
-  "name":"Nova Lane Hopper",
-  "description":"A free online neon arcade game. Switch between three lanes, dodge barriers and collect gold orbs.",
-  "genre":["Arcade","Action"],
-  "gamePlatform":"Web Browser",
-  "applicationCategory":"Game",
-  "operatingSystem":"Any",
-  "url":"https://playnovagames.online/lane-hopper.html",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "publisher":{
-    "@type":"Organization",
-    "name":"PlayNova",
-    "url":"https://playnovagames.online/"
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Nova Lane Hopper",
+  "url": "https://playnovagames.online/lane-hopper.html",
+  "description": "A browser arcade game where players move between three lanes, avoid incoming barriers and collect gold orbs for bonus points.",
+  "genre": ["Arcade", "Action"],
+  "gamePlatform": "Web Browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
   }
 }
 </script>
@@ -51,34 +60,49 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root{
- --bg:#090712;
- --panel:#141024;
- --panel2:#1d1636;
- --border:rgba(255,255,255,.12);
- --text:#f5f3ff;
- --muted:#a79ec7;
- --accent:#8b5cf6;
- --cyan:#22d3ee;
- --blue:#38bdf8;
- --good:#34d399;
+ --bg:#090711;
+ --panel:#100d1b;
+ --panel2:#171126;
+ --border:rgba(168,85,247,.24);
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --accent:#a855f7;
+ --accent-light:#d8b4fe;
+ --good:#4ade80;
  --warn:#fbbf24;
  --danger:#fb7185;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+
 html,body{
  width:100%;
  max-width:100%;
  min-height:100%;
  overflow-x:hidden;
  background:
- radial-gradient(circle at 20% 10%,rgba(56,189,248,.18),transparent 45%),
- radial-gradient(circle at 85% 18%,rgba(139,92,246,.22),transparent 45%),
+ radial-gradient(circle at 18% 8%,rgba(168,85,247,.15),transparent 42%),
+ radial-gradient(circle at 85% 18%,rgba(216,180,254,.09),transparent 42%),
  var(--bg);
  color:var(--text);
  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
+
 body{padding:12px}
+
 button{font:inherit;cursor:pointer}
+
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--accent-light);
+ outline-offset:3px;
+}
+
 .app{
  width:100%;
  max-width:560px;
@@ -88,6 +112,7 @@ button{font:inherit;cursor:pointer}
  flex-direction:column;
  gap:10px;
 }
+
 .top-bar{
  display:flex;
  align-items:center;
@@ -98,16 +123,48 @@ button{font:inherit;cursor:pointer}
  border-radius:14px;
  padding:10px 12px;
 }
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.badge{
- width:38px;height:38px;border-radius:11px;
- background:linear-gradient(135deg,var(--blue),var(--accent));
- display:grid;place-items:center;
- font-weight:900;font-size:.9rem;color:#090712;flex:0 0 auto;
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ min-width:0;
 }
-.brand h1{font-size:.92rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{font-size:.66rem;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
-.top-actions{display:flex;align-items:center;gap:6px}
+
+.badge{
+ width:38px;
+ height:38px;
+ border-radius:11px;
+ background:linear-gradient(135deg,var(--accent),var(--accent-light));
+ display:grid;
+ place-items:center;
+ font-weight:900;
+ font-size:.9rem;
+ color:#090711;
+ flex:0 0 auto;
+}
+
+.brand h1{
+ font-size:.92rem;
+ line-height:1.2;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.brand p{
+ font-size:.66rem;
+ color:var(--muted);
+ letter-spacing:.8px;
+ text-transform:uppercase;
+}
+
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:6px;
+}
+
 .icon-btn,.back-btn{
  border:1px solid var(--border);
  background:var(--panel2);
@@ -117,10 +174,21 @@ button{font:inherit;cursor:pointer}
  font-size:.82rem;
  font-weight:700;
  text-decoration:none;
- cursor:pointer;
  white-space:nowrap;
 }
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+
+.play-area{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+}
+
 .stat{
  background:var(--panel);
  border:1px solid var(--border);
@@ -128,20 +196,34 @@ button{font:inherit;cursor:pointer}
  padding:9px 6px;
  text-align:center;
 }
-.stat-label{font-size:.62rem;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}
-.stat-val{font-size:1rem;font-weight:800;margin-top:2px}
+
+.stat-label{
+ font-size:.62rem;
+ color:var(--muted);
+ letter-spacing:.7px;
+ text-transform:uppercase;
+}
+
+.stat-val{
+ font-size:1rem;
+ font-weight:800;
+ margin-top:2px;
+}
+
 .stat-val.good{color:var(--good)}
 .stat-val.warn{color:var(--warn)}
-.stat-val.cyan{color:var(--blue)}
+.stat-val.cyan{color:var(--accent-light)}
+
 .game-box{
  position:relative;
  width:100%;
  background:#080512;
- border:1px solid rgba(56,189,248,.42);
+ border:1px solid rgba(168,85,247,.42);
  border-radius:16px;
  overflow:hidden;
- box-shadow:0 12px 30px rgba(0,0,0,.45);
+ box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(168,85,247,.08);
 }
+
 canvas{
  display:block;
  width:100%;
@@ -149,11 +231,12 @@ canvas{
  aspect-ratio:3/4;
  touch-action:none;
 }
+
 .overlay{
  position:absolute;
  inset:0;
- background:rgba(9,6,20,.9);
- backdrop-filter:blur(4px);
+ background:rgba(9,7,17,.92);
+ backdrop-filter:blur(5px);
  display:none;
  flex-direction:column;
  align-items:center;
@@ -163,25 +246,54 @@ canvas{
  text-align:center;
  z-index:4;
 }
+
 .overlay.show{display:flex}
+
 .game-thumb-card{
  width:100%;
  max-width:240px;
  aspect-ratio:16/9;
  border-radius:12px;
  overflow:hidden;
- border:1px solid rgba(56,189,248,.35);
+ border:1px solid rgba(168,85,247,.4);
  box-shadow:0 8px 20px rgba(0,0,0,.45);
 }
-.game-thumb-card svg{width:100%;height:100%;display:block}
-.overlay h2{font-size:1.35rem;font-weight:900;color:#fff}
-.overlay p{font-size:.86rem;color:#cbd5e1;max-width:290px;line-height:1.6}
-.start-btn{
- border:0;border-radius:12px;padding:12px 23px;
- font-size:.92rem;font-weight:800;cursor:pointer;
- color:#090712;background:linear-gradient(135deg,var(--blue),var(--good));
+
+.game-thumb-card svg{
+ width:100%;
+ height:100%;
+ display:block;
 }
-.lane-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+.overlay h2{
+ font-size:1.35rem;
+ font-weight:900;
+ color:#fff;
+}
+
+.overlay p{
+ font-size:.86rem;
+ color:#d8cbea;
+ max-width:290px;
+ line-height:1.6;
+}
+
+.start-btn{
+ border:0;
+ border-radius:12px;
+ padding:12px 23px;
+ font-size:.92rem;
+ font-weight:800;
+ color:#090711;
+ background:linear-gradient(135deg,var(--accent-light),var(--accent));
+}
+
+.lane-controls{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
 .move-btn{
  border:1px solid var(--border);
  background:var(--panel2);
@@ -190,26 +302,37 @@ canvas{
  padding:13px 8px;
  font-size:.95rem;
  font-weight:800;
- cursor:pointer;
  user-select:none;
  touch-action:manipulation;
 }
-.move-btn:active{background:#281b4d;border-color:var(--blue)}
-.game-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.move-btn:active{
+ background:#281b4d;
+ border-color:var(--accent);
+}
+
+.game-actions{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+
 .action-btn{
  flex:1 1 130px;
- border:1px solid rgba(255,255,255,.14);
- background:#1d1734;
- color:#f5f3ff;
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:var(--text);
  border-radius:11px;
  padding:11px 9px;
  font-size:12px;
  font-weight:800;
 }
+
 .action-btn.guide{
- background:linear-gradient(110deg,#087e9e,#6d28d9);
+ background:linear-gradient(110deg,#6d28d9,#a855f7);
  border:0;
 }
+
 .site-links{
  display:flex;
  justify-content:center;
@@ -217,18 +340,28 @@ canvas{
  gap:13px;
  margin:14px 0 5px;
 }
+
 .site-links a{
- color:#c4b5fd;
+ color:var(--accent-light);
  text-decoration:none;
  font-size:12px;
 }
-footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
+
+.site-links a:hover{text-decoration:underline}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:15px 5px;
+}
 
 /* GUIDE MODAL */
+
 .guide-overlay{
  position:fixed;
  inset:0;
- background:rgba(5,2,13,.9);
+ background:rgba(5,2,13,.92);
  backdrop-filter:blur(7px);
  display:flex;
  align-items:center;
@@ -236,7 +369,9 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
  padding:14px;
  z-index:100;
 }
+
 .guide-overlay.hidden{display:none}
+
 .guide-modal{
  width:100%;
  max-width:570px;
@@ -244,66 +379,102 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
  overflow:hidden;
  display:flex;
  flex-direction:column;
- background:#1b1029;
- border:1px solid #75449b;
+ background:#171126;
+ border:1px solid rgba(168,85,247,.5);
  border-radius:18px;
- box-shadow:0 0 45px #22d3ee22;
+ box-shadow:0 0 45px rgba(168,85,247,.15);
 }
+
 .guide-header{
  display:flex;
  align-items:center;
  justify-content:space-between;
  padding:16px 18px;
- border-bottom:1px solid #422957;
+ border-bottom:1px solid var(--border);
  flex-shrink:0;
 }
-.guide-header h2{font-size:19px;color:var(--cyan)}
+
+.guide-header h2{
+ font-size:19px;
+ color:var(--accent-light);
+}
+
 .guide-close{
- width:35px;height:35px;
- border:1px solid #674183;
+ width:35px;
+ height:35px;
+ border:1px solid var(--border);
  border-radius:9px;
  background:#29183b;
  color:#fff;
  font-size:22px;
 }
+
 .guide-tabs{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:7px;
  padding:12px 14px;
- border-bottom:1px solid #422957;
+ border-bottom:1px solid var(--border);
  flex-shrink:0;
 }
+
 .guide-tab{
- border:1px solid #513466;
+ border:1px solid var(--border);
  border-radius:9px;
  background:#251637;
- color:#cbbbd5;
+ color:#d8cbea;
  padding:10px 5px;
  font-size:12px;
  font-weight:700;
 }
+
 .guide-tab.active{
- background:linear-gradient(100deg,#087e9e,#6d28d9);
- border-color:var(--cyan);
+ background:linear-gradient(100deg,#6d28d9,#a855f7);
+ border-color:var(--accent-light);
  color:#fff;
 }
+
 .guide-body{
  padding:18px;
  overflow-y:auto;
  overscroll-behavior:contain;
 }
+
 .guide-panel{display:none}
 .guide-panel.active{display:block}
-.guide-panel h3{color:var(--cyan);font-size:17px;margin:0 0 10px}
-.guide-panel h4{color:#e9b5ff;font-size:14px;margin:17px 0 7px}
+
+.guide-panel h3{
+ color:var(--accent-light);
+ font-size:17px;
+ margin:0 0 10px;
+}
+
+.guide-panel h4{
+ color:#e9b5ff;
+ font-size:14px;
+ margin:17px 0 7px;
+}
+
 .guide-panel p,.guide-panel li{
  color:#d0c1dc;
  font-size:13px;
  line-height:1.8;
 }
-.guide-panel ul,.guide-panel ol{padding-left:20px;margin:8px 0}
+
+.guide-panel ul,.guide-panel ol{
+ padding-left:20px;
+ margin:8px 0;
+}
+
 .guide-panel li{margin-bottom:5px}
+
+.guide-panel a{
+ color:var(--accent-light);
+ text-decoration:none;
+}
+
+.guide-panel a:hover{text-decoration:underline}
+
 .guide-tip{
  background:#29183b;
  border:1px solid #57366d;
@@ -311,38 +482,69 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
  padding:12px;
  margin-top:14px;
 }
-.guide-tip strong{color:var(--cyan);font-size:13px}
-.guide-faq{padding:12px 0;border-bottom:1px solid #422957}
+
+.guide-tip strong{
+ color:var(--accent-light);
+ font-size:13px;
+}
+
+.guide-faq{
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+
 .guide-faq:last-child{border-bottom:0}
 .guide-faq h4{margin:0 0 5px}
+
 .guide-footer{
  padding:12px 18px;
- border-top:1px solid #422957;
+ border-top:1px solid var(--border);
  flex-shrink:0;
 }
+
 .guide-footer button{width:100%}
 
-.game-box:fullscreen{
+/* FULLSCREEN GAME AREA */
+
+.play-area:fullscreen{
  width:100%;
  height:100%;
  max-width:none;
+ min-height:100%;
+ padding:12px;
  border:0;
  border-radius:0;
+ background:#090711;
  display:flex;
  flex-direction:column;
  justify-content:center;
- background:#090712;
- padding:12px;
+ gap:10px;
+ overflow:auto;
 }
-.game-box:fullscreen canvas{
+
+.play-area:fullscreen .game-box{
+ flex:1;
+ min-height:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:12px;
+}
+
+.play-area:fullscreen canvas{
  width:auto;
  height:auto;
  max-width:100%;
- max-height:calc(100vh - 180px);
+ max-height:100%;
  object-fit:contain;
- margin:auto;
 }
-.game-box:fullscreen .game-actions{flex-shrink:0}
+
+.play-area:fullscreen .stats,
+.play-area:fullscreen .lane-controls,
+.play-area:fullscreen .game-actions{
+ flex-shrink:0;
+}
+
 @media(max-width:420px){
  body{padding:8px}
  .top-bar{padding:9px}
@@ -353,10 +555,26 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
  .move-btn{font-size:.85rem;padding:12px 5px}
  .guide-body{padding:15px}
 }
+
+@media(max-height:520px) and (orientation:landscape){
+ body{padding:5px}
+ .play-area:fullscreen{
+  padding:6px;
+  gap:6px;
+ }
+ .play-area:fullscreen .stats{gap:5px}
+ .play-area:fullscreen .stat{padding:4px}
+ .play-area:fullscreen .game-box{min-height:100px}
+ .play-area:fullscreen .lane-controls{gap:6px}
+ .play-area:fullscreen .move-btn{padding:7px}
+ .play-area:fullscreen .game-actions{gap:6px}
+ .play-area:fullscreen .action-btn{padding:7px}
+}
 </style>
 </head>
 
 <body>
+
 <main class="app">
 
 <header class="top-bar">
@@ -367,64 +585,72 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
    <p>PlayNova Arcade</p>
   </div>
  </div>
+
  <div class="top-actions">
-  <button id="soundBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
+  <button id="soundBtn" class="icon-btn" type="button" title="Toggle Sound" aria-label="Turn sound off">🔊</button>
   <a href="index.html" class="back-btn">← Games</a>
  </div>
 </header>
 
-<section class="stats">
- <div class="stat">
-  <div class="stat-label">Score</div>
-  <div id="scoreEl" class="stat-val good">0</div>
- </div>
- <div class="stat">
-  <div class="stat-label">Best</div>
-  <div id="bestEl" class="stat-val warn">0</div>
- </div>
- <div class="stat">
-  <div class="stat-label">Speed</div>
-  <div id="speedEl" class="stat-val cyan">1.0x</div>
- </div>
-</section>
+<section class="play-area" id="playArea">
 
-<section class="game-box" id="gameBox">
- <canvas id="hopperCanvas" width="360" height="480" aria-label="Nova Lane Hopper game"></canvas>
-
- <div id="overlay" class="overlay show">
-  <div class="game-thumb-card" aria-hidden="true">
-   <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-     <linearGradient id="lhBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111836"/>
-      <stop offset="55%" stop-color="#29124b"/>
-      <stop offset="100%" stop-color="#0f2c38"/>
-     </linearGradient>
-    </defs>
-    <rect width="320" height="180" rx="14" fill="url(#lhBg)"/>
-    <line x1="106" y1="0" x2="106" y2="180" stroke="#fff" stroke-opacity=".12" stroke-dasharray="6 6"/>
-    <line x1="213" y1="0" x2="213" y2="180" stroke="#fff" stroke-opacity=".12" stroke-dasharray="6 6"/>
-    <rect x="28" y="42" width="50" height="14" rx="5" fill="#fb7185"/>
-    <rect x="242" y="76" width="50" height="14" rx="5" fill="#fb7185"/>
-    <circle cx="160" cy="58" r="8" fill="#fbbf24"/>
-    <circle cx="160" cy="118" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
-   </svg>
+ <section class="stats" aria-label="Game statistics">
+  <div class="stat">
+   <div class="stat-label">Score</div>
+   <div id="scoreEl" class="stat-val good">0</div>
   </div>
-  <h2 id="overlayTitle">Nova Lane Hopper</h2>
-  <p id="overlayDesc">Move the blue ball left or right to dodge red blocks and collect yellow orbs.</p>
-  <button id="startBtn" class="start-btn" type="button">▶ Play Now</button>
+  <div class="stat">
+   <div class="stat-label">Best</div>
+   <div id="bestEl" class="stat-val warn">0</div>
+  </div>
+  <div class="stat">
+   <div class="stat-label">Speed</div>
+   <div id="speedEl" class="stat-val cyan">1.0x</div>
+  </div>
+ </section>
+
+ <section class="game-box" id="gameBox" aria-label="Nova Lane Hopper game area">
+
+  <canvas id="hopperCanvas" width="360" height="480" aria-label="Three lane arcade game. Move left or right to avoid barriers and collect gold orbs." role="img"></canvas>
+
+  <div id="overlay" class="overlay show">
+   <div class="game-thumb-card" aria-hidden="true">
+    <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <linearGradient id="lhBg" x1="0%" y1="0%" x2="100%" y2="100%">
+       <stop offset="0%" stop-color="#090711"/>
+       <stop offset="55%" stop-color="#29124b"/>
+       <stop offset="100%" stop-color="#171126"/>
+      </linearGradient>
+     </defs>
+     <rect width="320" height="180" rx="14" fill="url(#lhBg)"/>
+     <line x1="106" y1="0" x2="106" y2="180" stroke="#d8b4fe" stroke-opacity=".3" stroke-dasharray="6 6"/>
+     <line x1="213" y1="0" x2="213" y2="180" stroke="#d8b4fe" stroke-opacity=".3" stroke-dasharray="6 6"/>
+     <rect x="28" y="42" width="50" height="14" rx="5" fill="#fb7185"/>
+     <rect x="242" y="76" width="50" height="14" rx="5" fill="#fb7185"/>
+     <circle cx="160" cy="58" r="8" fill="#fbbf24"/>
+     <circle cx="160" cy="118" r="12" fill="#a855f7" stroke="#fff" stroke-width="2"/>
+    </svg>
+   </div>
+
+   <h2 id="overlayTitle">Nova Lane Hopper</h2>
+   <p id="overlayDesc">Move between three lanes, avoid red barriers and collect gold orbs. How long can you survive?</p>
+   <button id="startBtn" class="start-btn" type="button">▶ Play Now</button>
+  </div>
+
+ </section>
+
+ <div class="lane-controls" aria-label="Lane Controls">
+  <button id="leftBtn" class="move-btn" type="button">◀ Move Left</button>
+  <button id="rightBtn" class="move-btn" type="button">Move Right ▶</button>
  </div>
+
+ <div class="game-actions">
+  <button id="howToBtn" class="action-btn guide" type="button">ⓘ How to Play</button>
+  <button id="fullscreenBtn" class="action-btn" type="button">⛶ Full Screen</button>
+ </div>
+
 </section>
-
-<div class="lane-controls" aria-label="Lane Controls">
- <button id="leftBtn" class="move-btn" type="button">◀ Move Left</button>
- <button id="rightBtn" class="move-btn" type="button">Move Right ▶</button>
-</div>
-
-<div class="game-actions">
- <button id="howToBtn" class="action-btn guide" type="button">ⓘ How to Play</button>
- <button id="fullscreenBtn" class="action-btn" type="button">⛶ Full Screen</button>
-</div>
 
 <nav class="site-links" aria-label="Website links">
  <a href="index.html">Home</a>
@@ -439,72 +665,82 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
 
 <footer>© 2026 PlayNova. All rights reserved.</footer>
 
-<!-- HOW TO PLAY GUIDE -->
+<!-- GAME GUIDE -->
+
 <div class="guide-overlay hidden" id="guideModal">
- <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" tabindex="-1">
+
   <div class="guide-header">
    <h2 id="guideTitle">Nova Lane Hopper Guide</h2>
    <button class="guide-close" id="guideClose" type="button" aria-label="Close guide">×</button>
   </div>
 
-  <div class="guide-tabs">
-   <button class="guide-tab active" data-tab="how" type="button">How to Play</button>
-   <button class="guide-tab" data-tab="about" type="button">About Game</button>
-   <button class="guide-tab" data-tab="faq" type="button">FAQs</button>
+  <div class="guide-tabs" role="tablist" aria-label="Game guide sections">
+   <button class="guide-tab active" id="tabButton-how" data-tab="how" role="tab" aria-selected="true" aria-controls="tab-how" type="button">How to Play</button>
+   <button class="guide-tab" id="tabButton-about" data-tab="about" role="tab" aria-selected="false" aria-controls="tab-about" type="button">About Game</button>
+   <button class="guide-tab" id="tabButton-faq" data-tab="faq" role="tab" aria-selected="false" aria-controls="tab-faq" type="button">FAQs</button>
   </div>
 
   <div class="guide-body">
 
-   <section class="guide-panel active" id="tab-how">
-    <h3>How to Play</h3>
-    <p>Control your blue player ball as it moves through three neon lanes. Avoid red barriers, collect gold orbs and survive as the game becomes faster.</p>
+   <section class="guide-panel active" id="tab-how" role="tabpanel" aria-labelledby="tabButton-how">
+    <h3>How to Play Nova Lane Hopper</h3>
+
+    <p>Your player stays near the bottom of the track while barriers and bonus orbs approach from above. Choose a safe lane before an obstacle reaches you.</p>
 
     <ol>
-     <li>Press Play Now to begin.</li>
-     <li>Move left or right to switch between the three lanes.</li>
-     <li>Avoid the red barriers. Hitting one ends the game.</li>
-     <li>Collect yellow gold orbs to earn bonus points.</li>
-     <li>Stay alert as your speed gradually increases.</li>
-     <li>Try to survive as long as possible and beat your best score.</li>
+     <li>Press Play Now to start a new run.</li>
+     <li>Use left and right movement to change lanes one step at a time.</li>
+     <li>Stay clear of every red barrier. A collision ends the run.</li>
+     <li>Collect gold orbs when the route is safe to earn bonus points.</li>
+     <li>React earlier as the game speed increases.</li>
+     <li>Keep playing to improve your personal best score.</li>
     </ol>
 
     <h4>Controls</h4>
     <ul>
-     <li><strong>Keyboard:</strong> Use Left and Right Arrow keys or A and D.</li>
-     <li><strong>Mobile:</strong> Swipe left or right on the game screen.</li>
-     <li><strong>Touch:</strong> Tap a lane to move toward it.</li>
-     <li><strong>Buttons:</strong> Use Move Left and Move Right below the game.</li>
-     <li><strong>Sound:</strong> Tap the speaker button to switch sound effects on or off.</li>
-     <li><strong>Fullscreen:</strong> Use the Full Screen button for a larger game view.</li>
+     <li><strong>Keyboard:</strong> Left and Right Arrow keys, or A and D.</li>
+     <li><strong>Mobile swipe:</strong> Swipe left or right across the game screen.</li>
+     <li><strong>Mobile tap:</strong> Tap the left or right side of the track to move one lane toward that side.</li>
+     <li><strong>Movement buttons:</strong> Use Move Left and Move Right below the game.</li>
+     <li><strong>Sound:</strong> Use the speaker button to turn sound effects on or off.</li>
+     <li><strong>Fullscreen:</strong> Use Full Screen to expand the play area and its controls.</li>
     </ul>
 
     <div class="guide-tip">
-     <strong>Pro Tips</strong>
-     <p>Stay near the center lane when possible so you can react in either direction. Watch upcoming barriers early. Collect an orb only when the route is safe.</p>
+     <strong>Playing Tip</strong>
+     <p>Do not chase every gold orb. Check the incoming barriers first. A safe route is more valuable than a risky bonus.</p>
     </div>
+
+    <h4>Scoring</h4>
+    <ul>
+     <li>Passing a barrier: +5 points.</li>
+     <li>Collecting a gold orb: +25 points.</li>
+     <li>Higher scores increase the movement speed, up to 2.8x.</li>
+    </ul>
    </section>
 
-   <section class="guide-panel" id="tab-about">
+   <section class="guide-panel" id="tab-about" role="tabpanel" aria-labelledby="tabButton-about">
     <h3>About Nova Lane Hopper</h3>
-    <p>Nova Lane Hopper is a fast-paced neon arcade game from PlayNova. Switch between three lanes, avoid incoming barriers and collect glowing gold orbs while the action gets faster.</p>
 
-    <p>The game challenges your timing, observation and quick reactions. Every run is an opportunity to improve your score and beat your previous record.</p>
+    <p>Nova Lane Hopper is a three-lane reflex arcade game created for PlayNova. Your player moves between lanes while incoming barriers narrow the available route. Gold orbs provide optional bonus points along the way.</p>
+
+    <p>The challenge comes from choosing the right moment to move. As your score rises, the track becomes faster, leaving less time to respond to each new wave.</p>
 
     <h4>Game Features</h4>
     <ul>
-     <li>Three-lane arcade gameplay.</li>
-     <li>Neon-inspired visual design.</li>
-     <li>Moving red barriers to avoid.</li>
-     <li>Gold orbs for bonus points.</li>
-     <li>Increasing game speed.</li>
-     <li>Score and best-score tracking.</li>
-     <li>Keyboard, touch and on-screen controls.</li>
-     <li>Sound effects and fullscreen option.</li>
-     <li>Free browser gameplay with no download required.</li>
+     <li>Three lanes with quick left and right movement.</li>
+     <li>Obstacle waves that can block one or two lanes.</li>
+     <li>Gold orbs placed in available lanes.</li>
+     <li>Increasing speed with a maximum multiplier of 2.8x.</li>
+     <li>Separate score, best score and speed displays.</li>
+     <li>Personal best saved in your browser on the same device.</li>
+     <li>Keyboard, touch and on-screen button controls.</li>
+     <li>Optional sound effects and fullscreen play.</li>
     </ul>
 
     <h4>Game Objective</h4>
-    <p>Survive for as long as possible, avoid every barrier, collect safe bonus orbs and achieve your highest score.</p>
+    <p>Keep your player clear of barriers, collect bonus orbs when it is safe and build the highest score you can before a collision ends your run.</p>
 
     <h4>More Games on PlayNova</h4>
     <ul>
@@ -519,47 +755,57 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
     </ul>
    </section>
 
-   <section class="guide-panel" id="tab-faq">
+   <section class="guide-panel" id="tab-faq" role="tabpanel" aria-labelledby="tabButton-faq">
     <h3>Frequently Asked Questions</h3>
 
     <div class="guide-faq">
-     <h4>Is Nova Lane Hopper free?</h4>
-     <p>Yes. You can play Nova Lane Hopper for free on PlayNova.</p>
+     <h4>Is Nova Lane Hopper free to play?</h4>
+     <p>Yes. Nova Lane Hopper is available to play free in your browser on PlayNova.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>How many lanes are there?</h4>
-     <p>The game has three lanes. Switch between them to avoid barriers and collect orbs.</p>
+     <h4>How many lanes does the game have?</h4>
+     <p>The track has three lanes. You can move left or right between them to avoid obstacles.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>How do I move the player?</h4>
-     <p>Use the arrow keys, A and D keys, mobile swipes, lane taps or the on-screen movement buttons.</p>
+     <h4>Can I jump directly to the lane I tap?</h4>
+     <p>No. A tap moves your player one lane toward the side you select. You may need another movement to reach the far lane.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>What do gold orbs do?</h4>
-     <p>Collecting a gold orb adds 25 bonus points to your score.</p>
+     <h4>How many points does a gold orb give?</h4>
+     <p>Each collected gold orb adds 25 points to your score.</p>
+    </div>
+
+    <div class="guide-faq">
+     <h4>How do I earn points from barriers?</h4>
+     <p>Each barrier you successfully pass adds 5 points. Avoiding a collision is essential to keep your run going.</p>
     </div>
 
     <div class="guide-faq">
      <h4>Why does the game become faster?</h4>
-     <p>The game gradually increases its movement speed to make each run more challenging.</p>
+     <p>The speed multiplier increases as your score grows. It can reach a maximum of 2.8x.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>What happens when I hit a barrier?</h4>
-     <p>The run ends and your score is displayed. You can play again to try for a new record.</p>
+     <h4>What happens after a collision?</h4>
+     <p>The current run ends and the game displays your score, best score and speed. Select Play Again to start over.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>Is the game mobile-friendly?</h4>
-     <p>Yes. The game supports touch controls and on-screen movement buttons on compatible mobile devices.</p>
+     <h4>Does Nova Lane Hopper work on mobile?</h4>
+     <p>Yes. Compatible mobile browsers support swipe gestures, track taps and the on-screen movement buttons.</p>
     </div>
 
     <div class="guide-faq">
-     <h4>Does the game save my best score?</h4>
-     <p>Your best score is saved in your browser's local storage on the device you use to play.</p>
+     <h4>Where is my best score saved?</h4>
+     <p>Your best score is stored in your browser's local storage. It is normally available again on the same browser and device.</p>
+    </div>
+
+    <div class="guide-faq">
+     <h4>Can I turn off sound?</h4>
+     <p>Yes. Press the speaker button in the top bar to switch sound effects off or back on.</p>
     </div>
    </section>
 
@@ -568,6 +814,7 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
   <div class="guide-footer">
    <button class="start-btn" id="guideDone" type="button">GOT IT — LET'S PLAY</button>
   </div>
+
  </div>
 </div>
 
@@ -577,324 +824,585 @@ footer{text-align:center;color:#8b7898;font-size:11px;padding:15px 5px}
 
 const BEST_KEY="playnova_lane_hopper_best_v1";
 const LANES=3;
+
 const canvas=document.getElementById("hopperCanvas");
 const ctx=canvas.getContext("2d");
+
 const laneWidth=canvas.width/LANES;
 const playerY=canvas.height-86;
 
 const scoreEl=document.getElementById("scoreEl");
 const bestEl=document.getElementById("bestEl");
 const speedEl=document.getElementById("speedEl");
+
 const overlay=document.getElementById("overlay");
 const overlayTitle=document.getElementById("overlayTitle");
 const overlayDesc=document.getElementById("overlayDesc");
 const startBtn=document.getElementById("startBtn");
+
 const soundBtn=document.getElementById("soundBtn");
 const leftBtn=document.getElementById("leftBtn");
 const rightBtn=document.getElementById("rightBtn");
-const gameBox=document.getElementById("gameBox");
 const fullscreenBtn=document.getElementById("fullscreenBtn");
+
+const playArea=document.getElementById("playArea");
+const guideModal=document.getElementById("guideModal");
 
 let playerLane=1;
 let playerX=(playerLane+0.5)*laneWidth;
+
 let obstacles=[];
 let orbs=[];
+
 let score=0;
 let best=0;
-let speedMult=1.0;
+let speedMult=1;
+
 let running=false;
 let soundOn=true;
 let audioCtx=null;
+
 let spawnTimer=0;
 let lastTime=0;
 let rafId=null;
 
+let swipeStartX=0;
+let swipeStartY=0;
+let pointerActive=false;
+let previousFocus=null;
+
+/* BEST SCORE */
+
 function loadBest(){
-  try{best=Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);}
-  catch(e){best=0;}
-  bestEl.textContent=String(best);
+ try{
+  best=Math.max(0,parseInt(localStorage.getItem(BEST_KEY)||"0",10)||0);
+ }catch(e){
+  best=0;
+ }
+
+ bestEl.textContent=String(best);
 }
 
 function saveBest(){
-  if(score>best){
-    best=score;
-    bestEl.textContent=String(best);
-    try{localStorage.setItem(BEST_KEY,String(best));}catch(e){}
-  }
+ if(score>best){
+  best=score;
+  bestEl.textContent=String(best);
+
+  try{
+   localStorage.setItem(BEST_KEY,String(best));
+  }catch(e){}
+ }
 }
+
+/* SOUND */
 
 function playTone(freq,dur,type){
-  if(!soundOn)return;
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
-    if(!audioCtx)audioCtx=new AC();
-    if(audioCtx.state==="suspended")audioCtx.resume();
-    const now=audioCtx.currentTime;
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
-    osc.type=type||"sine";
-    osc.frequency.setValueAtTime(freq,now);
-    gain.gain.setValueAtTime(0.001,now);
-    gain.gain.exponentialRampToValueAtTime(0.06,now+0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0008,now+dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now+dur+0.02);
-  }catch(e){}
+ if(!soundOn)return;
+
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+
+  if(!audioCtx)audioCtx=new AC();
+
+  if(audioCtx.state==="suspended"){
+   audioCtx.resume();
+  }
+
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+
+  osc.type=type||"sine";
+  osc.frequency.setValueAtTime(freq,now);
+
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.exponentialRampToValueAtTime(0.06,now+0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0008,now+dur);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(now);
+  osc.stop(now+dur+0.02);
+ }catch(e){}
 }
+
+/* HUD */
 
 function updateHud(){
-  scoreEl.textContent=String(score);
-  speedEl.textContent=speedMult.toFixed(1)+"x";
+ scoreEl.textContent=String(score);
+ bestEl.textContent=String(best);
+ speedEl.textContent=speedMult.toFixed(1)+"x";
 }
+
+/* PLAYER MOVEMENT */
 
 function moveLane(delta){
-  if(!running)return;
-  const next=Math.max(0,Math.min(LANES-1,playerLane+delta));
-  if(next!==playerLane){
-    playerLane=next;
-    playTone(460,0.045,"triangle");
-  }
+ if(!running)return;
+
+ const next=Math.max(0,Math.min(LANES-1,playerLane+delta));
+
+ if(next!==playerLane){
+  playerLane=next;
+  playTone(460,0.045,"triangle");
+ }
 }
+
+/* OBSTACLE GENERATION */
 
 function spawnWave(){
-  const blockedLane=Math.floor(Math.random()*LANES);
-  const secondBlocked=Math.random()<0.38?Math.floor(Math.random()*LANES):blockedLane;
-  const lanesToBlock=blockedLane===secondBlocked?[blockedLane]:[blockedLane,secondBlocked];
+ const blockedLane=Math.floor(Math.random()*LANES);
 
-  for(const l of lanesToBlock){
-    obstacles.push({
-      lane:l,
-      x:l*laneWidth+14,
-      y:-26,
-      w:laneWidth-28,
-      h:18,
-      passed:false
-    });
-  }
+ const secondBlocked=
+  Math.random()<0.38
+   ?Math.floor(Math.random()*LANES)
+   :blockedLane;
 
-  const openLanes=[0,1,2].filter((l)=>!lanesToBlock.includes(l));
-  if(openLanes.length && Math.random()<0.65){
-    const orbLane=openLanes[Math.floor(Math.random()*openLanes.length)];
-    orbs.push({
-      lane:orbLane,
-      x:(orbLane+0.5)*laneWidth,
-      y:-62,
-      r:9,
-      collected:false
-    });
-  }
+ const lanesToBlock=
+  blockedLane===secondBlocked
+   ?[blockedLane]
+   :[blockedLane,secondBlocked];
+
+ for(const l of lanesToBlock){
+  obstacles.push({
+   lane:l,
+   x:l*laneWidth+14,
+   y:-26,
+   w:laneWidth-28,
+   h:18,
+   passed:false
+  });
+ }
+
+ const openLanes=[0,1,2].filter(l=>!lanesToBlock.includes(l));
+
+ if(openLanes.length && Math.random()<0.65){
+  const orbLane=openLanes[Math.floor(Math.random()*openLanes.length)];
+
+  orbs.push({
+   lane:orbLane,
+   x:(orbLane+0.5)*laneWidth,
+   y:-62,
+   r:9,
+   collected:false
+  });
+ }
 }
+
+/* RESET */
 
 function resetGame(){
-  playerLane=1;
-  playerX=(playerLane+0.5)*laneWidth;
-  obstacles=[];
-  orbs=[];
-  score=0;
-  speedMult=1.0;
-  spawnTimer=0.2;
-  updateHud();
-  draw();
+ playerLane=1;
+ playerX=(playerLane+0.5)*laneWidth;
+
+ obstacles=[];
+ orbs=[];
+
+ score=0;
+ speedMult=1;
+ spawnTimer=0.2;
+
+ updateHud();
+ draw();
 }
+
+/* START */
 
 function startGame(){
-  resetGame();
-  overlay.classList.remove("show");
-  running=true;
-  lastTime=performance.now();
-  playTone(560,0.07,"triangle");
-  if(rafId)cancelAnimationFrame(rafId);
-  rafId=requestAnimationFrame(loop);
+ if(rafId){
+  cancelAnimationFrame(rafId);
+  rafId=null;
+ }
+
+ resetGame();
+
+ overlay.classList.remove("show");
+
+ overlayTitle.textContent="Nova Lane Hopper";
+ overlayDesc.textContent="Move between three lanes, avoid barriers and collect gold orbs.";
+
+ startBtn.textContent="▶ Play Now";
+
+ running=true;
+ lastTime=performance.now();
+
+ playTone(560,0.07,"triangle");
+
+ rafId=requestAnimationFrame(loop);
 }
+
+/* GAME OVER */
 
 function gameOver(){
-  running=false;
-  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
-  saveBest();
-  playTone(165,0.24,"sawtooth");
-  overlayTitle.textContent="Game Over";
-  overlayDesc.textContent="Score: "+score+" · Best: "+best+" · Speed "+speedMult.toFixed(1)+"x";
-  startBtn.textContent="↻ Play Again";
-  overlay.classList.add("show");
+ running=false;
+
+ if(rafId){
+  cancelAnimationFrame(rafId);
+  rafId=null;
+ }
+
+ saveBest();
+
+ playTone(165,0.24,"sawtooth");
+
+ overlayTitle.textContent="Game Over";
+ overlayDesc.textContent=
+  "Score: "+score+
+  " · Best: "+best+
+  " · Speed: "+speedMult.toFixed(1)+"x";
+
+ startBtn.textContent="↻ Play Again";
+
+ overlay.classList.add("show");
 }
+
+/* UPDATE GAME */
 
 function update(dt){
-  if(!running)return;
+ if(!running)return;
 
-  speedMult=Math.min(2.8,1.0+score/350);
-  updateHud();
+ speedMult=Math.min(2.8,1+score/350);
+ updateHud();
 
-  const targetX=(playerLane+0.5)*laneWidth;
-  playerX+=(targetX-playerX)*Math.min(1,dt*20);
+ const targetX=(playerLane+0.5)*laneWidth;
 
-  spawnTimer-=dt;
-  if(spawnTimer<=0){
-    spawnWave();
-    spawnTimer=Math.max(0.52,1.08/speedMult);
+ playerX+=(targetX-playerX)*Math.min(1,dt*20);
+
+ spawnTimer-=dt;
+
+ if(spawnTimer<=0){
+  spawnWave();
+  spawnTimer=Math.max(0.52,1.08/speedMult);
+ }
+
+ const fallSpeed=210*speedMult;
+ const playerR=14;
+
+ for(let i=obstacles.length-1;i>=0;i--){
+  const ob=obstacles[i];
+
+  ob.y+=fallSpeed*dt;
+
+  if(!ob.passed && ob.y>playerY+playerR){
+   ob.passed=true;
+   score+=5;
+   saveBest();
   }
 
-  const fallSpeed=210*speedMult;
-  const playerR=14;
+  const hitX=
+   playerX+playerR-3>ob.x &&
+   playerX-playerR+3<ob.x+ob.w;
 
-  for(let i=obstacles.length-1;i>=0;i--){
-    const ob=obstacles[i];
-    ob.y+=fallSpeed*dt;
+  const hitY=
+   playerY+playerR-3>ob.y &&
+   playerY-playerR+3<ob.y+ob.h;
 
-    if(!ob.passed && ob.y>playerY+playerR){
-      ob.passed=true;
-      score+=5;
-      saveBest();
-    }
-
-    const hitX=playerX+playerR-3>ob.x && playerX-playerR+3<ob.x+ob.w;
-    const hitY=playerY+playerR-3>ob.y && playerY-playerR+3<ob.y+ob.h;
-    if(hitX && hitY){
-      gameOver();
-      return;
-    }
-
-    if(ob.y>canvas.height+30)obstacles.splice(i,1);
+  if(hitX && hitY){
+   gameOver();
+   return;
   }
 
-  for(let i=orbs.length-1;i>=0;i--){
-    const o=orbs[i];
-    o.y+=fallSpeed*dt;
-
-    const dist=Math.hypot(playerX-o.x,playerY-o.y);
-    if(!o.collected && dist<playerR+o.r+2){
-      o.collected=true;
-      score+=25;
-      saveBest();
-      playTone(820,0.09,"sine");
-      orbs.splice(i,1);
-      continue;
-    }
-
-    if(o.y>canvas.height+30)orbs.splice(i,1);
+  if(ob.y>canvas.height+30){
+   obstacles.splice(i,1);
   }
+ }
+
+ for(let i=orbs.length-1;i>=0;i--){
+  const o=orbs[i];
+
+  o.y+=fallSpeed*dt;
+
+  const dist=Math.hypot(playerX-o.x,playerY-o.y);
+
+  if(!o.collected && dist<playerR+o.r+2){
+   o.collected=true;
+   score+=25;
+   saveBest();
+
+   playTone(820,0.09,"sine");
+
+   orbs.splice(i,1);
+   continue;
+  }
+
+  if(o.y>canvas.height+30){
+   orbs.splice(i,1);
+  }
+ }
 }
+
+/* DRAW */
 
 function draw(){
-  const w=canvas.width;
-  const h=canvas.height;
+ const w=canvas.width;
+ const h=canvas.height;
 
-  ctx.fillStyle="#080512";
-  ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#080512";
+ ctx.fillRect(0,0,w,h);
 
-  ctx.strokeStyle="rgba(255,255,255,0.12)";
-  ctx.lineWidth=1;
-  ctx.setLineDash([7,7]);
-  for(let l=1;l<LANES;l++){
-    const lx=l*laneWidth;
-    ctx.beginPath();
-    ctx.moveTo(lx,0);
-    ctx.lineTo(lx,h);
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
+ /* Lane dividers */
 
-  for(const ob of obstacles){
-    ctx.fillStyle="#fb7185";
-    ctx.beginPath();
-    ctx.roundRect(ob.x,ob.y,ob.w,ob.h,6);
-    ctx.fill();
-  }
+ ctx.strokeStyle="rgba(216,180,254,.2)";
+ ctx.lineWidth=1;
+ ctx.setLineDash([7,7]);
 
-  for(const o of orbs){
-    ctx.fillStyle="#fbbf24";
-    ctx.beginPath();
-    ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
-    ctx.fill();
-  }
+ for(let l=1;l<LANES;l++){
+  const lx=l*laneWidth;
 
-  ctx.fillStyle="#38bdf8";
   ctx.beginPath();
-  ctx.arc(playerX,playerY,14,0,Math.PI*2);
-  ctx.fill();
-  ctx.strokeStyle="#ffffff";
-  ctx.lineWidth=2;
+  ctx.moveTo(lx,0);
+  ctx.lineTo(lx,h);
   ctx.stroke();
+ }
+
+ ctx.setLineDash([]);
+
+ /* Barriers */
+
+ for(const ob of obstacles){
+  ctx.fillStyle="#fb7185";
+
+  ctx.beginPath();
+  ctx.roundRect(ob.x,ob.y,ob.w,ob.h,6);
+  ctx.fill();
+ }
+
+ /* Gold orbs */
+
+ for(const o of orbs){
+  ctx.save();
+
+  ctx.shadowColor="#fbbf24";
+  ctx.shadowBlur=12;
+
+  ctx.fillStyle="#fbbf24";
+  ctx.beginPath();
+  ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
+ }
+
+ /* Player */
+
+ ctx.save();
+
+ ctx.shadowColor="#a855f7";
+ ctx.shadowBlur=14;
+
+ ctx.fillStyle="#a855f7";
+ ctx.beginPath();
+ ctx.arc(playerX,playerY,14,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle="#ffffff";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ ctx.restore();
 }
+
+/* GAME LOOP */
 
 function loop(now){
-  if(!running)return;
-  const dt=Math.min(0.05,Math.max(0.001,(now-lastTime)/1000));
-  lastTime=now;
-  update(dt);
-  draw();
-  if(running)rafId=requestAnimationFrame(loop);
+ if(!running)return;
+
+ const dt=Math.min(
+  0.05,
+  Math.max(0.001,(now-lastTime)/1000)
+ );
+
+ lastTime=now;
+
+ update(dt);
+ draw();
+
+ if(running){
+  rafId=requestAnimationFrame(loop);
+ }
 }
 
+/* BUTTON CONTROLS */
+
 startBtn.addEventListener("click",startGame);
+
 leftBtn.addEventListener("click",()=>moveLane(-1));
 rightBtn.addEventListener("click",()=>moveLane(1));
 
 soundBtn.addEventListener("click",()=>{
-  soundOn=!soundOn;
-  soundBtn.textContent=soundOn?"🔊":"🔇";
+ soundOn=!soundOn;
+
+ soundBtn.textContent=soundOn?"🔊":"🔇";
+ soundBtn.setAttribute(
+  "aria-label",
+  soundOn?"Turn sound off":"Turn sound on"
+ );
 });
+
+/* FULLSCREEN */
+
+function updateFullscreenButton(){
+ const active=document.fullscreenElement===playArea;
+
+ fullscreenBtn.textContent=
+  active?"✕ Exit Full Screen":"⛶ Full Screen";
+}
 
 fullscreenBtn.addEventListener("click",async()=>{
-  try{
-    if(!document.fullscreenElement){
-      if(gameBox.requestFullscreen)await gameBox.requestFullscreen();
-      else if(gameBox.webkitRequestFullscreen)gameBox.webkitRequestFullscreen();
-    }else{
-      if(document.exitFullscreen)await document.exitFullscreen();
-      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-    }
-  }catch(e){}
-});
-
-let swipeStartX=0;
-canvas.addEventListener("touchstart",(e)=>{
-  if(!e.touches.length)return;
-  swipeStartX=e.touches[0].clientX;
-},{passive:true});
-
-canvas.addEventListener("touchend",(e)=>{
-  if(!e.changedTouches.length)return;
-  const dx=e.changedTouches[0].clientX-swipeStartX;
-  if(Math.abs(dx)>18){
-    moveLane(dx<0?-1:1);
-  }else if(running){
-    const rect=canvas.getBoundingClientRect();
-    const relX=e.changedTouches[0].clientX-rect.left;
-    const tappedLane=Math.max(0,Math.min(LANES-1,Math.floor((relX/rect.width)*LANES)));
-    if(tappedLane<playerLane)moveLane(-1);
-    else if(tappedLane>playerLane)moveLane(1);
+ try{
+  if(document.fullscreenElement){
+   if(document.exitFullscreen){
+    await document.exitFullscreen();
+   }
+  }else if(playArea.requestFullscreen){
+   await playArea.requestFullscreen();
+  }else if(playArea.webkitRequestFullscreen){
+   playArea.webkitRequestFullscreen();
   }
-},{passive:true});
-
-window.addEventListener("keydown",(e)=>{
-  if(["ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();
-  if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")moveLane(-1);
-  if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")moveLane(1);
+ }catch(e){
+  console.warn("Fullscreen is not available:",e);
+ }
 });
 
-const guideModal=document.getElementById("guideModal");
-document.getElementById("howToBtn").addEventListener("click",()=>guideModal.classList.remove("hidden"));
-document.getElementById("guideClose").addEventListener("click",()=>guideModal.classList.add("hidden"));
-document.getElementById("guideDone").addEventListener("click",()=>guideModal.classList.add("hidden"));
-guideModal.addEventListener("click",(e)=>{
-  if(e.target===guideModal)guideModal.classList.add("hidden");
+document.addEventListener("fullscreenchange",updateFullscreenButton);
+
+/* MOBILE POINTER CONTROLS */
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!running)return;
+
+ pointerActive=true;
+ swipeStartX=e.clientX;
+ swipeStartY=e.clientY;
+
+ try{
+  canvas.setPointerCapture(e.pointerId);
+ }catch(err){}
 });
 
-document.querySelectorAll(".guide-tab").forEach((tab)=>{
-  tab.addEventListener("click",()=>{
-    document.querySelectorAll(".guide-tab").forEach((t)=>t.classList.remove("active"));
-    document.querySelectorAll(".guide-panel").forEach((p)=>p.classList.remove("active"));
-    tab.classList.add("active");
-    document.getElementById("tab-"+tab.dataset.tab).classList.add("active");
+canvas.addEventListener("pointerup",e=>{
+ if(!pointerActive)return;
+
+ pointerActive=false;
+
+ const dx=e.clientX-swipeStartX;
+ const dy=e.clientY-swipeStartY;
+
+ if(Math.abs(dx)>18 && Math.abs(dx)>Math.abs(dy)){
+  moveLane(dx<0?-1:1);
+  return;
+ }
+
+ if(Math.abs(dx)<=18 && Math.abs(dy)<=18 && running){
+  const rect=canvas.getBoundingClientRect();
+
+  const relX=e.clientX-rect.left;
+
+  const tappedLane=Math.max(
+   0,
+   Math.min(LANES-1,Math.floor((relX/rect.width)*LANES))
+  );
+
+  if(tappedLane<playerLane){
+   moveLane(-1);
+  }else if(tappedLane>playerLane){
+   moveLane(1);
+  }
+ }
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ pointerActive=false;
+});
+
+/* KEYBOARD */
+
+window.addEventListener("keydown",e=>{
+ if(guideModal && !guideModal.classList.contains("hidden"))return;
+
+ const key=e.key;
+
+ if(["ArrowLeft","ArrowRight"].includes(key)){
+  e.preventDefault();
+ }
+
+ if(key==="ArrowLeft"||key==="a"||key==="A"){
+  moveLane(-1);
+ }
+
+ if(key==="ArrowRight"||key==="d"||key==="D"){
+  moveLane(1);
+ }
+
+ if(key==="Escape" && !guideModal.classList.contains("hidden")){
+  closeGuide();
+ }
+});
+
+/* GUIDE MODAL */
+
+function openGuide(){
+ previousFocus=document.activeElement;
+
+ guideModal.classList.remove("hidden");
+ document.body.style.overflow="hidden";
+
+ document.getElementById("guideClose").focus();
+}
+
+function closeGuide(){
+ guideModal.classList.add("hidden");
+ document.body.style.overflow="";
+
+ if(previousFocus && typeof previousFocus.focus==="function"){
+  previousFocus.focus();
+ }
+}
+
+document.getElementById("howToBtn").addEventListener("click",openGuide);
+
+document.getElementById("guideClose").addEventListener("click",closeGuide);
+document.getElementById("guideDone").addEventListener("click",closeGuide);
+
+guideModal.addEventListener("click",e=>{
+ if(e.target===guideModal){
+  closeGuide();
+ }
+});
+
+/* GUIDE TABS */
+
+document.querySelectorAll(".guide-tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".guide-tab").forEach(t=>{
+   t.classList.remove("active");
+   t.setAttribute("aria-selected","false");
   });
+
+  document.querySelectorAll(".guide-panel").forEach(p=>{
+   p.classList.remove("active");
+  });
+
+  tab.classList.add("active");
+  tab.setAttribute("aria-selected","true");
+
+  const panel=document.getElementById("tab-"+tab.dataset.tab);
+
+  if(panel){
+   panel.classList.add("active");
+  }
+ });
+
 });
+
+/* INITIALIZE */
 
 loadBest();
 resetGame();
+
 })();
 </script>
+
 </body>
 </html>
