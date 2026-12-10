@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071B1B">
+<meta name="theme-color" content="#090711">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PlayNova">
 
@@ -61,20 +60,22 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  --bg: #071B1B;
-  --surface: #0D2928;
-  --card: #0D2928;
-  --board: #092221;
-  --panel: #123735;
-  --panel-light: #17413F;
-  --accent: #35D6C5;
-  --accent-soft: #8AF5E8;
-  --text: #F1FFFC;
-  --muted: #9BBDB8;
-  --border: rgba(53,214,197,.18);
-  --shadow: rgba(0,0,0,.42);
-  --accent-gradient: linear-gradient(135deg,#35D6C5,#8AF5E8);
+  color-scheme: dark;
+  --bg: #090711;
+  --surface: #100d1b;
+  --card: #100d1b;
+  --board: #100d1b;
+  --panel: #211633;
+  --panel-light: #291b40;
+  --accent: #a855f7;
+  --accent-soft: #d8b4fe;
+  --text: #f7f3ff;
+  --muted: #a49ab5;
+  --border: rgba(168,85,247,.22);
+  --shadow: rgba(0,0,0,.45);
+  --accent-gradient: linear-gradient(135deg,#a855f7,#d8b4fe);
   --danger: #FB7185;
+  --footer-bg: #080610;
 }
 
 * {
@@ -96,7 +97,7 @@ body {
   padding: 14px;
   color: var(--text);
   background:
-    radial-gradient(circle at 50% 0%,rgba(53,214,197,.09),transparent 40%),
+    radial-gradient(circle at 50% 0%,rgba(168,85,247,.12),transparent 40%),
     var(--bg);
   font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
@@ -140,12 +141,12 @@ a:focus-visible {
   height: 42px;
   border-radius: 13px;
   background: var(--accent-gradient);
-  color: #06201E;
+  color: #090711;
   display: grid;
   place-items: center;
   font-weight: 950;
   font-size: 18px;
-  box-shadow: 0 5px 18px rgba(53,214,197,.2);
+  box-shadow: 0 5px 18px rgba(168,85,247,.24);
 }
 
 .brand-title {
@@ -187,7 +188,7 @@ a:focus-visible {
 
 .nav-btn:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .nav-btn:active {
@@ -269,8 +270,8 @@ a:focus-visible {
 
 .btn-primary {
   background: var(--accent-gradient);
-  color: #06201E;
-  box-shadow: 0 5px 16px rgba(53,214,197,.15);
+  color: #090711;
+  box-shadow: 0 5px 16px rgba(168,85,247,.2);
 }
 
 .btn-primary:hover {
@@ -329,7 +330,7 @@ a:focus-visible {
 .tile.selected {
   transform: scale(1.07);
   border-color: var(--accent-soft);
-  box-shadow: 0 0 15px rgba(53,214,197,.65);
+  box-shadow: 0 0 15px rgba(168,85,247,.65);
   z-index: 2;
 }
 
@@ -359,7 +360,7 @@ a:focus-visible {
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(7,27,27,.97);
+  background: rgba(9,7,17,.97);
   backdrop-filter: blur(6px);
   border-radius: 17px;
   display: none;
@@ -441,7 +442,9 @@ a:focus-visible {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.9;
-  padding: 5px 0 15px;
+  padding: 12px 0 15px;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
 }
 
 .site-footer a,
@@ -480,7 +483,7 @@ a:focus-visible {
 }
 
 .guide-hero {
-  background: linear-gradient(135deg,#123735,#092221);
+  background: linear-gradient(135deg,#211633,#100d1b);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 25px 18px;
@@ -490,9 +493,9 @@ a:focus-visible {
 
 .guide-tag {
   display: inline-block;
-  background: rgba(53,214,197,.1);
+  background: rgba(168,85,247,.12);
   color: var(--accent-soft);
-  border: 1px solid rgba(53,214,197,.3);
+  border: 1px solid rgba(168,85,247,.3);
   padding: 6px 12px;
   border-radius: 30px;
   font-size: 10px;
@@ -507,7 +510,7 @@ a:focus-visible {
 }
 
 .guide-hero p {
-  color: #B9D8D2;
+  color: #c8bdd8;
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
@@ -537,7 +540,7 @@ a:focus-visible {
 .guide-card p,
 .guide-card li {
   font-size: 13px;
-  color: #B9D8D2;
+  color: #c8bdd8;
 }
 
 .guide-card p {
@@ -555,7 +558,7 @@ a:focus-visible {
 }
 
 .guide-card strong {
-  color: #F1FFFC;
+  color: var(--text);
 }
 
 .guide-card a {
@@ -571,7 +574,7 @@ a:focus-visible {
 
 .related-games a {
   color: var(--accent-soft);
-  background: rgba(53,214,197,.07);
+  background: rgba(168,85,247,.08);
   border: 1px solid var(--border);
   text-decoration: none;
   border-radius: 10px;
@@ -583,7 +586,7 @@ a:focus-visible {
 }
 
 .related-games a:hover {
-  background: rgba(53,214,197,.15);
+  background: rgba(168,85,247,.16);
   border-color: var(--accent);
 }
 
@@ -604,7 +607,7 @@ a:focus-visible {
 .guide-cta {
   text-align: center;
   padding: 23px 16px;
-  background: linear-gradient(135deg,#123735,#092221);
+  background: linear-gradient(135deg,#211633,#100d1b);
   border: 1px solid var(--border);
   border-radius: 17px;
   margin-bottom: 20px;
@@ -629,6 +632,8 @@ a:focus-visible {
   color: var(--muted);
   font-size: 11px;
   padding: 10px 0 20px;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
 }
 
 @media(max-width:360px) {
