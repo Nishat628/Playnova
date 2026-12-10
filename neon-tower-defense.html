@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,28 +8,28 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PlayNova">
 
-<title>Neon Tower Defense – Free Online Strategy Game | PlayNova</title>
-<meta name="description" content="Play Neon Tower Defense free on PlayNova. Place Pulse, Rapid, Sniper and Nova towers, stop incoming enemy waves, upgrade your defenses and protect the core.">
+<title>Neon Tower Defense – Free Online Tower Defense Game | PlayNova</title>
+<meta name="description" content="Play Neon Tower Defense free on PlayNova. Build Pulse, Rapid, Sniper and Nova towers, defend the winding battlefield, upgrade your defenses and survive enemy waves.">
 <meta name="keywords" content="Neon Tower Defense, free tower defense game, online strategy game, browser tower defense, PlayNova games">
 
 <link rel="canonical" href="https://playnovagames.online/neon-tower-defense.html">
 
-<meta property="og:title" content="Neon Tower Defense – Free Strategy Game | PlayNova">
-<meta property="og:description" content="Build a smart defense, upgrade four unique tower types and protect your core from incoming enemy waves.">
+<meta property="og:title" content="Neon Tower Defense – Free Online Strategy Game | PlayNova">
+<meta property="og:description" content="Build four unique tower types, defend your battlefield and protect the core from incoming enemy waves in this free browser strategy game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/neon-tower-defense.html">
 <meta property="og:site_name" content="PlayNova">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Tower Defense | PlayNova">
-<meta name="twitter:description" content="Build towers, defeat enemy waves and protect your core in this free strategy game.">
+<meta name="twitter:description" content="Build towers, defeat enemy waves and protect your core in this free online strategy game.">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Neon Tower Defense",
-  "description": "An original PlayNova tower defense game. Build Pulse, Rapid, Sniper and Nova towers, stop incoming enemies, upgrade your defenses and protect the core.",
+  "description": "An original PlayNova browser tower defense game. Build Pulse, Rapid, Sniper and Nova towers, defeat incoming enemies, upgrade defenses and protect the core.",
   "genre": ["Strategy", "Tower Defense"],
   "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
   "applicationCategory": "Game",
@@ -73,19 +74,20 @@ gtag('config', 'G-T97V3MGW7D');
   box-sizing:border-box;
 }
 
-html,
-body{
-  margin:0;
+html{
   min-height:100%;
   background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  scroll-behavior:smooth;
 }
 
 body{
+  margin:0;
+  min-height:100%;
   background:
     radial-gradient(ellipse at 50% -15%,#261442 0%,transparent 48%),
     var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
 button{
@@ -245,6 +247,8 @@ summary:focus-visible{
   height:auto;
   aspect-ratio:800/560;
   touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
 }
 
 /* SIDE PANEL */
@@ -329,7 +333,7 @@ summary:focus-visible{
   width:100%;
 }
 
-/* START / GAME OVER OVERLAYS */
+/* GAME OVERLAYS */
 
 .overlay{
   position:absolute;
@@ -861,7 +865,7 @@ summary:focus-visible{
   <div class="brand">PLAY<span>NOVA</span></div>
 
   <div class="top-actions">
-    <button class="btn" id="openGuide" type="button" aria-expanded="false">
+    <button class="btn" id="openGuide" type="button" aria-expanded="false" aria-controls="guideOverlay">
       ⚙ Settings
     </button>
 
@@ -900,7 +904,7 @@ summary:focus-visible{
       id="game"
       width="800"
       height="560"
-      aria-label="Neon Tower Defense battlefield. Select a tower and click or tap an empty location beside the road."
+      aria-label="Neon Tower Defense battlefield. Select a tower and tap or click an empty location beside the road."
     ></canvas>
 
     <div class="overlay" id="startOverlay">
@@ -956,7 +960,7 @@ summary:focus-visible{
 
     <div class="full">
       <div class="section-title">Selected Tower</div>
-      <div class="selected" id="selectedInfo">
+      <div class="selected" id="selectedInfo" aria-live="polite">
         Select a tower or tap a built tower.
       </div>
     </div>
@@ -984,7 +988,6 @@ summary:focus-visible{
     <div class="message full" id="message" aria-live="polite"></div>
 
   </aside>
-</div>
 </div>
 </div>
 
@@ -1020,6 +1023,7 @@ summary:focus-visible{
         role="tab"
         aria-selected="true"
         aria-controls="panel-settings"
+        tabindex="0"
       >Settings</button>
 
       <button
@@ -1030,6 +1034,7 @@ summary:focus-visible{
         role="tab"
         aria-selected="false"
         aria-controls="panel-how"
+        tabindex="-1"
       >How to Play</button>
 
       <button
@@ -1040,6 +1045,7 @@ summary:focus-visible{
         role="tab"
         aria-selected="false"
         aria-controls="panel-tips"
+        tabindex="-1"
       >Strategy</button>
 
       <button
@@ -1050,6 +1056,7 @@ summary:focus-visible{
         role="tab"
         aria-selected="false"
         aria-controls="panel-faqs"
+        tabindex="-1"
       >FAQs</button>
 
       <button
@@ -1060,6 +1067,7 @@ summary:focus-visible{
         role="tab"
         aria-selected="false"
         aria-controls="panel-more"
+        tabindex="-1"
       >More Games</button>
 
     </div>
@@ -1125,48 +1133,59 @@ summary:focus-visible{
         id="panel-how"
         role="tabpanel"
         aria-labelledby="tab-how"
+        hidden
       >
 
         <h3>How to Play Neon Tower Defense</h3>
 
         <p>
-          Your core is at the end of a winding road. Enemy units follow this
-          route towards it. Place defensive towers beside the road and let
-          them attack enemies automatically.
+          Your core is positioned at the end of a winding road. Enemy units
+          travel along this route towards it. Your job is to build defensive
+          towers beside the road and stop enemies before they reach the core.
         </p>
 
         <h4>Start Your Defense</h4>
 
         <ol>
-          <li>Press Start Defending to begin the first wave.</li>
+          <li>Press Start Defending to begin the game and launch the first wave.</li>
           <li>Choose Pulse, Rapid, Sniper or Nova from the tower menu.</li>
-          <li>Tap or click an empty position beside the road to place it.</li>
-          <li>Your tower automatically targets enemies within its range.</li>
-          <li>Defeated enemies reward coins that you can use for more towers.</li>
-          <li>When a wave is cleared, use the wave button to begin the next one.</li>
+          <li>Tap or click an empty position beside the road to place your tower.</li>
+          <li>Your tower automatically finds and attacks enemies within its range.</li>
+          <li>Defeated enemies reward coins that you can spend on more towers.</li>
+          <li>When a wave is cleared, press the wave button to start the next one.</li>
         </ol>
 
         <h4>Understand Your Towers</h4>
 
         <ul>
-          <li><b>Pulse:</b> A balanced tower with steady damage and range.</li>
-          <li><b>Rapid:</b> Fires quickly and is useful for repeated attacks.</li>
-          <li><b>Sniper:</b> Has long range and deals heavy damage per shot.</li>
-          <li><b>Nova:</b> Deals splash damage that can hit nearby enemies.</li>
+          <li><b>Pulse:</b> A balanced tower with steady damage, range and firing speed.</li>
+          <li><b>Rapid:</b> Fires frequently and is useful for repeated attacks.</li>
+          <li><b>Sniper:</b> Has the longest range and deals heavy damage per shot.</li>
+          <li><b>Nova:</b> Deals splash damage that can also hit nearby enemies.</li>
         </ul>
 
-        <h4>Upgrade and Sell</h4>
+        <h4>Upgrade and Sell Towers</h4>
 
         <p>
           Select a placed tower to view its level, damage, range and upgrade
-          cost. Upgrade it to improve its performance. Each tower can reach
-          Level 5.
+          cost. Upgrading improves its damage, range and attack speed.
+          Each tower can reach Level 5.
         </p>
 
         <p>
-          You can also sell a selected tower to recover part of the coins
-          invested in it.
+          You can sell a selected tower to recover 65% of the coins invested
+          in its purchase and upgrades.
         </p>
+
+        <h4>Coins, Waves and Lives</h4>
+
+        <ul>
+          <li>Defeating an enemy adds coins and score.</li>
+          <li>Clearing a wave gives you an additional coin bonus.</li>
+          <li>Every enemy that reaches the end of the road removes one life.</li>
+          <li>The game ends when your remaining lives reach zero.</li>
+          <li>Later waves introduce tougher enemies.</li>
+        </ul>
 
         <h4>Controls</h4>
 
@@ -1200,6 +1219,7 @@ summary:focus-visible{
         id="panel-tips"
         role="tabpanel"
         aria-labelledby="tab-tips"
+        hidden
       >
 
         <h3>Strategy and Defense Tips</h3>
@@ -1207,19 +1227,20 @@ summary:focus-visible{
         <ul>
           <li>
             <b>Cover road bends:</b>
-            Towers placed near corners can get more opportunities to attack
-            enemies travelling along the route.
+            Towers near corners can get more opportunities to attack enemies
+            as they travel around the route.
           </li>
 
           <li>
-            <b>Mix tower types:</b>
-            Pulse, Rapid, Sniper and Nova have different strengths. Combine
-            them instead of depending on only one type.
+            <b>Combine tower types:</b>
+            Pulse, Rapid, Sniper and Nova have different strengths. A balanced
+            defense is more flexible than relying on one type.
           </li>
 
           <li>
-            <b>Use Snipers for range:</b>
-            Their long attack range helps cover a wider part of the battlefield.
+            <b>Use Snipers for long-range coverage:</b>
+            Their greater attack range helps reach enemies across a larger
+            section of the battlefield.
           </li>
 
           <li>
@@ -1229,17 +1250,23 @@ summary:focus-visible{
 
           <li>
             <b>Upgrade useful positions:</b>
-            Strengthen towers that can reach enemies for longer periods.
+            Strengthen towers that can attack enemies for a longer part of
+            their journey.
           </li>
 
           <li>
-            <b>Watch your coins:</b>
-            Save enough coins for useful new towers and upgrades.
+            <b>Manage your coins:</b>
+            Balance new tower purchases with upgrades to your existing defense.
           </li>
 
           <li>
-            <b>Protect your remaining lives:</b>
+            <b>Watch your remaining lives:</b>
             Every enemy that reaches the end of the road costs one life.
+          </li>
+
+          <li>
+            <b>Prepare for stronger waves:</b>
+            Enemy health and movement speed increase as the wave number rises.
           </li>
         </ul>
 
@@ -1253,6 +1280,7 @@ summary:focus-visible{
         id="panel-faqs"
         role="tabpanel"
         aria-labelledby="tab-faqs"
+        hidden
       >
 
         <h3>Frequently Asked Questions</h3>
@@ -1260,8 +1288,8 @@ summary:focus-visible{
         <details>
           <summary>Is Neon Tower Defense free to play?</summary>
           <p>
-            Yes. Neon Tower Defense is free to play in your web browser on
-            PlayNova.
+            Yes. Neon Tower Defense is free to play in your web browser
+            on PlayNova.
           </p>
         </details>
 
@@ -1270,7 +1298,7 @@ summary:focus-visible{
           <p>
             Select a tower from the Build Towers menu, then tap or click an
             empty position beside the road. You cannot place towers directly
-            on the road.
+            on the road or too close to another tower.
           </p>
         </details>
 
@@ -1301,8 +1329,8 @@ summary:focus-visible{
         <details>
           <summary>Can I sell a tower?</summary>
           <p>
-            Yes. Select a placed tower and press Sell. You receive back part
-            of the coins spent on that tower and its upgrades.
+            Yes. Select a placed tower and press Sell. You receive 65% of the
+            coins invested in that tower, including its upgrades.
           </p>
         </details>
 
@@ -1329,6 +1357,14 @@ summary:focus-visible{
           </p>
         </details>
 
+        <details>
+          <summary>Does the game save my progress?</summary>
+          <p>
+            The current game session runs in your browser. Restarting the game
+            resets its coins, waves, lives and towers.
+          </p>
+        </details>
+
       </section>
 
       <!-- MORE GAMES -->
@@ -1339,6 +1375,7 @@ summary:focus-visible{
         id="panel-more"
         role="tabpanel"
         aria-labelledby="tab-more"
+        hidden
       >
 
         <h3>More Games by PlayNova</h3>
@@ -1369,6 +1406,8 @@ summary:focus-visible{
   </div>
 </div>
 
+</div><!-- gameStage -->
+
 <script>
 (()=>{
 'use strict';
@@ -1381,17 +1420,22 @@ const ctx = canvas.getContext('2d');
 const W = 800;
 const H = 560;
 
+/*
+  The road stays inside the canvas so the core,
+  enemy endpoint and battlefield remain visible.
+*/
+
 const path = [
-  [-30,105],
-  [150,105],
-  [150,235],
-  [355,235],
-  [355,90],
-  [570,90],
-  [570,370],
-  [690,370],
-  [690,485],
-  [830,485]
+  [-20,105],
+  [140,105],
+  [140,225],
+  [330,225],
+  [330,85],
+  [535,85],
+  [535,350],
+  [665,350],
+  [665,475],
+  [780,475]
 ];
 
 const defs = {
@@ -1471,9 +1515,11 @@ let lastShotSound = 0;
 /* AUDIO */
 
 function playTone(freq,dur,type='sine',vol=.04){
+
   if(!soundOn)return;
 
   try{
+
     const AC = window.AudioContext || window.webkitAudioContext;
     if(!AC)return;
 
@@ -1504,6 +1550,7 @@ function playTone(freq,dur,type='sine',vol=.04){
 }
 
 function syncSoundBtn(){
+
   $('soundToggleBtn').textContent =
     soundOn ? '🔊 Sound On' : '🔇 Muted';
 }
@@ -1515,6 +1562,7 @@ function distance(a,b){
 }
 
 const totalPath = path.slice(1).reduce((sum,p,i)=>{
+
   const a = path[i];
 
   return sum + Math.hypot(
@@ -1549,7 +1597,12 @@ function pointAt(d){
     d-=len;
   }
 
-  return {x:830,y:485};
+  const lastPoint = path[path.length-1];
+
+  return {
+    x:lastPoint[0],
+    y:lastPoint[1]
+  };
 }
 
 function pathDistance(x,y){
@@ -1593,16 +1646,19 @@ function message(text){
 }
 
 function upgradeCost(t){
+
   return Math.round(
     defs[t.type].cost*(.65+t.level*.65)
   );
 }
 
 function towerDamage(t){
+
   return defs[t.type].damage*(1+(t.level-1)*.58);
 }
 
 function towerRange(t){
+
   return defs[t.type].range+(t.level-1)*12;
 }
 
@@ -1708,6 +1764,7 @@ function reset(){
   gameOver = false;
   waveActive = false;
   spawnLeft = 0;
+  spawnTimer = 0;
 
   $('startOverlay').classList.add('hidden');
   $('endOverlay').classList.add('hidden');
@@ -1837,8 +1894,10 @@ function placeTower(x,y){
 }
 
 function selectTower(t){
+
   selected = t;
   buildType = null;
+
   updateUI();
 }
 
@@ -1846,7 +1905,7 @@ function selectTower(t){
 
 function upgrade(){
 
-  if(!selected || selected.level>=5 || paused)return;
+  if(!selected || selected.level>=5 || paused || gameOver)return;
 
   const cost = upgradeCost(selected);
 
@@ -1877,7 +1936,7 @@ function upgrade(){
 
 function sell(){
 
-  if(!selected || paused)return;
+  if(!selected || paused || gameOver)return;
 
   const refund = Math.floor(selected.spent*.65);
   const old = selected;
@@ -1948,6 +2007,7 @@ function damageEnemy(e,damage,type){
 function hitBullet(b,pos){
 
   if(b.target && enemies.includes(b.target)){
+
     damageEnemy(
       b.target,
       b.damage,
@@ -1970,6 +2030,7 @@ function hitBullet(b,pos){
           p.y-pos.y
         )<=b.splash
       ){
+
         damageEnemy(
           e,
           b.damage*.65,
@@ -2017,13 +2078,16 @@ function update(dt){
 
       enemies = enemies.filter(x=>x!==e);
 
-      burst(690,485,'#fb7185',14);
+      const end = path[path.length-1];
+
+      burst(end[0]-25,end[1],'#fb7185',14);
 
       playTone(210,.14,'sawtooth',.05);
 
       message('-1 Life');
 
       if(lives<=0){
+
         endGame();
         return;
       }
@@ -2579,6 +2643,7 @@ $('startBtn').addEventListener('click',reset);
 $('againBtn').addEventListener('click',reset);
 
 $('restartFromSettings').addEventListener('click',()=>{
+
   closeGuide();
   reset();
 });
@@ -2624,8 +2689,9 @@ let previousFocus = null;
 
 function openGuide(){
 
-  previousFocus = document.activeElement;
+  if(!guideOverlay.classList.contains('hidden'))return;
 
+  previousFocus = document.activeElement;
   previousBodyOverflow = document.body.style.overflow;
 
   guideOverlay.classList.remove('hidden');
@@ -2683,6 +2749,7 @@ function activateGuideTab(tab){
     const active = btn===tab;
 
     btn.classList.toggle('active',active);
+
     btn.setAttribute(
       'aria-selected',
       active ? 'true' : 'false'
@@ -2711,10 +2778,15 @@ guideTabs.forEach((tab,index)=>{
     let next = index;
 
     if(ev.key==='ArrowRight'){
+
       next = (index+1)%guideTabs.length;
+
     }else if(ev.key==='ArrowLeft'){
+
       next = (index-1+guideTabs.length)%guideTabs.length;
+
     }else{
+
       return;
     }
 
