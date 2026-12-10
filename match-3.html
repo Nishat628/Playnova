@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101210">
+<meta name="theme-color" content="#071B1B">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <title>Nova Match 3 – Free Online Gem Matching Puzzle Game | PlayNova</title>
@@ -61,17 +61,18 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  --bg: #101210;
-  --surface: #1A201A;
-  --card: #1A201A;
-  --board: #151B15;
-  --panel: #273027;
-  --accent: #B5F52A;
-  --accent-soft: #D9FF82;
-  --text: #FFFFFF;
-  --muted: #A6B09F;
-  --border: rgba(181,245,42,.15);
-  --shadow: rgba(0,0,0,.4);
+  /* PLAYNOVA PALETTE 6: DARK TEAL + AQUA */
+  --bg: #071B1B;
+  --surface: #10302F;
+  --card: #10302F;
+  --board: #0B2524;
+  --panel: #17413F;
+  --accent: #2DD4BF;
+  --accent-soft: #99F6E4;
+  --text: #E6FFFA;
+  --muted: #A3C5BE;
+  --border: rgba(45,212,191,.20);
+  --shadow: rgba(0,0,0,.42);
 }
 
 * {
@@ -93,7 +94,7 @@ body {
   padding: 14px;
   color: var(--text);
   background:
-    radial-gradient(circle at 50% 0%, rgba(181,245,42,.07), transparent 38%),
+    radial-gradient(circle at 50% 0%, rgba(45,212,191,.10), transparent 40%),
     var(--bg);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -136,13 +137,13 @@ a:focus-visible {
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: linear-gradient(135deg,#B5F52A,#D9FF82);
-  color: #101210;
+  background: linear-gradient(135deg,#2DD4BF,#99F6E4);
+  color: #071B1B;
   display: grid;
   place-items: center;
   font-weight: 950;
   font-size: 18px;
-  box-shadow: 0 5px 18px rgba(181,245,42,.2);
+  box-shadow: 0 5px 18px rgba(45,212,191,.22);
 }
 
 .brand-title {
@@ -184,7 +185,8 @@ a:focus-visible {
 
 .nav-btn:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-soft);
+  background: var(--panel);
 }
 
 .nav-btn:active {
@@ -201,6 +203,7 @@ a:focus-visible {
   margin: 0 0 5px;
   font-weight: 900;
   letter-spacing: -.5px;
+  color: var(--text);
 }
 
 .game-heading p {
@@ -265,13 +268,13 @@ a:focus-visible {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg,#B5F52A,#D9FF82);
-  color: #101210;
-  box-shadow: 0 5px 16px rgba(181,245,42,.15);
+  background: linear-gradient(135deg,#2DD4BF,#99F6E4);
+  color: #071B1B;
+  box-shadow: 0 5px 16px rgba(45,212,191,.18);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg,#D9FF82,#B5F52A);
+  background: linear-gradient(135deg,#99F6E4,#2DD4BF);
 }
 
 .btn-secondary {
@@ -326,7 +329,7 @@ a:focus-visible {
 .tile.selected {
   transform: scale(1.07);
   border-color: var(--accent-soft);
-  box-shadow: 0 0 15px rgba(181,245,42,.75);
+  box-shadow: 0 0 15px rgba(45,212,191,.75);
   z-index: 2;
 }
 
@@ -356,7 +359,7 @@ a:focus-visible {
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(16,18,16,.96);
+  background: rgba(7,27,27,.96);
   backdrop-filter: blur(6px);
   border-radius: 17px;
   display: none;
@@ -448,7 +451,7 @@ a:focus-visible {
 }
 
 .guide-hero {
-  background: linear-gradient(135deg,#273027,#151B15);
+  background: linear-gradient(135deg,#17413F,#0B2524);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 25px 18px;
@@ -458,9 +461,9 @@ a:focus-visible {
 
 .guide-tag {
   display: inline-block;
-  background: rgba(181,245,42,.1);
+  background: rgba(45,212,191,.10);
   color: var(--accent-soft);
-  border: 1px solid rgba(181,245,42,.3);
+  border: 1px solid rgba(45,212,191,.30);
   padding: 6px 12px;
   border-radius: 30px;
   font-size: 10px;
@@ -475,7 +478,7 @@ a:focus-visible {
 }
 
 .guide-hero p {
-  color: #C4CEC0;
+  color: #B8D9D2;
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
@@ -505,7 +508,7 @@ a:focus-visible {
 .guide-card p,
 .guide-card li {
   font-size: 13px;
-  color: #C4CEC0;
+  color: #B8D9D2;
 }
 
 .guide-card p {
@@ -523,7 +526,7 @@ a:focus-visible {
 }
 
 .guide-card strong {
-  color: #FFFFFF;
+  color: #E6FFFA;
 }
 
 .guide-card a {
@@ -539,7 +542,7 @@ a:focus-visible {
 
 .related-games a {
   color: var(--accent-soft);
-  background: rgba(181,245,42,.07);
+  background: rgba(45,212,191,.07);
   border: 1px solid var(--border);
   text-decoration: none;
   border-radius: 10px;
@@ -551,7 +554,7 @@ a:focus-visible {
 }
 
 .related-games a:hover {
-  background: rgba(181,245,42,.15);
+  background: rgba(45,212,191,.16);
   border-color: var(--accent);
 }
 
@@ -572,7 +575,7 @@ a:focus-visible {
 .guide-cta {
   text-align: center;
   padding: 23px 16px;
-  background: linear-gradient(135deg,#273027,#151B15);
+  background: linear-gradient(135deg,#17413F,#0B2524);
   border: 1px solid var(--border);
   border-radius: 17px;
   margin-bottom: 20px;
@@ -748,19 +751,16 @@ a:focus-visible {
 
   <article class="guide-card" id="about">
     <h2>About Nova Match 3</h2>
-
     <p>
       Nova Match 3 is a free online gem matching puzzle game by PlayNova.
       Swap neighboring gems and form horizontal or vertical lines
       containing at least three identical symbols.
     </p>
-
     <p>
       The game features a seven-by-seven board and 25 moves per round.
       Successful matches earn points, while falling gems can create
       extra matches and chain reactions.
     </p>
-
     <p>
       Play directly in your browser on a mobile phone, tablet or desktop.
       Your best score is saved locally in your browser on your device.
@@ -769,7 +769,6 @@ a:focus-visible {
 
   <article class="guide-card" id="how-to-play">
     <h2>How to Play Nova Match 3</h2>
-
     <ol>
       <li>Start a new game to generate a fresh gem board.</li>
       <li>Select a gem and then select an adjacent gem to swap them.</li>
@@ -783,7 +782,6 @@ a:focus-visible {
 
   <article class="guide-card" id="controls-guide">
     <h2>Game Controls</h2>
-
     <h3>Mobile and Tablet</h3>
     <ul>
       <li>Tap one gem to select it.</li>
@@ -808,7 +806,6 @@ a:focus-visible {
 
   <article class="guide-card" id="rules">
     <h2>Game Rules and Scoring</h2>
-
     <ul>
       <li>The board contains 7 rows and 7 columns.</li>
       <li>Each round begins with 25 moves.</li>
@@ -824,36 +821,20 @@ a:focus-visible {
 
   <article class="guide-card" id="tips">
     <h2>Tips and Strategies</h2>
-
     <h3>1. Look for matches near the bottom</h3>
-    <p>
-      Clearing gems near the bottom can move more pieces above them
-      and may create additional matching opportunities.
-    </p>
+    <p>Clearing gems near the bottom can move more pieces above them and may create additional matching opportunities.</p>
 
     <h3>2. Watch for chain reactions</h3>
-    <p>
-      A match can cause new gems to fall into another matching line.
-      These automatic matches help increase your score.
-    </p>
+    <p>A match can cause new gems to fall into another matching line. These automatic matches help increase your score.</p>
 
     <h3>3. Check horizontal and vertical lines</h3>
-    <p>
-      Look across the entire board before making a move. A useful
-      swap may create a match in either direction.
-    </p>
+    <p>Look across the entire board before making a move. A useful swap may create a match in either direction.</p>
 
     <h3>4. Use Shuffle when needed</h3>
-    <p>
-      Shuffle gives you a new arrangement when you want different
-      matching opportunities. It does not consume a move.
-    </p>
+    <p>Shuffle gives you a new arrangement when you want different matching opportunities. It does not consume a move.</p>
 
     <h3>5. Plan your moves</h3>
-    <p>
-      You have 25 moves in each round, so look for swaps that clear
-      several gems or have a chance of producing a chain reaction.
-    </p>
+    <p>You have 25 moves in each round, so look for swaps that clear several gems or have a chance of producing a chain reaction.</p>
   </article>
 
   <article class="guide-card" id="faqs">
@@ -861,17 +842,12 @@ a:focus-visible {
 
     <div class="guide-faq">
       <h3>1. What is Nova Match 3?</h3>
-      <p>
-        Nova Match 3 is a free online puzzle game where you swap
-        neighboring gems to match three or more identical symbols.
-      </p>
+      <p>Nova Match 3 is a free online puzzle game where you swap neighboring gems to match three or more identical symbols.</p>
     </div>
 
     <div class="guide-faq">
       <h3>2. Is Nova Match 3 free to play?</h3>
-      <p>
-        Yes. You can play Nova Match 3 free on the PlayNova website.
-      </p>
+      <p>Yes. You can play Nova Match 3 free on the PlayNova website.</p>
     </div>
 
     <div class="guide-faq">
@@ -881,17 +857,12 @@ a:focus-visible {
 
     <div class="guide-faq">
       <h3>4. How do I make a match?</h3>
-      <p>
-        Swap two neighboring gems to create a horizontal or vertical
-        line containing at least three identical gems.
-      </p>
+      <p>Swap two neighboring gems to create a horizontal or vertical line containing at least three identical gems.</p>
     </div>
 
     <div class="guide-faq">
       <h3>5. Can I play on my phone?</h3>
-      <p>
-        Yes. The game supports touch controls and responsive mobile screens.
-      </p>
+      <p>Yes. The game supports touch controls and responsive mobile screens.</p>
     </div>
 
     <div class="guide-faq">
@@ -901,42 +872,28 @@ a:focus-visible {
 
     <div class="guide-faq">
       <h3>7. What happens after a match?</h3>
-      <p>
-        Matched gems disappear, new gems fall into the board and
-        you earn points.
-      </p>
+      <p>Matched gems disappear, new gems fall into the board and you earn points.</p>
     </div>
 
     <div class="guide-faq">
       <h3>8. How is my best score saved?</h3>
-      <p>
-        Your best score is stored locally in your browser on the
-        device you use to play.
-      </p>
+      <p>Your best score is stored locally in your browser on the device you use to play.</p>
     </div>
 
     <div class="guide-faq">
       <h3>9. What does the Shuffle button do?</h3>
-      <p>
-        It rearranges the gems to provide a different board layout
-        without using a move.
-      </p>
+      <p>It rearranges the gems to provide a different board layout without using a move.</p>
     </div>
 
     <div class="guide-faq">
       <h3>10. How can I improve my score?</h3>
-      <p>
-        Look for larger matches, plan swaps carefully and aim
-        for automatic chain reactions.
-      </p>
+      <p>Look for larger matches, plan swaps carefully and aim for automatic chain reactions.</p>
     </div>
   </article>
 
   <article class="guide-card">
     <h2>Explore More Free Online Games</h2>
-    <p>
-      Discover more free browser games from the PlayNova puzzle and arcade collection.
-    </p>
+    <p>Discover more free browser games from the PlayNova puzzle and arcade collection.</p>
 
     <div class="related-games">
       <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
