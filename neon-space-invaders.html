@@ -1,35 +1,39 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#09051a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="PlayNova">
 
-<title>Neon Space Invaders - Free Online Arcade Game | PlayNova</title>
-<meta name="description" content="Play Neon Space Invaders free online at PlayNova. Destroy alien invaders, survive challenging waves, defeat boss enemies, collect power-ups and beat your high score.">
-<meta name="keywords" content="Neon Space Invaders, free space shooter, alien arcade game, online shooting game, PlayNova">
-<meta name="robots" content="index, follow">
+<title>Neon Space Invaders – Free Space Shooter Game | PlayNova</title>
+<meta name="description" content="Pilot your neon starfighter in Neon Space Invaders. Fight evolving alien formations, survive escalating waves, collect ship upgrades and challenge powerful bosses in this free browser arcade game.">
+<meta name="keywords" content="Neon Space Invaders, space shooter game, alien arcade game, free browser shooter, PlayNova">
 <link rel="canonical" href="https://playnovagames.online/neon-space-invaders.html">
 
-<meta property="og:title" content="Neon Space Invaders | PlayNova">
-<meta property="og:description" content="Defend the galaxy, collect power-ups and defeat alien bosses in this free neon arcade shooter.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Neon Space Invaders | PlayNova">
+<meta property="og:description" content="Pilot your starfighter, break alien formations and survive escalating space battles. Play free on PlayNova.">
 <meta property="og:url" content="https://playnovagames.online/neon-space-invaders.html">
 <meta property="og:site_name" content="PlayNova">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Space Invaders | PlayNova">
-<meta name="twitter:description" content="Destroy alien invaders and protect the galaxy. Play free!">
+<meta name="twitter:description" content="Fight alien formations, collect upgrades and take on powerful bosses in this free space shooter.">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Neon Space Invaders",
-  "description": "A free browser-based neon space shooter featuring alien waves, power-ups and boss battles.",
+  "description": "An original browser-based arcade space shooter. Pilot a neon starfighter, destroy alien formations, collect upgrades and survive increasingly difficult waves.",
   "genre": ["Arcade", "Space Shooter"],
   "gamePlatform": "Web Browser",
   "applicationCategory": "Game",
   "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
   "url": "https://playnovagames.online/neon-space-invaders.html",
   "publisher": {
     "@type": "Organization",
@@ -54,16 +58,17 @@ gtag('config','G-T97V3MGW7D');
 
 <style>
 :root{
- --bg:#09051a;
- --panel:#120c27;
- --panel2:#1a1035;
+ --bg:#090711;
+ --surface:#100d1b;
+ --surface2:#171126;
  --purple:#a855f7;
- --purple2:#7c3aed;
+ --light-purple:#d8b4fe;
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --footer:#080610;
+ --border:#39264f;
  --cyan:#67e8f9;
  --pink:#fb7185;
- --text:#f8f7ff;
- --muted:#a9a0c4;
- --border:#39245f;
 }
 
 *{
@@ -74,16 +79,17 @@ gtag('config','G-T97V3MGW7D');
 
 html{
  background:var(--bg);
+ scroll-behavior:smooth;
 }
 
 body{
+ min-height:100vh;
+ padding:12px 10px 30px;
  background:
-  radial-gradient(ellipse at top,#1c1040 0%,transparent 48%),
+  radial-gradient(ellipse at 50% 0%,#25143e 0%,transparent 48%),
   var(--bg);
  color:var(--text);
  font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;
- padding:12px 10px 30px;
 }
 
 button{
@@ -101,15 +107,16 @@ button{
 
 button:hover{
  background:#38205d;
- border-color:#a855f7;
+ border-color:var(--purple);
 }
 
 button:active{
- transform:scale(.96);
+ transform:scale(.97);
 }
 
-button:focus-visible{
- outline:2px solid var(--cyan);
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--light-purple);
  outline-offset:3px;
 }
 
@@ -118,8 +125,6 @@ button:focus-visible{
  max-width:650px;
  margin:0 auto;
 }
-
-/* COMPACT GAME HEADER */
 
 .topbar{
  display:flex;
@@ -130,20 +135,18 @@ button:focus-visible{
 }
 
 .brand{
- color:#d8b4fe;
+ color:var(--light-purple);
  font-size:12px;
  letter-spacing:3px;
  font-weight:900;
 }
 
 .game-label{
- color:#82769f;
+ color:var(--muted);
  font-size:10px;
  letter-spacing:1.5px;
  text-align:right;
 }
-
-/* SCORE PANEL */
 
 .stats{
  display:grid;
@@ -153,7 +156,7 @@ button:focus-visible{
 }
 
 .stat{
- background:linear-gradient(145deg,#1b1234,#100b23);
+ background:linear-gradient(145deg,#1b1234,var(--surface));
  border:1px solid var(--border);
  border-radius:12px;
  padding:10px 5px;
@@ -176,12 +179,10 @@ button:focus-visible{
  font-variant-numeric:tabular-nums;
 }
 
-/* GAME FRAME */
-
 .game-box{
  position:relative;
- background:#08051a;
- border:1px solid #8b5cf6;
+ background:#080610;
+ border:1px solid var(--purple);
  border-radius:17px;
  padding:7px;
  overflow:hidden;
@@ -198,12 +199,10 @@ canvas{
  height:auto;
  aspect-ratio:400/560;
  margin:auto;
- background:#08051a;
+ background:#080610;
  border-radius:10px;
  touch-action:none;
 }
-
-/* GAME OVER / START OVERLAY */
 
 .game-overlay{
  position:absolute;
@@ -212,7 +211,7 @@ canvas{
  align-items:center;
  justify-content:center;
  text-align:center;
- background:rgba(5,3,20,.88);
+ background:rgba(5,3,20,.89);
  backdrop-filter:blur(7px);
  border-radius:10px;
  z-index:5;
@@ -228,12 +227,12 @@ canvas{
  color:#fff;
  font-size:clamp(23px,6vw,34px);
  line-height:1.15;
- text-shadow:0 0 18px #a855f7;
+ text-shadow:0 0 18px var(--purple);
  margin-bottom:12px;
 }
 
 .overlay-content p{
- color:#c4b5fd;
+ color:#d2c2ee;
  font-size:13px;
  line-height:1.7;
  margin-bottom:19px;
@@ -251,8 +250,6 @@ canvas{
 .primary-btn:hover{
  background:linear-gradient(135deg,#a855f7,#6366f1);
 }
-
-/* MOBILE GAME CONTROLS */
 
 .mobile-controls{
  display:flex;
@@ -279,11 +276,9 @@ canvas{
  width:105px;
  font-size:14px;
  letter-spacing:1px;
- background:linear-gradient(135deg,#7c3aed,#be185d);
+ background:linear-gradient(135deg,#7c3aed,#9333ea);
  border-color:#c084fc;
 }
-
-/* ACTION BUTTONS */
 
 .controls{
  display:flex;
@@ -300,26 +295,22 @@ canvas{
 
 .controls .how-btn{
  background:#24143e;
- border-color:#a855f7;
+ border-color:var(--purple);
  color:#e9d5ff;
 }
-
-/* POWER-UP STATUS */
 
 .status-line{
  min-height:22px;
  margin-top:8px;
  text-align:center;
- color:#a9a0c4;
+ color:var(--muted);
  font-size:11px;
  letter-spacing:.4px;
 }
 
 .status-line strong{
- color:#67e8f9;
+ color:var(--cyan);
 }
-
-/* HOW TO PLAY MODAL */
 
 .modal{
  position:fixed;
@@ -328,7 +319,7 @@ canvas{
  align-items:center;
  justify-content:center;
  padding:15px;
- background:rgba(3,2,12,.82);
+ background:rgba(3,2,12,.84);
  backdrop-filter:blur(9px);
  z-index:100000;
 }
@@ -360,7 +351,7 @@ canvas{
 }
 
 .modal-head h2{
- color:#d8b4fe;
+ color:var(--light-purple);
  font-size:21px;
 }
 
@@ -374,7 +365,7 @@ canvas{
 }
 
 .modal-content h3{
- color:#67e8f9;
+ color:var(--cyan);
  font-size:15px;
  margin:18px 0 8px;
 }
@@ -391,12 +382,12 @@ canvas{
 }
 
 .modal-content a{
- color:#d8b4fe;
+ color:var(--light-purple);
  text-decoration:none;
 }
 
 .modal-content a:hover{
- color:#67e8f9;
+ color:var(--cyan);
 }
 
 .related-games{
@@ -412,7 +403,7 @@ canvas{
  border:1px solid #7042bb;
  border-radius:8px;
  padding:7px 10px;
- color:#d8b4fe;
+ color:var(--light-purple);
  font-size:12px;
 }
 
@@ -427,12 +418,10 @@ canvas{
  background:#0c0920;
  border:1px solid #38245f;
  border-radius:9px;
- color:#a99bc8;
+ color:var(--muted);
  font-size:11px;
  line-height:1.6;
 }
-
-/* FULLSCREEN */
 
 .game-box:fullscreen,
 .game-box:-webkit-full-screen{
@@ -451,7 +440,7 @@ canvas{
  align-items:center;
  justify-content:flex-start;
  overflow:hidden;
- background:#08051a;
+ background:#080610;
  box-shadow:none;
  z-index:99999;
 }
@@ -566,7 +555,10 @@ canvas{
 }
 
 @media(prefers-reduced-motion:reduce){
- *{
+ *,
+ *::before,
+ *::after{
+  scroll-behavior:auto!important;
   transition:none!important;
  }
 }
@@ -578,10 +570,10 @@ canvas{
 
 <header class="topbar">
  <div class="brand">PLAYNOVA ARCADE</div>
- <div class="game-label">SPACE DEFENSE SYSTEM</div>
+ <div class="game-label">GALACTIC DEFENSE</div>
 </header>
 
-<div class="stats">
+<div class="stats" aria-label="Game statistics">
  <div class="stat">
   <small>SCORE</small>
   <strong id="score">0</strong>
@@ -599,42 +591,41 @@ canvas{
 <div class="game-box" id="gameBox">
 
  <canvas id="game" width="400" height="560"
-  aria-label="Neon Space Invaders game area"></canvas>
+  aria-label="Neon Space Invaders game area. Move your spaceship, shoot alien enemies and avoid incoming projectiles."
+  role="img"></canvas>
 
  <div class="game-overlay" id="gameOverlay">
   <div class="overlay-content">
    <h2 id="overlayTitle">NEON SPACE INVADERS</h2>
    <p id="overlayMessage">
-    Defend the galaxy.<br>
-    Destroy the invaders and survive!
+    An alien fleet is approaching.<br>
+    Take control of your starfighter and defend the galaxy.
    </p>
-   <button class="primary-btn" id="startBtn">START GAME</button>
+   <button type="button" class="primary-btn" id="startBtn">START GAME</button>
   </div>
  </div>
 
- <div class="mobile-controls">
-  <button id="leftBtn" aria-label="Move left">◀</button>
-  <button id="fireBtn" class="fire" aria-label="Fire">FIRE</button>
-  <button id="rightBtn" aria-label="Move right">▶</button>
+ <div class="mobile-controls" aria-label="Touch game controls">
+  <button type="button" id="leftBtn" aria-label="Move spaceship left">◀</button>
+  <button type="button" id="fireBtn" class="fire" aria-label="Fire laser">FIRE</button>
+  <button type="button" id="rightBtn" aria-label="Move spaceship right">▶</button>
  </div>
 
 </div>
 
 <div class="controls">
- <button id="pauseBtn">Ⅱ PAUSE</button>
- <button id="soundBtn">SOUND: ON</button>
- <button id="restartBtn">RESTART</button>
- <button id="fullscreenBtn">⛶ FULL SCREEN</button>
- <button class="how-btn" id="howBtn">HOW TO PLAY</button>
+ <button type="button" id="pauseBtn">Ⅱ PAUSE</button>
+ <button type="button" id="soundBtn">SOUND: ON</button>
+ <button type="button" id="restartBtn">RESTART</button>
+ <button type="button" id="fullscreenBtn">⛶ FULL SCREEN</button>
+ <button type="button" class="how-btn" id="howBtn">HOW TO PLAY</button>
 </div>
 
-<div class="status-line" id="statusLine">
-Power-ups and boss battles await.
+<div class="status-line" id="statusLine" aria-live="polite">
+Your next mission begins when you are ready.
 </div>
 
 </div>
-
-<!-- HOW TO PLAY POPUP -->
 
 <div class="modal" id="howModal" role="dialog"
  aria-modal="true" aria-labelledby="modalTitle">
@@ -642,103 +633,143 @@ Power-ups and boss battles await.
  <div class="modal-panel">
 
   <div class="modal-head">
-   <h2 id="modalTitle">HOW TO PLAY</h2>
-   <button class="close-modal" id="closeHowBtn"
+   <h2 id="modalTitle">MISSION BRIEFING</h2>
+   <button type="button" class="close-modal" id="closeHowBtn"
     aria-label="Close instructions">×</button>
   </div>
 
   <div class="modal-content">
 
-   <h3>About Neon Space Invaders</h3>
+   <h3>Your Mission</h3>
    <p>
-    Neon Space Invaders is a free online arcade shooter.
-    Pilot your spaceship, destroy alien invaders, collect
-    powerful upgrades and defend the galaxy through
-    increasingly challenging waves.
+    Neon Space Invaders puts you in command of a lone starfighter
+    defending its flight path against an advancing alien force.
+    Enemy formations change as you progress. Some ships move
+    faster, while heavier units require more than one hit.
+    Clear each formation to reach the next wave.
    </p>
 
-   <h3>Game Features</h3>
+   <h3>How a Battle Works</h3>
    <ul>
-    <li>Multiple alien enemy types.</li>
-    <li>Progressive waves with increasing difficulty.</li>
-    <li>Boss battles every fifth wave.</li>
-    <li>Rapid Fire, Shield and Extra Life power-ups.</li>
-    <li>Combo scoring for consecutive enemy kills.</li>
-    <li>Saved personal best score.</li>
-    <li>Sound effects and fullscreen mode.</li>
-    <li>Keyboard and mobile touch controls.</li>
+    <li>Your ship starts with three lives.</li>
+    <li>Move horizontally to line up shots and avoid enemy fire.</li>
+    <li>Your laser can destroy ordinary enemies with one hit.</li>
+    <li>Armoured enemies need additional hits.</li>
+    <li>Enemy formations become more demanding as waves increase.</li>
+    <li>Every fifth wave brings a boss encounter.</li>
+    <li>The battle ends if an enemy formation reaches your ship or you lose all lives.</li>
    </ul>
 
-   <h3>Controls</h3>
+   <h3>Ship Controls</h3>
    <ul>
-    <li>Left Arrow / A: Move left.</li>
-    <li>Right Arrow / D: Move right.</li>
-    <li>Space: Shoot.</li>
-    <li>P: Pause or resume.</li>
-    <li>Mobile: Use left, FIRE and right buttons.</li>
+    <li><strong>Left Arrow or A:</strong> Move left.</li>
+    <li><strong>Right Arrow or D:</strong> Move right.</li>
+    <li><strong>Space:</strong> Fire your laser.</li>
+    <li><strong>P:</strong> Pause or resume the battle.</li>
+    <li><strong>Mobile:</strong> Hold the left or right arrow to steer. Hold FIRE to shoot.</li>
    </ul>
 
-   <h3>Power-Ups</h3>
+   <h3>Alien Fleet</h3>
    <ul>
-    <li><strong>Rapid Fire:</strong> Shoot faster for a limited time.</li>
-    <li><strong>Shield:</strong> Temporarily protect your spaceship.</li>
-    <li><strong>Extra Life:</strong> Add one life to your ship.</li>
+    <li><strong>Standard invaders:</strong> The main formation. Destroy them to clear a wave.</li>
+    <li><strong>Fast invaders:</strong> More agile targets that become part of later formations.</li>
+    <li><strong>Armoured invaders:</strong> Tougher enemies that take more than one laser hit.</li>
    </ul>
 
-   <h3>Boss Battles</h3>
+   <h3>Power-Up Modules</h3>
+   <ul>
+    <li><strong>Rapid Fire:</strong> Increases your firing speed for a limited time.</li>
+    <li><strong>Shield:</strong> Protects your ship from enemy projectiles temporarily.</li>
+    <li><strong>Extra Life:</strong> Restores one life, up to the maximum of five.</li>
+   </ul>
+
+   <h3>Boss Encounters</h3>
    <p>
-    A powerful alien boss appears every fifth wave.
-    Keep moving, avoid its projectiles and hit it repeatedly
-    to defeat it. Bosses have a health bar.
+    A boss arrives after every four regular waves. Watch the
+    health bar above the boss to track your progress. Bosses
+    move across the screen and launch groups of projectiles.
+    Keep steering while firing to avoid getting trapped in one
+    position. Defeating a boss awards a score bonus.
    </p>
 
-   <h3>Tips for a Higher Score</h3>
+   <h3>Scoring and Combos</h3>
+   <p>
+    Destroying enemies earns points based on their type and
+    formation row. Consecutive eliminations build a combo.
+    Maintaining a combo increases the bonus awarded for each
+    further elimination. Collecting a power-up also adds points.
+    Your final score is compared with your saved personal best.
+   </p>
+
+   <h3>Battle Strategies</h3>
    <ul>
-    <li>Keep moving to avoid enemy fire.</li>
-    <li>Destroy enemies quickly to maintain your combo.</li>
-    <li>Collect power-ups whenever it is safe.</li>
-    <li>Save your shield for dangerous moments.</li>
-    <li>Defeat the boss to earn a large score bonus.</li>
+    <li>Do not stay in one place when enemy shots are approaching.</li>
+    <li>Target the lower rows before the formation gets too close.</li>
+    <li>Use rapid fire when several enemies are grouped together.</li>
+    <li>Collect a shield when the screen becomes difficult to navigate.</li>
+    <li>During boss encounters, keep moving and watch the projectile pattern.</li>
+    <li>Build a steady combo rather than taking unnecessary risks.</li>
    </ul>
 
-   <h3>Explore More PlayNova Games</h3>
+   <h3>Frequently Asked Questions</h3>
+
+   <h3>Can I play Neon Space Invaders for free?</h3>
+   <p>
+    Yes. The game is free to play in a supported web browser.
+    No game download is required.
+   </p>
+
+   <h3>Does it work on phones and tablets?</h3>
+   <p>
+    Yes. Touch controls let you move your ship and fire using
+    the on-screen buttons.
+   </p>
+
+   <h3>How do I pause the game?</h3>
+   <p>
+    Select the Pause button or press P on your keyboard.
+    Select Resume to continue.
+   </p>
+
+   <h3>When does a boss appear?</h3>
+   <p>
+    Boss encounters take place on every fifth wave.
+    Defeat the boss to continue to the next wave.
+   </p>
+
+   <h3>Will my best score be saved?</h3>
+   <p>
+    Your best score is stored in your browser on this device.
+    Clearing browser storage may remove that saved score.
+   </p>
+
+   <h3>Can I play in fullscreen?</h3>
+   <p>
+    Yes. Use the Full Screen button if your browser supports
+    fullscreen mode.
+   </p>
+
+   <h3>Discover More PlayNova Games</h3>
    <div class="related-games">
     <a href="neon-dash.html">Neon Dash</a>
     <a href="neon-road-rush.html">Neon Road Rush</a>
     <a href="fruit-merge-mania.html">Fruit Merge Mania</a>
     <a href="bubble-shooter.html">Bubble Shooter</a>
-    <a href="nova-2048.html">2048 Puzzle</a>
+    <a href="nova-2048.html">Nova 2048</a>
     <a href="match-3.html">Match 3</a>
-    <a href="brick-breaker.html">Neon Brick Breaker</a>
-    <a href="color-reflex.html">Color Reflex Rush</a>
-    <a href="snake-dash.html">Nova Snake Dash</a>
-    <a href="lane-hopper.html">Nova Lane Hopper</a>
-    <a href="stack-tower.html">Stack Tower</a>
     <a href="block-blast.html">Block Blast</a>
-    <a href="solitaire.html">Solitaire</a>
+    <a href="snake-dash.html">Snake Dash</a>
+    <a href="stack-tower.html">Stack Tower</a>
     <a href="typing-challenge.html">Typing Challenge</a>
     <a href="city-tycoon.html">City Tycoon</a>
     <a href="hexa-stack-vs.html">Hexa Stack VS</a>
     <a href="index.html">All PlayNova Games</a>
    </div>
 
-   <h3>Frequently Asked Questions</h3>
-
-   <h3>Is Neon Space Invaders free?</h3>
-   <p>Yes. You can play it free in your browser without downloading anything.</p>
-
-   <h3>Can I play on mobile?</h3>
-   <p>Yes. The game includes touch controls for phones and tablets.</p>
-
-   <h3>Does the game save my best score?</h3>
-   <p>Yes. Your best score is saved locally in your browser.</p>
-
-   <h3>How do I defeat the boss?</h3>
-   <p>Keep shooting while moving to avoid its attacks. The boss health bar shows its remaining health.</p>
-
    <div class="modal-note">
-    PlayNova games run in your browser. Your saved best score
-    is stored on this device and browser.
+    PlayNova saves your personal best score locally in your
+    browser. Game progress and saved scores may not transfer
+    between different devices or browsers.
    </div>
 
   </div>
@@ -752,103 +783,102 @@ Power-ups and boss battles await.
    ELEMENTS
 ========================================= */
 
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
 
-const scoreEl = document.getElementById("score");
-const bestEl = document.getElementById("best");
-const waveEl = document.getElementById("wave");
+const scoreEl=document.getElementById("score");
+const bestEl=document.getElementById("best");
+const waveEl=document.getElementById("wave");
 
-const overlay = document.getElementById("gameOverlay");
-const overlayTitle = document.getElementById("overlayTitle");
-const overlayMessage = document.getElementById("overlayMessage");
-const startBtn = document.getElementById("startBtn");
+const overlay=document.getElementById("gameOverlay");
+const overlayTitle=document.getElementById("overlayTitle");
+const overlayMessage=document.getElementById("overlayMessage");
+const startBtn=document.getElementById("startBtn");
 
-const pauseBtn = document.getElementById("pauseBtn");
-const soundBtn = document.getElementById("soundBtn");
-const restartBtn = document.getElementById("restartBtn");
-const fullscreenBtn = document.getElementById("fullscreenBtn");
-const howBtn = document.getElementById("howBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const soundBtn=document.getElementById("soundBtn");
+const restartBtn=document.getElementById("restartBtn");
+const fullscreenBtn=document.getElementById("fullscreenBtn");
+const howBtn=document.getElementById("howBtn");
 
-const gameBox = document.getElementById("gameBox");
-const statusLine = document.getElementById("statusLine");
+const gameBox=document.getElementById("gameBox");
+const statusLine=document.getElementById("statusLine");
 
-const howModal = document.getElementById("howModal");
-const closeHowBtn = document.getElementById("closeHowBtn");
+const howModal=document.getElementById("howModal");
+const closeHowBtn=document.getElementById("closeHowBtn");
+
+const W=400;
+const H=560;
 
 /* =========================================
    GAME STATE
 ========================================= */
 
-const W = 400;
-const H = 560;
+let score=0;
+let best=0;
+let wave=1;
+let lives=3;
 
-let score = 0;
-let best = 0;
-let wave = 1;
-let lives = 3;
+let running=false;
+let paused=false;
+let gameOver=false;
+let soundOn=true;
 
-let running = false;
-let paused = false;
-let gameOver = false;
-let soundOn = true;
+let bullets=[];
+let enemies=[];
+let enemyBullets=[];
+let particles=[];
+let powerUps=[];
+let stars=[];
 
-let bullets = [];
-let enemies = [];
-let enemyBullets = [];
-let particles = [];
-let powerUps = [];
-let stars = [];
+let boss=null;
 
-let boss = null;
+let enemyDirection=1;
+let enemySpeed=.65;
 
-let enemyDirection = 1;
-let enemySpeed = 0.65;
+let lastShot=0;
+let lastEnemyShot=0;
+let lastBossShot=0;
 
-let lastShot = 0;
-let lastEnemyShot = 0;
-let lastBossShot = 0;
+let animationId=null;
+let audioCtx=null;
+let noiseBuffer=null;
 
-let animationId = null;
-let audioCtx = null;
-let noiseBuffer = null;
+let rapidFireUntil=0;
+let shieldUntil=0;
 
-let rapidFireUntil = 0;
-let shieldUntil = 0;
+let combo=0;
+let comboUntil=0;
+let comboMultiplier=1;
 
-let combo = 0;
-let comboUntil = 0;
-let comboMultiplier = 1;
+let lastFrame=0;
 
-let frameTime = 0;
-let lastFrame = 0;
-
-const keys = {
+const keys={
  left:false,
  right:false,
  fire:false
 };
 
-const player = {
+const player={
  x:200,
  y:480,
  speed:5
 };
 
 /* =========================================
-   BEST SCORE
+   SAVE BEST SCORE
 ========================================= */
 
 try{
- best = Number(localStorage.getItem("novaSpaceBest")) || 0;
+ best=Number(localStorage.getItem("novaSpaceBest"))||0;
 }catch(e){
- best = 0;
+ best=0;
 }
 
-bestEl.textContent = best;
+bestEl.textContent=best;
 
 /* =========================================
-   STARS
+   STAR FIELD
 ========================================= */
 
 for(let i=0;i<90;i++){
@@ -862,7 +892,7 @@ for(let i=0;i<90;i++){
 }
 
 /* =========================================
-   AUDIO
+   AUDIO SYSTEM
 ========================================= */
 
 function ensureAudio(){
@@ -870,22 +900,22 @@ function ensureAudio(){
 
  try{
   if(!audioCtx){
-   const AudioClass = window.AudioContext || window.webkitAudioContext;
+   const AudioClass=window.AudioContext||window.webkitAudioContext;
    if(!AudioClass) return null;
-   audioCtx = new AudioClass();
+   audioCtx=new AudioClass();
   }
 
-  if(audioCtx.state === "suspended"){
+  if(audioCtx.state==="suspended"){
    audioCtx.resume();
   }
 
   if(!noiseBuffer){
-   const length = audioCtx.sampleRate;
-   noiseBuffer = audioCtx.createBuffer(1,length,audioCtx.sampleRate);
-   const data = noiseBuffer.getChannelData(0);
+   const length=audioCtx.sampleRate;
+   noiseBuffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate);
+   const data=noiseBuffer.getChannelData(0);
 
    for(let i=0;i<length;i++){
-    data[i] = Math.random()*2-1;
+    data[i]=Math.random()*2-1;
    }
   }
 
@@ -896,15 +926,15 @@ function ensureAudio(){
 }
 
 function playTone(freq,duration=.07,type="square",volume=.05,endFreq=null){
- const audio = ensureAudio();
+ const audio=ensureAudio();
  if(!audio) return;
 
  try{
-  const now = audio.currentTime;
-  const osc = audio.createOscillator();
-  const gain = audio.createGain();
+  const now=audio.currentTime;
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
 
-  osc.type = type;
+  osc.type=type;
   osc.frequency.setValueAtTime(freq,now);
 
   if(endFreq){
@@ -925,17 +955,17 @@ function playTone(freq,duration=.07,type="square",volume=.05,endFreq=null){
 }
 
 function playNoise(duration=.2,frequency=700,volume=.07){
- const audio = ensureAudio();
- if(!audio || !noiseBuffer) return;
+ const audio=ensureAudio();
+ if(!audio||!noiseBuffer) return;
 
  try{
-  const now = audio.currentTime;
-  const source = audio.createBufferSource();
-  const filter = audio.createBiquadFilter();
-  const gain = audio.createGain();
+  const now=audio.currentTime;
+  const source=audio.createBufferSource();
+  const filter=audio.createBiquadFilter();
+  const gain=audio.createGain();
 
-  source.buffer = noiseBuffer;
-  filter.type = "lowpass";
+  source.buffer=noiseBuffer;
+  filter.type="lowpass";
   filter.frequency.setValueAtTime(frequency,now);
   filter.frequency.exponentialRampToValueAtTime(90,now+duration);
 
@@ -993,108 +1023,103 @@ function soundGameOver(){
 }
 
 /* =========================================
-   STATS / STATUS
+   SCORE AND STATUS
 ========================================= */
 
 function updateStats(){
- scoreEl.textContent = score;
- bestEl.textContent = best;
- waveEl.textContent = wave;
+ scoreEl.textContent=score;
+ bestEl.textContent=best;
+ waveEl.textContent=wave;
 }
 
 function updateStatus(){
- const now = Date.now();
- const active = [];
+ const now=Date.now();
+ const active=[];
 
- if(rapidFireUntil>now){
-  active.push("RAPID FIRE");
- }
+ if(rapidFireUntil>now) active.push("RAPID FIRE");
+ if(shieldUntil>now) active.push("SHIELD");
 
- if(shieldUntil>now){
-  active.push("SHIELD");
- }
-
- if(combo>1 && comboUntil>now){
+ if(combo>1&&comboUntil>now){
   active.push("COMBO x"+comboMultiplier);
  }
 
- if(boss){
-  active.push("BOSS BATTLE");
- }
+ if(boss) active.push("BOSS BATTLE");
 
- statusLine.innerHTML = active.length
-  ? "<strong>"+active.join(" · ")+"</strong>"
-  : "Power-ups and boss battles await.";
+ statusLine.textContent=active.length
+  ?active.join(" · ")
+  :"Your next mission begins when you are ready.";
 }
 
 /* =========================================
-   ENEMY CREATION
+   ENEMY FORMATIONS
 ========================================= */
 
 function createEnemies(){
- enemies = [];
- boss = null;
+ enemies=[];
+ boss=null;
 
- const rows = Math.min(2+Math.floor(wave/2),5);
- const cols = 8;
- const gapX = 44;
- const startX = 44;
+ const rows=Math.min(2+Math.floor(wave/2),5);
+ const cols=8;
+ const gapX=44;
+ const startX=44;
 
  for(let r=0;r<rows;r++){
   for(let c=0;c<cols;c++){
+   let type="normal";
 
-   let type = "normal";
-
-   if(wave>=2 && (r+c)%5===0){
-    type = "fast";
+   if(wave>=2&&(r+c)%5===0){
+    type="fast";
    }
 
-   if(wave>=3 && r===rows-1 && c%3===0){
-    type = "heavy";
+   if(wave>=3&&r===rows-1&&c%3===0){
+    type="heavy";
    }
 
-   const hp = type==="heavy" ? 2 : 1;
+   const hp=type==="heavy"?2:1;
 
    enemies.push({
     x:startX+c*gapX,
     y:60+r*38,
     row:r,
-    type:type,
-    hp:hp,
+    type,
+    hp,
     maxHp:hp,
     alive:true,
-    color:type==="fast" ? "#67e8f9" :
-          type==="heavy" ? "#f97316" : "#a78bfa",
-    speed:type==="fast" ? 1.4 : type==="heavy" ? .65 : 1
+    color:type==="fast"?"#67e8f9":
+          type==="heavy"?"#f97316":"#a78bfa",
+    speed:type==="fast"?1.4:
+          type==="heavy"?.65:1
    });
   }
  }
 
- enemySpeed = .55 + wave*.09;
- enemyDirection = 1;
+ enemySpeed=.55+wave*.09;
+ enemyDirection=1;
 }
 
 /* =========================================
-   BOSS
+   BOSS SYSTEM
 ========================================= */
 
 function createBoss(){
- enemies = [];
- enemyBullets = [];
+ enemies=[];
+ enemyBullets=[];
 
- boss = {
+ const hp=Math.min(18+wave*2,60);
+
+ boss={
   x:W/2,
   y:105,
   width:100,
   height:48,
-  hp:Math.min(18+wave*2,60),
-  maxHp:Math.min(18+wave*2,60),
+  hp,
+  maxHp:hp,
   direction:1,
   speed:1.2+wave*.08,
   phase:0
  };
 
- statusLine.innerHTML = "<strong>WARNING: BOSS APPROACHING</strong>";
+ statusLine.textContent="WARNING: BOSS APPROACHING";
  playTone(130,.4,"sawtooth",.08,55);
 }
 
@@ -1134,8 +1159,6 @@ function drawBoss(){
 
  ctx.restore();
 
- /* Boss health bar */
-
  const barW=150;
  const barH=8;
  const barX=(W-barW)/2;
@@ -1148,7 +1171,7 @@ function drawBoss(){
  ctx.fillRect(
   barX,
   barY,
-  barW*(boss.hp/boss.maxHp),
+  barW*Math.max(0,boss.hp/boss.maxHp),
   barH
  );
 
@@ -1162,7 +1185,7 @@ function drawBoss(){
 }
 
 /* =========================================
-   RESET GAME
+   RESET
 ========================================= */
 
 function resetGame(){
@@ -1224,10 +1247,8 @@ function resetGame(){
 ========================================= */
 
 function drawBackground(delta=1){
- ctx.fillStyle="#08051a";
+ ctx.fillStyle="#080610";
  ctx.fillRect(0,0,W,H);
-
- /* Subtle nebula glow */
 
  const glow=ctx.createRadialGradient(200,180,20,200,180,300);
  glow.addColorStop(0,"rgba(124,58,237,.12)");
@@ -1242,7 +1263,7 @@ function drawBackground(delta=1){
   ctx.fillRect(s.x,s.y,s.size,s.size);
   ctx.globalAlpha=1;
 
-  if(running && !paused){
+  if(running&&!paused){
    s.y+=s.speed*delta;
 
    if(s.y>H){
@@ -1254,7 +1275,7 @@ function drawBackground(delta=1){
 }
 
 /* =========================================
-   PLAYER
+   PLAYER SHIP
 ========================================= */
 
 function drawPlayer(){
@@ -1304,7 +1325,7 @@ function drawPlayer(){
 }
 
 /* =========================================
-   ENEMIES
+   ENEMY DRAWING
 ========================================= */
 
 function drawEnemy(e){
@@ -1343,7 +1364,7 @@ function drawEnemy(e){
 
  ctx.restore();
 
- if(e.maxHp>1 && e.hp<e.maxHp){
+ if(e.maxHp>1&&e.hp<e.maxHp){
   ctx.fillStyle="#2a183d";
   ctx.fillRect(e.x-15,e.y-20,30,4);
 
@@ -1358,7 +1379,7 @@ function drawEnemy(e){
 
 function shoot(){
  const now=Date.now();
- const cooldown=now<rapidFireUntil ? 95 : 220;
+ const cooldown=now<rapidFireUntil?95:220;
 
  if(now-lastShot<cooldown) return;
 
@@ -1367,7 +1388,7 @@ function shoot(){
  bullets.push({
   x:player.x,
   y:player.y-20,
-  speed:now<rapidFireUntil ? 10 : 8,
+  speed:now<rapidFireUntil?10:8,
   damage:1
  });
 
@@ -1409,7 +1430,7 @@ function bossShoot(){
  enemyBullets.push({
   x:boss.x-25,
   y:boss.y+25,
-  speed:speed,
+  speed,
   type:"boss"
  });
 
@@ -1423,26 +1444,26 @@ function bossShoot(){
  enemyBullets.push({
   x:boss.x+25,
   y:boss.y+25,
-  speed:speed,
+  speed,
   type:"boss"
  });
 }
 
 /* =========================================
-   PARTICLES
+   PARTICLE EFFECTS
 ========================================= */
 
 function addParticles(x,y,color,count=12){
  for(let i=0;i<count;i++){
   particles.push({
-   x:x,
-   y:y,
+   x,
+   y,
    vx:(Math.random()-.5)*6,
    vy:(Math.random()-.5)*6,
    life:25+Math.random()*10,
    maxLife:35,
    size:2+Math.random()*3,
-   color:color
+   color
   });
  }
 }
@@ -1478,9 +1499,9 @@ function spawnPowerUp(x,y){
  const type=types[Math.floor(Math.random()*types.length)];
 
  powerUps.push({
-  x:x,
-  y:y,
-  type:type,
+  x,
+  y,
+  type,
   speed:1.5
  });
 }
@@ -1510,7 +1531,7 @@ function drawPowerUps(){
   ctx.fill();
 
   ctx.shadowBlur=0;
-  ctx.fillStyle="#08051a";
+  ctx.fillStyle="#080610";
   ctx.font="bold 14px Arial";
   ctx.textAlign="center";
   ctx.textBaseline="middle";
@@ -1525,13 +1546,13 @@ function collectPowerUp(p){
 
  if(p.type==="rapid"){
   rapidFireUntil=Math.max(rapidFireUntil,now)+8000;
-  statusLine.innerHTML="<strong>RAPID FIRE ACTIVATED!</strong>";
+  statusLine.textContent="RAPID FIRE ACTIVATED";
  }else if(p.type==="shield"){
   shieldUntil=Math.max(shieldUntil,now)+7000;
-  statusLine.innerHTML="<strong>SHIELD ACTIVATED!</strong>";
+  statusLine.textContent="SHIELD ACTIVATED";
  }else if(p.type==="life"){
   lives=Math.min(5,lives+1);
-  statusLine.innerHTML="<strong>EXTRA LIFE COLLECTED!</strong>";
+  statusLine.textContent="EXTRA LIFE COLLECTED";
  }
 
  score+=50;
@@ -1540,7 +1561,7 @@ function collectPowerUp(p){
 }
 
 /* =========================================
-   COMBO SYSTEM
+   COMBO SCORING
 ========================================= */
 
 function registerKill(){
@@ -1559,14 +1580,14 @@ function registerKill(){
  score+=bonus;
 
  if(combo>=4){
-  statusLine.innerHTML="<strong>COMBO x"+comboMultiplier+"! +"+bonus+"</strong>";
+  statusLine.textContent="COMBO x"+comboMultiplier+"! +"+bonus;
  }
 
  updateStats();
 }
 
 /* =========================================
-   WAVE / BOSS PROGRESSION
+   WAVE PROGRESSION
 ========================================= */
 
 function nextWave(){
@@ -1580,7 +1601,7 @@ function nextWave(){
  }else{
   createEnemies();
   soundWave();
-  statusLine.innerHTML="<strong>WAVE "+wave+" — INCOMING!</strong>";
+  statusLine.textContent="WAVE "+wave+" — INCOMING";
  }
 
  updateStats();
@@ -1654,15 +1675,13 @@ function loseLife(){
 }
 
 /* =========================================
-   UPDATE GAME
+   UPDATE GAME WORLD
 ========================================= */
 
 function updateGame(delta){
- if(!running || paused) return;
+ if(!running||paused) return;
 
  const now=Date.now();
-
- /* Player movement */
 
  if(keys.left) player.x-=player.speed*delta;
  if(keys.right) player.x+=player.speed*delta;
@@ -1671,15 +1690,11 @@ function updateGame(delta){
 
  if(keys.fire) shoot();
 
- /* Player bullets */
-
  bullets.forEach(b=>{
   b.y-=b.speed*delta;
  });
 
  bullets=bullets.filter(b=>b.y>0);
-
- /* Power-up movement */
 
  powerUps.forEach(p=>{
   p.y+=p.speed*delta;
@@ -1687,15 +1702,11 @@ function updateGame(delta){
 
  powerUps=powerUps.filter(p=>p.y<H+20);
 
- /* Enemy bullets */
-
  enemyBullets.forEach(b=>{
   b.y+=b.speed*delta;
  });
 
  enemyBullets=enemyBullets.filter(b=>b.y<H+30);
-
- /* Enemy movement */
 
  const active=enemies.filter(e=>e.alive);
  let hitEdge=false;
@@ -1703,7 +1714,7 @@ function updateGame(delta){
  active.forEach(e=>{
   e.x+=enemyDirection*enemySpeed*e.speed*delta;
 
-  if(e.x>W-20 || e.x<20){
+  if(e.x>W-20||e.x<20){
    hitEdge=true;
   }
  });
@@ -1716,18 +1727,14 @@ function updateGame(delta){
   });
  }
 
- /* Enemy shooting */
-
  if(active.length){
   enemyShoot();
  }
 
- /* Boss movement and shooting */
-
  if(boss){
   boss.x+=boss.direction*boss.speed*delta;
 
-  if(boss.x>W-60 || boss.x<60){
+  if(boss.x>W-60||boss.x<60){
    boss.direction*=-1;
   }
 
@@ -1735,7 +1742,7 @@ function updateGame(delta){
   bossShoot();
  }
 
- /* Player bullet collisions */
+ /* Player laser collision */
 
  bullets.forEach(b=>{
   if(b.y<0) return;
@@ -1753,10 +1760,14 @@ function updateGame(delta){
     playTone(220,.04,"square",.025,120);
 
     if(boss.hp<=0){
-     addParticles(boss.x,boss.y,"#fb7185",45);
+     const defeatedBoss=boss;
+
+     addParticles(defeatedBoss.x,defeatedBoss.y,"#fb7185",45);
      score+=500+wave*50;
      boss=null;
+
      soundBoss();
+     updateStats();
      nextWave();
     }
    }
@@ -1765,7 +1776,7 @@ function updateGame(delta){
   }
 
   enemies.forEach(e=>{
-   if(!e.alive || b.y<0) return;
+   if(!e.alive||b.y<0) return;
 
    const hit=
     Math.abs(b.x-e.x)<18 &&
@@ -1779,8 +1790,8 @@ function updateGame(delta){
      e.alive=false;
 
      const points=
-      e.type==="heavy" ? 30 :
-      e.type==="fast" ? 20 : 10;
+      e.type==="heavy"?30:
+      e.type==="fast"?20:10;
 
      score+=points*(e.row+1);
      registerKill();
@@ -1798,7 +1809,7 @@ function updateGame(delta){
   });
  });
 
- /* Enemy bullet collision */
+ /* Enemy projectile collision */
 
  enemyBullets.forEach(b=>{
   if(b.y>H+20) return;
@@ -1815,7 +1826,7 @@ function updateGame(delta){
 
  if(!running) return;
 
- /* Power-up collision */
+ /* Power-up collection */
 
  powerUps.forEach(p=>{
   const hit=
@@ -1830,24 +1841,22 @@ function updateGame(delta){
 
  if(!running) return;
 
- /* Invaders reach player */
+ /* Formation reaches player */
 
  enemies.forEach(e=>{
-  if(e.alive && e.y>player.y-25){
+  if(e.alive&&e.y>player.y-25){
    endGame();
   }
  });
 
  if(!running) return;
 
- /* Wave completion */
+ /* Formation cleared */
 
- if(!boss && enemies.length>0 &&
+ if(!boss&&enemies.length>0&&
     enemies.every(e=>!e.alive)){
   nextWave();
  }
-
- /* Combo timeout */
 
  if(now>comboUntil){
   combo=0;
@@ -1859,7 +1868,7 @@ function updateGame(delta){
 }
 
 /* =========================================
-   DRAW GAME
+   RENDER GAME
 ========================================= */
 
 function drawGame(delta=1){
@@ -1875,8 +1884,6 @@ function drawGame(delta=1){
 
  drawPlayer();
 
- /* Player lasers */
-
  bullets.forEach(b=>{
   ctx.save();
   ctx.shadowBlur=15;
@@ -1886,12 +1893,10 @@ function drawGame(delta=1){
   ctx.restore();
  });
 
- /* Alien lasers */
-
  enemyBullets.forEach(b=>{
   ctx.save();
 
-  const color=b.type==="boss" ? "#fb7185" : "#f472b6";
+  const color=b.type==="boss"?"#fb7185":"#f472b6";
 
   ctx.shadowBlur=12;
   ctx.shadowColor=color;
@@ -1903,14 +1908,10 @@ function drawGame(delta=1){
 
  drawParticles();
 
- /* Lives */
-
- ctx.fillStyle="#c4b5fd";
+ ctx.fillStyle="#d8b4fe";
  ctx.font="13px Arial";
  ctx.textAlign="left";
  ctx.fillText("LIVES: "+"♥ ".repeat(Math.max(0,lives)),12,25);
-
- /* Rapid fire indicator */
 
  if(Date.now()<rapidFireUntil){
   ctx.fillStyle="#67e8f9";
@@ -1919,16 +1920,12 @@ function drawGame(delta=1){
   ctx.fillText("RAPID FIRE",W-12,25);
  }
 
- /* Shield indicator */
-
  if(Date.now()<shieldUntil){
   ctx.fillStyle="#a78bfa";
   ctx.font="11px Arial";
   ctx.textAlign="right";
   ctx.fillText("SHIELD",W-12,42);
  }
-
- /* Pause screen */
 
  if(paused){
   ctx.fillStyle="rgba(5,3,20,.72)";
@@ -1946,7 +1943,7 @@ function drawGame(delta=1){
 }
 
 /* =========================================
-   GAME LOOP
+   MAIN ANIMATION LOOP
 ========================================= */
 
 function loop(timestamp){
@@ -1972,11 +1969,11 @@ function loop(timestamp){
 }
 
 /* =========================================
-   START / RESTART
+   START AND RESTART
 ========================================= */
 
 startBtn.addEventListener("click",()=>{
- if(!running || gameOver){
+ if(!running||gameOver){
   resetGame();
  }
 });
@@ -1986,24 +1983,24 @@ restartBtn.addEventListener("click",()=>{
 });
 
 /* =========================================
-   PAUSE / RESUME
+   PAUSE AND RESUME
 ========================================= */
 
 function togglePause(){
- if(!running || gameOver) return;
+ if(!running||gameOver) return;
 
  paused=!paused;
 
  pauseBtn.textContent=paused
-  ? "▶ RESUME"
-  : "Ⅱ PAUSE";
+  ?"▶ RESUME"
+  :"Ⅱ PAUSE";
 
  keys.left=false;
  keys.right=false;
  keys.fire=false;
 
  if(paused){
-  statusLine.innerHTML="<strong>GAME PAUSED</strong>";
+  statusLine.textContent="GAME PAUSED";
  }else{
   updateStatus();
  }
@@ -2012,15 +2009,15 @@ function togglePause(){
 pauseBtn.addEventListener("click",togglePause);
 
 /* =========================================
-   SOUND
+   SOUND TOGGLE
 ========================================= */
 
 soundBtn.addEventListener("click",()=>{
  soundOn=!soundOn;
 
  soundBtn.textContent=soundOn
-  ? "SOUND: ON"
-  : "SOUND: OFF";
+  ?"SOUND: ON"
+  :"SOUND: OFF";
 
  if(soundOn){
   playTone(520,.08,"triangle",.05,740);
@@ -2033,30 +2030,36 @@ soundBtn.addEventListener("click",()=>{
 
 fullscreenBtn.addEventListener("click",async()=>{
  try{
-  if(!document.fullscreenElement){
+  if(!document.fullscreenElement&&
+     !document.webkitFullscreenElement){
+
    if(gameBox.requestFullscreen){
     await gameBox.requestFullscreen();
    }else if(gameBox.webkitRequestFullscreen){
     gameBox.webkitRequestFullscreen();
    }else{
-    alert("Fullscreen is not supported by this browser.");
+    statusLine.textContent="Fullscreen is not supported by this browser.";
    }
   }else{
-   await document.exitFullscreen();
+   if(document.exitFullscreen){
+    await document.exitFullscreen();
+   }else if(document.webkitExitFullscreen){
+    document.webkitExitFullscreen();
+   }
   }
  }catch(e){
-  alert("Unable to enter fullscreen. Please try your browser's fullscreen option.");
+  statusLine.textContent="Unable to enter fullscreen. Check browser permissions.";
  }
 });
 
 function updateFullscreenButton(){
  const isFullscreen=
-  document.fullscreenElement===gameBox ||
+  document.fullscreenElement===gameBox||
   document.webkitFullscreenElement===gameBox;
 
  fullscreenBtn.textContent=isFullscreen
-  ? "✕ EXIT FULL SCREEN"
-  : "⛶ FULL SCREEN";
+  ?"✕ EXIT FULL SCREEN"
+  :"⛶ FULL SCREEN";
 
  keys.left=false;
  keys.right=false;
@@ -2067,17 +2070,25 @@ document.addEventListener("fullscreenchange",updateFullscreenButton);
 document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
 
 /* =========================================
-   HOW TO PLAY MODAL
+   INSTRUCTIONS MODAL
 ========================================= */
 
+let previousFocus=null;
+
 function openHowTo(){
+ previousFocus=document.activeElement;
  howModal.classList.add("open");
  closeHowBtn.focus();
 }
 
 function closeHowTo(){
  howModal.classList.remove("open");
- howBtn.focus();
+
+ if(previousFocus&&typeof previousFocus.focus==="function"){
+  previousFocus.focus();
+ }else{
+  howBtn.focus();
+ }
 }
 
 howBtn.addEventListener("click",openHowTo);
@@ -2090,7 +2101,7 @@ howModal.addEventListener("click",e=>{
 });
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape" && howModal.classList.contains("open")){
+ if(e.key==="Escape"&&howModal.classList.contains("open")){
   closeHowTo();
  }
 });
@@ -2103,18 +2114,18 @@ document.addEventListener("keydown",e=>{
  if(howModal.classList.contains("open")) return;
 
  if(
-  e.code==="ArrowLeft" ||
-  e.code==="ArrowRight" ||
+  e.code==="ArrowLeft"||
+  e.code==="ArrowRight"||
   e.code==="Space"
  ){
   e.preventDefault();
  }
 
- if(e.code==="ArrowLeft" || e.code==="KeyA"){
+ if(e.code==="ArrowLeft"||e.code==="KeyA"){
   keys.left=true;
  }
 
- if(e.code==="ArrowRight" || e.code==="KeyD"){
+ if(e.code==="ArrowRight"||e.code==="KeyD"){
   keys.right=true;
  }
 
@@ -2122,17 +2133,17 @@ document.addEventListener("keydown",e=>{
   keys.fire=true;
  }
 
- if(e.code==="KeyP"){
+ if(e.code==="KeyP"&&!e.repeat){
   togglePause();
  }
 });
 
 document.addEventListener("keyup",e=>{
- if(e.code==="ArrowLeft" || e.code==="KeyA"){
+ if(e.code==="ArrowLeft"||e.code==="KeyA"){
   keys.left=false;
  }
 
- if(e.code==="ArrowRight" || e.code==="KeyD"){
+ if(e.code==="ArrowRight"||e.code==="KeyD"){
   keys.right=false;
  }
 
@@ -2148,7 +2159,7 @@ window.addEventListener("blur",()=>{
 });
 
 /* =========================================
-   MOBILE CONTROLS
+   MOBILE HOLD CONTROLS
 ========================================= */
 
 function holdButton(id,key){
@@ -2157,7 +2168,7 @@ function holdButton(id,key){
  function press(e){
   e.preventDefault();
 
-  if(paused || !running) return;
+  if(paused||!running) return;
 
   keys[key]=true;
 
@@ -2191,7 +2202,7 @@ function showInitialScreen(){
  drawBackground();
  drawPlayer();
 
- ctx.fillStyle="#c4b5fd";
+ ctx.fillStyle="#d8b4fe";
  ctx.font="14px Arial";
  ctx.textAlign="center";
  ctx.fillText("READY FOR BATTLE?",W/2,420);
