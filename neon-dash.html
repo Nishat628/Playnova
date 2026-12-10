@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071B1B">
+<meta name="theme-color" content="#090711">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <title>Neon Dash – Free Online Arcade Runner Game | PlayNova</title>
@@ -63,17 +62,19 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  --bg: #071B1B;
-  --surface: #0D2928;
-  --surface-2: #10302F;
-  --panel: #123735;
-  --panel-2: #17413F;
-  --accent: #35D6C5;
-  --accent-soft: #8AF5E8;
-  --text: #F1FFFC;
-  --muted: #9BBDB8;
-  --border: rgba(53,214,197,.20);
-  --shadow: rgba(0,0,0,.42);
+  color-scheme: dark;
+  --bg: #090711;
+  --surface: #100d1b;
+  --surface-2: #171126;
+  --panel: #211633;
+  --panel-2: #291b40;
+  --accent: #a855f7;
+  --accent-soft: #d8b4fe;
+  --text: #f7f3ff;
+  --muted: #a49ab5;
+  --border: rgba(168,85,247,.22);
+  --shadow: rgba(0,0,0,.45);
+  --footer-bg: #080610;
 }
 
 * {
@@ -194,7 +195,7 @@ canvas {
 }
 
 .shield-pill {
-  background: #0D2928EE;
+  background: #100d1bee;
   border: 1.5px solid var(--accent);
   color: var(--accent-soft);
   font-size: 11px;
@@ -206,7 +207,7 @@ canvas {
 
 .shield-pill.active {
   display: inline-block;
-  box-shadow: 0 0 12px #35D6C588;
+  box-shadow: 0 0 12px #a855f788;
 }
 
 .level-toast {
@@ -215,12 +216,12 @@ canvas {
   left: 50%;
   transform: translateX(-50%) scale(.9);
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-  color: #06201E;
+  color: #090711;
   font-size: clamp(15px, 3.8vw, 22px);
   font-weight: 900;
   padding: 7px 18px;
   border-radius: 999px;
-  box-shadow: 0 0 24px #35D6C577;
+  box-shadow: 0 0 24px #a855f777;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s, transform .2s;
@@ -242,7 +243,7 @@ canvas {
   flex-direction: column;
   text-align: center;
   padding: 20px;
-  background: #071B1BDD;
+  background: #090711dd;
   backdrop-filter: blur(5px);
 }
 
@@ -253,7 +254,7 @@ canvas {
 .overlay h2 {
   color: var(--accent);
   font-size: clamp(24px, 5vw, 44px);
-  text-shadow: 0 0 18px #35D6C577;
+  text-shadow: 0 0 18px #a855f777;
   margin-bottom: 10px;
 }
 
@@ -271,7 +272,7 @@ canvas {
   margin-top: -6px;
   margin-bottom: 14px;
   font-size: 14px;
-  text-shadow: 0 0 10px #35D6C566;
+  text-shadow: 0 0 10px #a855f766;
 }
 
 .hidden {
@@ -284,9 +285,9 @@ button {
   font-weight: 800;
   border-radius: 10px;
   padding: 10px 12px;
-  color: #06201E;
+  color: #090711;
   background: var(--accent);
-  box-shadow: 0 0 14px #35D6C533;
+  box-shadow: 0 0 14px #a855f733;
   transition: background .15s, border-color .15s, transform .15s;
   touch-action: manipulation;
   font-size: 12.5px;
@@ -339,8 +340,8 @@ button:disabled {
 #jumpBtn {
   flex: 1.55;
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-  color: #06201E;
-  box-shadow: 0 0 16px #35D6C544;
+  color: #090711;
+  box-shadow: 0 0 16px #a855f744;
   font-size: 13px !important;
 }
 
@@ -368,7 +369,7 @@ button:disabled {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #041313E8;
+  background: #090711e8;
   backdrop-filter: blur(5px);
   display: none;
   align-items: center;
@@ -461,13 +462,13 @@ button:disabled {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 900;
-  background: #274341;
+  background: #291b40;
   color: var(--muted);
 }
 
 .toggle-pill.on {
   background: var(--accent);
-  color: #06201E;
+  color: #090711;
 }
 
 .back-btn {
@@ -480,7 +481,7 @@ button:disabled {
 }
 
 .modal-body p, .modal-body li {
-  color: #C8E0DC;
+  color: #c8bdd8;
   font-size: 13.5px;
   line-height: 1.65;
   margin-bottom: 10px;
@@ -562,10 +563,12 @@ button:disabled {
 .site-footer {
   width: min(960px, calc(100% - 28px));
   margin: 0 auto;
-  padding: 0 0 22px;
+  padding: 16px 0 22px;
   text-align: center;
   color: var(--muted);
   font-size: 12px;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
 }
 
 .site-footer a {
@@ -1079,7 +1082,7 @@ function createCollectible() {
   });
 }
 
-function createParticles(x, y, count = 14, color = "#35D6C5") {
+function createParticles(x, y, count = 14, color = "#a855f7") {
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 60 + Math.random() * 250;
@@ -1233,7 +1236,7 @@ function drawPlayer() {
   );
 
   if (player.hasShield) {
-    ctx.strokeStyle = "#35D6C5";
+    ctx.strokeStyle = "#a855f7";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(0, -player.h / 2, 36, 0, Math.PI * 2);
@@ -1287,8 +1290,8 @@ function drawCollectibles() {
       ctx.textBaseline = "middle";
       ctx.fillText("$", c.x, c.y + 1);
     } else {
-      ctx.fillStyle = "#35D6C5";
-      ctx.shadowColor = "#35D6C5";
+      ctx.fillStyle = "#a855f7";
+      ctx.shadowColor = "#a855f7";
       ctx.shadowBlur = 16;
 
       ctx.beginPath();
@@ -1296,7 +1299,7 @@ function drawCollectibles() {
       ctx.fill();
 
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#06201E";
+      ctx.fillStyle = "#090711";
       ctx.font = "bold 14px Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -1488,8 +1491,8 @@ function checkCollisions() {
         shieldPill.classList.add("active");
 
         playTone(720, .14, "triangle");
-        createParticles(c.x, c.y, 14, "#35D6C5");
-        addPopup("SHIELD!", c.x, c.y - 10, "#8AF5E8");
+        createParticles(c.x, c.y, 14, "#a855f7");
+        addPopup("SHIELD!", c.x, c.y - 10, "#d8b4fe");
       }
 
       collectibles.splice(i, 1);
@@ -1523,14 +1526,14 @@ function checkCollisions() {
           player.x + player.w / 2,
           player.y + player.h / 2,
           16,
-          "#35D6C5"
+          "#a855f7"
         );
 
         addPopup(
           "SAVED!",
           player.x + player.w / 2,
           player.y - 10,
-          "#8AF5E8"
+          "#d8b4fe"
         );
 
         return;
@@ -1750,7 +1753,7 @@ modalBody.addEventListener("click", e => {
           Reach higher levels every 150 points as the game gets faster.</li>
 
           <li><strong>Coins and Shields:</strong>
-          Collect golden coins for bonus points and cyan shields to survive
+          Collect golden coins for bonus points and purple shields to survive
           one obstacle impact.</li>
 
           <li><strong>Best Score:</strong>
@@ -1814,7 +1817,7 @@ modalBody.addEventListener("click", e => {
 
         <h3>What does the Shield power-up do?</h3>
         <p>
-          A cyan S orb gives you protection against one obstacle collision.
+          A purple S orb gives you protection against one obstacle collision.
         </p>
 
         <h3>How do I unlock higher levels?</h3>
