@@ -1,40 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080817">
-
-<title>Neon Road Rush - Free Online Racing Game | PlayNova</title>
-
-<meta name="description" content="Play Neon Road Rush free online at PlayNova! Dodge traffic, collect golden coins, race through neon highways and beat your high score in this exciting mobile-friendly arcade game.">
-<meta name="keywords" content="Neon Road Rush, free online racing game, neon car game, traffic racing game, endless driving game, arcade games, browser games, PlayNova">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
 <meta name="author" content="PlayNova">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="application-name" content="PlayNova">
+
+<title>Neon Road Rush – Free Online Racing Game | PlayNova</title>
+<meta name="description" content="Play Neon Road Rush free on PlayNova. Dodge traffic across three neon highway lanes, collect golden coins and beat your best score in this fast-paced browser racing game.">
 
 <link rel="canonical" href="https://playnovagames.online/neon-road-rush.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Neon Road Rush - Free Online Racing Game | PlayNova">
-<meta property="og:description" content="Dodge traffic, collect coins and beat your high score in this exciting free neon racing game.">
+<meta property="og:title" content="Neon Road Rush – Free Online Racing Game | PlayNova">
+<meta property="og:description" content="Dodge traffic, collect golden coins and survive the neon highway in this free browser racing game.">
 <meta property="og:url" content="https://playnovagames.online/neon-road-rush.html">
 <meta property="og:site_name" content="PlayNova">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Road Rush | PlayNova">
-<meta name="twitter:description" content="Race through neon highways, dodge traffic and collect coins. Play free on PlayNova!">
+<meta name="twitter:description" content="Race through three neon highway lanes, dodge traffic and collect coins. Play free on PlayNova.">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Neon Road Rush",
-  "description": "A free browser-based neon arcade racing game. Dodge traffic, collect golden coins and beat your highest score.",
+  "description": "A free browser-based three-lane arcade racing game. Dodge incoming traffic, collect golden coins and try to beat your highest score.",
   "genre": ["Arcade", "Racing", "Endless Runner"],
   "gamePlatform": "Web Browser",
   "applicationCategory": "Game",
   "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
   "url": "https://playnovagames.online/neon-road-rush.html",
   "offers": {
     "@type": "Offer",
@@ -58,39 +59,135 @@ gtag('config','G-T97V3MGW7D');
 </script>
 
 <style>
+:root{
+ --bg:#090711;
+ --surface:#100d1b;
+ --surface2:#171126;
+ --purple:#a855f7;
+ --purple-light:#d8b4fe;
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --footer:#080610;
+ --border:#38274d;
+ --border-light:#49315f;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth}
-body{background:#080817;color:white;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
 button{font:inherit;cursor:pointer}
-a{color:#c084fc;text-decoration:none}
 
-.page{max-width:850px;margin:auto;padding:15px}
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--purple-light);
+ outline-offset:3px;
+}
 
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
-.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
-.logo span{color:#a855f7}
-.back{color:#d8b4fe;border:1px solid #49315f;padding:9px 13px;border-radius:9px;font-size:12px}
+a{
+ color:var(--purple-light);
+ text-decoration:none;
+}
 
-.heading{text-align:center;margin:12px 0 16px}
-.heading h1{font-size:clamp(27px,5vw,42px);font-weight:900}
-.heading h1 span{color:#c084fc}
-.heading p{color:#aaa2c0;font-size:12px;margin-top:7px}
+.page{
+ max-width:850px;
+ margin:auto;
+ padding:15px;
+}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-.stat{background:#151126;border:1px solid #38274d;border-radius:12px;padding:11px;text-align:center}
-.stat small{display:block;color:#a99bbd;font-size:10px;margin-bottom:5px}
-.stat strong{font-size:20px;color:#e9d5ff}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+ gap:10px;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:var(--text);
+ text-decoration:none;
+}
+
+.logo span{color:var(--purple)}
+
+.back{
+ color:var(--purple-light);
+ border:1px solid var(--border-light);
+ padding:9px 13px;
+ border-radius:9px;
+ font-size:12px;
+}
+
+.back:hover{background:var(--surface2)}
+
+.heading{
+ text-align:center;
+ margin:12px 0 16px;
+}
+
+.heading h1{
+ font-size:clamp(27px,5vw,42px);
+ font-weight:900;
+ letter-spacing:.5px;
+}
+
+.heading h1 span{color:var(--purple-light)}
+
+.heading p{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:7px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-bottom:12px;
+}
+
+.stat{
+ background:var(--surface2);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:11px;
+ text-align:center;
+}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:5px;
+ letter-spacing:.6px;
+}
+
+.stat strong{
+ font-size:20px;
+ color:var(--purple-light);
+ font-variant-numeric:tabular-nums;
+}
 
 .game-wrap{
  position:relative;
  width:100%;
  max-width:480px;
  margin:auto;
- border:2px solid #543078;
+ border:2px solid var(--border-light);
  border-radius:17px;
  overflow:hidden;
- background:#090b20;
- box-shadow:0 0 35px #8b35d633;
+ background:var(--bg);
+ box-shadow:0 0 35px #a855f733;
 }
 
 .game-wrap:fullscreen,
@@ -106,7 +203,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  align-items:center;
  justify-content:space-between;
  padding:12px;
- background:#080817;
+ background:var(--bg);
 }
 
 .game-wrap:fullscreen canvas,
@@ -126,12 +223,17 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  flex-shrink:0;
 }
 
-canvas{display:block;width:100%;height:auto;touch-action:none}
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ touch-action:none;
+}
 
 .overlay{
  position:absolute;
  inset:0;
- background:#080817df;
+ background:#080610eF;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -142,19 +244,35 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
 .overlay.hidden{display:none}
 
-.panel{width:100%;max-width:300px}
-.panel h2{font-size:29px;color:#e9d5ff;margin-bottom:10px}
-.panel p{font-size:13px;color:#bdb0d0;line-height:1.7;margin-bottom:17px}
+.panel{
+ width:100%;
+ max-width:300px;
+}
+
+.panel h2{
+ font-size:29px;
+ color:var(--purple-light);
+ margin-bottom:10px;
+}
+
+.panel p{
+ font-size:13px;
+ color:#c4b8d4;
+ line-height:1.7;
+ margin-bottom:17px;
+}
 
 .main-btn{
  border:0;
- background:linear-gradient(100deg,#812bd1,#c15af5);
+ background:linear-gradient(100deg,#812bd1,#a855f7);
  color:white;
  padding:13px 28px;
  border-radius:10px;
  font-weight:900;
  box-shadow:0 0 22px #a855f755;
 }
+
+.main-btn:hover{filter:brightness(1.12)}
 
 .controls{
  display:flex;
@@ -169,8 +287,8 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
  height:53px;
  border-radius:12px;
  border:1px solid #68438a;
- background:#19112b;
- color:white;
+ background:var(--surface2);
+ color:var(--text);
  font-size:23px;
  touch-action:none;
  user-select:none;
@@ -188,15 +306,19 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 }
 
 .small-btn{
- background:#191329;
- color:#d8b4fe;
- border:1px solid #49315f;
+ background:var(--surface2);
+ color:var(--purple-light);
+ border:1px solid var(--border-light);
  border-radius:9px;
  padding:10px 16px;
  font-size:12px;
 }
 
-/* HOW TO PLAY BUTTON */
+.small-btn:hover{
+ background:#241735;
+ border-color:var(--purple);
+}
+
 .guide-action{
  display:flex;
  justify-content:center;
@@ -209,12 +331,13 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
  font-size:13px;
 }
 
-/* GUIDE POPUP */
+/* GUIDE MODAL */
+
 .guide-modal{
  position:fixed;
  inset:0;
  z-index:10000;
- background:rgba(4,3,10,.85);
+ background:rgba(4,3,10,.88);
  backdrop-filter:blur(8px);
  display:none;
  align-items:center;
@@ -228,10 +351,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
  width:100%;
  max-width:620px;
  max-height:88vh;
+ max-height:88dvh;
  display:flex;
  flex-direction:column;
- background:#151025;
- border:1px solid rgba(192,132,252,.35);
+ background:var(--surface);
+ border:1px solid rgba(168,85,247,.4);
  border-radius:19px;
  overflow:hidden;
  box-shadow:0 25px 80px rgba(0,0,0,.7);
@@ -249,18 +373,17 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .guide-header h2{
  font-size:18px;
  font-weight:900;
- color:#f3e8ff;
+ color:var(--text);
 }
 
 .close-guide{
  width:35px;
  height:35px;
  border-radius:9px;
- border:1px solid #49315f;
+ border:1px solid var(--border-light);
  background:#241a39;
  color:white;
  font-size:21px;
- cursor:pointer;
 }
 
 .guide-tabs{
@@ -273,13 +396,12 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
 .guide-tab{
  padding:10px 6px;
- background:#0e0a1b;
- color:#a99bbd;
- border:1px solid #38274d;
+ background:var(--bg);
+ color:var(--muted);
+ border:1px solid var(--border);
  border-radius:9px;
  font-size:11px;
  font-weight:800;
- cursor:pointer;
 }
 
 .guide-tab.active{
@@ -298,7 +420,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .guide-page.active{display:block}
 
 .guide-page h3{
- color:#c084fc;
+ color:var(--purple-light);
  font-size:15px;
  margin:0 0 10px;
 }
@@ -313,12 +435,17 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 }
 
 .guide-page p{margin-bottom:11px}
+
 .guide-page ul,
-.guide-page ol{padding-left:20px;margin-top:8px}
+.guide-page ol{
+ padding-left:20px;
+ margin-top:8px;
+}
+
 .guide-page li{margin-bottom:7px}
 
 .faq-item{
- background:#0e0a1b;
+ background:var(--bg);
  border:1px solid #302344;
  border-radius:11px;
  padding:13px;
@@ -328,7 +455,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .faq-item strong{
  display:block;
  font-size:13px;
- color:white;
+ color:var(--text);
  margin-bottom:6px;
 }
 
@@ -346,19 +473,18 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
 .games-grid a{
  display:block;
- background:#191329;
+ background:var(--surface2);
  border:1px solid #3f2957;
  border-radius:9px;
  padding:10px 11px;
- color:#e9d5ff;
- text-decoration:none;
+ color:var(--purple-light);
  font-size:12px;
  transition:.2s;
 }
 
 .games-grid a:hover{
  background:#2d1b49;
- border-color:#c084fc;
+ border-color:var(--purple);
 }
 
 .guide-footer{
@@ -377,7 +503,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
  .heading h1{font-size:30px}
  .control{width:80px;height:55px}
  .guide-modal{padding:10px}
- .guide-panel{max-height:90vh;border-radius:16px}
+ .guide-panel{
+  max-height:90vh;
+  max-height:90dvh;
+  border-radius:16px;
+ }
  .guide-header{padding:14px 16px}
  .guide-content{padding:16px}
  .guide-tab{font-size:10px;padding:10px 3px}
@@ -387,6 +517,16 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 @media(max-width:360px){
  .actions{gap:7px}
  .small-btn{padding:9px 10px;font-size:11px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,
+ *::before,
+ *::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
@@ -399,76 +539,88 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 <a href="index.html" class="back">← Back to Games</a>
 </header>
 
+<main>
 <div class="heading">
 <h1>NEON <span>ROAD RUSH</span></h1>
 <p>Dodge traffic. Collect coins. Rule the highway.</p>
 </div>
 
-<div class="stats">
-<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-<div class="stat"><small>COINS</small><strong id="coins">0</strong></div>
-<div class="stat"><small>BEST</small><strong id="best">0</strong></div>
+<div class="stats" aria-label="Game statistics">
+<div class="stat">
+<small>SCORE</small>
+<strong id="score" aria-live="polite">0</strong>
+</div>
+<div class="stat">
+<small>COINS</small>
+<strong id="coins">0</strong>
+</div>
+<div class="stat">
+<small>BEST</small>
+<strong id="best">0</strong>
+</div>
 </div>
 
 <div class="game-wrap" id="gameWrap">
-<canvas id="game" width="400" height="650"></canvas>
+<canvas id="game" width="400" height="650" aria-label="Neon Road Rush racing game. Avoid traffic and collect coins.">
+Your browser does not support HTML canvas.
+</canvas>
 
 <div class="controls">
-<button class="control" id="leftBtn" aria-label="Move left">◀</button>
-<button class="control" id="rightBtn" aria-label="Move right">▶</button>
+<button class="control" id="leftBtn" type="button" aria-label="Move left">◀</button>
+<button class="control" id="rightBtn" type="button" aria-label="Move right">▶</button>
 </div>
 
 <div class="overlay" id="overlay">
 <div class="panel">
 <h2 id="messageTitle">NEON ROAD RUSH</h2>
 <p id="messageText">Race through the neon highway. Avoid traffic and collect golden coins to beat your best score!</p>
-<button class="main-btn" id="startBtn">START RACING</button>
+<button class="main-btn" id="startBtn" type="button">START RACING</button>
 </div>
 </div>
 </div>
 
 <div class="actions">
-<button class="small-btn" id="pauseBtn">Ⅱ Pause</button>
-<button class="small-btn" id="soundBtn">♫ Sound: On</button>
-<button class="small-btn" id="fullscreenBtn">⛶ Full Screen</button>
-<button class="small-btn" id="restartBtn">↻ Restart</button>
+<button class="small-btn" id="pauseBtn" type="button">Ⅱ Pause</button>
+<button class="small-btn" id="soundBtn" type="button" aria-pressed="true">♫ Sound: On</button>
+<button class="small-btn" id="fullscreenBtn" type="button">⛶ Full Screen</button>
+<button class="small-btn" id="restartBtn" type="button">↻ Restart</button>
 </div>
 
 <div class="guide-action">
-<button class="small-btn guide-btn" id="howToPlayBtn">ⓘ How to Play</button>
+<button class="small-btn guide-btn" id="howToPlayBtn" type="button">ⓘ How to Play</button>
 </div>
-
+</main>
 </div>
 
 <!-- GUIDE POPUP -->
-<div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-<div class="guide-panel">
+<div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-hidden="true">
+<div class="guide-panel" tabindex="-1">
 
 <div class="guide-header">
 <h2 id="guideTitle">Neon Road Rush Guide</h2>
 <button class="close-guide" id="closeGuideBtn" type="button" aria-label="Close guide">×</button>
 </div>
 
-<div class="guide-tabs">
-<button class="guide-tab active" data-tab="how" type="button">How to Play</button>
-<button class="guide-tab" data-tab="about" type="button">About Game</button>
-<button class="guide-tab" data-tab="faqs" type="button">FAQs</button>
+<div class="guide-tabs" role="tablist" aria-label="Game guide sections">
+<button class="guide-tab active" id="tab-how" data-tab="how" type="button" role="tab" aria-selected="true" aria-controls="guide-how">How to Play</button>
+<button class="guide-tab" id="tab-about" data-tab="about" type="button" role="tab" aria-selected="false" aria-controls="guide-about">About Game</button>
+<button class="guide-tab" id="tab-faqs" data-tab="faqs" type="button" role="tab" aria-selected="false" aria-controls="guide-faqs">FAQs</button>
 </div>
 
 <div class="guide-content">
 
-<div class="guide-page active" id="guide-how">
+<div class="guide-page active" id="guide-how" role="tabpanel" aria-labelledby="tab-how">
 <h3>How to Play Neon Road Rush</h3>
-<p>Drive through a glowing three-lane highway, avoid incoming traffic and collect golden coins. Stay on the road as long as possible to achieve a higher score.</p>
+<p>Neon Road Rush is a three-lane highway survival game. Drive through incoming traffic, collect golden coins and stay on the road for as long as possible. Your score increases while you survive, and the challenge becomes faster as your score grows.</p>
 
 <h3>Game Instructions</h3>
 <ol>
 <li>Press <strong>Start Racing</strong> to begin your race.</li>
-<li>Use the left and right buttons to move between the three lanes.</li>
-<li>Avoid incoming traffic cars. A collision will end your race.</li>
-<li>Collect golden coins to earn extra points.</li>
-<li>Stay alert as your driving speed increases with your score.</li>
-<li>Try to beat your personal best score in every race.</li>
+<li>Move between the three lanes using the left and right controls.</li>
+<li>Avoid incoming traffic cars. Hitting another vehicle ends your race.</li>
+<li>Collect golden coins to earn 25 bonus points per coin.</li>
+<li>Watch the road carefully because traffic becomes harder to avoid as the speed increases.</li>
+<li>Try to beat your personal best score with every new race.</li>
 </ol>
 
 <h3>Controls</h3>
@@ -478,42 +630,55 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 <li><strong>Pause:</strong> Press the Pause button or Spacebar.</li>
 <li><strong>Resume:</strong> Press Resume to continue your race.</li>
 <li><strong>Restart:</strong> Press Restart to begin a new race.</li>
-<li><strong>Fullscreen:</strong> Expand the game using the Full Screen button.</li>
+<li><strong>Fullscreen:</strong> Use the Full Screen button to expand the game.</li>
 </ul>
 
 <h3>Scoring Tips</h3>
 <ul>
-<li>Keep driving to increase your score.</li>
-<li>Collect golden coins for bonus points.</li>
-<li>Watch the traffic carefully before changing lanes.</li>
-<li>Plan your movements early when the speed increases.</li>
+<li>Your score gradually increases while you remain in the race.</li>
+<li>Each collected coin adds 25 bonus points to your score.</li>
+<li>Watch the traffic in all three lanes before switching lanes.</li>
+<li>Avoid unnecessary lane changes when a vehicle is approaching.</li>
+<li>React early when the speed increases instead of waiting until traffic is very close.</li>
+<li>Keep an eye on your coin count and best score as you play.</li>
 </ul>
 </div>
 
-<div class="guide-page" id="guide-about">
+<div class="guide-page" id="guide-about" role="tabpanel" aria-labelledby="tab-about" hidden>
 <h3>About Neon Road Rush</h3>
-<p>Neon Road Rush is an exciting arcade racing game on PlayNova. Drive along a glowing neon highway, dodge incoming vehicles and collect golden coins while trying to achieve your highest score.</p>
+<p>Neon Road Rush is an arcade-style driving game available on PlayNova. The game places you on a glowing highway where you must avoid incoming vehicles and collect golden coins while trying to achieve your highest score.</p>
 
-<p>The challenge becomes harder as your speed increases. You must stay alert, choose the right lane and react quickly to avoid crashing into other vehicles. Every race is a new opportunity to improve your driving skills and beat your previous record.</p>
+<p>There are three lanes to navigate. Every movement matters because traffic approaches continuously and your driving speed increases as your score grows. Each new race gives you another chance to improve your timing, make smarter lane choices and beat your previous record.</p>
 
 <h3>Game Features</h3>
 <ul>
 <li>Three-lane neon highway racing.</li>
-<li>Colorful traffic vehicles and glowing road effects.</li>
-<li>Golden coins and bonus points.</li>
+<li>Colorful incoming traffic vehicles.</li>
+<li>Golden coins with bonus points.</li>
 <li>Increasing speed and difficulty.</li>
-<li>Score, coin counter and saved best score.</li>
-<li>Engine sound effects and road ambience.</li>
+<li>Live score, coin counter and saved best score.</li>
+<li>Randomly generated traffic and coin placements.</li>
+<li>Sound effects and engine-style road ambience.</li>
 <li>Pause, resume, restart and fullscreen options.</li>
-<li>Mobile-friendly touch controls.</li>
+<li>Mobile-friendly touch and swipe controls.</li>
 <li>Free browser gameplay with no download required.</li>
 </ul>
 
 <h3>Game Objective</h3>
-<p>Your objective is to avoid traffic, collect as many coins as possible and survive for as long as you can. Aim for a new high score with every race.</p>
+<p>Your objective is to survive for as long as possible, avoid every traffic vehicle and collect as many coins as you can. Try different lane choices, stay alert and aim for a new high score.</p>
+
+<h3>Discover More PlayNova Games</h3>
+<p>If you enjoy quick arcade challenges, explore these other games on PlayNova:</p>
+
+<div class="games-grid">
+<a href="/nova-2048.html">Nova 2048 – Number Puzzle</a>
+<a href="/match-3.html">Match 3 – Puzzle Game</a>
+<a href="/stack-tower.html">Stack Tower – Skill Game</a>
+<a href="/index.html">Explore All PlayNova Games</a>
+</div>
 </div>
 
-<div class="guide-page" id="guide-faqs">
+<div class="guide-page" id="guide-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
 <h3>Frequently Asked Questions</h3>
 
 <div class="faq-item">
@@ -528,12 +693,12 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
 <div class="faq-item">
 <strong>3. How do I control the racing car?</strong>
-<p>Use the left and right arrow keys on desktop or the on-screen arrow buttons on mobile to switch lanes.</p>
+<p>Use the left and right arrow keys or A and D keys on desktop. On mobile, tap the arrow buttons or swipe left and right on the game screen.</p>
 </div>
 
 <div class="faq-item">
 <strong>4. How can I get a higher score?</strong>
-<p>Avoid traffic, collect golden coins and stay in the race for as long as possible. Your speed increases as your score grows.</p>
+<p>Stay in the race for as long as possible, avoid traffic and collect golden coins for bonus points.</p>
 </div>
 
 <div class="faq-item">
@@ -543,33 +708,46 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
 <div class="faq-item">
 <strong>6. Does Neon Road Rush require a download?</strong>
-<p>No. You can play directly in your web browser without installing a separate game application.</p>
+<p>No. You can play directly in your web browser without installing a separate application.</p>
 </div>
 
 <div class="faq-item">
 <strong>7. Does the game save my best score?</strong>
-<p>Yes. Your best score is saved locally in your browser on the same device.</p>
+<p>Yes. Your best score is saved locally in your browser on the same device. Clearing browser storage may remove this saved record.</p>
 </div>
 
 <div class="faq-item">
 <strong>8. Can I pause the game?</strong>
 <p>Yes. Use the Pause button or Spacebar to pause and resume your race.</p>
 </div>
+
+<div class="faq-item">
+<strong>9. What do the golden coins do?</strong>
+<p>Collecting a golden coin adds 25 points to your score and increases your coin counter.</p>
+</div>
+
+<div class="faq-item">
+<strong>10. Can I play in fullscreen?</strong>
+<p>Yes. Select Full Screen to expand the game when your browser supports fullscreen mode.</p>
+</div>
 </div>
 
 </div>
 
 <div class="guide-footer">
-<button class="small-btn" id="guideDoneBtn">Got It</button>
+<button class="small-btn" id="guideDoneBtn" type="button">Got It</button>
 </div>
 
 </div>
 </div>
 
 <script>
+"use strict";
+
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const W=400,H=650;
+
 const gameWrap=document.getElementById("gameWrap");
 const overlay=document.getElementById("overlay");
 const scoreEl=document.getElementById("score");
@@ -583,36 +761,68 @@ const fullscreenBtn=document.getElementById("fullscreenBtn");
 const lanes=[105,200,295];
 
 let player,traffic,collectibles,score,coins,best;
-let running=false,paused=false,gameOver=false;
-let roadOffset=0,spawnTimer=0,coinTimer=0,lastTime=0,speed=4;
-let soundOn=true,audioCtx=null;
+let running=false;
+let paused=false;
+let gameOver=false;
 
-let engineOsc1=null,engineOsc2=null,engineFilter=null,engineGain=null;
-let roadNoise=null,roadFilter=null,roadGain=null;
+let roadOffset=0;
+let spawnTimer=0;
+let coinTimer=0;
+let lastTime=0;
+let speed=4;
 
-try{best=Number(localStorage.getItem("nrBest"))||0}
-catch(e){best=0}
+let soundOn=true;
+let audioCtx=null;
+
+let engineOsc1=null;
+let engineOsc2=null;
+let engineFilter=null;
+let engineGain=null;
+let roadNoise=null;
+let roadFilter=null;
+let roadGain=null;
+
+try{
+ best=Number(localStorage.getItem("nrBest"))||0;
+}catch(e){
+ best=0;
+}
+
 bestEl.textContent=best;
+
+/* AUDIO */
 
 function ensureAudio(){
  if(!soundOn)return null;
+
  try{
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==="suspended")audioCtx.resume();
+
+  if(audioCtx.state==="suspended"){
+   audioCtx.resume();
+  }
+
   return audioCtx;
- }catch(e){return null}
+ }catch(e){
+  return null;
+ }
 }
 
 function createNoiseBuffer(context){
  const length=context.sampleRate*2;
  const buffer=context.createBuffer(1,length,context.sampleRate);
  const data=buffer.getChannelData(0);
- for(let i=0;i<length;i++)data[i]=Math.random()*2-1;
+
+ for(let i=0;i<length;i++){
+  data[i]=Math.random()*2-1;
+ }
+
  return buffer;
 }
 
 function startCarRaceSound(){
  const ctxAudio=ensureAudio();
+
  if(!ctxAudio||engineOsc1)return;
 
  try{
@@ -626,11 +836,13 @@ function startCarRaceSound(){
 
   engineOsc1.type="sawtooth";
   engineOsc1.frequency.setValueAtTime(75,now);
+
   engineOsc2.type="triangle";
   engineOsc2.frequency.setValueAtTime(150,now);
 
   engineFilter.type="lowpass";
   engineFilter.frequency.setValueAtTime(280,now);
+
   engineGain.gain.setValueAtTime(.038,now);
 
   engineOsc1.connect(engineFilter);
@@ -661,24 +873,43 @@ function startCarRaceSound(){
 
 function updateCarRaceSound(){
  if(!engineOsc1||!audioCtx)return;
+
  try{
   const now=audioCtx.currentTime;
   const ratio=Math.max(0,Math.min(1,(speed-4)/6));
   const freq=76+ratio*72;
 
   engineOsc1.frequency.setTargetAtTime(freq,now,.08);
-  if(engineOsc2)engineOsc2.frequency.setTargetAtTime(freq*2,now,.08);
-  if(engineFilter)engineFilter.frequency.setTargetAtTime(280+ratio*420,now,.08);
-  if(engineGain)engineGain.gain.setTargetAtTime(.036+ratio*.018,now,.08);
-  if(roadFilter)roadFilter.frequency.setTargetAtTime(340+ratio*450,now,.08);
-  if(roadGain)roadGain.gain.setTargetAtTime(.02+ratio*.02,now,.08);
+
+  if(engineOsc2){
+   engineOsc2.frequency.setTargetAtTime(freq*2,now,.08);
+  }
+
+  if(engineFilter){
+   engineFilter.frequency.setTargetAtTime(280+ratio*420,now,.08);
+  }
+
+  if(engineGain){
+   engineGain.gain.setTargetAtTime(.036+ratio*.018,now,.08);
+  }
+
+  if(roadFilter){
+   roadFilter.frequency.setTargetAtTime(340+ratio*450,now,.08);
+  }
+
+  if(roadGain){
+   roadGain.gain.setTargetAtTime(.02+ratio*.02,now,.08);
+  }
  }catch(e){}
 }
 
 function stopCarRaceSound(){
  [engineOsc1,engineOsc2,roadNoise].forEach(node=>{
   if(node){
-   try{node.stop();node.disconnect()}catch(e){}
+   try{
+    node.stop();
+    node.disconnect();
+   }catch(e){}
   }
  });
 
@@ -700,6 +931,7 @@ function stopCarRaceSound(){
 
 function sound(freq=500,duration=.08,type="sine",endFreq=null){
  const ctxAudio=ensureAudio();
+
  if(!ctxAudio)return;
 
  try{
@@ -710,10 +942,14 @@ function sound(freq=500,duration=.08,type="sine",endFreq=null){
   osc.type=type;
   osc.connect(gain);
   gain.connect(ctxAudio.destination);
+
   osc.frequency.setValueAtTime(freq,now);
 
   if(endFreq){
-   osc.frequency.exponentialRampToValueAtTime(Math.max(20,endFreq),now+duration);
+   osc.frequency.exponentialRampToValueAtTime(
+    Math.max(20,endFreq),
+    now+duration
+   );
   }
 
   gain.gain.setValueAtTime(.07,now);
@@ -724,16 +960,26 @@ function sound(freq=500,duration=.08,type="sine",endFreq=null){
  }catch(e){}
 }
 
+/* GAME RESET AND START */
+
 function reset(){
- player={lane:1,x:lanes[1],y:535};
+ player={
+  lane:1,
+  x:lanes[1],
+  y:535
+ };
+
  traffic=[];
  collectibles=[];
+
  score=0;
  coins=0;
  speed=4;
+
  roadOffset=0;
  spawnTimer=0;
  coinTimer=0;
+
  scoreEl.textContent=0;
  coinsEl.textContent=0;
 }
@@ -750,18 +996,24 @@ function start(){
  pauseBtn.textContent="Ⅱ Pause";
 
  lastTime=performance.now();
+
  requestAnimationFrame(loop);
 
  sound(220,.2,"sawtooth",620);
  startCarRaceSound();
 }
 
+/* PLAYER MOVEMENT */
+
 function move(direction){
  if(!running||paused||gameOver)return;
 
  player.lane=Math.max(0,Math.min(2,player.lane+direction));
+
  sound(350+player.lane*120,.07,"triangle");
 }
+
+/* ROAD DRAWING */
 
 function drawRoad(){
  ctx.fillStyle="#080b19";
@@ -769,6 +1021,7 @@ function drawRoad(){
 
  for(let i=0;i<28;i++){
   const y=(i*28+roadOffset*.5)%H;
+
   ctx.fillStyle=i%2?"#0b1020":"#0c1224";
   ctx.fillRect(0,y,W,14);
  }
@@ -802,15 +1055,19 @@ function drawRoad(){
 
  for(let i=0;i<18;i++){
   const y=(i*47+roadOffset)%H;
+
   ctx.fillStyle="#c084fc";
   ctx.fillRect(15,y,4,13);
   ctx.fillRect(380,y,4,13);
  }
 }
 
+/* VEHICLE DRAWING */
+
 function drawCar(x,y,color,isPlayer=false){
  ctx.save();
  ctx.translate(x,y);
+
  ctx.shadowBlur=isPlayer?22:12;
  ctx.shadowColor=color;
 
@@ -821,6 +1078,7 @@ function drawCar(x,y,color,isPlayer=false){
 
  ctx.shadowBlur=0;
  ctx.fillStyle="#111827";
+
  ctx.beginPath();
  ctx.roundRect(-13,-19,26,23,5);
  ctx.fill();
@@ -851,9 +1109,12 @@ function drawCar(x,y,color,isPlayer=false){
  ctx.restore();
 }
 
+/* COINS */
+
 function drawCoin(c){
  ctx.save();
  ctx.translate(c.x,c.y);
+
  ctx.shadowBlur=15;
  ctx.shadowColor="#facc15";
  ctx.fillStyle="#facc15";
@@ -871,6 +1132,8 @@ function drawCoin(c){
  ctx.restore();
 }
 
+/* SPAWNING */
+
 function spawnTraffic(){
  const lane=Math.floor(Math.random()*3);
  const colors=["#fb416b","#f97316","#38bdf8","#a78bfa"];
@@ -885,11 +1148,19 @@ function spawnTraffic(){
 
 function spawnCoin(){
  const lane=Math.floor(Math.random()*3);
- collectibles.push({lane,x:lanes[lane],y:-20});
+
+ collectibles.push({
+  lane,
+  x:lanes[lane],
+  y:-20
+ });
 }
+
+/* GAME UPDATE */
 
 function update(dt){
  speed=4+Math.min(score/250,6);
+
  const factor=dt/16.67;
 
  roadOffset=(roadOffset+speed*factor)%1000;
@@ -909,8 +1180,13 @@ function update(dt){
 
  player.x+=(lanes[player.lane]-player.x)*Math.min(1,.25*factor);
 
- traffic.forEach(t=>t.y+=(speed+1.3)*factor);
- collectibles.forEach(c=>c.y+=(speed+1)*factor);
+ traffic.forEach(t=>{
+  t.y+=(speed+1.3)*factor;
+ });
+
+ collectibles.forEach(c=>{
+  c.y+=(speed+1)*factor;
+ });
 
  for(let i=traffic.length-1;i>=0;i--){
   const t=traffic[i];
@@ -920,7 +1196,9 @@ function update(dt){
    return;
   }
 
-  if(t.y>H+60)traffic.splice(i,1);
+  if(t.y>H+60){
+   traffic.splice(i,1);
+  }
  }
 
  for(let i=collectibles.length-1;i>=0;i--){
@@ -929,8 +1207,11 @@ function update(dt){
   if(Math.abs(c.x-player.x)<27&&Math.abs(c.y-player.y)<32){
    coins++;
    score+=25;
+
    coinsEl.textContent=coins;
+
    sound(850,.12,"sine",1200);
+
    collectibles.splice(i,1);
   }else if(c.y>H+30){
    collectibles.splice(i,1);
@@ -938,23 +1219,33 @@ function update(dt){
  }
 
  score+=Math.max(1,Math.floor(speed*factor*.12));
+
  scoreEl.textContent=score;
 
  updateCarRaceSound();
 }
 
+/* DRAW FRAME */
+
 function draw(){
  drawRoad();
 
  collectibles.forEach(drawCoin);
- traffic.forEach(t=>drawCar(t.x,t.y,t.color));
 
- if(player)drawCar(player.x,player.y,"#22d3ee",true);
+ traffic.forEach(t=>{
+  drawCar(t.x,t.y,t.color);
+ });
+
+ if(player){
+  drawCar(player.x,player.y,"#22d3ee",true);
+ }
 
  ctx.fillStyle="#ffffff";
  ctx.font="bold 12px Arial";
  ctx.fillText("SPEED "+Math.floor(speed*25)+" KM/H",62,28);
 }
+
+/* GAME LOOP */
 
 function loop(time){
  if(!running||paused||gameOver)return;
@@ -970,6 +1261,8 @@ function loop(time){
  }
 }
 
+/* GAME OVER */
+
 function endGame(){
  running=false;
  gameOver=true;
@@ -981,16 +1274,22 @@ function endGame(){
   best=score;
   bestEl.textContent=best;
 
-  try{localStorage.setItem("nrBest",best)}catch(e){}
+  try{
+   localStorage.setItem("nrBest",best);
+  }catch(e){}
  }
 
  document.getElementById("messageTitle").textContent="RACE OVER!";
+
  document.getElementById("messageText").textContent=
- "Score: "+score+" | Coins: "+coins+" — Try again and beat your record!";
+  "Score: "+score+" | Coins: "+coins+" — Try again and beat your record!";
 
  startBtn.textContent="RACE AGAIN";
+
  overlay.classList.remove("hidden");
 }
+
+/* PAUSE AND RESUME */
 
 function pauseGame(){
  if(!running||gameOver)return;
@@ -999,31 +1298,41 @@ function pauseGame(){
 
  if(paused){
   stopCarRaceSound();
+
   pauseBtn.textContent="▶ Resume";
 
   document.getElementById("messageTitle").textContent="PAUSED";
   document.getElementById("messageText").textContent="Take a breath. Your race is waiting!";
+
   startBtn.textContent="RESUME";
 
   overlay.classList.remove("hidden");
  }else{
   overlay.classList.add("hidden");
+
   pauseBtn.textContent="Ⅱ Pause";
 
   startCarRaceSound();
+
   lastTime=performance.now();
+
   requestAnimationFrame(loop);
  }
 }
 
+/* BUTTON EVENTS */
+
 startBtn.addEventListener("click",()=>{
  if(paused&&!gameOver){
   paused=false;
+
   overlay.classList.add("hidden");
   pauseBtn.textContent="Ⅱ Pause";
 
   startCarRaceSound();
+
   lastTime=performance.now();
+
   requestAnimationFrame(loop);
  }else{
   start();
@@ -1031,11 +1340,14 @@ startBtn.addEventListener("click",()=>{
 });
 
 pauseBtn.addEventListener("click",pauseGame);
+
 document.getElementById("restartBtn").addEventListener("click",start);
 
 soundBtn.addEventListener("click",()=>{
  soundOn=!soundOn;
+
  soundBtn.textContent=soundOn?"♫ Sound: On":"♫ Sound: Off";
+ soundBtn.setAttribute("aria-pressed",String(soundOn));
 
  if(!soundOn){
   stopCarRaceSound();
@@ -1047,6 +1359,8 @@ soundBtn.addEventListener("click",()=>{
   }
  }
 });
+
+/* FULLSCREEN */
 
 fullscreenBtn.addEventListener("click",async()=>{
  try{
@@ -1075,11 +1389,15 @@ function syncFullscreenLabel(){
   document.fullscreenElement===gameWrap||
   document.webkitFullscreenElement===gameWrap;
 
- fullscreenBtn.textContent=active?"✕ Exit Full Screen":"⛶ Full Screen";
+ fullscreenBtn.textContent=active
+  ?"✕ Exit Full Screen"
+  :"⛶ Full Screen";
 }
 
 document.addEventListener("fullscreenchange",syncFullscreenLabel);
 document.addEventListener("webkitfullscreenchange",syncFullscreenLabel);
+
+/* TOUCH BUTTONS */
 
 document.getElementById("leftBtn").addEventListener("pointerdown",e=>{
  e.preventDefault();
@@ -1091,25 +1409,46 @@ document.getElementById("rightBtn").addEventListener("pointerdown",e=>{
  move(1);
 });
 
+/* KEYBOARD CONTROLS */
+
 document.addEventListener("keydown",e=>{
- if(["ArrowLeft","ArrowRight"," "].includes(e.key)){
+ const target=e.target;
+
+ const typing=
+  target instanceof HTMLElement&&
+  (target.isContentEditable||
+   ["INPUT","TEXTAREA","SELECT","BUTTON","A"].includes(target.tagName));
+
+ if(typing)return;
+
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"){
   e.preventDefault();
+  move(-1);
  }
 
- if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);
- if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);
- if(e.key===" "&&running)pauseGame();
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d"){
+  e.preventDefault();
+  move(1);
+ }
+
+ if(e.key===" "&&running){
+  e.preventDefault();
+  pauseGame();
+ }
 });
 
-/* Mobile swipe controls */
+/* MOBILE SWIPE */
+
 let touchStart=0;
 
 canvas.addEventListener("touchstart",e=>{
- touchStart=e.touches[0].clientX;
+ if(e.touches.length){
+  touchStart=e.touches[0].clientX;
+ }
 },{passive:true});
 
 canvas.addEventListener("touchend",e=>{
- if(!running||paused)return;
+ if(!running||paused||!e.changedTouches.length)return;
 
  const dx=e.changedTouches[0].clientX-touchStart;
 
@@ -1118,32 +1457,56 @@ canvas.addEventListener("touchend",e=>{
  }
 },{passive:true});
 
-/* GUIDE POPUP */
+/* GUIDE MODAL */
+
 const guideModal=document.getElementById("guideModal");
+const guidePanel=guideModal.querySelector(".guide-panel");
 const guideTabs=document.querySelectorAll(".guide-tab");
 const guidePages=document.querySelectorAll(".guide-page");
 
+let previousFocus=null;
+
 function switchGuideTab(tabName){
  guideTabs.forEach(tab=>{
-  tab.classList.toggle("active",tab.dataset.tab===tabName);
+  const active=tab.dataset.tab===tabName;
+
+  tab.classList.toggle("active",active);
+  tab.setAttribute("aria-selected",String(active));
+  tab.tabIndex=active?0:-1;
  });
 
  guidePages.forEach(page=>{
-  page.classList.toggle("active",page.id==="guide-"+tabName);
+  const active=page.id==="guide-"+tabName;
+
+  page.classList.toggle("active",active);
+  page.hidden=!active;
  });
 
  document.querySelector(".guide-content").scrollTop=0;
 }
 
 function openGuide(tabName="how"){
+ previousFocus=document.activeElement;
+
  guideModal.classList.add("show");
+ guideModal.setAttribute("aria-hidden","false");
+
  document.body.style.overflow="hidden";
+
  switchGuideTab(tabName);
+
+ document.getElementById("closeGuideBtn").focus();
 }
 
 function closeGuide(){
  guideModal.classList.remove("show");
+ guideModal.setAttribute("aria-hidden","true");
+
  document.body.style.overflow="";
+
+ if(previousFocus&&typeof previousFocus.focus==="function"){
+  previousFocus.focus();
+ }
 }
 
 document.getElementById("howToPlayBtn").addEventListener("click",()=>{
@@ -1160,14 +1523,45 @@ guideTabs.forEach(tab=>{
 });
 
 guideModal.addEventListener("click",e=>{
- if(e.target===guideModal)closeGuide();
-});
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&guideModal.classList.contains("show")){
+ if(e.target===guideModal){
   closeGuide();
  }
 });
+
+/* GUIDE KEYBOARD ACCESSIBILITY */
+
+guideModal.addEventListener("keydown",e=>{
+ if(!guideModal.classList.contains("show"))return;
+
+ if(e.key==="Escape"){
+  e.preventDefault();
+  closeGuide();
+  return;
+ }
+
+ if(e.key==="Tab"){
+  const focusable=Array.from(
+   guideModal.querySelectorAll(
+    'button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'
+   )
+  ).filter(el=>el.offsetParent!==null);
+
+  if(!focusable.length)return;
+
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+
+  if(e.shiftKey&&document.activeElement===first){
+   e.preventDefault();
+   last.focus();
+  }else if(!e.shiftKey&&document.activeElement===last){
+   e.preventDefault();
+   first.focus();
+  }
+ }
+});
+
+/* INITIAL GAME SCREEN */
 
 reset();
 draw();
