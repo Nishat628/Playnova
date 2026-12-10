@@ -5,32 +5,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="Play Block Blast free online on PlayNova. Place colorful blocks, clear rows and columns, build combos and beat your best score in this mobile-friendly puzzle game.">
-<title>Block Blast – Free Online Puzzle Game | PlayNova</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="PlayNova">
+<meta name="description" content="Play Block Blast free online on PlayNova. Place colorful blocks on an 8x8 puzzle board, clear complete rows and columns, build combos, and challenge your highest score. Enjoy free mobile-friendly block puzzle gameplay.">
+
+<title>Block Blast – Free Online Block Puzzle Game | PlayNova</title>
+
 <link rel="canonical" href="https://playnovagames.online/block-blast.html">
-<meta property="og:title" content="Block Blast | PlayNova">
-<meta property="og:description" content="Play Block Blast free online. Place blocks, clear lines and beat your best score.">
+
+<meta property="og:title" content="Block Blast – Free Online Puzzle Game | PlayNova">
+<meta property="og:description" content="Place colorful blocks, clear rows and columns, build combos and beat your best score in this free online puzzle game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/block-blast.html">
 <meta property="og:site_name" content="PlayNova">
+<meta property="og:locale" content="en_US">
+
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Block Blast | PlayNova">
+<meta name="twitter:description" content="Play a free online 8x8 block puzzle. Clear lines, build combos and beat your best score.">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"VideoGame",
-  "name":"Block Blast",
-  "description":"A free browser-based 8x8 block puzzle game on PlayNova. Place colorful shapes, clear complete rows and columns, and beat your high score.",
-  "genre":["Puzzle","Casual"],
-  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
-  "applicationCategory":"Game",
-  "operatingSystem":"Any",
-  "url":"https://playnovagames.online/block-blast.html",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "publisher":{
-    "@type":"Organization",
-    "name":"PlayNova",
-    "url":"https://playnovagames.online/"
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Block Blast",
+  "description": "Block Blast is a free browser-based 8x8 block placement puzzle game on PlayNova. Place different shapes, complete horizontal rows and vertical columns, clear space, build combo streaks and improve your highest score.",
+  "url": "https://playnovagames.online/block-blast.html",
+  "genre": ["Puzzle", "Casual", "Strategy"],
+  "gamePlatform": [
+    "Web Browser",
+    "Mobile Browser",
+    "Desktop Browser"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PlayNova",
+    "url": "https://playnovagames.online/"
   }
 }
 </script>
@@ -46,13 +65,13 @@ gtag('config','G-T97V3MGW7D');
 <style>
 :root{
   --bg:#090711;
-  --panel:#141024;
-  --panel2:#1b1530;
+  --surface:#100d1b;
+  --surface2:#171126;
   --purple:#a855f7;
-  --purple-bright:#c084fc;
+  --purple-light:#d8b4fe;
   --cyan:#22d3ee;
-  --text:#f5f3ff;
-  --muted:#a69bb8;
+  --text:#f7f3ff;
+  --muted:#a49ab5;
   --border:rgba(255,255,255,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -64,92 +83,186 @@ body{
   font-family:Arial,Helvetica,sans-serif;
   overflow-x:hidden;
 }
-body.low-glow .board-wrap{box-shadow:0 0 10px rgba(168,85,247,.12)}
+body.low-glow .board-wrap{
+  box-shadow:0 0 10px rgba(168,85,247,.12)
+}
 button{font:inherit}
 a{color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:2px solid var(--cyan);outline-offset:3px
+  outline:2px solid var(--purple-light);
+  outline-offset:3px
 }
 .topbar{
-  max-width:980px;margin:0 auto;padding:18px 16px 8px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap
+  max-width:980px;
+  margin:0 auto;
+  padding:18px 16px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap
 }
-.brand{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.brand{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.5px
+}
 .brand span{color:var(--purple)}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap
+}
 .btn{
-  background:var(--panel2);border:1px solid var(--border);
-  color:var(--text);padding:10px 13px;border-radius:10px;
-  font-size:12px;font-weight:700;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 13px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
   transition:background .2s,border-color .2s,transform .2s;
   -webkit-tap-highlight-color:transparent
 }
-.btn:hover{border-color:var(--purple-bright);transform:translateY(-1px)}
+.btn:hover{
+  border-color:var(--purple-light);
+  transform:translateY(-1px)
+}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(100deg,#8739d5,#bd67f5);border-color:transparent}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.game-shell{max-width:980px;margin:0 auto;padding:12px 16px 40px}
+.btn.primary{
+  background:linear-gradient(100deg,#8739d5,#a855f7);
+  border-color:transparent
+}
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+  transform:none
+}
+.game-shell{
+  max-width:980px;
+  margin:0 auto;
+  padding:12px 16px 40px
+}
 .game-stage{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:20px;padding:18px;
-  box-shadow:0 18px 45px rgba(0,0,0,.45);position:relative
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 18px 45px rgba(0,0,0,.45);
+  position:relative
 }
 .game-stage:fullscreen{
-  width:100vw;height:100vh;max-width:none;border-radius:0;
-  overflow-y:auto;display:flex;flex-direction:column;
-  justify-content:center;background:#090711;padding:16px
+  width:100vw;
+  height:100vh;
+  max-width:none;
+  border-radius:0;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:#090711;
+  padding:16px
 }
-.game-stage:fullscreen .board-wrap{max-width:min(420px,48vh)}
+.game-stage:fullscreen .board-wrap{
+  max-width:min(420px,48vh)
+}
 .hud{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;margin-bottom:16px
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:16px
 }
 .stat-box{
-  background:#0e0a1b;border:1px solid var(--border);
-  border-radius:12px;padding:10px 12px;text-align:center
+  background:#0e0a1b;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  text-align:center
 }
 .stat-box small{
-  display:block;font-size:10px;text-transform:uppercase;
-  letter-spacing:1px;color:var(--muted);margin-bottom:3px
+  display:block;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-bottom:3px
 }
 .stat-box strong{
-  font-size:18px;font-weight:800;color:var(--text);
+  font-size:18px;
+  font-weight:800;
+  color:var(--text);
   font-variant-numeric:tabular-nums
 }
-.stat-box strong.highlight{color:var(--cyan)}
+.stat-box strong.highlight{color:var(--purple-light)}
 .settings-drawer{
-  display:none;background:#0e0a1b;border:1px solid var(--border);
-  border-radius:14px;padding:14px;margin-bottom:16px
+  display:none;
+  background:#0e0a1b;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:16px
 }
 .settings-drawer.open{display:block}
 .settings-grid{
-  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
   justify-content:space-between
 }
 .toggle-item{
-  display:flex;align-items:center;gap:8px;font-size:13px;
-  color:var(--text);cursor:pointer
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--text);
+  cursor:pointer
 }
-.toggle-item input{accent-color:var(--purple);width:16px;height:16px}
-.settings-help{margin-top:13px;padding-top:12px;border-top:1px solid var(--border)}
+.toggle-item input{
+  accent-color:var(--purple);
+  width:16px;
+  height:16px
+}
+.settings-help{
+  margin-top:13px;
+  padding-top:12px;
+  border-top:1px solid var(--border)
+}
 .board-wrap{
-  position:relative;width:100%;max-width:420px;aspect-ratio:1/1;
-  margin:0 auto 18px;background:#090712;
-  border:1px solid rgba(192,132,252,.28);border-radius:16px;padding:8px;
+  position:relative;
+  width:100%;
+  max-width:420px;
+  aspect-ratio:1/1;
+  margin:0 auto 18px;
+  background:#090712;
+  border:1px solid rgba(192,132,252,.28);
+  border-radius:16px;
+  padding:8px;
   box-shadow:0 0 28px rgba(168,85,247,.2)
 }
 .grid-board{
-  width:100%;height:100%;display:grid;
+  width:100%;
+  height:100%;
+  display:grid;
   grid-template-columns:repeat(8,minmax(0,1fr));
   grid-template-rows:repeat(8,minmax(0,1fr));
-  gap:5px;user-select:none;-webkit-user-select:none;
+  gap:5px;
+  user-select:none;
+  -webkit-user-select:none;
   touch-action:manipulation
 }
 .cell{
-  min-width:0;min-height:0;background:#151026;
-  border:1px solid rgba(255,255,255,.05);border-radius:7px;
+  min-width:0;
+  min-height:0;
+  background:#151026;
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:7px;
   transition:background .12s,transform .12s,box-shadow .12s
 }
 .cell.filled{
@@ -157,120 +270,269 @@ button:focus-visible,a:focus-visible,input:focus-visible{
   box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),0 0 8px currentColor
 }
 .cell.preview-valid{
-  outline:2px solid #34d399;outline-offset:-2px;
+  outline:2px solid #34d399;
+  outline-offset:-2px;
   background:rgba(52,211,153,.24)
 }
 .cell.preview-invalid{
-  outline:2px solid #fb7185;outline-offset:-2px;
+  outline:2px solid #fb7185;
+  outline-offset:-2px;
   background:rgba(251,113,133,.2)
 }
 .game-over-overlay,.pause-overlay{
-  position:absolute;inset:0;background:rgba(9,7,17,.94);
-  border-radius:16px;display:none;flex-direction:column;
-  align-items:center;justify-content:center;gap:12px;
-  padding:20px;text-align:center;z-index:5
+  position:absolute;
+  inset:0;
+  background:rgba(9,7,17,.94);
+  border-radius:16px;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:20px;
+  text-align:center;
+  z-index:5
 }
 .game-over-overlay.show,.pause-overlay.show{display:flex}
-.game-over-overlay h2,.pause-overlay h2{font-size:26px;font-weight:900}
+.game-over-overlay h2,.pause-overlay h2{
+  font-size:26px;
+  font-weight:900
+}
 .game-over-overlay p,.pause-overlay p{
-  font-size:13px;color:var(--muted);line-height:1.7
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7
 }
 .dock-label{
-  text-align:center;font-size:11px;color:var(--muted);
-  margin-bottom:10px;line-height:1.6
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:10px;
+  line-height:1.6
 }
 .piece-dock{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;max-width:520px;margin:0 auto
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  max-width:520px;
+  margin:0 auto
 }
 .piece-slot{
-  background:#0e0a1b;border:1px solid var(--border);
-  border-radius:14px;min-height:104px;padding:10px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:grab;user-select:none;-webkit-user-select:none;
+  background:#0e0a1b;
+  border:1px solid var(--border);
+  border-radius:14px;
+  min-height:104px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
   touch-action:none;
   transition:border-color .2s,transform .15s,background .2s
 }
-.piece-slot:hover:not(.used){border-color:var(--purple-bright);transform:translateY(-2px)}
+.piece-slot:hover:not(.used){
+  border-color:var(--purple-light);
+  transform:translateY(-2px)
+}
 .piece-slot.selected{
-  border-color:var(--cyan);background:#181230;
+  border-color:var(--cyan);
+  background:#181230;
   box-shadow:0 0 16px rgba(34,211,238,.22)
 }
-.piece-slot.used{opacity:.16;cursor:default}
+.piece-slot.used{
+  opacity:.16;
+  cursor:default
+}
 .piece-slot:active{cursor:grabbing}
-.mini-matrix{display:grid;gap:3px;pointer-events:none}
-.mini-cell{width:16px;height:16px;border-radius:4px}
+.mini-matrix{
+  display:grid;
+  gap:3px;
+  pointer-events:none
+}
+.mini-cell{
+  width:16px;
+  height:16px;
+  border-radius:4px
+}
 .mini-cell.empty{background:transparent}
 .drag-ghost{
-  position:fixed;pointer-events:none;z-index:9999;
-  transform:translate(-50%,-50%);opacity:.94;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  opacity:.94;
   filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));
   display:none
 }
 .drag-ghost.active{display:block}
-.drag-ghost .mini-cell{width:22px;height:22px;border-radius:5px}
-.game-actions{
-  display:flex;align-items:center;justify-content:center;
-  flex-wrap:wrap;gap:9px;margin-top:16px
+.drag-ghost .mini-cell{
+  width:22px;
+  height:22px;
+  border-radius:5px
 }
-.guide-action{display:flex;justify-content:center;margin-top:18px}
-.guide-btn{min-width:190px;padding:12px 20px;font-size:13px}
+.game-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px
+}
+.guide-action{
+  display:flex;
+  justify-content:center;
+  margin-top:18px
+}
+.guide-btn{
+  min-width:190px;
+  padding:12px 20px;
+  font-size:13px
+}
 .game-message{
-  min-height:22px;text-align:center;font-size:12px;
-  color:var(--cyan);margin-top:9px
+  min-height:22px;
+  text-align:center;
+  font-size:12px;
+  color:var(--purple-light);
+  margin-top:9px
 }
 .guide-modal{
-  position:fixed;inset:0;z-index:10000;background:rgba(4,3,10,.84);
-  backdrop-filter:blur(8px);display:none;align-items:center;
-  justify-content:center;padding:16px
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:rgba(4,3,10,.84);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px
 }
 .guide-modal.show{display:flex}
 .guide-panel{
-  width:100%;max-width:590px;max-height:85vh;
-  display:flex;flex-direction:column;background:#151025;
-  border:1px solid rgba(192,132,252,.3);border-radius:20px;
-  overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.65)
+  width:100%;
+  max-width:590px;
+  max-height:85vh;
+  display:flex;
+  flex-direction:column;
+  background:#151025;
+  border:1px solid rgba(192,132,252,.3);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 25px 80px rgba(0,0,0,.65)
 }
 .guide-header{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:18px 20px;
+  border-bottom:1px solid var(--border)
 }
-.guide-header h2{font-size:18px;font-weight:900}
+.guide-header h2{
+  font-size:18px;
+  font-weight:900
+}
 .close-guide{
-  width:36px;height:36px;border-radius:9px;
-  border:1px solid var(--border);background:#241a39;
-  color:white;font-size:20px;cursor:pointer
+  width:36px;
+  height:36px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#241a39;
+  color:white;
+  font-size:20px;
+  cursor:pointer
 }
 .guide-tabs{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
-  padding:12px 16px;border-bottom:1px solid var(--border)
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  padding:12px 16px;
+  border-bottom:1px solid var(--border)
 }
 .guide-tab{
-  padding:10px 6px;background:#0e0a1b;color:var(--muted);
-  border:1px solid var(--border);border-radius:9px;
-  font-size:11px;font-weight:800;cursor:pointer
+  padding:10px 6px;
+  background:#0e0a1b;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer
 }
 .guide-tab.active{
   background:linear-gradient(100deg,#7430b7,#9b4bd7);
-  color:white;border-color:transparent
+  color:white;
+  border-color:transparent
 }
-.guide-content{padding:20px;overflow-y:auto;overscroll-behavior:contain}
+.guide-content{
+  padding:20px;
+  overflow-y:auto;
+  overscroll-behavior:contain
+}
 .guide-page{display:none}
 .guide-page.active{display:block}
-.guide-page h3{color:var(--purple-bright);font-size:15px;margin:0 0 10px}
-.guide-page h3:not(:first-child){margin-top:20px}
-.guide-page p,.guide-page li{font-size:13px;line-height:1.8;color:#d0c8df}
-.guide-page ul,.guide-page ol{padding-left:20px;margin-top:8px}
-.guide-page li{margin-bottom:7px}
-.faq-item{
-  background:#0e0a1b;border:1px solid var(--border);
-  border-radius:11px;padding:13px;margin-bottom:10px
+.guide-page h3{
+  color:var(--purple-light);
+  font-size:15px;
+  margin:0 0 10px
 }
-.faq-item strong{display:block;font-size:13px;color:#fff;margin-bottom:6px}
+.guide-page h3:not(:first-child){margin-top:20px}
+.guide-page p,.guide-page li{
+  font-size:13px;
+  line-height:1.8;
+  color:#d0c8df
+}
+.guide-page ul,.guide-page ol{
+  padding-left:20px;
+  margin-top:8px
+}
+.guide-page li{margin-bottom:7px}
+.guide-page a{
+  color:var(--purple-light);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+.guide-page a:hover{color:white}
+.faq-item{
+  background:#0e0a1b;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px;
+  margin-bottom:10px
+}
+.faq-item strong{
+  display:block;
+  font-size:13px;
+  color:#fff;
+  margin-bottom:6px
+}
 .faq-item p{font-size:12px}
+.related-games{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:10px
+}
+.related-games a{
+  display:block;
+  background:#0e0a1b;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none
+}
+.related-games a:hover{
+  border-color:var(--purple);
+  background:#19122a
+}
 .guide-footer{
-  padding:12px 20px;border-top:1px solid var(--border);
-  display:flex;justify-content:flex-end
+  padding:12px 20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:flex-end
 }
 @media(max-width:600px){
   .topbar{padding-top:14px}
@@ -309,11 +571,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 </head>
 
 <body>
+
 <header class="topbar">
   <a href="index.html" class="brand" aria-label="PlayNova Home">PLAY<span>NOVA</span></a>
   <div class="top-actions">
     <button id="fullscreenBtn" class="btn" type="button">⛶ Fullscreen</button>
-    <button id="settingsBtn" class="btn" type="button">⚙ Settings</button>
+    <button id="settingsBtn" class="btn" type="button" aria-expanded="false">⚙ Settings</button>
     <button id="pauseBtn" class="btn" type="button">Ⅱ Pause</button>
     <button id="restartBtn" class="btn primary" type="button">↻ Restart</button>
   </div>
@@ -321,6 +584,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <main class="game-shell">
 <section class="game-stage" id="gameStage" aria-label="Block Blast Game">
+
   <div class="hud">
     <div class="stat-box"><small>Score</small><strong id="scoreEl">0</strong></div>
     <div class="stat-box"><small>Best</small><strong id="bestEl" class="highlight">0</strong></div>
@@ -342,6 +606,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
   <div class="board-wrap">
     <div class="grid-board" id="gridBoard" role="grid" aria-label="8 by 8 puzzle board"></div>
+
     <div class="game-over-overlay" id="gameOverOverlay">
       <h2>No Moves Left</h2>
       <p id="finalScoreText">Final Score: 0</p>
@@ -349,6 +614,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
       <button id="gameOverUndoBtn" class="btn" type="button">↶ Undo Last Move</button>
       <button id="playAgainBtn" class="btn primary" type="button">Play Again</button>
     </div>
+
     <div class="pause-overlay" id="pauseOverlay">
       <h2>Game Paused</h2>
       <p>Take a break. Your current game is waiting for you.</p>
@@ -356,7 +622,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{
     </div>
   </div>
 
-  <div class="dock-label" id="dockLabel">Drag a block onto the grid — or tap a block, then tap a cell</div>
+  <div class="dock-label" id="dockLabel">
+    Drag a block onto the grid — or tap a block, then tap a cell
+  </div>
+
   <div class="piece-dock" id="pieceDock" aria-label="Available blocks"></div>
   <div class="game-message" id="gameMessage" aria-live="polite"></div>
 
@@ -368,6 +637,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
   <div class="guide-action">
     <button id="howToPlayBtn" class="btn primary guide-btn" type="button">ⓘ How to Play</button>
   </div>
+
 </section>
 </main>
 
@@ -375,79 +645,173 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-panel">
+
     <div class="guide-header">
       <h2 id="guideTitle">Block Blast Guide</h2>
       <button class="close-guide" id="closeGuideBtn" type="button" aria-label="Close guide">×</button>
     </div>
+
     <div class="guide-tabs">
       <button class="guide-tab active" data-tab="how" type="button">How to Play</button>
       <button class="guide-tab" data-tab="about" type="button">About Game</button>
       <button class="guide-tab" data-tab="faqs" type="button">FAQs</button>
     </div>
+
     <div class="guide-content">
+
       <div class="guide-page active" id="guide-how">
         <h3>How to Play Block Blast</h3>
-        <p>Place colorful block shapes on the 8×8 board. Complete full rows or columns to clear space and earn points. Keep the board open for as long as possible.</p>
+        <p>Block Blast is an 8×8 grid puzzle. Place the available shapes on the board, complete full horizontal rows or vertical columns, and clear them to create more space. Your challenge is to keep placing blocks for as long as possible without running out of valid moves.</p>
+
         <h3>Game Instructions</h3>
         <ol>
-          <li>Choose one of the three block shapes shown below the board.</li>
-          <li>Drag the block onto the grid, or tap a block and then tap your target cell.</li>
-          <li>Place each block in an empty area. Blocks cannot overlap or extend outside the board.</li>
-          <li>Complete an entire horizontal row or vertical column to clear it.</li>
-          <li>Clear lines on consecutive placements to build your combo streak.</li>
-          <li>Continue placing blocks until no available move remains.</li>
+          <li>Look at the three block shapes displayed below the puzzle board.</li>
+          <li>Choose any available shape. You do not have to use the blocks in a fixed order.</li>
+          <li>Drag a shape onto the board, or tap the shape and then tap its desired starting cell.</li>
+          <li>Place every occupied square into an empty board cell. Shapes cannot overlap other blocks or extend beyond the grid.</li>
+          <li>Fill all eight cells in a horizontal row or vertical column to clear that line.</li>
+          <li>Use the cleared space to position your remaining shapes and prepare for the next set.</li>
+          <li>When all three shapes have been used, a new set of blocks appears.</li>
+          <li>The round ends when none of the available shapes can fit anywhere on the board.</li>
         </ol>
+
         <h3>Controls</h3>
         <ul>
-          <li><strong>Drag and Drop:</strong> Move a block from the dock onto the board.</li>
-          <li><strong>Tap Controls:</strong> Select a block, then tap an empty grid cell.</li>
-          <li><strong>Keyboard:</strong> Press 1, 2, or 3 to select a block. P pauses, U undoes, and R restarts.</li>
-          <li><strong>Undo:</strong> Restore your board and score before your previous move.</li>
-          <li><strong>Fullscreen:</strong> Expand the game for a larger playing area.</li>
+          <li><strong>Drag and Drop:</strong> Hold a block and move it onto the board.</li>
+          <li><strong>Tap Controls:</strong> Select a block, then tap a board cell.</li>
+          <li><strong>Keyboard 1, 2, 3:</strong> Select one of the three available blocks.</li>
+          <li><strong>P:</strong> Pause or resume the game.</li>
+          <li><strong>U:</strong> Undo your last successful move.</li>
+          <li><strong>R:</strong> Start a new round.</li>
+          <li><strong>Fullscreen:</strong> Expand the game area using the Fullscreen button.</li>
         </ul>
-        <h3>Scoring Tips</h3>
+
+        <h3>Scoring Rules</h3>
         <ul>
-          <li>Every placed block earns points.</li>
-          <li>Clearing complete lines awards bonus points.</li>
-          <li>Clearing multiple lines in one move gives a larger bonus.</li>
-          <li>Consecutive line-clearing placements increase your combo multiplier.</li>
+          <li>Each individual block square placed on the board earns 10 points.</li>
+          <li>Each completed line earns a 100-point base bonus multiplied by the active combo.</li>
+          <li>Clearing multiple rows or columns in one move increases the line-clear bonus.</li>
+          <li>Consecutive moves that clear at least one line increase your combo multiplier.</li>
+          <li>A placement that clears no lines resets the combo to zero.</li>
+        </ul>
+
+        <h3>Smart Block Blast Strategies</h3>
+        <ul>
+          <li><strong>Check all three shapes:</strong> Think about the full set before placing your first block.</li>
+          <li><strong>Protect open space:</strong> Avoid filling the board with isolated gaps that cannot fit common shapes.</li>
+          <li><strong>Plan for large pieces:</strong> Keep enough room for long bars and larger shapes.</li>
+          <li><strong>Look for intersections:</strong> A single placement can complete both a row and a column.</li>
+          <li><strong>Use Undo carefully:</strong> If a placement creates an awkward board, compare the alternative before continuing.</li>
+          <li><strong>Think ahead:</strong> A move that clears one line immediately may be less useful than a placement that prepares several lines.</li>
         </ul>
       </div>
 
       <div class="guide-page" id="guide-about">
         <h3>About Block Blast</h3>
-        <p>Block Blast is a strategic grid-based block puzzle available on PlayNova. Arrange different block shapes on an 8×8 board, complete horizontal rows and vertical columns, and clear space to keep playing.</p>
-        <p>The challenge is to plan ahead. Each new set of shapes gives you more placement decisions, so smart positioning is essential. Build combos, improve your score, and try to beat your personal best.</p>
+        <p>Block Blast is a free online block placement puzzle available on PlayNova. The game uses an 8×8 board and a selection of colorful geometric shapes. Place each shape strategically, complete rows and columns, and clear lines to keep your board open.</p>
+
+        <p>Unlike a timed action game, this puzzle focuses on planning and spatial reasoning. You can consider the available shapes before making a move. Every placement changes the space available for the next block, so a good decision now can create better opportunities later.</p>
+
         <h3>Game Features</h3>
         <ul>
-          <li>Classic 8×8 block puzzle gameplay.</li>
-          <li>Multiple colorful block shapes.</li>
-          <li>Horizontal and vertical line clearing.</li>
-          <li>Combo scoring and best-score tracking.</li>
-          <li>Drag-and-drop and tap-based controls.</li>
-          <li>Undo move support.</li>
-          <li>Sound effects and placement preview settings.</li>
-          <li>Mobile-friendly and fullscreen gameplay.</li>
-          <li>Pause and resume controls.</li>
+          <li>Classic 8×8 block placement puzzle board.</li>
+          <li>Multiple geometric block shapes.</li>
+          <li>Horizontal row and vertical column clearing.</li>
+          <li>Points for placing blocks and clearing lines.</li>
+          <li>Combo multiplier for consecutive line-clearing moves.</li>
+          <li>Three-piece selection system.</li>
+          <li>Drag-and-drop and tap-based placement.</li>
+          <li>Undo support for the previous successful move.</li>
+          <li>Locally saved best score.</li>
+          <li>Sound, vibration and placement-preview settings.</li>
+          <li>Pause, resume and fullscreen controls.</li>
+          <li>Responsive gameplay for desktop and mobile browsers.</li>
         </ul>
+
         <h3>Game Objective</h3>
-        <p>Your objective is to place as many blocks as possible, clear complete rows and columns, and achieve your highest score before running out of valid moves.</p>
+        <p>Your objective is to place as many blocks as possible, clear complete lines, maintain useful open spaces and achieve a new personal best. The game ends when none of your available shapes can fit into the remaining board space.</p>
+
+        <h3>Explore More PlayNova Games</h3>
+        <p>If you enjoy logic, matching and strategy puzzles, try these other games on PlayNova:</p>
+
+        <div class="related-games">
+          <a href="/nova-2048.html">Nova 2048</a>
+          <a href="/match-3.html">Match 3</a>
+          <a href="/stack-tower.html">Stack Tower</a>
+          <a href="/index.html">Explore All Games</a>
+        </div>
       </div>
 
       <div class="guide-page" id="guide-faqs">
         <h3>Frequently Asked Questions</h3>
-        <div class="faq-item"><strong>1. Is Block Blast free to play?</strong><p>Yes. You can play Block Blast online for free on PlayNova.</p></div>
-        <div class="faq-item"><strong>2. How do I clear blocks?</strong><p>Fill every cell in a horizontal row or vertical column. Completed lines are cleared automatically.</p></div>
-        <div class="faq-item"><strong>3. Can I play on a mobile phone?</strong><p>Yes. The game supports touch controls. Tap a block and then tap an empty grid cell to place it.</p></div>
-        <div class="faq-item"><strong>4. Can I drag blocks onto the board?</strong><p>Yes. Drag a block from the bottom dock and drop it onto a valid position on the grid.</p></div>
-        <div class="faq-item"><strong>5. What happens when I clear multiple lines?</strong><p>You receive bonus points based on the number of lines cleared. Consecutive line-clearing moves also increase your combo multiplier.</p></div>
-        <div class="faq-item"><strong>6. Why does the game end?</strong><p>The game ends when none of the available blocks can fit into any valid position on the board.</p></div>
-        <div class="faq-item"><strong>7. Does the game save my best score?</strong><p>Yes. Your best score is saved locally in your browser on the same device.</p></div>
-        <div class="faq-item"><strong>8. Can I pause the game?</strong><p>Yes. Use the Pause button and select Resume Game when you are ready.</p></div>
-        <div class="faq-item"><strong>9. Can I undo a move?</strong><p>Yes. Use the Undo button to restore the board, score, combo and available blocks from before your last successful placement.</p></div>
+
+        <div class="faq-item">
+          <strong>1. Is Block Blast free to play?</strong>
+          <p>Yes. Block Blast is free to play in your browser on PlayNova. You can start a round without downloading a separate game application.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>2. What is the board size?</strong>
+          <p>The puzzle uses an 8×8 grid containing 64 cells. You place different shapes into the empty cells.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>3. How do I clear a line?</strong>
+          <p>Fill all eight cells in a horizontal row or all eight cells in a vertical column. A completed line is cleared automatically.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>4. Can I clear a row and column together?</strong>
+          <p>Yes. If a placement completes multiple rows or columns, all completed lines are cleared in the same move.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>5. How do I place a block on mobile?</strong>
+          <p>Tap a shape in the bottom dock to select it, then tap the board cell where you want its top-left corner to begin. You can also drag a shape onto the board.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>6. How does the combo multiplier work?</strong>
+          <p>Each consecutive placement that clears at least one line increases the combo. A placement that does not clear a line resets the combo.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>7. Why does the game end?</strong>
+          <p>The round ends when none of the currently available shapes can fit into any valid position on the board.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>8. Is my best score saved?</strong>
+          <p>Yes. Your best score is stored locally in your browser on your device. Clearing browser storage or switching devices may remove or change that saved score.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>9. Can I undo a move?</strong>
+          <p>Yes. The Undo button restores the board, score, combo, line total and available blocks from before your last successful placement.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>10. Can I pause and resume?</strong>
+          <p>Yes. Select Pause to stop the round temporarily, then choose Resume Game when you are ready to continue.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>11. Does Block Blast require a download?</strong>
+          <p>No separate download is required. Open the game page in a supported web browser and start playing.</p>
+        </div>
+
+        <div class="faq-item">
+          <strong>12. Does the game work on desktop and mobile?</strong>
+          <p>Yes. The game supports desktop browsers and mobile browsers with touch-friendly controls.</p>
+        </div>
       </div>
+
     </div>
-    <div class="guide-footer"><button id="guideDoneBtn" class="btn primary" type="button">Got It</button></div>
+
+    <div class="guide-footer">
+      <button id="guideDoneBtn" class="btn primary" type="button">Got It</button>
+    </div>
+
   </div>
 </div>
 
@@ -495,10 +859,17 @@ let gameStartedAt=0;
 let gameNumber=0;
 let movesMade=0;
 let undoSnapshot=null;
+let guidePreviousFocus=null;
 
-let settings={sound:true,preview:true,lowGlow:false,vibration:true};
+let settings={
+  sound:true,
+  preview:true,
+  lowGlow:false,
+  vibration:true
+};
 
 const $=id=>document.getElementById(id);
+
 const gridBoardEl=$("gridBoard");
 const pieceDockEl=$("pieceDock");
 const scoreEl=$("scoreEl");
@@ -517,73 +888,123 @@ const previewToggleEl=$("previewToggle");
 const lowGlowToggleEl=$("lowGlowToggle");
 const vibrationToggleEl=$("vibrationToggle");
 const undoBtn=$("undoBtn");
+const guideModal=$("guideModal");
 
 function trackEvent(name,params={}){
   if(typeof window.gtag!=="function")return;
-  window.gtag("event",name,{game_name:"Block Blast",game_category:"Puzzle",...params});
+  window.gtag("event",name,{
+    game_name:"Block Blast",
+    game_category:"Puzzle",
+    ...params
+  });
 }
 
 function loadBestScore(){
-  try{bestScore=Math.max(0,Number(localStorage.getItem(BEST_SCORE_KEY))||0)}
-  catch(e){bestScore=0}
+  try{
+    bestScore=Math.max(0,Number(localStorage.getItem(BEST_SCORE_KEY))||0);
+  }catch(e){
+    bestScore=0;
+  }
 }
+
 function saveBestScore(){
-  try{localStorage.setItem(BEST_SCORE_KEY,String(bestScore))}catch(e){}
+  try{
+    localStorage.setItem(BEST_SCORE_KEY,String(bestScore));
+  }catch(e){}
 }
+
 function loadSettings(){
   try{
     const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));
-    if(saved&&typeof saved==="object")settings={...settings,...saved};
+    if(saved&&typeof saved==="object"){
+      settings={...settings,...saved};
+    }
   }catch(e){}
+
   soundToggleEl.checked=Boolean(settings.sound);
   previewToggleEl.checked=Boolean(settings.preview);
   lowGlowToggleEl.checked=Boolean(settings.lowGlow);
   vibrationToggleEl.checked=Boolean(settings.vibration);
+
   applySettingsVisuals();
 }
+
 function saveSettings(){
-  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}
+  try{
+    localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+  }catch(e){}
   applySettingsVisuals();
 }
+
 function applySettingsVisuals(){
   document.body.classList.toggle("low-glow",Boolean(settings.lowGlow));
-  if(!settings.preview){hoverCell=null;renderBoard()}
+
+  if(!settings.preview){
+    hoverCell=null;
+    renderBoard();
+  }
 }
+
 function vibrate(pattern=15){
   if(!settings.vibration)return;
-  try{if("vibrate"in navigator)navigator.vibrate(pattern)}catch(e){}
+  try{
+    if("vibrate" in navigator)navigator.vibrate(pattern);
+  }catch(e){}
 }
+
 function playTone(freq,duration=.08,type="triangle"){
   if(!settings.sound)return;
+
   try{
     const AudioClass=window.AudioContext||window.webkitAudioContext;
     if(!AudioClass)return;
+
     if(!audioCtx)audioCtx=new AudioClass();
     if(audioCtx.state==="suspended")audioCtx.resume();
+
     const osc=audioCtx.createOscillator();
     const gain=audioCtx.createGain();
+
     osc.type=type;
     osc.frequency.value=freq;
+
     gain.gain.setValueAtTime(.045,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime+duration
+    );
+
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+
     osc.start();
     osc.stop(audioCtx.currentTime+duration);
   }catch(e){}
 }
+
 function createEmptyGrid(){
-  return Array.from({length:GRID_SIZE},()=>Array(GRID_SIZE).fill(0));
+  return Array.from(
+    {length:GRID_SIZE},
+    ()=>Array(GRID_SIZE).fill(0)
+  );
 }
+
 function randomPiece(){
   const base=SHAPES[Math.floor(Math.random()*SHAPES.length)];
-  return{matrix:base.matrix.map(row=>[...row]),color:base.color};
+
+  return{
+    matrix:base.matrix.map(row=>[...row]),
+    color:base.color
+  };
 }
+
 function clonePieces(pieces){
   return pieces.map(piece=>piece?{
-    matrix:piece.matrix.map(row=>[...row]),color:piece.color
+    matrix:piece.matrix.map(row=>[...row]),
+    color:piece.color
   }:null);
 }
+
 function saveUndoSnapshot(){
   undoSnapshot={
     grid:grid.map(row=>[...row]),
@@ -594,19 +1015,25 @@ function saveUndoSnapshot(){
     linesClearedTotal,
     movesMade
   };
+
   updateUndoButton();
 }
+
 function updateUndoButton(){
   const available=Boolean(undoSnapshot);
+
   undoBtn.disabled=!available;
   $("gameOverUndoBtn").disabled=!available;
 }
+
 function undoLastMove(){
   if(!undoSnapshot){
     showMessage("No move available to undo");
     return;
   }
+
   const snapshot=undoSnapshot;
+
   grid=snapshot.grid.map(row=>[...row]);
   dockPieces=clonePieces(snapshot.dockPieces);
   selectedIndex=snapshot.selectedIndex;
@@ -620,10 +1047,13 @@ function undoLastMove(){
   isPaused=false;
   hoverCell=null;
   dragState=null;
+
   dragGhostEl.classList.remove("active");
   dragGhostEl.replaceChildren();
+
   gameOverOverlayEl.classList.remove("show");
   pauseOverlayEl.classList.remove("show");
+
   $("pauseBtn").textContent="Ⅱ Pause";
 
   updateBestScore();
@@ -635,224 +1065,409 @@ function undoLastMove(){
   showMessage("Previous move restored");
   playTone(440,.09,"sine");
   vibrate(15);
-  trackEvent("game_undo",{score:score,moves_made:movesMade});
+
+  trackEvent("game_undo",{
+    score:score,
+    moves_made:movesMade
+  });
 }
 
 function refillDockIfNeeded(){
   if(dockPieces.every(piece=>piece===null)){
-    dockPieces=[randomPiece(),randomPiece(),randomPiece()];
+    dockPieces=[
+      randomPiece(),
+      randomPiece(),
+      randomPiece()
+    ];
     selectedIndex=0;
   }
 }
+
 function canPlacePiece(matrix,startRow,startCol){
   if(!matrix||!matrix.length)return false;
+
   const rows=matrix.length;
   const cols=matrix[0].length;
-  if(startRow<0||startCol<0||startRow+rows>GRID_SIZE||startCol+cols>GRID_SIZE)return false;
+
+  if(
+    startRow<0||
+    startCol<0||
+    startRow+rows>GRID_SIZE||
+    startCol+cols>GRID_SIZE
+  ){
+    return false;
+  }
+
   for(let r=0;r<rows;r++){
     for(let c=0;c<cols;c++){
-      if(matrix[r][c]===1&&grid[startRow+r][startCol+c]!==0)return false;
+      if(
+        matrix[r][c]===1&&
+        grid[startRow+r][startCol+c]!==0
+      ){
+        return false;
+      }
     }
   }
+
   return true;
 }
+
 function hasAnyValidMove(){
   for(const piece of dockPieces){
     if(!piece)continue;
+
     for(let r=0;r<GRID_SIZE;r++){
       for(let c=0;c<GRID_SIZE;c++){
         if(canPlacePiece(piece.matrix,r,c))return true;
       }
     }
   }
+
   return false;
 }
+
 function getCompletedLines(){
-  const rows=[],cols=[];
-  for(let r=0;r<GRID_SIZE;r++)if(grid[r].every(value=>value!==0))rows.push(r);
+  const rows=[];
+  const cols=[];
+
+  for(let r=0;r<GRID_SIZE;r++){
+    if(grid[r].every(value=>value!==0)){
+      rows.push(r);
+    }
+  }
+
   for(let c=0;c<GRID_SIZE;c++){
     let full=true;
-    for(let r=0;r<GRID_SIZE;r++)if(grid[r][c]===0){full=false;break}
+
+    for(let r=0;r<GRID_SIZE;r++){
+      if(grid[r][c]===0){
+        full=false;
+        break;
+      }
+    }
+
     if(full)cols.push(c);
   }
+
   return{rows,cols};
 }
+
 function clearFullLines(){
   const{rows,cols}=getCompletedLines();
   const lineCount=rows.length+cols.length;
-  if(!lineCount){combo=0;return 0}
+
+  if(!lineCount){
+    combo=0;
+    return 0;
+  }
+
   combo++;
   linesClearedTotal+=lineCount;
+
   const clearedCells=new Set();
-  rows.forEach(r=>{for(let c=0;c<GRID_SIZE;c++)clearedCells.add(`${r},${c}`)});
-  cols.forEach(c=>{for(let r=0;r<GRID_SIZE;r++)clearedCells.add(`${r},${c}`)});
+
+  rows.forEach(r=>{
+    for(let c=0;c<GRID_SIZE;c++){
+      clearedCells.add(`${r},${c}`);
+    }
+  });
+
+  cols.forEach(c=>{
+    for(let r=0;r<GRID_SIZE;r++){
+      clearedCells.add(`${r},${c}`);
+    }
+  });
+
   clearedCells.forEach(key=>{
     const[r,c]=key.split(",").map(Number);
     grid[r][c]=0;
   });
+
   score+=lineCount*100*combo;
+
   playTone(520+Math.min(combo,5)*85,.16,"sine");
   vibrate([20,30,20]);
+
   trackEvent("game_line_clear",{
-    lines_cleared:lineCount,total_lines:linesClearedTotal,combo,score
+    lines_cleared:lineCount,
+    total_lines:linesClearedTotal,
+    combo,
+    score
   });
-  showMessage(lineCount>1?`${lineCount} LINES CLEARED! ${combo}x COMBO`:`LINE CLEARED! ${combo}x COMBO`);
+
+  showMessage(
+    lineCount>1
+      ?`${lineCount} LINES CLEARED! ${combo}x COMBO`
+      :`LINE CLEARED! ${combo}x COMBO`
+  );
+
   return lineCount;
 }
+
 function updateBestScore(){
-  if(score>bestScore){bestScore=score;saveBestScore()}
+  if(score>bestScore){
+    bestScore=score;
+    saveBestScore();
+  }
 }
+
 function updateHud(){
   scoreEl.textContent=String(score);
   bestEl.textContent=String(bestScore);
   comboEl.textContent=`${combo}x`;
   linesEl.textContent=String(linesClearedTotal);
+
   updateUndoButton();
 }
+
 function showMessage(message){
   gameMessageEl.textContent=message;
+
   if(message){
     window.clearTimeout(showMessage.timer);
-    showMessage.timer=window.setTimeout(()=>{gameMessageEl.textContent=""},1800);
+
+    showMessage.timer=window.setTimeout(()=>{
+      gameMessageEl.textContent="";
+    },1800);
   }
 }
+
 function finishGame(){
   if(isGameOver)return;
+
   isGameOver=true;
   isPaused=false;
+
   updateBestScore();
   updateHud();
+
   pauseOverlayEl.classList.remove("show");
-  finalScoreTextEl.textContent=`Final Score: ${score} • Best: ${bestScore} • Lines: ${linesClearedTotal}`;
+
+  finalScoreTextEl.textContent=
+    `Final Score: ${score} • Best: ${bestScore} • Lines: ${linesClearedTotal}`;
+
   gameOverOverlayEl.classList.add("show");
   $("pauseBtn").textContent="Ⅱ Pause";
-  const duration=gameStartedAt?Math.round((Date.now()-gameStartedAt)/1000):0;
+
+  const duration=gameStartedAt
+    ?Math.round((Date.now()-gameStartedAt)/1000)
+    :0;
+
   trackEvent("game_over",{
-    score,best_score:bestScore,lines_cleared:linesClearedTotal,
-    moves_made:movesMade,duration_seconds:duration
+    score,
+    best_score:bestScore,
+    lines_cleared:linesClearedTotal,
+    moves_made:movesMade,
+    duration_seconds:duration
   });
+
   vibrate([50,40,50]);
 }
+
 function buildMatrixElement(piece,cellSize=16){
   const cols=piece.matrix[0].length;
   const mini=document.createElement("div");
+
   mini.className="mini-matrix";
   mini.style.gridTemplateColumns=`repeat(${cols},auto)`;
+
   piece.matrix.forEach(row=>{
     row.forEach(value=>{
       const cell=document.createElement("div");
+
       cell.className="mini-cell";
-      if(value===1)cell.style.backgroundColor=piece.color;
-      else cell.classList.add("empty");
+
+      if(value===1){
+        cell.style.backgroundColor=piece.color;
+      }else{
+        cell.classList.add("empty");
+      }
+
       if(cellSize!==16){
         cell.style.width=`${cellSize}px`;
         cell.style.height=`${cellSize}px`;
       }
+
       mini.appendChild(cell);
     });
   });
+
   return mini;
 }
+
 function renderBoard(){
   const fragment=document.createDocumentFragment();
   const previewMap=new Map();
-  if(!isGameOver&&!isPaused&&settings.preview&&hoverCell&&selectedIndex!==null&&dockPieces[selectedIndex]){
+
+  if(
+    !isGameOver&&
+    !isPaused&&
+    settings.preview&&
+    hoverCell&&
+    selectedIndex!==null&&
+    dockPieces[selectedIndex]
+  ){
     const piece=dockPieces[selectedIndex];
-    const valid=canPlacePiece(piece.matrix,hoverCell.row,hoverCell.col);
+
+    const valid=canPlacePiece(
+      piece.matrix,
+      hoverCell.row,
+      hoverCell.col
+    );
+
     for(let r=0;r<piece.matrix.length;r++){
       for(let c=0;c<piece.matrix[0].length;c++){
         if(piece.matrix[r][c]!==1)continue;
-        const tr=hoverCell.row+r,tc=hoverCell.col+c;
-        if(tr>=0&&tr<GRID_SIZE&&tc>=0&&tc<GRID_SIZE){
-          previewMap.set(`${tr},${tc}`,valid?"preview-valid":"preview-invalid");
+
+        const tr=hoverCell.row+r;
+        const tc=hoverCell.col+c;
+
+        if(
+          tr>=0&&tr<GRID_SIZE&&
+          tc>=0&&tc<GRID_SIZE
+        ){
+          previewMap.set(
+            `${tr},${tc}`,
+            valid?"preview-valid":"preview-invalid"
+          );
         }
       }
     }
   }
+
   for(let r=0;r<GRID_SIZE;r++){
     for(let c=0;c<GRID_SIZE;c++){
       const cell=document.createElement("div");
+
       cell.className="cell";
       cell.dataset.row=r;
       cell.dataset.col=c;
       cell.setAttribute("role","gridcell");
+
       const value=grid[r][c];
+
       if(value){
         cell.classList.add("filled");
         cell.style.backgroundColor=value;
         cell.style.color=value;
-        cell.setAttribute("aria-label",`Occupied cell ${r+1}, ${c+1}`);
+        cell.setAttribute(
+          "aria-label",
+          `Occupied cell ${r+1}, ${c+1}`
+        );
       }else{
-        cell.setAttribute("aria-label",`Empty cell ${r+1}, ${c+1}`);
+        cell.setAttribute(
+          "aria-label",
+          `Empty cell ${r+1}, ${c+1}`
+        );
       }
+
       const previewClass=previewMap.get(`${r},${c}`);
-      if(previewClass)cell.classList.add(previewClass);
+
+      if(previewClass){
+        cell.classList.add(previewClass);
+      }
+
       fragment.appendChild(cell);
     }
   }
+
   gridBoardEl.replaceChildren(fragment);
 }
+
 function renderDock(){
   const fragment=document.createDocumentFragment();
+
   dockPieces.forEach((piece,idx)=>{
     const slot=document.createElement("div");
+
     slot.className="piece-slot";
     slot.dataset.index=idx;
     slot.setAttribute("role","button");
     slot.setAttribute("tabindex",piece?"0":"-1");
+
     if(!piece){
       slot.classList.add("used");
       slot.setAttribute("aria-label","Used block");
       fragment.appendChild(slot);
       return;
     }
+
     slot.setAttribute("aria-label",`Select block ${idx+1}`);
-    slot.setAttribute("aria-pressed",idx===selectedIndex?"true":"false");
-    if(idx===selectedIndex)slot.classList.add("selected");
+    slot.setAttribute(
+      "aria-pressed",
+      idx===selectedIndex?"true":"false"
+    );
+
+    if(idx===selectedIndex){
+      slot.classList.add("selected");
+    }
+
     slot.appendChild(buildMatrixElement(piece));
     fragment.appendChild(slot);
   });
+
   pieceDockEl.replaceChildren(fragment);
 }
+
 function updateDockSelection(){
   pieceDockEl.querySelectorAll(".piece-slot").forEach((slot,idx)=>{
     const selected=idx===selectedIndex&&Boolean(dockPieces[idx]);
+
     slot.classList.toggle("selected",selected);
     slot.setAttribute("aria-pressed",selected?"true":"false");
   });
 }
+
 function updateGhostPosition(x,y){
   dragGhostEl.style.left=`${x}px`;
   dragGhostEl.style.top=`${y}px`;
 }
 
-/* Uses the real grid dimensions and CSS gaps instead of dividing the board
-   into eight inaccurate equal sections. */
+/* Calculate the real grid cell position, including CSS gaps. */
 function getGridCellFromPoint(x,y){
   const rect=gridBoardEl.getBoundingClientRect();
-  if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return null;
+
+  if(
+    x<rect.left||x>rect.right||
+    y<rect.top||y>rect.bottom
+  ){
+    return null;
+  }
+
   const css=getComputedStyle(gridBoardEl);
   const gapX=parseFloat(css.columnGap)||0;
   const gapY=parseFloat(css.rowGap)||0;
+
   const cellW=(rect.width-gapX*(GRID_SIZE-1))/GRID_SIZE;
   const cellH=(rect.height-gapY*(GRID_SIZE-1))/GRID_SIZE;
+
   const pitchX=cellW+gapX;
   const pitchY=cellH+gapY;
-  const col=Math.min(GRID_SIZE-1,Math.max(0,Math.floor((x-rect.left)/pitchX)));
-  const row=Math.min(GRID_SIZE-1,Math.max(0,Math.floor((y-rect.top)/pitchY)));
+
+  const col=Math.min(
+    GRID_SIZE-1,
+    Math.max(0,Math.floor((x-rect.left)/pitchX))
+  );
+
+  const row=Math.min(
+    GRID_SIZE-1,
+    Math.max(0,Math.floor((y-rect.top)/pitchY))
+  );
+
   return{row,col};
 }
+
 function startPieceDrag(idx,event){
   if(isGameOver||isPaused||!dockPieces[idx])return;
-  selectedIndex=idx;
 
-  /* Do not rebuild the dock here: the active pointer element must stay
-     in the DOM so pointer capture remains reliable on mobile. */
+  selectedIndex=idx;
   updateDockSelection();
 
   const piece=dockPieces[idx];
+
   dragGhostEl.replaceChildren(buildMatrixElement(piece,22));
   dragGhostEl.classList.add("active");
+
   updateGhostPosition(event.clientX,event.clientY);
 
   dragState={
@@ -863,66 +1478,108 @@ function startPieceDrag(idx,event){
     moved:false,
     targetCell:null
   };
-  try{event.currentTarget.setPointerCapture(event.pointerId)}catch(e){}
+
+  try{
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }catch(e){}
 }
+
 function updateDrag(event){
   if(!dragState||event.pointerId!==dragState.pointerId)return;
+
   const dx=event.clientX-dragState.startX;
   const dy=event.clientY-dragState.startY;
-  if(Math.hypot(dx,dy)>DRAG_THRESHOLD)dragState.moved=true;
+
+  if(Math.hypot(dx,dy)>DRAG_THRESHOLD){
+    dragState.moved=true;
+  }
+
   if(!dragState.moved)return;
 
   updateGhostPosition(event.clientX,event.clientY);
+
   const cell=getGridCellFromPoint(event.clientX,event.clientY);
   const piece=dockPieces[dragState.pieceIndex];
 
   if(!piece||!cell){
     dragState.targetCell=null;
-    if(hoverCell!==null){hoverCell=null;if(settings.preview)renderBoard()}
+
+    if(hoverCell!==null){
+      hoverCell=null;
+      if(settings.preview)renderBoard();
+    }
+
     return;
   }
 
   const pieceWidth=piece.matrix[0].length;
   const pieceHeight=piece.matrix.length;
+
   const col=cell.col-Math.floor(pieceWidth/2);
   const row=cell.row-Math.floor(pieceHeight/2);
+
   dragState.targetCell={row,col};
 
   if(settings.preview){
-    if(!hoverCell||hoverCell.row!==row||hoverCell.col!==col){
+    if(
+      !hoverCell||
+      hoverCell.row!==row||
+      hoverCell.col!==col
+    ){
       hoverCell={row,col};
       renderBoard();
     }
   }
 }
+
 function endPieceDrag(event){
   if(!dragState||event.pointerId!==dragState.pointerId)return;
 
-  /* Recalculate once more at pointer release to avoid stale coordinates. */
   updateDrag(event);
+
   const state=dragState;
   dragState=null;
+
   dragGhostEl.classList.remove("active");
   dragGhostEl.replaceChildren();
 
   if(state.moved&&state.targetCell){
-    placePieceAt(state.pieceIndex,state.targetCell.row,state.targetCell.col);
+    placePieceAt(
+      state.pieceIndex,
+      state.targetCell.row,
+      state.targetCell.col
+    );
   }
+
   hoverCell=null;
   renderBoard();
 }
+
 function cancelPieceDrag(event){
   if(!dragState)return;
-  if(event&&event.pointerId!==undefined&&event.pointerId!==dragState.pointerId)return;
+
+  if(
+    event&&
+    event.pointerId!==undefined&&
+    event.pointerId!==dragState.pointerId
+  ){
+    return;
+  }
+
   dragState=null;
+
   dragGhostEl.classList.remove("active");
   dragGhostEl.replaceChildren();
+
   hoverCell=null;
   renderBoard();
 }
+
 function placePieceAt(index,row,col){
   if(isGameOver||isPaused||!dockPieces[index])return false;
+
   const piece=dockPieces[index];
+
   if(!canPlacePiece(piece.matrix,row,col)){
     playTone(170,.08,"sawtooth");
     vibrate(25);
@@ -930,10 +1587,10 @@ function placePieceAt(index,row,col){
     return false;
   }
 
-  /* Save state only after confirming that the move is valid. */
   saveUndoSnapshot();
 
   let placedBlocks=0;
+
   for(let r=0;r<piece.matrix.length;r++){
     for(let c=0;c<piece.matrix[0].length;c++){
       if(piece.matrix[r][c]===1){
@@ -942,13 +1599,19 @@ function placePieceAt(index,row,col){
       }
     }
   }
+
   score+=placedBlocks*10;
   movesMade++;
+
   playTone(360,.06,"triangle");
   vibrate(12);
+
   dockPieces[index]=null;
 
-  if(selectedIndex===index)selectedIndex=null;
+  if(selectedIndex===index){
+    selectedIndex=null;
+  }
+
   refillDockIfNeeded();
 
   if(selectedIndex===null){
@@ -957,87 +1620,147 @@ function placePieceAt(index,row,col){
   }
 
   const cleared=clearFullLines();
+
   updateBestScore();
   updateHud();
 
   trackEvent("game_move",{
-    score,blocks_placed:placedBlocks,lines_cleared:cleared,moves_made:movesMade
+    score,
+    blocks_placed:placedBlocks,
+    lines_cleared:cleared,
+    moves_made:movesMade
   });
 
   renderBoard();
   renderDock();
 
-  if(!hasAnyValidMove())finishGame();
+  if(!hasAnyValidMove()){
+    finishGame();
+  }
+
   return true;
 }
+
 function selectPiece(index){
   if(isGameOver||isPaused||!dockPieces[index])return;
+
   selectedIndex=index;
   hoverCell=null;
+
   updateDockSelection();
   renderBoard();
+
   showMessage(`Block ${index+1} selected`);
 }
+
 function togglePause(forceState){
   if(isGameOver)return;
-  isPaused=typeof forceState==="boolean"?forceState:!isPaused;
+
+  isPaused=typeof forceState==="boolean"
+    ?forceState
+    :!isPaused;
+
   pauseOverlayEl.classList.toggle("show",isPaused);
-  $("pauseBtn").textContent=isPaused?"▶ Resume":"Ⅱ Pause";
+
+  $("pauseBtn").textContent=
+    isPaused?"▶ Resume":"Ⅱ Pause";
+
   if(isPaused){
     cancelPieceDrag();
-    trackEvent("game_pause",{score,moves_made:movesMade});
+    trackEvent("game_pause",{
+      score,
+      moves_made:movesMade
+    });
   }else{
     trackEvent("game_resume",{score});
   }
+
+  renderBoard();
 }
+
 function startNewGame(){
   if(gameStartedAt&&!isGameOver){
-    trackEvent("game_restart",{previous_score:score,moves_made:movesMade});
+    trackEvent("game_restart",{
+      previous_score:score,
+      moves_made:movesMade
+    });
   }
+
   grid=createEmptyGrid();
-  dockPieces=[randomPiece(),randomPiece(),randomPiece()];
+
+  dockPieces=[
+    randomPiece(),
+    randomPiece(),
+    randomPiece()
+  ];
+
   selectedIndex=0;
   hoverCell=null;
   dragState=null;
   undoSnapshot=null;
+
   dragGhostEl.classList.remove("active");
   dragGhostEl.replaceChildren();
+
   score=0;
   combo=0;
   linesClearedTotal=0;
   movesMade=0;
+
   isGameOver=false;
   isPaused=false;
+
   gameStartedAt=Date.now();
   gameNumber++;
+
   gameOverOverlayEl.classList.remove("show");
   pauseOverlayEl.classList.remove("show");
+
   $("pauseBtn").textContent="Ⅱ Pause";
+
   updateHud();
   renderBoard();
   renderDock();
+
   showMessage("New game started");
-  trackEvent("game_start",{game_number:gameNumber,board_size:GRID_SIZE});
+
+  trackEvent("game_start",{
+    game_number:gameNumber,
+    board_size:GRID_SIZE
+  });
 }
 
 /* Board tap-to-place */
 gridBoardEl.addEventListener("click",event=>{
   if(dragState||isPaused||isGameOver)return;
+
   const cell=event.target.closest(".cell");
   if(!cell)return;
-  if(selectedIndex===null){showMessage("Select a block first");return}
-  placePieceAt(selectedIndex,Number(cell.dataset.row),Number(cell.dataset.col));
+
+  if(selectedIndex===null){
+    showMessage("Select a block first");
+    return;
+  }
+
+  placePieceAt(
+    selectedIndex,
+    Number(cell.dataset.row),
+    Number(cell.dataset.col)
+  );
 });
 
-/* Drag and drop: pointer capture stays on the original slot. */
+/* Drag and drop */
 pieceDockEl.addEventListener("pointerdown",event=>{
   const slot=event.target.closest(".piece-slot");
   if(!slot)return;
+
   const index=Number(slot.dataset.index);
   if(!dockPieces[index])return;
+
   event.preventDefault();
   startPieceDrag(index,event);
 });
+
 pieceDockEl.addEventListener("pointermove",updateDrag);
 pieceDockEl.addEventListener("pointerup",endPieceDrag);
 pieceDockEl.addEventListener("pointercancel",cancelPieceDrag);
@@ -1046,113 +1769,247 @@ pieceDockEl.addEventListener("lostpointercapture",cancelPieceDrag);
 pieceDockEl.addEventListener("click",event=>{
   const slot=event.target.closest(".piece-slot");
   if(!slot)return;
+
   const index=Number(slot.dataset.index);
-  if(dockPieces[index])selectPiece(index);
+
+  if(dockPieces[index]){
+    selectPiece(index);
+  }
 });
+
 pieceDockEl.addEventListener("keydown",event=>{
   if(event.key!=="Enter"&&event.key!==" ")return;
+
   const slot=event.target.closest(".piece-slot");
   if(!slot)return;
+
   event.preventDefault();
   selectPiece(Number(slot.dataset.index));
 });
 
+/* Main controls */
 $("restartBtn").addEventListener("click",startNewGame);
 $("newGameBtn").addEventListener("click",startNewGame);
 $("playAgainBtn").addEventListener("click",startNewGame);
+
 $("undoBtn").addEventListener("click",undoLastMove);
 $("gameOverUndoBtn").addEventListener("click",undoLastMove);
-$("pauseBtn").addEventListener("click",()=>togglePause());
-$("resumeBtn").addEventListener("click",()=>togglePause(false));
-$("settingsBtn").addEventListener("click",()=>settingsDrawerEl.classList.toggle("open"));
 
+$("pauseBtn").addEventListener("click",()=>{
+  togglePause();
+});
+
+$("resumeBtn").addEventListener("click",()=>{
+  togglePause(false);
+});
+
+$("settingsBtn").addEventListener("click",()=>{
+  const open=settingsDrawerEl.classList.toggle("open");
+
+  $("settingsBtn").setAttribute(
+    "aria-expanded",
+    open?"true":"false"
+  );
+});
+
+/* Settings */
 soundToggleEl.addEventListener("change",()=>{
-  settings.sound=soundToggleEl.checked;saveSettings();
+  settings.sound=soundToggleEl.checked;
+  saveSettings();
 });
+
 previewToggleEl.addEventListener("change",()=>{
-  settings.preview=previewToggleEl.checked;saveSettings();
+  settings.preview=previewToggleEl.checked;
+  saveSettings();
 });
+
 lowGlowToggleEl.addEventListener("change",()=>{
-  settings.lowGlow=lowGlowToggleEl.checked;saveSettings();
+  settings.lowGlow=lowGlowToggleEl.checked;
+  saveSettings();
 });
+
 vibrationToggleEl.addEventListener("change",()=>{
-  settings.vibration=vibrationToggleEl.checked;saveSettings();
+  settings.vibration=vibrationToggleEl.checked;
+  saveSettings();
 });
 
 /* Fullscreen */
 $("fullscreenBtn").addEventListener("click",async()=>{
   try{
-    const current=document.fullscreenElement||document.webkitFullscreenElement;
-    if(!current){
-      if(gameStageEl.requestFullscreen)await gameStageEl.requestFullscreen();
-      else if(gameStageEl.webkitRequestFullscreen)gameStageEl.webkitRequestFullscreen();
-      else showMessage("Fullscreen is not supported in this browser");
-    }else{
-      if(document.exitFullscreen)await document.exitFullscreen();
-      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-    }
-  }catch(e){showMessage("Fullscreen could not be opened")}
-});
-function updateFullscreenButton(){
-  const current=document.fullscreenElement||document.webkitFullscreenElement;
-  $("fullscreenBtn").textContent=current?"⛶ Exit Fullscreen":"⛶ Fullscreen";
-}
-document.addEventListener("fullscreenchange",updateFullscreenButton);
-document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
+    const current=
+      document.fullscreenElement||
+      document.webkitFullscreenElement;
 
-/* Guide popup */
-const guideModal=$("guideModal");
+    if(!current){
+      if(gameStageEl.requestFullscreen){
+        await gameStageEl.requestFullscreen();
+      }else if(gameStageEl.webkitRequestFullscreen){
+        gameStageEl.webkitRequestFullscreen();
+      }else{
+        showMessage("Fullscreen is not supported in this browser");
+      }
+    }else{
+      if(document.exitFullscreen){
+        await document.exitFullscreen();
+      }else if(document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
+      }
+    }
+  }catch(e){
+    showMessage("Fullscreen could not be opened");
+  }
+});
+
+function updateFullscreenButton(){
+  const current=
+    document.fullscreenElement||
+    document.webkitFullscreenElement;
+
+  $("fullscreenBtn").textContent=
+    current?"⛶ Exit Fullscreen":"⛶ Fullscreen";
+}
+
+document.addEventListener(
+  "fullscreenchange",
+  updateFullscreenButton
+);
+
+document.addEventListener(
+  "webkitfullscreenchange",
+  updateFullscreenButton
+);
+
+/* Guide tabs and modal */
 const guideTabs=document.querySelectorAll(".guide-tab");
 const guidePages=document.querySelectorAll(".guide-page");
 
 function switchGuideTab(tabName){
-  guideTabs.forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===tabName));
-  guidePages.forEach(page=>page.classList.toggle("active",page.id===`guide-${tabName}`));
+  guideTabs.forEach(tab=>{
+    tab.classList.toggle(
+      "active",
+      tab.dataset.tab===tabName
+    );
+  });
+
+  guidePages.forEach(page=>{
+    page.classList.toggle(
+      "active",
+      page.id===`guide-${tabName}`
+    );
+  });
 }
+
 function openGuide(tabName="how"){
+  guidePreviousFocus=document.activeElement;
+
   guideModal.classList.add("show");
   settingsDrawerEl.classList.remove("open");
+
+  $("settingsBtn").setAttribute("aria-expanded","false");
+
   switchGuideTab(tabName);
+
   document.body.style.overflow="hidden";
   $("closeGuideBtn").focus();
 }
+
 function closeGuide(){
+  if(!guideModal.classList.contains("show"))return;
+
   guideModal.classList.remove("show");
   document.body.style.overflow="";
-  $("howToPlayBtn").focus();
+
+  if(
+    guidePreviousFocus&&
+    typeof guidePreviousFocus.focus==="function"
+  ){
+    guidePreviousFocus.focus();
+  }else{
+    $("howToPlayBtn").focus();
+  }
 }
-$("howToPlayBtn").addEventListener("click",()=>openGuide("how"));
-$("settingsHelpBtn").addEventListener("click",()=>openGuide("how"));
+
+$("howToPlayBtn").addEventListener("click",()=>{
+  openGuide("how");
+});
+
+$("settingsHelpBtn").addEventListener("click",()=>{
+  openGuide("how");
+});
+
 $("closeGuideBtn").addEventListener("click",closeGuide);
 $("guideDoneBtn").addEventListener("click",closeGuide);
-guideTabs.forEach(tab=>tab.addEventListener("click",()=>switchGuideTab(tab.dataset.tab)));
+
+guideTabs.forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    switchGuideTab(tab.dataset.tab);
+  });
+});
+
 guideModal.addEventListener("click",event=>{
-  if(event.target===guideModal)closeGuide();
+  if(event.target===guideModal){
+    closeGuide();
+  }
 });
 
 /* Keyboard controls */
 window.addEventListener("keydown",event=>{
   if(guideModal.classList.contains("show")){
-    if(event.key==="Escape")closeGuide();
+    if(event.key==="Escape"){
+      closeGuide();
+    }
     return;
   }
+
   const target=event.target;
-  if(target&&["INPUT","TEXTAREA","SELECT"].includes(target.tagName))return;
-  if(event.key==="Escape"&&isPaused){togglePause(false);return}
+
+  if(
+    target&&
+    (
+      ["INPUT","TEXTAREA","SELECT","BUTTON","A"].includes(target.tagName)||
+      target.isContentEditable
+    )
+  ){
+    return;
+  }
+
+  if(event.key==="Escape"&&isPaused){
+    togglePause(false);
+    return;
+  }
+
   const key=event.key.toLowerCase();
-  if(key==="p"){togglePause();return}
-  if(key==="r"){startNewGame();return}
-  if(key==="u"){undoLastMove();return}
-  if(event.key==="1"||event.key==="2"||event.key==="3"){
+
+  if(key==="p"){
+    togglePause();
+    return;
+  }
+
+  if(key==="r"){
+    startNewGame();
+    return;
+  }
+
+  if(key==="u"){
+    undoLastMove();
+    return;
+  }
+
+  if(
+    event.key==="1"||
+    event.key==="2"||
+    event.key==="3"
+  ){
     selectPiece(Number(event.key)-1);
   }
 });
 
-/* Load saved preferences and start the first round. */
+/* Load saved preferences and start the first round */
 loadBestScore();
 loadSettings();
 startNewGame();
 updateHud();
+
 </script>
 </body>
 </html>
