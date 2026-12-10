@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#090712">
+  <meta name="theme-color" content="#090711">
 
   <title>Color Reflex Rush – Play Free Online | PlayNova</title>
   <meta name="description" content="Play Color Reflex Rush free online on PlayNova! Test your reaction speed, match neon colors, build streak combos and beat your high score in this fast-paced browser game.">
@@ -52,15 +52,26 @@
 
   <style>
     :root {
-      --bg: #090712;
-      --panel: #151126;
-      --panel2: #20183a;
-      --border: rgba(255,255,255,.11);
-      --text: #f5f3ff;
-      --muted: #aaa2c5;
-      --purple: #9b6cff;
-      --pink: #ec4899;
+      color-scheme: dark;
+      --bg: #090711;
+      --surface: #100d1b;
+      --surface-2: #171126;
+      --panel: #211633;
+      --panel-2: #291b40;
+      --accent: #a855f7;
+      --accent-soft: #d8b4fe;
+      --text: #f7f3ff;
+      --muted: #a49ab5;
+      --footer-bg: #080610;
+      --border: rgba(168,85,247,.22);
+      --shadow: rgba(0,0,0,.45);
+      --danger: #ff8290;
+      --gold: #f6d36b;
+      --accent-gradient: linear-gradient(135deg,#a855f7,#d8b4fe);
+
+      /* Gameplay colors: intentionally retained for color matching */
       --cyan: #22d3ee;
+      --pink: #f472b6;
       --green: #34d399;
       --yellow: #fbbf24;
       --red: #f87171;
@@ -85,8 +96,8 @@
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 12% 5%, rgba(139,92,246,.16), transparent 32%),
-        radial-gradient(circle at 90% 15%, rgba(236,72,153,.12), transparent 30%),
+        radial-gradient(circle at 12% 5%, rgba(168,85,247,.12), transparent 32%),
+        radial-gradient(circle at 90% 15%, rgba(216,180,254,.07), transparent 30%),
         var(--bg);
       padding: 14px;
     }
@@ -116,7 +127,7 @@
       align-items: center;
       gap: 12px;
       padding: 12px 15px;
-      background: rgba(21,17,38,.94);
+      background: rgba(16,13,27,.94);
       border: 1px solid var(--border);
       border-radius: 16px;
     }
@@ -135,11 +146,11 @@
       display: grid;
       place-items: center;
       border-radius: 12px;
-      color: #fff;
+      color: #090711;
       font-size: 17px;
       font-weight: 950;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      box-shadow: 0 5px 22px rgba(155,108,255,.25);
+      background: var(--accent-gradient);
+      box-shadow: 0 5px 22px rgba(168,85,247,.25);
     }
 
     .brand-name {
@@ -168,7 +179,7 @@
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border);
-      background: var(--panel2);
+      background: var(--surface-2);
       color: var(--text);
       border-radius: 10px;
       padding: 9px 11px;
@@ -179,7 +190,8 @@
     }
 
     .header-btn:hover, .nav-btn:hover {
-      border-color: var(--purple);
+      border-color: var(--accent);
+      background: var(--panel);
     }
 
     /* Game heading */
@@ -193,7 +205,7 @@
       font-size: clamp(23px, 5vw, 32px);
       font-weight: 950;
       letter-spacing: -.7px;
-      background: linear-gradient(90deg, #fff, #c4b5fd, #f9a8d4);
+      background: linear-gradient(90deg, #fff, #d8b4fe, #a855f7);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -209,9 +221,9 @@
     .game-label {
       display: inline-block;
       margin-bottom: 8px;
-      color: #c4b5fd;
-      background: rgba(155,108,255,.12);
-      border: 1px solid rgba(155,108,255,.25);
+      color: var(--accent-soft);
+      background: rgba(168,85,247,.12);
+      border: 1px solid rgba(168,85,247,.25);
       border-radius: 999px;
       padding: 5px 10px;
       font-size: 10px;
@@ -230,7 +242,7 @@
     .stat {
       min-width: 0;
       text-align: center;
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 11px 5px;
@@ -248,7 +260,7 @@
       margin-top: 5px;
       font-size: 21px;
       font-weight: 950;
-      color: #fff;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
@@ -261,8 +273,8 @@
     .arena {
       position: relative;
       width: 100%;
-      background: linear-gradient(160deg, #17122b, #100c1e);
-      border: 1px solid rgba(155,108,255,.35);
+      background: linear-gradient(160deg, #171126, #100d1b);
+      border: 1px solid rgba(168,85,247,.35);
       border-radius: 19px;
       padding: clamp(13px, 3vw, 22px);
       display: flex;
@@ -278,7 +290,7 @@
     }
 
     .arena.miss {
-      border-color: var(--red);
+      border-color: var(--danger);
     }
 
     .game-topline {
@@ -310,7 +322,7 @@
       width: 100%;
       overflow: hidden;
       border-radius: 999px;
-      background: #090712;
+      background: #0b0813;
       border: 1px solid var(--border);
     }
 
@@ -318,7 +330,7 @@
       width: 100%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      background: linear-gradient(90deg, #d8b4fe, #a855f7, #7c3aed);
       transition: width .06s linear;
     }
 
@@ -333,9 +345,9 @@
       text-align: center;
       border-radius: 16px;
       background:
-        radial-gradient(circle at 50% 50%, rgba(155,108,255,.10), transparent 65%),
-        #0d091b;
-      border: 1px solid rgba(255,255,255,.1);
+        radial-gradient(circle at 50% 50%, rgba(168,85,247,.12), transparent 65%),
+        #100d1b;
+      border: 1px solid rgba(168,85,247,.18);
     }
 
     .target-hint {
@@ -350,7 +362,7 @@
       min-width: 150px;
       padding: 10px 24px;
       border-radius: 12px;
-      color: #090712;
+      color: #090711;
       font-size: 25px;
       font-weight: 1000;
       letter-spacing: 1px;
@@ -373,7 +385,7 @@
       min-height: 76px;
       border: 2px solid rgba(255,255,255,.22);
       border-radius: 15px;
-      color: #090712;
+      color: #090711;
       font-size: 17px;
       font-weight: 950;
       letter-spacing: .6px;
@@ -389,7 +401,7 @@
     }
 
     .color-btn:focus-visible {
-      outline: 3px solid white;
+      outline: 3px solid var(--accent-soft);
       outline-offset: 3px;
     }
 
@@ -419,7 +431,7 @@
       padding: 22px;
       text-align: center;
       border-radius: 19px;
-      background: rgba(8,5,18,.91);
+      background: rgba(9,7,17,.94);
       backdrop-filter: blur(8px);
     }
 
@@ -433,9 +445,10 @@
       display: grid;
       place-items: center;
       border-radius: 18px;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
+      background: var(--accent-gradient);
+      color: #090711;
       font-size: 27px;
-      box-shadow: 0 8px 30px rgba(155,108,255,.25);
+      box-shadow: 0 8px 30px rgba(168,85,247,.25);
     }
 
     .overlay h2 {
@@ -445,7 +458,7 @@
 
     .overlay p {
       max-width: 340px;
-      color: #c8c1dc;
+      color: #d4c9e6;
       font-size: 13px;
       line-height: 1.65;
     }
@@ -454,11 +467,11 @@
       border: 0;
       border-radius: 12px;
       padding: 12px 25px;
-      color: white;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #090711;
+      background: var(--accent-gradient);
       font-size: 14px;
       font-weight: 900;
-      box-shadow: 0 7px 22px rgba(155,108,255,.25);
+      box-shadow: 0 7px 22px rgba(168,85,247,.25);
     }
 
     .play-btn:hover {
@@ -477,30 +490,31 @@
       min-height: 43px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text);
       font-size: 12px;
       font-weight: 800;
     }
 
     .action-btn:hover {
-      border-color: var(--purple);
-      background: var(--panel2);
+      border-color: var(--accent);
+      background: var(--surface-2);
     }
 
     .guide-open-btn {
       width: 100%;
       min-height: 48px;
-      border: 1px solid rgba(155,108,255,.42);
+      border: 1px solid rgba(168,85,247,.42);
       border-radius: 13px;
-      color: #fff;
-      background: linear-gradient(110deg, rgba(155,108,255,.2), rgba(236,72,153,.14));
+      color: var(--text);
+      background: linear-gradient(110deg, rgba(168,85,247,.2), rgba(216,180,254,.09));
       font-size: 14px;
       font-weight: 850;
     }
 
     .guide-open-btn:hover {
-      border-color: var(--pink);
+      border-color: var(--accent-soft);
+      background: linear-gradient(110deg, rgba(168,85,247,.28), rgba(216,180,254,.13));
     }
 
     .status-line {
@@ -520,7 +534,7 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      background: rgba(3,2,10,.88);
+      background: rgba(9,7,17,.94);
       backdrop-filter: blur(9px);
     }
 
@@ -535,8 +549,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: #151126;
-      border: 1px solid rgba(155,108,255,.42);
+      background: var(--surface);
+      border: 1px solid rgba(168,85,247,.42);
       border-radius: 18px;
       box-shadow: 0 20px 70px rgba(0,0,0,.55);
     }
@@ -560,8 +574,8 @@
       height: 36px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      color: white;
-      background: var(--panel2);
+      color: var(--text);
+      background: var(--surface-2);
       font-size: 20px;
     }
 
@@ -576,16 +590,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
-      background: #0e0a1c;
+      background: #0b0813;
       color: var(--muted);
       font-size: 12px;
       font-weight: 850;
     }
 
     .info-tab.active {
-      color: #fff;
-      border-color: var(--purple);
-      background: rgba(155,108,255,.19);
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(168,85,247,.19);
     }
 
     .info-content {
@@ -601,7 +615,7 @@
 
     .info-content h3 {
       margin: 17px 0 6px;
-      color: #c4b5fd;
+      color: var(--accent-soft);
       font-size: 15px;
     }
 
@@ -610,7 +624,7 @@
     }
 
     .info-content p, .info-content li {
-      color: #d0c9df;
+      color: #d4c9e6;
       font-size: 13px;
     }
 
@@ -623,6 +637,14 @@
       margin-bottom: 6px;
     }
 
+    .info-content a {
+      color: var(--accent-soft);
+    }
+
+    .info-content a:hover {
+      color: #fff;
+    }
+
     .faq-item {
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
@@ -630,7 +652,7 @@
 
     .faq-item h3 {
       margin: 0 0 5px;
-      color: #e9ddff;
+      color: var(--accent-soft);
       font-size: 14px;
     }
 
@@ -642,7 +664,7 @@
 
     .site-footer {
       padding: 17px;
-      background: var(--panel);
+      background: var(--footer-bg);
       border: 1px solid var(--border);
       border-radius: 15px;
       text-align: center;
@@ -652,6 +674,7 @@
       font-size: 17px;
       font-weight: 950;
       letter-spacing: 2px;
+      color: var(--accent-soft);
     }
 
     .footer-text {
@@ -670,7 +693,7 @@
     }
 
     .footer-links a {
-      color: #c4b5fd;
+      color: var(--accent-soft);
       text-decoration: none;
       font-size: 11px;
       font-weight: 700;
@@ -700,7 +723,7 @@
       justify-content: center;
       border-radius: 0;
       padding: 22px;
-      background: #090712;
+      background: var(--bg);
     }
 
     .arena:fullscreen .target-card {
@@ -908,7 +931,7 @@
 
 </main>
 
-<!-- How to Play and FAQs popup: content stays hidden until opened -->
+<!-- How to Play and FAQs popup -->
 <div id="infoModal" class="info-modal" aria-hidden="true">
   <div class="info-panel" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
 
