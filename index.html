@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090711">
+<meta name="theme-color" content="#101210">
 
 <title>PlayNova - Free Online Games | Play Puzzle, Arcade & Racing Games</title>
 
@@ -38,15 +38,18 @@ gtag('config', 'G-T97V3MGW7D');
 
 <style>
 :root {
-  --bg: #090711;
-  --surface: #100d1b;
-  --surface2: #171126;
-  --purple: #a855f7;
-  --purple-light: #d8b4fe;
-  --text: #f7f3ff;
-  --muted: #a49ab5;
-  --border: rgba(168,85,247,.20);
+  /* PLAYNOVA GLOBAL BRAND THEME */
+  --bg: #101210;
+  --surface: #1A201A;
+  --surface2: #202820;
+  --panel: #273027;
+  --accent: #B5F52A;
+  --accent-light: #D9FF82;
+  --text: #FFFFFF;
+  --muted: #A6B09F;
+  --border: rgba(181,245,42,.20);
   --radius: 18px;
+  --shadow: rgba(0,0,0,.38);
 }
 
 * {
@@ -89,7 +92,7 @@ input {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(9,7,17,.94);
+  background: rgba(16,18,16,.96);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
@@ -111,7 +114,7 @@ input {
 }
 
 .logo span {
-  color: var(--purple-light);
+  color: var(--accent);
 }
 
 nav {
@@ -123,27 +126,28 @@ nav {
 nav a {
   font-size: 13px;
   font-weight: 600;
-  color: #c8bfd6;
+  color: #C6CEC0;
   transition: .2s;
 }
 
 nav a:hover {
-  color: var(--purple-light);
+  color: var(--accent);
 }
 
 .nav-cta {
   padding: 11px 17px;
   border-radius: 10px;
-  background: var(--purple);
-  color: white;
+  background: var(--accent);
+  color: #101510;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: .4px;
   white-space: nowrap;
+  transition: .2s;
 }
 
 .nav-cta:hover {
-  background: #9333ea;
+  background: var(--accent-light);
 }
 
 /* HERO */
@@ -153,8 +157,8 @@ nav a:hover {
   padding: 100px 0 85px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 80% 25%, rgba(126,34,206,.19), transparent 38%),
-    radial-gradient(ellipse at 15% 80%, rgba(88,28,135,.13), transparent 35%);
+    radial-gradient(ellipse at 80% 25%, rgba(181,245,42,.12), transparent 38%),
+    radial-gradient(ellipse at 15% 80%, rgba(181,245,42,.055), transparent 35%);
 }
 
 .hero-content {
@@ -170,11 +174,12 @@ nav a:hover {
   padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 50px;
-  color: var(--purple-light);
+  color: var(--accent-light);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 24px;
+  background: rgba(181,245,42,.045);
 }
 
 .hero h1 {
@@ -186,8 +191,8 @@ nav a:hover {
 }
 
 .hero h1 span {
-  color: var(--purple-light);
-  text-shadow: 0 0 35px rgba(168,85,247,.3);
+  color: var(--accent);
+  text-shadow: 0 0 35px rgba(181,245,42,.22);
 }
 
 .hero p {
@@ -210,8 +215,8 @@ nav a:hover {
   align-items: center;
   padding: 14px 23px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #a855f7, #7e22ce);
-  color: white;
+  background: linear-gradient(135deg, #B5F52A, #D9FF82);
+  color: #101510;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: .6px;
@@ -220,7 +225,7 @@ nav a:hover {
 
 .primary-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(168,85,247,.25);
+  box-shadow: 0 10px 30px rgba(181,245,42,.20);
 }
 
 /* INFO STRIP */
@@ -239,7 +244,7 @@ nav a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  color: #ded4ed;
+  color: #E5EBDD;
   font-size: 13px;
   font-weight: 800;
 }
@@ -259,7 +264,7 @@ nav a:hover {
   align-items: center;
   padding: 32px;
   margin-bottom: 90px;
-  background: linear-gradient(120deg, #171027, #100d1b 65%);
+  background: linear-gradient(120deg, #273027, #1A201A 65%);
   border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
@@ -267,7 +272,7 @@ nav a:hover {
 
 .featured-label {
   display: inline-block;
-  color: var(--purple-light);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -298,7 +303,7 @@ nav a:hover {
   object-fit: cover;
   display: block;
   border-radius: 17px;
-  border: 1px solid rgba(216,180,254,.18);
+  border: 1px solid rgba(181,245,42,.20);
 }
 
 /* SECTION HEADINGS */
@@ -348,8 +353,13 @@ nav a:hover {
   font-size: 13px;
 }
 
+.search-box input::placeholder {
+  color: #879181;
+}
+
 .search-box input:focus {
-  border-color: var(--purple);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(181,245,42,.08);
 }
 
 .filter-list {
@@ -363,7 +373,7 @@ nav a:hover {
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: #c7bdd5;
+  color: #C6CEC0;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
@@ -372,9 +382,9 @@ nav a:hover {
 
 .filter-btn:hover,
 .filter-btn.active {
-  background: var(--purple);
-  color: white;
-  border-color: var(--purple);
+  background: var(--accent);
+  color: #101510;
+  border-color: var(--accent);
 }
 
 /* GAME GRID */
@@ -398,8 +408,8 @@ nav a:hover {
 
 .game-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(168,85,247,.7);
-  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+  border-color: rgba(181,245,42,.75);
+  box-shadow: 0 12px 28px rgba(0,0,0,.32);
 }
 
 .game-thumb {
@@ -407,7 +417,7 @@ nav a:hover {
   aspect-ratio: 1/1;
   overflow: hidden;
   border-radius: 10px;
-  background: #1c1530;
+  background: #202820;
   margin-bottom: 12px;
 }
 
@@ -424,7 +434,7 @@ nav a:hover {
 }
 
 .game-title {
-  color: #f6f0ff;
+  color: #F5F8F1;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
@@ -443,16 +453,17 @@ nav a:hover {
   padding: 9px 7px;
   text-align: center;
   border-radius: 8px;
-  background: rgba(168,85,247,.13);
-  color: var(--purple-light);
+  background: rgba(181,245,42,.10);
+  color: var(--accent-light);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: .5px;
+  transition: .2s;
 }
 
 .game-card:hover .play-now {
-  background: var(--purple);
-  color: white;
+  background: var(--accent);
+  color: #101510;
 }
 
 .no-games {
@@ -478,7 +489,7 @@ nav a:hover {
   border-radius: 22px;
   border: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 90% 0%, rgba(126,34,206,.15), transparent 45%),
+    radial-gradient(ellipse at 90% 0%, rgba(181,245,42,.10), transparent 45%),
     var(--surface);
 }
 
@@ -508,9 +519,9 @@ nav a:hover {
   justify-content: center;
   padding: 13px 19px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #a855f7, #7e22ce);
-  border: 1px solid rgba(168,85,247,.4);
-  color: white;
+  background: linear-gradient(135deg, #B5F52A, #D9FF82);
+  border: 1px solid rgba(181,245,42,.4);
+  color: #101510;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .5px;
@@ -520,7 +531,7 @@ nav a:hover {
 
 .gear-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(168,85,247,.25);
+  box-shadow: 0 10px 25px rgba(181,245,42,.20);
 }
 
 /* ABOUT */
@@ -548,7 +559,7 @@ nav a:hover {
 
 .site-footer {
   border-top: 1px solid var(--border);
-  background: #080610;
+  background: #0B0E0B;
   padding: 38px 0 25px;
 }
 
@@ -567,7 +578,7 @@ nav a:hover {
 }
 
 .footer-brand span {
-  color: var(--purple-light);
+  color: var(--accent);
 }
 
 .footer-tagline {
@@ -583,22 +594,23 @@ nav a:hover {
 }
 
 .footer-links a {
-  color: #b8aec7;
+  color: #B8C1B1;
   font-size: 11px;
   font-weight: 600;
+  transition: .2s;
 }
 
 .footer-links a:hover {
-  color: var(--purple-light);
+  color: var(--accent);
 }
 
 .copyright {
   text-align: center;
-  color: #81768f;
+  color: #84907E;
   font-size: 11px;
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.06);
+  border-top: 1px solid rgba(255,255,255,.07);
 }
 
 /* RESPONSIVE */
