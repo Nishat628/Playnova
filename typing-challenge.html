@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071B1B">
+  <meta name="theme-color" content="#090711">
 
   <title>Typing Challenge - Free Online Typing Speed Test | PlayNova</title>
   <meta name="description" content="Play Typing Challenge free online on PlayNova. Test your typing speed, WPM and accuracy in 30-second or 60-second rounds. Improve your skills and beat your personal best.">
@@ -57,21 +57,23 @@
 
   <style>
     :root {
-      --bg: #071B1B;
-      --surface: #0D2928;
-      --panel: #10302F;
-      --panel-2: #123735;
-      --panel-3: #17413F;
-      --border: rgba(53,214,197,.18);
-      --text: #F1FFFC;
-      --muted: #9BBDB8;
-      --accent: #35D6C5;
-      --accent-soft: #8AF5E8;
-      --good: #5EE6B0;
-      --bad: #FF7777;
-      --warn: #F5CF70;
-      --shadow: rgba(0,0,0,.35);
-      --accent-gradient: linear-gradient(135deg,#35D6C5,#8AF5E8);
+      color-scheme: dark;
+      --bg: #090711;
+      --surface: #100d1b;
+      --surface-2: #171126;
+      --panel: #211633;
+      --panel-2: #291b40;
+      --panel-3: #382052;
+      --border: rgba(168,85,247,.22);
+      --text: #f7f3ff;
+      --muted: #a49ab5;
+      --accent: #a855f7;
+      --accent-soft: #d8b4fe;
+      --good: #b9f2d0;
+      --bad: #ff8290;
+      --warn: #f6d36b;
+      --shadow: rgba(0,0,0,.45);
+      --accent-gradient: linear-gradient(135deg,#a855f7,#d8b4fe);
     }
 
     * {
@@ -91,8 +93,8 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 15% 5%,rgba(53,214,197,.10),transparent 38%),
-        radial-gradient(circle at 90% 20%,rgba(138,245,232,.06),transparent 38%),
+        radial-gradient(circle at 15% 5%,rgba(168,85,247,.12),transparent 38%),
+        radial-gradient(circle at 90% 20%,rgba(216,180,254,.07),transparent 38%),
         var(--bg);
       color: var(--text);
       font-family: Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -127,7 +129,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(13,41,40,.96);
+      background: rgba(16,13,27,.96);
       border: 1px solid var(--border);
       border-radius: 17px;
       padding: 11px 13px;
@@ -150,11 +152,11 @@
       background: var(--accent-gradient);
       display: grid;
       place-items: center;
-      color: #06201E;
+      color: #090711;
       font-weight: 900;
       font-size: .84rem;
       flex: 0 0 auto;
-      box-shadow: 0 4px 16px rgba(53,214,197,.22);
+      box-shadow: 0 4px 16px rgba(168,85,247,.25);
     }
 
     .brand-text {
@@ -274,9 +276,9 @@
     }
 
     .mode-btn.active {
-      background: rgba(53,214,197,.14);
+      background: rgba(168,85,247,.17);
       color: var(--accent-soft);
-      border-color: rgba(53,214,197,.42);
+      border-color: rgba(168,85,247,.48);
     }
 
     .btn {
@@ -286,11 +288,11 @@
       font-size: .86rem;
       font-weight: 800;
       cursor: pointer;
-      color: #06201E;
+      color: #090711;
       background: var(--accent-gradient);
       white-space: nowrap;
       flex: 0 0 auto;
-      box-shadow: 0 4px 15px rgba(53,214,197,.16);
+      box-shadow: 0 4px 15px rgba(168,85,247,.2);
     }
 
     .btn:hover {
@@ -315,7 +317,7 @@
     }
 
     .prompt-card {
-      background: linear-gradient(145deg,var(--surface),#0B2524);
+      background: linear-gradient(145deg,var(--surface),var(--surface-2));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -345,7 +347,7 @@
       font-size: 1.02rem;
       line-height: 1.8;
       color: var(--muted);
-      background: #092221;
+      background: #0c0915;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -361,13 +363,13 @@
 
     .ch-bad {
       color: var(--bad);
-      background: rgba(255,119,119,.17);
+      background: rgba(255,130,144,.17);
       border-radius: 3px;
     }
 
     .ch-cur {
       color: #FFFFFF;
-      background: rgba(53,214,197,.24);
+      background: rgba(168,85,247,.28);
       border-bottom: 2px solid var(--accent);
       border-radius: 3px;
     }
@@ -376,8 +378,8 @@
       display: block;
       width: 100%;
       max-width: 100%;
-      background: #092221;
-      border: 1px solid rgba(53,214,197,.24);
+      background: #0c0915;
+      border: 1px solid rgba(168,85,247,.28);
       border-radius: 12px;
       padding: 13px 14px;
       color: var(--text);
@@ -387,12 +389,12 @@
     }
 
     .typing-input::placeholder {
-      color: #789D97;
+      color: #8f82a4;
     }
 
     .typing-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(53,214,197,.14);
+      box-shadow: 0 0 0 3px rgba(168,85,247,.16);
     }
 
     .typing-input:disabled {
@@ -402,7 +404,7 @@
 
     .result-box {
       background: var(--surface);
-      border: 1px solid rgba(94,230,176,.35);
+      border: 1px solid rgba(185,242,208,.35);
       border-radius: 16px;
       padding: 15px;
       text-align: center;
@@ -521,7 +523,7 @@
       position: fixed;
       inset: 0;
       z-index: 1200;
-      background: rgba(2,14,14,.84);
+      background: rgba(9,7,17,.94);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       display: none;
@@ -540,8 +542,8 @@
       max-height: 88vh;
       max-height: 88dvh;
       overflow-y: auto;
-      background: #0D2928;
-      border: 1px solid rgba(53,214,197,.24);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 21px;
       padding: 17px;
       box-shadow: 0 20px 55px rgba(0,0,0,.65);
@@ -608,7 +610,7 @@
 
     .menu-item:hover {
       background: var(--panel-2);
-      border-color: rgba(53,214,197,.45);
+      border-color: rgba(168,85,247,.5);
     }
 
     .menu-item .chev {
@@ -653,7 +655,7 @@
       padding: 14px;
       font-size: .87rem;
       line-height: 1.7;
-      color: #C5E5DF;
+      color: #d0c4df;
     }
 
     .info-card h3 {
@@ -696,7 +698,7 @@
     }
 
     .seo-intro {
-      background: rgba(13,41,40,.78);
+      background: rgba(16,13,27,.88);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 15px;
@@ -721,6 +723,8 @@
       color: var(--muted);
       font-size: .76rem;
       line-height: 1.8;
+      background: var(--footer-bg, #080610);
+      border-radius: 12px;
     }
 
     .page-footer a {
