@@ -4,12 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080711">
+<meta name="theme-color" content="#090711">
+<meta name="author" content="PlayNova">
+<meta name="robots" content="index,follow,max-image-preview:large">
 
 <title>Neon Connect - Play Free Online Neon Logic Puzzle Game | PlayNova</title>
 <meta name="description" content="Play Neon Connect free online at PlayNova. Connect matching neon dots, create non-crossing paths and fill every grid cell across 30 challenging logic puzzle levels.">
 <meta name="keywords" content="Neon Connect, free online puzzle game, connect dots puzzle, neon logic game, flow puzzle, brain training game, mobile puzzle game, PlayNova">
-<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://playnovagames.online/neon-connect.html">
 
 <meta property="og:type" content="website">
@@ -22,6 +23,10 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Connect | PlayNova">
 <meta name="twitter:description" content="Play 30 levels of free neon connection puzzles. Connect matching colours and fill the complete grid.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -53,213 +58,586 @@ gtag('config','G-T97V3MGW7D');
 
 <style>
 :root{
-  --bg:#080711;
-  --panel:#111020;
-  --panel2:#19162b;
-  --line:#302944;
-  --text:#f5f2ff;
-  --muted:#aaa5c4;
-  --purple:#a855f7;
+  --bg:#090711;
+  --surface:#100d1b;
+  --surface2:#171126;
+  --panel:#171126;
+  --line:rgba(216,180,254,.15);
+  --text:#F7F3FF;
+  --muted:#A49AB5;
+  --purple:#A855F7;
+  --light:#D8B4FE;
+  --footer:#080610;
   --cyan:#45e8ff;
   --pink:#ff4fc8;
   --green:#61f6b5;
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+  scroll-behavior:smooth;
+  background:var(--bg);
+}
+
 body{
   margin:0;
   min-height:100vh;
   background:
-    radial-gradient(ellipse at 50% -15%,#29204b 0%,#100d1e 38%,var(--bg) 75%);
+    radial-gradient(ellipse at 50% -15%,rgba(168,85,247,.19) 0%,transparent 43%),
+    var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
 }
+
 button,select{font:inherit}
 button{touch-action:manipulation}
-.app{width:min(100%,1000px);margin:auto;padding:18px 16px 30px}
+
+.app{
+  width:min(100%,1000px);
+  margin:auto;
+  padding:18px 16px 30px;
+}
+
+/* HEADER */
+
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+  padding:12px 14px;
+  background:rgba(16,13,27,.88);
+  border:1px solid var(--line);
+  border-radius:16px;
+  backdrop-filter:blur(14px);
 }
-.brand{font-weight:950;letter-spacing:2.5px;font-size:19px}
-.brand span{color:#c084fc}
+
+.brand{
+  font-weight:950;
+  letter-spacing:2.5px;
+  font-size:19px;
+}
+
+.brand span{color:var(--purple)}
+
 .brand small{
-  display:block;color:var(--muted);font-size:9px;
-  letter-spacing:3px;margin-top:3px
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:3px;
 }
-.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.top-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+/* BUTTONS */
+
 .btn{
-  border:1px solid #383151;background:#17142a;color:#f7f2ff;
-  border-radius:12px;padding:10px 13px;font-weight:750;
-  font-size:12px;cursor:pointer;transition:.18s;
+  border:1px solid rgba(216,180,254,.18);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:12px;
+  padding:10px 13px;
+  font-weight:750;
+  font-size:12px;
+  cursor:pointer;
+  transition:background .18s,border-color .18s,transform .18s;
 }
-.btn:hover{border-color:#a855f7;transform:translateY(-1px)}
+
+.btn:hover{
+  border-color:var(--purple);
+  background:#211632;
+  transform:translateY(-1px);
+}
+
 .btn.primary{
-  background:linear-gradient(135deg,#9333ea,#6d28d9);
-  border-color:#a855f7;box-shadow:0 6px 22px #9333ea35
+  background:linear-gradient(135deg,#A855F7,#7E22CE);
+  border-color:#B66BFA;
+  color:#fff;
+  box-shadow:0 6px 22px rgba(168,85,247,.22);
 }
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.hero{text-align:center;margin:12px 0 18px}
+
+.btn.primary:hover{
+  background:linear-gradient(135deg,#B66BFA,#9333EA);
+  box-shadow:0 8px 25px rgba(168,85,247,.3);
+}
+
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  margin:18px 0 18px;
+}
+
 .eyebrow{
-  color:#c084fc;font-size:10px;font-weight:900;
-  letter-spacing:3px;text-transform:uppercase
+  color:var(--light);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
-h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
-.hero p{color:var(--muted);margin:0;font-size:13px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0 14px}
+
+h1{
+  font-size:clamp(30px,6vw,48px);
+  margin:7px 0 5px;
+  letter-spacing:-1.5px;
+  font-weight:900;
+}
+
+.hero h1 span{
+  background:linear-gradient(110deg,#E9D5FF,#A855F7);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0 14px;
+}
+
 .stat{
-  background:#121020d9;border:1px solid var(--line);
-  border-radius:14px;padding:11px;text-align:center
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px;
+  text-align:center;
 }
+
 .stat label{
-  display:block;color:var(--muted);font-size:9px;
-  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  margin-bottom:5px;
 }
-.stat strong{font-size:20px;font-variant-numeric:tabular-nums}
+
+.stat strong{
+  font-size:20px;
+  font-variant-numeric:tabular-nums;
+  color:var(--text);
+}
+
+/* GAME PANEL */
+
 .game-shell{
-  background:linear-gradient(145deg,#17142a,#0e0c19);
-  border:1px solid #342b50;border-radius:22px;
+  background:linear-gradient(145deg,#171126,#100d1b);
+  border:1px solid rgba(216,180,254,.19);
+  border-radius:22px;
   padding:clamp(12px,3vw,22px);
-  box-shadow:0 20px 65px #0008,0 0 35px #8b5cf615
+  box-shadow:
+    0 20px 65px rgba(0,0,0,.42),
+    0 0 35px rgba(168,85,247,.07);
 }
+
 .game-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:14px
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
 }
-.level-label{font-size:12px;color:#d9ccff;font-weight:800}
+
+.level-label{
+  font-size:12px;
+  color:var(--light);
+  font-weight:800;
+}
+
 .progress{
-  height:5px;background:#28233d;border-radius:99px;
-  overflow:hidden;margin-top:7px;width:min(45vw,250px)
+  height:5px;
+  background:#292035;
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:7px;
+  width:min(45vw,250px);
 }
+
 .progress>i{
-  display:block;height:100%;width:0;
-  background:linear-gradient(90deg,#a855f7,#45e8ff);
-  transition:width .25s
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#A855F7,#D8B4FE);
+  transition:width .25s;
 }
-.mini-actions{display:flex;gap:7px}
+
+.mini-actions{
+  display:flex;
+  gap:7px;
+}
+
 .icon-btn{
-  width:38px;height:38px;border-radius:11px;
-  border:1px solid #383151;background:#17142a;
-  color:#eee7ff;cursor:pointer;font-size:16px
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  border:1px solid rgba(216,180,254,.2);
+  background:#171126;
+  color:var(--light);
+  cursor:pointer;
+  font-size:16px;
+  transition:.18s;
 }
-.board-wrap{position:relative;max-width:540px;width:100%;margin:0 auto}
+
+.icon-btn:hover{
+  background:#261738;
+  border-color:var(--purple);
+}
+
+.icon-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+/* PUZZLE BOARD */
+
+.board-wrap{
+  position:relative;
+  max-width:540px;
+  width:100%;
+  margin:0 auto;
+}
+
 .board{
   display:grid;
   grid-template-columns:repeat(var(--grid-size,5),1fr);
   gap:clamp(3px,1vw,6px);
-  touch-action:none;user-select:none;-webkit-user-select:none;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
 }
+
 .cell{
-  aspect-ratio:1;border-radius:9px;
-  background:linear-gradient(145deg,#24213a,#19162b);
-  border:1px solid #35304c;position:relative;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;transition:background .12s,border-color .12s;
+  aspect-ratio:1;
+  border-radius:9px;
+  background:linear-gradient(145deg,#242033,#191426);
+  border:1px solid #39304A;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  transition:background .12s,border-color .12s;
 }
+
 .cell.path{
   background:var(--path-bg);
   border-color:var(--path-color);
   box-shadow:
     inset 0 0 18px color-mix(in srgb,var(--path-color) 30%,transparent),
-    0 0 8px color-mix(in srgb,var(--path-color) 35%,transparent)
+    0 0 8px color-mix(in srgb,var(--path-color) 35%,transparent);
 }
+
 .cell.endpoint{
   border:2px solid var(--endpoint);
-  background:radial-gradient(circle,var(--endpoint) 0 20%,color-mix(in srgb,var(--endpoint) 28%,#151226) 22% 100%);
-  box-shadow:0 0 15px color-mix(in srgb,var(--endpoint) 70%,transparent),
-  inset 0 0 12px color-mix(in srgb,var(--endpoint) 50%,transparent)
+  background:radial-gradient(
+    circle,
+    var(--endpoint) 0 20%,
+    color-mix(in srgb,var(--endpoint) 28%,#151226) 22% 100%
+  );
+  box-shadow:
+    0 0 15px color-mix(in srgb,var(--endpoint) 70%,transparent),
+    inset 0 0 12px color-mix(in srgb,var(--endpoint) 50%,transparent);
 }
+
 .cell.endpoint:after{
-  content:"";width:28%;height:28%;border-radius:50%;
-  background:#fff;box-shadow:0 0 9px #fff
+  content:"";
+  width:28%;
+  height:28%;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 9px #fff;
 }
-.cell.complete{outline:2px solid #ffffff80;outline-offset:-4px}
-.cell.hint-cell{animation:hintPulse .65s ease-in-out 3}
+
+.cell.complete{
+  outline:2px solid #ffffff80;
+  outline-offset:-4px;
+}
+
+.cell.hint-cell{
+  animation:hintPulse .65s ease-in-out 3;
+}
+
 .cell.invalid{animation:shake .2s}
+
 @keyframes hintPulse{
   0%,100%{filter:brightness(1)}
   50%{filter:brightness(2.5);transform:scale(.94)}
 }
+
 @keyframes shake{
   25%{transform:translateX(-3px)}
   75%{transform:translateX(3px)}
 }
+
+/* GAME STATUS AND COLOUR KEY */
+
 .status{
-  min-height:24px;text-align:center;color:#c5bedc;
-  font-size:12px;margin:13px 0 4px;line-height:1.5
+  min-height:24px;
+  text-align:center;
+  color:#C9BEDB;
+  font-size:12px;
+  margin:13px 0 4px;
+  line-height:1.5;
 }
+
 .palette{
-  display:flex;justify-content:center;gap:8px;
-  flex-wrap:wrap;margin:12px 0 2px
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0 2px;
 }
+
 .pill{
-  font-size:10px;color:#c9c2dc;border:1px solid #37304f;
-  background:#17142a;border-radius:99px;padding:7px 10px
+  font-size:10px;
+  color:#D4C9E4;
+  border:1px solid rgba(216,180,254,.17);
+  background:#171126;
+  border-radius:99px;
+  padding:7px 10px;
 }
+
 .pill b{
-  display:inline-block;width:8px;height:8px;
-  border-radius:50%;margin-right:6px;
-  background:var(--dot);box-shadow:0 0 8px var(--dot)
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:6px;
+  background:var(--dot);
+  box-shadow:0 0 8px var(--dot);
 }
+
+/* GAME CONTROLS */
+
 .controls{
-  display:flex;justify-content:center;gap:8px;
-  flex-wrap:wrap;margin-top:16px
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:16px;
 }
+
 .hint{
-  color:#8f89a9;text-align:center;font-size:10px;
-  line-height:1.6;margin:14px auto 0;max-width:500px
+  color:#958AA9;
+  text-align:center;
+  font-size:10px;
+  line-height:1.7;
+  margin:14px auto 0;
+  max-width:500px;
 }
+
 .level-tools{
-  display:flex;align-items:center;justify-content:center;
-  gap:8px;flex-wrap:wrap;margin-top:15px
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
 }
-.level-tools label{font-size:11px;color:#aaa5c4}
+
+.level-tools label{
+  font-size:11px;
+  color:var(--muted);
+}
+
 .level-select{
-  background:#17142a;color:#f5f2ff;border:1px solid #383151;
-  border-radius:10px;padding:9px 11px;font-size:12px;
-  max-width:180px;outline:none
+  background:#171126;
+  color:var(--text);
+  border:1px solid rgba(216,180,254,.2);
+  border-radius:10px;
+  padding:9px 11px;
+  font-size:12px;
+  max-width:180px;
+  outline:none;
 }
+
+.level-select:focus{
+  border-color:var(--purple);
+}
+
+.level-select option{
+  background:#171126;
+  color:var(--text);
+}
+
+/* OVERLAYS */
+
 .overlay{
-  position:absolute;inset:0;border-radius:14px;
-  background:#080711e8;backdrop-filter:blur(7px);
-  display:none;align-items:center;justify-content:center;
-  text-align:center;padding:20px;z-index:3
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  background:rgba(9,7,17,.94);
+  backdrop-filter:blur(7px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  z-index:3;
 }
+
 .overlay.show{display:flex}
+
 .overlay-card{max-width:300px}
-.overlay h2{font-size:26px;margin:0 0 8px}
-.overlay p{color:#c0b9d6;font-size:13px;line-height:1.6}
-.stars{color:#ffd76a;font-size:25px;letter-spacing:5px;margin:8px 0}
+
+.overlay h2{
+  font-size:26px;
+  margin:0 0 8px;
+  color:var(--text);
+}
+
+.overlay p{
+  color:#C0B9D6;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.stars{
+  color:#FFD76A;
+  font-size:25px;
+  letter-spacing:5px;
+  margin:8px 0;
+}
+
+/* GUIDE */
+
 .guide{
-  display:none;background:#111020;border:1px solid #342b50;
-  border-radius:20px;padding:clamp(17px,4vw,28px);margin-top:18px
+  display:none;
+  background:var(--surface);
+  border:1px solid rgba(216,180,254,.18);
+  border-radius:20px;
+  padding:clamp(17px,4vw,28px);
+  margin-top:18px;
 }
+
 .guide.show{display:block}
-.guide h2{font-size:25px;margin:0 0 8px}
-.guide h3{font-size:16px;color:#d7b5ff;margin:22px 0 8px}
-.guide p,.guide li{color:#c0bad3;font-size:13px;line-height:1.75}
-.guide ul,.guide ol{padding-left:20px}
-.guide a{color:#c084fc;text-decoration:none}
-.guide a:hover{text-decoration:underline}
-.guide-top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;flex-wrap:wrap
+
+.guide h2{
+  font-size:25px;
+  margin:0 0 8px;
 }
-.faq{padding:11px 0;border-bottom:1px solid #2c2740}
-.faq b{font-size:13px}
+
+.guide h3{
+  font-size:16px;
+  color:var(--light);
+  margin:22px 0 8px;
+}
+
+.guide p,.guide li{
+  color:#C0BAD3;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.guide ul,.guide ol{padding-left:20px}
+
+.guide a{
+  color:var(--light);
+  text-decoration:none;
+}
+
+.guide a:hover{
+  color:#fff;
+  text-decoration:underline;
+}
+
+.guide-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.faq{
+  padding:11px 0;
+  border-bottom:1px solid rgba(216,180,254,.12);
+}
+
+.faq b{
+  font-size:13px;
+  color:var(--text);
+}
+
 .faq p{margin:5px 0 0}
-.footer{text-align:center;color:#746e8d;font-size:10px;margin-top:18px}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  color:#81768F;
+  font-size:10px;
+  margin-top:18px;
+  padding:15px 10px;
+  background:var(--footer);
+  border:1px solid rgba(216,180,254,.08);
+  border-radius:13px;
+}
+
+/* RESPONSIVE */
+
 @media(max-width:480px){
-  .app{padding:14px 11px 25px}
-  .topbar{align-items:flex-start}
+  .app{padding:12px 11px 25px}
+
+  .topbar{
+    align-items:flex-start;
+    padding:11px;
+  }
+
   .brand{font-size:16px}
+
   .btn{padding:9px 10px}
+
   .cell{border-radius:7px}
+
   .stats{gap:6px}
+
   .stat{padding:9px 4px}
+
   .stat strong{font-size:17px}
+
   .stat label{font-size:8px}
+
   .game-shell{border-radius:18px}
+
+  .mini-actions{gap:5px}
+
+  .icon-btn{
+    width:35px;
+    height:35px;
+  }
+}
+
+@media(max-width:360px){
+  .topbar{flex-wrap:wrap}
+  .top-actions{width:100%;justify-content:flex-start}
+  .game-head{align-items:flex-start}
+  .icon-btn{width:32px;height:34px}
 }
 </style>
 </head>
@@ -271,6 +649,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
   <a href="https://playnovagames.online/" style="text-decoration:none;color:inherit">
     <div class="brand">PLAY<span>NOVA</span><small>A NEW WORLD OF PLAY</small></div>
   </a>
+
   <div class="top-actions">
     <button class="btn" id="guideTop">How to Play</button>
     <button class="btn" id="soundBtn" aria-label="Toggle sound">♫ Sound: On</button>
@@ -281,7 +660,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
 
 <section class="hero">
   <div class="eyebrow">PlayNova Original Puzzle</div>
-  <h1>NEON <span style="color:#c084fc">CONNECT</span></h1>
+  <h1>NEON <span>CONNECT</span></h1>
   <p>Connect matching lights. Fill every tile. Master 30 neon logic challenges.</p>
 </section>
 
@@ -299,6 +678,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
       <div class="level-label" id="levelName">LEVEL 01 · FIRST LIGHT</div>
       <div class="progress"><i id="progressBar"></i></div>
     </div>
+
     <div class="mini-actions">
       <button class="icon-btn" id="undoBtn" title="Undo last path" aria-label="Undo">↶</button>
       <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause">Ⅱ</button>
@@ -418,30 +798,37 @@ h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
     <b>1. Is Neon Connect free to play?</b>
     <p>Yes. Neon Connect is a free browser puzzle game on PlayNova.</p>
   </div>
+
   <div class="faq">
     <b>2. How many levels are available?</b>
     <p>The game includes 30 progressive levels with increasingly larger grids and more colour connections.</p>
   </div>
+
   <div class="faq">
     <b>3. Can paths cross each other?</b>
     <p>No. Every path must stay in its own tiles without crossing or overlapping another colour.</p>
   </div>
+
   <div class="faq">
     <b>4. Can I move diagonally?</b>
     <p>No. You can move only up, down, left or right to a neighbouring tile.</p>
   </div>
+
   <div class="faq">
     <b>5. Why is the level not complete when all colours are connected?</b>
     <p>You must also fill every empty tile on the board to finish the puzzle.</p>
   </div>
+
   <div class="faq">
     <b>6. Can I restart or undo a path?</b>
     <p>Yes. Restart resets the current puzzle, while Undo removes your latest completed path.</p>
   </div>
+
   <div class="faq">
     <b>7. Does Neon Connect work on mobile?</b>
     <p>Yes. The game supports touch controls on mobile browsers and mouse controls on desktop.</p>
   </div>
+
   <div class="faq">
     <b>8. Is my level progress saved?</b>
     <p>Unlocked levels, completed levels and your best score are saved locally in your browser.</p>
@@ -463,9 +850,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:7px 0 5px;letter-spacing:-1.5px}
 (() => {
 "use strict";
 
-/* --------------------------------
-   GAME CONFIGURATION
---------------------------------- */
+/* GAME CONFIGURATION */
 
 const COLORS = [
   {name:"Cyan",hex:"#45e8ff"},
@@ -503,9 +888,7 @@ let currentLevel = null;
 const key = (r,c) => r * size + c;
 const cellElements = () => Array.from(board.children);
 
-/* --------------------------------
-   SAVE AND LOAD
---------------------------------- */
+/* SAVE AND LOAD */
 
 function loadSave(){
   try{
@@ -535,12 +918,7 @@ function saveGame(){
   }catch(e){}
 }
 
-/* --------------------------------
-   LEVEL GENERATOR
-   Each board uses a continuous
-   snake route divided into paths.
-   This creates a complete solution.
---------------------------------- */
+/* LEVEL GENERATOR */
 
 function generateLevel(levelIndex){
   const number = levelIndex + 1;
@@ -581,7 +959,6 @@ function generateLevel(levelIndex){
     let path = snake.slice(cursor,cursor+length);
     cursor += length;
 
-    // Reverse some routes to vary endpoint orientation.
     if((number+i)%2===0) path = path.reverse();
 
     allPaths.push(path);
@@ -609,9 +986,7 @@ function generateLevel(levelIndex){
   };
 }
 
-/* --------------------------------
-   LEVEL AND ENDPOINT HELPERS
---------------------------------- */
+/* LEVEL HELPERS */
 
 function current(){
   return currentLevel;
@@ -642,9 +1017,7 @@ function cloneState(){
   };
 }
 
-/* --------------------------------
-   SOUND
---------------------------------- */
+/* SOUND */
 
 function beep(freq=540,duration=.06){
   if(!sound) return;
@@ -673,9 +1046,7 @@ function beep(freq=540,duration=.06){
   }catch(e){}
 }
 
-/* --------------------------------
-   LEVEL SELECT
---------------------------------- */
+/* LEVEL SELECT */
 
 function renderLevelSelect(){
   const select = $("levelSelect");
@@ -692,9 +1063,7 @@ function renderLevelSelect(){
   select.value = level;
 }
 
-/* --------------------------------
-   RENDER BOARD
---------------------------------- */
+/* RENDER BOARD */
 
 function render(){
   size = current().size;
@@ -721,9 +1090,7 @@ function render(){
   update();
 }
 
-/* --------------------------------
-   UPDATE UI
---------------------------------- */
+/* UPDATE UI */
 
 function update(){
   const endpointMap = new Map();
@@ -780,9 +1147,7 @@ function update(){
   $("undoBtn").disabled = history.length === 0 || locked;
 }
 
-/* --------------------------------
-   RESET LEVEL
---------------------------------- */
+/* RESET LEVEL */
 
 function reset(){
   currentLevel = generateLevel(level);
@@ -807,9 +1172,7 @@ function reset(){
   renderLevelSelect();
 }
 
-/* --------------------------------
-   PATH DRAWING
---------------------------------- */
+/* PATH DRAWING */
 
 function adjacent(a,b){
   return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1;
@@ -823,11 +1186,8 @@ function startDraw(cellKey){
 
   const index = endpoint.i;
   const existing = pathFor(index);
-
-  // Save state before editing this colour.
   const before = cloneState();
 
-  // Remove this colour's previous route.
   existing.forEach(([r,c])=>{
     delete owners[key(r,c)];
   });
@@ -868,7 +1228,6 @@ function moveTo(cellKey){
 
   if(cellKey === lastKey) return;
 
-  // Backtrack one step.
   if(active.cells.length > 1 &&
      key(...active.cells[active.cells.length-2]) === cellKey){
 
@@ -903,7 +1262,6 @@ function moveTo(cellKey){
     return;
   }
 
-  // Do not allow crossing another path.
   if(owners[cellKey] !== undefined) return;
 
   active.cells.push(destination);
@@ -923,9 +1281,7 @@ function finishDraw(){
   update();
 }
 
-/* --------------------------------
-   POINTER CONTROLS
---------------------------------- */
+/* POINTER CONTROLS */
 
 board.addEventListener("pointerdown",event=>{
   const cell = event.target.closest(".cell");
@@ -950,9 +1306,7 @@ board.addEventListener("pointermove",event=>{
 window.addEventListener("pointerup",finishDraw);
 window.addEventListener("pointercancel",finishDraw);
 
-/* --------------------------------
-   WIN CHECK
---------------------------------- */
+/* WIN CHECK */
 
 function checkWin(){
   const allPathsConnected =
@@ -1007,9 +1361,7 @@ function checkWin(){
   beep(980,.18);
 }
 
-/* --------------------------------
-   NEXT LEVEL
---------------------------------- */
+/* NEXT LEVEL */
 
 $("nextBtn").addEventListener("click",()=>{
   if(level < TOTAL_LEVELS-1){
@@ -1023,9 +1375,7 @@ $("nextBtn").addEventListener("click",()=>{
   reset();
 });
 
-/* --------------------------------
-   UNDO
---------------------------------- */
+/* UNDO */
 
 $("undoBtn").addEventListener("click",()=>{
   if(paused || locked || !history.length) return;
@@ -1043,9 +1393,7 @@ $("undoBtn").addEventListener("click",()=>{
   beep(400);
 });
 
-/* --------------------------------
-   RESTART AND CLEAR
---------------------------------- */
+/* RESTART AND CLEAR */
 
 $("restartBtn").addEventListener("click",()=>{
   reset();
@@ -1059,9 +1407,7 @@ $("clearBtn").addEventListener("click",()=>{
   beep(350);
 });
 
-/* --------------------------------
-   HINT SYSTEM
---------------------------------- */
+/* HINT SYSTEM */
 
 $("hintBtn").addEventListener("click",()=>{
   if(paused || locked) return;
@@ -1077,7 +1423,6 @@ $("hintBtn").addEventListener("click",()=>{
   const endpoint = missing[0];
   const solution = current().paths[endpoint.i];
 
-  // Find the first solution cell not yet occupied.
   let nextStep = null;
 
   for(let i=0;i<solution.length;i++){
@@ -1115,9 +1460,7 @@ $("hintBtn").addEventListener("click",()=>{
   beep(700);
 });
 
-/* --------------------------------
-   PAUSE
---------------------------------- */
+/* PAUSE */
 
 $("pauseBtn").addEventListener("click",()=>{
   if(locked) return;
@@ -1136,9 +1479,7 @@ $("resumeBtn").addEventListener("click",()=>{
   $("pauseBtn").textContent = "Ⅱ";
 });
 
-/* --------------------------------
-   FULLSCREEN
---------------------------------- */
+/* FULLSCREEN */
 
 $("fullBtn").addEventListener("click",async()=>{
   try{
@@ -1153,9 +1494,7 @@ $("fullBtn").addEventListener("click",async()=>{
   }
 });
 
-/* --------------------------------
-   SOUND TOGGLE
---------------------------------- */
+/* SOUND TOGGLE */
 
 $("soundBtn").addEventListener("click",()=>{
   sound = !sound;
@@ -1164,9 +1503,7 @@ $("soundBtn").addEventListener("click",()=>{
   if(sound) beep();
 });
 
-/* --------------------------------
-   LEVEL SELECTION
---------------------------------- */
+/* LEVEL SELECTION */
 
 $("levelSelect").addEventListener("change",event=>{
   const chosen = Number(event.target.value);
@@ -1178,9 +1515,7 @@ $("levelSelect").addEventListener("change",event=>{
   $("status").textContent = `Level ${level+1} ready. Connect the matching lights.`;
 });
 
-/* --------------------------------
-   GUIDE NAVIGATION
---------------------------------- */
+/* GUIDE NAVIGATION */
 
 function showGuide(){
   $("gameView").style.display = "none";
@@ -1202,9 +1537,7 @@ function showGame(){
   $(id).addEventListener("click",showGame);
 });
 
-/* --------------------------------
-   INITIALIZE
---------------------------------- */
+/* INITIALIZE */
 
 loadSave();
 
