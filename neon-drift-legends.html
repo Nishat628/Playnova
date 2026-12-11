@@ -1,26 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#080914">
-<title>Neon Drift Legends - Free Online Drift Racing Game | PlayNova</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Play Neon Drift Legends free online on PlayNova. Drive a futuristic sports car, dodge highway traffic, master drifting and beat your best racing score.">
+<meta name="keywords" content="Neon Drift Legends, free online drift racing game, arcade racing game, neon car game, PlayNova">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="PlayNova">
 
-<meta name="description" content="Play Neon Drift Legends, a free online drift racing game. Drive a neon sports car, dodge traffic, master drifting and beat your high score on PlayNova.">
-<meta name="keywords" content="Neon Drift Legends, free drift racing game, online racing game, neon car game, arcade racing game, PlayNova games">
-<meta name="robots" content="index, follow">
+<title>Neon Drift Legends – Free Online Drift Racing Game | PlayNova</title>
+
 <link rel="canonical" href="https://playnovagames.online/neon-drift-legends.html">
 
-<meta property="og:title" content="Neon Drift Legends | PlayNova">
-<meta property="og:description" content="Drive a neon sports car, dodge traffic, master drifting and beat your high score on PlayNova.">
+<meta property="og:title" content="Neon Drift Legends – Free Online Racing Game | PlayNova">
+<meta property="og:description" content="Drive a futuristic sports car, dodge traffic, master drifting and beat your best racing score. Play free on PlayNova.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/neon-drift-legends.html">
 <meta property="og:site_name" content="PlayNova">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Neon Drift Legends | PlayNova">
-<meta name="twitter:description" content="Drive a neon sports car, dodge traffic, master drifting and beat your high score on PlayNova.">
+<meta name="twitter:description" content="Master the curves, dodge traffic and become the legend of the neon highway.">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
 <script>
@@ -32,17 +33,20 @@ gtag('config','G-T97V3MGW7D');
 
 <style>
 :root{
-  --bg:#080914;
-  --panel:#111326;
-  --border:#303251;
-  --cyan:#35e9ff;
-  --pink:#ff42c8;
-  --purple:#a855f7;
-  --text:#f4f5ff;
-  --muted:#a5a8c7;
+  --bg:#090711;
+  --surface:#100d1b;
+  --panel:#171126;
+  --border:#302342;
+  --purple:#A855F7;
+  --light-purple:#D8B4FE;
+  --text:#F7F3FF;
+  --muted:#A49AB5;
+  --footer:#080610;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 html,body{
   margin:0;
@@ -51,9 +55,19 @@ html,body{
 }
 
 body{
-  background:radial-gradient(ellipse at top,#19112f,#080914 65%);
+  background:
+    radial-gradient(ellipse at top,#211333 0%,#100d1b 42%,#090711 78%);
   color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+button{
+  font-family:inherit;
 }
 
 .container{
@@ -69,42 +83,58 @@ header{
   justify-content:space-between;
   gap:12px;
   margin-bottom:20px;
+  padding:5px 0 14px;
+  border-bottom:1px solid rgba(168,85,247,.16);
 }
 
 .logo{
   font-size:22px;
   font-weight:900;
   letter-spacing:2px;
+  color:var(--text);
 }
 
-.logo span{color:var(--cyan)}
+.logo span{
+  color:var(--purple);
+}
 
 .home-link{
-  color:#d9dcff;
+  color:var(--light-purple);
   text-decoration:none;
   border:1px solid var(--border);
+  background:var(--surface);
   padding:10px 14px;
   border-radius:12px;
   font-size:13px;
+  font-weight:700;
+  transition:.2s ease;
+}
+
+.home-link:hover{
+  border-color:var(--purple);
+  background:var(--panel);
 }
 
 h1{
   font-size:clamp(26px,5vw,42px);
+  line-height:1.15;
   margin:10px 0;
+  letter-spacing:-.7px;
 }
 
 .subtitle{
   color:var(--muted);
   margin-bottom:18px;
   line-height:1.6;
+  font-size:14px;
 }
 
 .game-box{
-  border:1px solid #393b65;
+  border:1px solid var(--border);
   border-radius:18px;
   overflow:hidden;
   background:#050610;
-  box-shadow:0 0 35px #7c3aed25;
+  box-shadow:0 12px 40px rgba(0,0,0,.28);
 }
 
 .hud{
@@ -113,7 +143,7 @@ h1{
   gap:10px;
   flex-wrap:wrap;
   padding:12px;
-  background:#101123;
+  background:var(--surface);
   border-bottom:1px solid var(--border);
   flex-shrink:0;
 }
@@ -122,17 +152,25 @@ h1{
   color:var(--muted);
   font-size:12px;
   text-align:center;
+  letter-spacing:.5px;
+  font-weight:700;
 }
 
 .stat strong{
   display:block;
   font-size:19px;
-  color:white;
+  color:var(--text);
   margin-top:4px;
+  font-weight:800;
 }
 
-#score{color:var(--cyan)}
-#best{color:var(--pink)}
+#score{
+  color:var(--light-purple);
+}
+
+#best{
+  color:var(--purple);
+}
 
 .canvas-wrap{
   position:relative;
@@ -157,7 +195,7 @@ canvas{
   align-items:center;
   justify-content:center;
   padding:12px;
-  background:#050610c9;
+  background:rgba(5,4,12,.82);
   backdrop-filter:blur(5px);
   overflow:auto;
 }
@@ -169,17 +207,19 @@ canvas{
   padding:clamp(15px,4vw,25px);
   border-radius:18px;
   text-align:center;
-  background:linear-gradient(145deg,#191a35,#0c0d1e);
-  border:1px solid #464875;
+  background:linear-gradient(145deg,#211631,#100d1b);
+  border:1px solid #49315f;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
 }
 
 .modal h2{
   margin:0 0 10px;
   font-size:clamp(22px,4vw,30px);
+  color:var(--text);
 }
 
 .modal p{
-  color:#c0c2dc;
+  color:#c8bdd8;
   line-height:1.6;
   font-size:14px;
 }
@@ -190,14 +230,20 @@ canvas{
   padding:13px 19px;
   font-weight:800;
   cursor:pointer;
-  color:#080914;
-  background:linear-gradient(90deg,var(--cyan),#a6f8ff);
+  color:#fff;
+  background:linear-gradient(110deg,#9333EA,#A855F7);
+  box-shadow:0 5px 18px rgba(168,85,247,.23);
+  transition:transform .2s ease,filter .2s ease;
+}
+
+.button:hover{
+  filter:brightness(1.12);
 }
 
 .button.secondary{
-  color:white;
-  background:#20213b;
-  border:1px solid #45466d;
+  color:var(--light-purple);
+  background:var(--panel);
+  border:1px solid var(--border);
 }
 
 .controls-bar{
@@ -207,7 +253,7 @@ canvas{
   gap:8px;
   flex-wrap:wrap;
   padding:10px 12px;
-  background:#0d0e20;
+  background:var(--surface);
   border-top:1px solid var(--border);
   flex-shrink:0;
 }
@@ -220,14 +266,20 @@ canvas{
 }
 
 .small-button{
-  background:#191a30;
-  color:white;
-  border:1px solid #414365;
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
   border-radius:10px;
   padding:9px 12px;
   cursor:pointer;
   font-weight:700;
   font-size:12.5px;
+  transition:.2s ease;
+}
+
+.small-button:hover{
+  background:#241735;
+  border-color:var(--purple);
 }
 
 .small-button:active,
@@ -247,7 +299,7 @@ canvas{
   justify-content:space-between;
   gap:10px;
   padding:10px 12px;
-  background:#090a17;
+  background:var(--footer);
   border-top:1px solid var(--border);
   flex-shrink:0;
 }
@@ -262,9 +314,9 @@ canvas{
   min-width:58px;
   min-height:50px;
   border-radius:12px;
-  border:1px solid #45466d;
-  background:#171930;
-  color:white;
+  border:1px solid #49315f;
+  background:var(--panel);
+  color:var(--text);
   font-size:20px;
   font-weight:900;
   touch-action:none;
@@ -272,17 +324,22 @@ canvas{
   -webkit-user-select:none;
 }
 
+.mobile-controls button:active{
+  background:#342047;
+  border-color:var(--purple);
+}
+
 .mobile-controls .drift-button{
-  color:var(--pink);
+  color:var(--light-purple);
   font-size:12px;
 }
 
 .mobile-controls .boost-button{
-  color:var(--cyan);
+  color:#d8b4fe;
   font-size:12px;
 }
 
-/* HOW TO PLAY POPUP */
+/* GUIDE POPUP */
 
 .guide-overlay{
   position:fixed;
@@ -292,7 +349,7 @@ canvas{
   align-items:center;
   justify-content:center;
   padding:14px;
-  background:#050610ed;
+  background:rgba(5,4,12,.94);
   backdrop-filter:blur(9px);
 }
 
@@ -302,10 +359,10 @@ canvas{
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  background:#111326;
-  border:1px solid #464875;
+  background:var(--surface);
+  border:1px solid #49315f;
   border-radius:18px;
-  box-shadow:0 0 45px #7c3aed35;
+  box-shadow:0 15px 55px rgba(0,0,0,.5);
 }
 
 .guide-header{
@@ -315,23 +372,30 @@ canvas{
   gap:12px;
   padding:15px 18px;
   border-bottom:1px solid var(--border);
+  background:var(--surface);
 }
 
 .guide-header h2{
   margin:0;
   font-size:18px;
+  color:var(--text);
 }
 
 .guide-close{
   width:38px;
   height:38px;
   flex:0 0 38px;
-  border:1px solid #45466d;
+  border:1px solid var(--border);
   border-radius:10px;
-  background:#20213b;
-  color:white;
+  background:var(--panel);
+  color:var(--text);
   font-size:23px;
   cursor:pointer;
+}
+
+.guide-close:hover{
+  border-color:var(--purple);
+  background:#241735;
 }
 
 .guide-tabs{
@@ -340,43 +404,50 @@ canvas{
   gap:6px;
   padding:10px 12px;
   border-bottom:1px solid var(--border);
+  background:#0d0a16;
 }
 
 .guide-tab{
   flex:1 1 auto;
   text-align:center;
   padding:8px 10px;
-  border:1px solid #414365;
+  border:1px solid var(--border);
   border-radius:9px;
-  background:#191a30;
-  color:#c0c2dc;
+  background:var(--panel);
+  color:var(--muted);
   font-size:12px;
   font-weight:700;
   cursor:pointer;
+  transition:.2s ease;
+}
+
+.guide-tab:hover{
+  border-color:var(--purple);
+  color:var(--light-purple);
 }
 
 .guide-tab.active{
-  background:linear-gradient(90deg,#17485a,#24214d);
-  border-color:var(--cyan);
-  color:white;
+  background:rgba(168,85,247,.17);
+  border-color:var(--purple);
+  color:var(--light-purple);
 }
 
 .guide-content{
   padding:18px;
   overflow-y:auto;
   overscroll-behavior:contain;
-  color:#c0c2dc;
+  color:#c8bdd8;
   line-height:1.7;
 }
 
 .guide-section h3{
-  color:white;
+  color:var(--text);
   font-size:18px;
   margin:0 0 10px;
 }
 
 .guide-section h4{
-  color:#b9f8ff;
+  color:var(--light-purple);
   font-size:14px;
   margin:19px 0 6px;
 }
@@ -391,11 +462,13 @@ canvas{
   padding-left:22px;
 }
 
-.guide-section li{margin:6px 0}
+.guide-section li{
+  margin:6px 0;
+}
 
 .guide-section details{
-  background:#0d0e20;
-  border:1px solid #303251;
+  background:#0d0a16;
+  border:1px solid var(--border);
   border-radius:10px;
   padding:12px;
   margin:9px 0;
@@ -403,12 +476,14 @@ canvas{
 
 .guide-section summary{
   cursor:pointer;
-  color:#e5e7ff;
+  color:var(--text);
   font-size:13px;
   font-weight:700;
 }
 
-.guide-section details p{margin-bottom:0}
+.guide-section details p{
+  margin-bottom:0;
+}
 
 .game-links{
   display:flex;
@@ -417,30 +492,33 @@ canvas{
 }
 
 .game-links a{
-  color:var(--cyan);
+  color:var(--light-purple);
   text-decoration:none;
-  border:1px solid #343657;
-  background:#15162b;
+  border:1px solid var(--border);
+  background:var(--panel);
   border-radius:10px;
   padding:10px 13px;
   font-size:13px;
+  transition:.2s ease;
 }
 
 .game-links a:hover{
-  background:#252747;
-  border-color:var(--cyan);
+  background:#241735;
+  border-color:var(--purple);
 }
 
-.hidden{display:none!important}
+.hidden{
+  display:none!important;
+}
 
 footer{
   text-align:center;
-  color:#777b9c;
+  color:#82778f;
   font-size:12px;
   padding:20px 0;
 }
 
-/* FULLSCREEN GAME — FULL SCREEN EXPAND */
+/* FULLSCREEN */
 
 .game-box:fullscreen,
 .game-box.pseudo-fullscreen,
@@ -540,21 +618,43 @@ footer{
   font-size:17px;
 }
 
-/* Mobile normal mode */
+/* MOBILE */
 
 @media(max-width:650px){
-  .container{padding:10px}
-  .mobile-controls{display:flex}
-  .keyboard-hint{display:none}
-  .hud{padding:8px}
-  .stat strong{font-size:16px}
-  canvas{aspect-ratio:4/3}
-  .small-button{padding:8px 10px;font-size:11.5px}
+  .container{
+    padding:10px;
+  }
+
+  .mobile-controls{
+    display:flex;
+  }
+
+  .keyboard-hint{
+    display:none;
+  }
+
+  .hud{
+    padding:8px;
+  }
+
+  .stat strong{
+    font-size:16px;
+  }
+
+  canvas{
+    aspect-ratio:4/3;
+  }
+
+  .small-button{
+    padding:8px 10px;
+    font-size:11.5px;
+  }
 }
 
-/* Mobile landscape fullscreen */
+/* MOBILE LANDSCAPE FULLSCREEN */
 
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){
+
   .game-box:fullscreen .hud,
   .game-box.pseudo-fullscreen .hud,
   .game-box:-webkit-full-screen .hud{
@@ -595,11 +695,34 @@ footer{
 }
 
 @media(max-width:420px){
-  .guide-overlay{padding:7px}
-  .guide-modal{max-height:95vh}
-  .guide-header{padding:12px}
-  .guide-content{padding:13px}
-  .guide-header h2{font-size:15px}
+  .guide-overlay{
+    padding:7px;
+  }
+
+  .guide-modal{
+    max-height:95vh;
+  }
+
+  .guide-header{
+    padding:12px;
+  }
+
+  .guide-content{
+    padding:13px;
+  }
+
+  .guide-header h2{
+    font-size:15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -708,7 +831,7 @@ Master the curves, dodge traffic and become the legend of the neon highway.
 
 </div>
 
-<!-- HOW TO PLAY GUIDE POPUP -->
+<!-- HOW TO PLAY GUIDE -->
 
 <div class="guide-overlay hidden" id="guideOverlay">
   <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
@@ -910,7 +1033,7 @@ Master the curves, dodge traffic and become the legend of the neon highway.
   </div>
 </div>
 
-<!-- SEO STRUCTURED DATA -->
+<!-- STRUCTURED DATA -->
 
 <script type="application/ld+json">
 {
@@ -990,12 +1113,9 @@ try {
 
 bestElement.textContent = bestScore;
 
-/* =========================
-   AUDIO SYSTEM
-========================= */
+/* AUDIO SYSTEM */
 
 let audioContext = null;
-
 let soundEnabled = true;
 
 let engineOsc1 = null;
@@ -1296,9 +1416,7 @@ soundButton.addEventListener("click",()=>{
   toggleSound();
 });
 
-/* =========================
-   GAME START / RESET
-========================= */
+/* GAME START / RESET */
 
 function startGame(){
 
@@ -1575,7 +1693,7 @@ function drawRoad(){
   ctx.globalAlpha = 1;
 }
 
-/* PREMIUM SPORTS CAR DESIGN */
+/* SPORTS CAR DESIGN */
 
 function shadeHex(hex, amount){
   const clean = hex.replace("#","");
@@ -1595,6 +1713,7 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.scale(scale,scale);
 
   /* Ground shadow + neon underglow */
+
   ctx.save();
   ctx.shadowColor = isPlayer ? "#35e9ff" : color;
   ctx.shadowBlur = isPlayer ? 22 : 12;
@@ -1604,13 +1723,15 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.fill();
   ctx.restore();
 
-  /* Four dark tires with metallic rims */
+  /* Tires */
+
   const wheels = [
     [-25,-22,7,14],
     [18,-22,7,14],
     [-26,14,8,16],
     [18,14,8,16]
   ];
+
   for(const [wx,wy,ww,wh] of wheels){
     ctx.fillStyle = "#0b0d17";
     ctx.beginPath();
@@ -1620,7 +1741,8 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
     ctx.fillRect(wx+1.5,wy+3,ww-3,wh-6);
   }
 
-  /* Sculpted hypercar body gradient */
+  /* Car body */
+
   const bodyGrad = ctx.createLinearGradient(-26,-42,26,40);
   bodyGrad.addColorStop(0,shadeHex(color,45));
   bodyGrad.addColorStop(0.5,color);
@@ -1639,16 +1761,17 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.closePath();
   ctx.fill();
 
-  /* Metallic edge highlight */
   ctx.strokeStyle = isPlayer ? "#d8fcff" : "rgba(255,255,255,0.35)";
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  /* Racing hood & roof stripe */
+  /* Racing stripe */
+
   ctx.fillStyle = isPlayer ? "rgba(255,255,255,0.22)" : "rgba(8,10,20,0.35)";
   ctx.fillRect(-5,-38,10,70);
 
-  /* Front splitter / intake */
+  /* Front splitter */
+
   ctx.fillStyle = "#0a0c16";
   ctx.beginPath();
   ctx.moveTo(-13,-40);
@@ -1658,7 +1781,8 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.closePath();
   ctx.fill();
 
-  /* Sleek tinted cabin / windshield */
+  /* Windshield */
+
   const glassGrad = ctx.createLinearGradient(0,-24,0,14);
   glassGrad.addColorStop(0,isPlayer ? "#162c42" : "#15192e");
   glassGrad.addColorStop(0.5,isPlayer ? "#2b6b8f" : "#272e4f");
@@ -1673,7 +1797,6 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.closePath();
   ctx.fill();
 
-  /* Glass shine reflection */
   ctx.strokeStyle = isPlayer ? "rgba(185,250,255,0.65)" : "rgba(255,255,255,0.25)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -1681,11 +1804,13 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.lineTo(-5,-4);
   ctx.stroke();
 
-  /* Sharp LED headlights with light beams */
+  /* Headlights */
+
   ctx.save();
   ctx.shadowColor = isPlayer ? "#e0fcff" : "#fff3b0";
   ctx.shadowBlur = 12;
   ctx.fillStyle = isPlayer ? "#e8feff" : "#fff4b8";
+
   ctx.beginPath();
   ctx.moveTo(-20,-33);
   ctx.lineTo(-9,-36);
@@ -1699,15 +1824,18 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.lineTo(11,-30);
   ctx.closePath();
   ctx.fill();
+
   ctx.restore();
 
-  /* Rear wing / spoiler */
+  /* Spoiler */
+
   ctx.fillStyle = "#0b0d18";
   ctx.fillRect(-23,28,46,6);
   ctx.fillStyle = isPlayer ? "#ff42c8" : color;
   ctx.fillRect(-22,27,44,2.5);
 
-  /* Glowing LED taillights */
+  /* Taillights */
+
   ctx.save();
   ctx.shadowColor = "#ff2a6d";
   ctx.shadowBlur = 10;
@@ -1716,14 +1844,17 @@ function drawCar(x,y,scale,color,isPlayer=false,tilt=0){
   ctx.fillRect(9,34,11,3.5);
   ctx.restore();
 
-  /* Boost flame exhaust for player */
+  /* Boost flame */
+
   if(isPlayer && boosting){
     const flameLen = 14 + Math.random()*12;
+
     for(const ex of [-9,9]){
       const flameGrad = ctx.createLinearGradient(ex,37,ex,37+flameLen);
       flameGrad.addColorStop(0,"#ffffff");
       flameGrad.addColorStop(0.45,"#35e9ff");
       flameGrad.addColorStop(1,"rgba(255,66,200,0)");
+
       ctx.fillStyle = flameGrad;
       ctx.beginPath();
       ctx.moveTo(ex-4,37);
@@ -2142,9 +2273,7 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 
-/* =========================
-   HOW TO PLAY POPUP
-========================= */
+/* GUIDE POPUP */
 
 const guideOverlay = $("guideOverlay");
 
@@ -2186,9 +2315,7 @@ document.querySelectorAll("[data-guide-tab]").forEach(tab=>{
   });
 });
 
-/* =========================
-   FULLSCREEN
-========================= */
+/* FULLSCREEN */
 
 const gameBox = $("gameBox");
 const fullscreenButton = $("fullscreenButton");
@@ -2293,7 +2420,7 @@ window.addEventListener("keydown",event=>{
   }
 });
 
-/* RESET HELD CONTROLS WHEN WINDOW LOSES FOCUS */
+/* RESET HELD CONTROLS */
 
 window.addEventListener("blur",()=>{
   keys.left=false;
