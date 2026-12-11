@@ -9,44 +9,30 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <title>Jungle Escape 3D – Free Online Jungle Runner Game | PlayNova</title>
-
-<meta name="description" content="Play Jungle Escape 3D free online on PlayNova. Swipe between three lanes, dodge jungle obstacles, collect glowing gems and beat your best score.">
-
-<meta name="keywords" content="Jungle Escape 3D, free online jungle runner game, 3D endless runner, jungle running game, obstacle runner game, PlayNova">
+<meta name="description" content="Play Jungle Escape 3D free online on PlayNova. Run through a 3D jungle, switch between three lanes, dodge rocks and fallen logs, collect glowing gems and beat your best score.">
 
 <link rel="canonical" href="https://playnovagames.online/jungle-escape-3d.html">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlayNova">
 <meta property="og:title" content="Jungle Escape 3D – Free Online Jungle Runner Game | PlayNova">
-<meta property="og:description" content="Run through a 3D jungle, switch lanes, dodge rocks and fallen logs, collect glowing gems and survive for a new high score.">
+<meta property="og:description" content="Escape through a 3D jungle, dodge obstacles, collect glowing gems and challenge your best score in this free online runner game.">
 <meta property="og:url" content="https://playnovagames.online/jungle-escape-3d.html">
 <meta property="og:locale" content="en_US">
 
-<!-- Twitter -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Jungle Escape 3D | PlayNova">
-<meta name="twitter:description" content="Play a free 3D jungle runner game. Switch lanes, avoid obstacles, collect gems and beat your best score.">
+<meta name="twitter:description" content="Run through a 3D jungle, dodge obstacles, collect gems and beat your best score. Play free on PlayNova.">
 
-<!-- VideoGame Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Jungle Escape 3D",
   "url": "https://playnovagames.online/jungle-escape-3d.html",
-  "description": "Jungle Escape 3D is a free browser-based endless runner game. Move between three lanes, avoid jungle obstacles, collect glowing gems and try to achieve a high score.",
-  "genre": [
-    "Arcade",
-    "Action",
-    "Endless Runner"
-  ],
-  "gamePlatform": [
-    "Web Browser",
-    "Mobile Browser",
-    "Desktop Browser"
-  ],
+  "description": "A free browser-based 3D endless runner. Move between three lanes, avoid jungle obstacles, collect glowing gems and try to achieve a high score.",
+  "genre": ["Arcade", "Action", "Endless Runner"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop Browser"],
   "applicationCategory": "Game",
   "operatingSystem": "Any",
   "isAccessibleForFree": true,
@@ -69,15 +55,19 @@
 
 <style>
 :root {
+  color-scheme: dark;
   --bg:#090711;
   --surface:#100d1b;
   --panel:#171126;
+  --panel-hover:#211632;
   --purple:#a855f7;
   --light-purple:#d8b4fe;
   --text:#f7f3ff;
   --muted:#a49ab5;
   --border:rgba(192,150,255,.18);
   --footer:#080610;
+  --radius:18px;
+  --content-width:850px;
 }
 
 * {
@@ -86,125 +76,195 @@
 
 html {
   scroll-behavior:smooth;
+  scroll-padding-top:20px;
 }
 
 body {
   margin:0;
+  min-height:100vh;
   background:
     radial-gradient(ellipse at 50% 0%,rgba(88,28,135,.24),transparent 48%),
     var(--bg);
   color:var(--text);
   font-family:Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+a:focus-visible {
+  outline:2px solid var(--light-purple);
+  outline-offset:4px;
+}
+
+.skip-link {
+  position:absolute;
+  top:-60px;
+  left:12px;
+  z-index:10;
+  padding:12px 16px;
+  border-radius:9px;
+  background:var(--purple);
+  color:#100819;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.skip-link:focus {
+  top:12px;
 }
 
 .wrap {
-  width:min(850px,100%);
-  margin:auto;
-  padding:22px 17px 50px;
-}
-
-.brand {
-  font-weight:900;
-  letter-spacing:3px;
-  color:var(--purple);
-  font-size:13px;
-}
-
-.brand span {
-  color:white;
+  width:min(var(--content-width),100%);
+  margin:0 auto;
+  padding:24px 17px 42px;
 }
 
 .nav {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:35px;
   gap:12px;
+  margin-bottom:30px;
 }
 
-.link {
-  color:#e9d5ff;
-  text-decoration:none;
-  border:1px solid var(--border);
-  background:var(--surface);
-  border-radius:999px;
-  padding:10px 14px;
-  font-size:12px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.link:hover {
-  border-color:var(--purple);
-  background:#211632;
-  color:white;
-}
-
-.hero {
-  padding:32px 26px;
-  border:1px solid rgba(168,85,247,.35);
-  border-radius:22px;
-  background:
-    radial-gradient(ellipse at 85% 0%,rgba(126,34,206,.28),transparent 58%),
-    linear-gradient(145deg,#171026,#100d1b 75%);
-  box-shadow:0 15px 45px rgba(0,0,0,.22);
-}
-
-.eyebrow {
-  color:var(--light-purple);
-  font-size:10px;
-  letter-spacing:2.5px;
+.brand {
+  color:var(--purple);
+  font-size:14px;
   font-weight:900;
+  letter-spacing:3px;
+  text-decoration:none;
 }
 
-.hero h1 {
-  font-size:clamp(30px,7vw,52px);
-  line-height:1.02;
-  letter-spacing:-2px;
-  margin:12px 0;
+.brand span {
   color:var(--text);
 }
 
+.nav-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--surface);
+  color:#e9d5ff;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+
+.nav-link:hover {
+  border-color:var(--purple);
+  background:var(--panel-hover);
+  transform:translateY(-1px);
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:36px 28px;
+  border:1px solid rgba(168,85,247,.35);
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(126,34,206,.28),transparent 58%),
+    linear-gradient(145deg,#171026,#100d1b 75%);
+  box-shadow:0 18px 50px rgba(0,0,0,.25);
+}
+
+.eyebrow {
+  display:inline-block;
+  color:var(--light-purple);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  margin:14px 0;
+  color:var(--text);
+  font-size:clamp(32px,7vw,54px);
+  font-weight:900;
+  line-height:1.08;
+  letter-spacing:-2px;
+}
+
 .hero h1 span {
-  color:var(--purple)!important;
+  color:var(--purple);
 }
 
 .hero p {
+  max-width:600px;
+  margin:0;
   color:var(--muted);
-  line-height:1.8;
   font-size:14px;
-  max-width:590px;
+  line-height:1.85;
+}
+
+.cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  margin-top:22px;
+  padding:13px 21px;
+  border-radius:11px;
+  background:linear-gradient(110deg,#a855f7,#d8b4fe);
+  color:#100819;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.4px;
+  text-decoration:none;
+  box-shadow:0 6px 22px rgba(168,85,247,.22);
+  transition:transform .2s,box-shadow .2s;
+}
+
+.cta:hover {
+  transform:translateY(-2px);
+  box-shadow:0 9px 28px rgba(168,85,247,.35);
 }
 
 .section {
-  margin-top:26px;
-  padding:22px;
+  margin-top:23px;
+  padding:23px;
   border:1px solid var(--border);
-  border-radius:18px;
+  border-radius:var(--radius);
   background:linear-gradient(145deg,#171126,#100d1b);
 }
 
 .section h2 {
-  margin:0 0 12px;
-  font-size:19px;
+  margin:0 0 13px;
   color:var(--light-purple);
+  font-size:19px;
+  font-weight:800;
+  line-height:1.4;
 }
 
 .section p,
 .section li {
   color:#c4b9d3;
   font-size:13px;
-  line-height:1.85;
+  line-height:1.9;
+}
+
+.section p {
+  margin:9px 0 0;
 }
 
 .section ul {
-  padding-left:19px;
-  margin:8px 0;
+  margin:10px 0 0;
+  padding-left:20px;
 }
 
 .section li {
+  margin-bottom:7px;
   padding-left:3px;
-  margin-bottom:5px;
 }
 
 .section li::marker {
@@ -213,86 +273,123 @@ body {
 
 .steps {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
 .step {
-  padding:15px;
-  border-radius:13px;
-  background:#171126;
+  min-height:94px;
+  padding:16px;
   border:1px solid var(--border);
-  transition:.2s;
+  border-radius:13px;
+  background:var(--panel);
+  transition:border-color .2s,background .2s,transform .2s;
 }
 
 .step:hover {
   border-color:rgba(168,85,247,.55);
-  background:#211632;
+  background:var(--panel-hover);
+  transform:translateY(-2px);
 }
 
 .step b {
   display:block;
+  margin-bottom:7px;
   color:var(--light-purple);
   font-size:13px;
-  margin-bottom:5px;
+  font-weight:800;
 }
 
 .step span {
-  font-size:12px;
-  line-height:1.7;
   color:var(--muted);
-}
-
-.cta {
-  display:inline-block;
-  margin-top:18px;
-  padding:13px 19px;
-  border-radius:11px;
-  background:linear-gradient(110deg,#a855f7,#d8b4fe);
-  color:#100819;
-  text-decoration:none;
   font-size:12px;
-  font-weight:900;
-  letter-spacing:.4px;
-  box-shadow:0 5px 20px rgba(168,85,247,.2);
-  transition:.2s;
+  line-height:1.75;
 }
 
-.cta:hover {
-  transform:translateY(-2px);
-  box-shadow:0 8px 25px rgba(168,85,247,.35);
+.note {
+  margin-top:16px!important;
+  padding:13px 15px;
+  border-left:3px solid var(--purple);
+  border-radius:0 10px 10px 0;
+  background:rgba(168,85,247,.07);
+}
+
+.faq-item {
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.faq-item:last-child {
+  padding-bottom:0;
+  border-bottom:0;
+}
+
+.faq-item h3 {
+  margin:0 0 7px;
+  color:var(--light-purple);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.faq-item p {
+  margin:0;
 }
 
 .footer {
-  text-align:center;
   margin-top:28px;
-  padding:20px 10px;
-  color:#81758f;
-  background:var(--footer);
+  padding:23px 12px;
   border-top:1px solid rgba(192,150,255,.1);
+  background:var(--footer);
+  color:#81758f;
+  text-align:center;
   font-size:10px;
+  line-height:1.8;
   letter-spacing:1px;
 }
 
+.footer a {
+  color:var(--light-purple);
+  text-decoration:none;
+}
+
+.footer a:hover {
+  text-decoration:underline;
+}
+
 @media(max-width:560px) {
-  .steps {
-    grid-template-columns:1fr;
-  }
-
-  .hero {
-    padding:26px 20px;
-  }
-
-  .section {
-    padding:18px;
-  }
-
   .wrap {
-    padding:17px 12px 35px;
+    padding:17px 12px 30px;
   }
 
   .nav {
-    margin-bottom:24px;
+    margin-bottom:22px;
+  }
+
+  .hero {
+    padding:27px 20px;
+    border-radius:19px;
+  }
+
+  .hero h1 {
+    letter-spacing:-1.4px;
+  }
+
+  .section {
+    padding:19px 17px;
+    margin-top:17px;
+  }
+
+  .steps {
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .step {
+    min-height:auto;
+  }
+
+  .section h2 {
+    font-size:18px;
   }
 }
 
@@ -305,103 +402,162 @@ body {
   *::before,
   *::after {
     transition:none!important;
+    animation:none!important;
   }
 }
 </style>
 </head>
 
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-<nav class="nav">
-  <div class="brand">PLAY<span>NOVA</span></div>
-  <a class="link" href="index.html">← All Games</a>
+<main class="wrap" id="main-content">
+
+<nav class="nav" aria-label="Main navigation">
+  <a class="brand" href="index.html" aria-label="PlayNova homepage">
+    PLAY<span>NOVA</span>
+  </a>
+
+  <a class="nav-link" href="index.html">← All Games</a>
 </nav>
 
 <header class="hero">
-  <div class="eyebrow">PLAYNOVA ORIGINAL · GAME GUIDE</div>
+  <div class="eyebrow">PlayNova Original · Game Guide</div>
 
   <h1>Jungle Escape <span>3D</span></h1>
 
   <p>
-    Race through a wild 3D jungle, dodge rocks and fallen logs,
-    and gather glowing gems. Your run gets faster the longer
-    you survive. How far can you escape?
+    Enter a wild 3D jungle and see how long you can survive.
+    Switch between three lanes, avoid rocks and fallen logs,
+    collect glowing gems and push your high score further
+    with every run.
   </p>
 
-  <a class="cta" href="jungle-escape-3d.html">PLAY THE GAME →</a>
+  <a class="cta" href="jungle-escape-3d.html">
+    PLAY THE GAME <span aria-hidden="true">→</span>
+  </a>
 </header>
 
-<section class="section">
-  <h2>How to control your runner</h2>
+<section class="section" aria-labelledby="controls-heading">
+  <h2 id="controls-heading">How to Control Your Runner</h2>
 
   <div class="steps">
     <div class="step">
-      <b>← Swipe left</b>
-      <span>Move your character one lane to the left.</span>
+      <b>← Swipe Left</b>
+      <span>Move your runner one lane to the left.</span>
     </div>
 
     <div class="step">
-      <b>Swipe right →</b>
-      <span>Move your character one lane to the right.</span>
+      <b>Swipe Right →</b>
+      <span>Move your runner one lane to the right.</span>
     </div>
 
     <div class="step">
       <b>Desktop: A / ←</b>
-      <span>Use A or the left arrow key to move left.</span>
+      <span>Press A or the left arrow key to switch left.</span>
     </div>
 
     <div class="step">
       <b>Desktop: D / →</b>
-      <span>Use D or the right arrow key to move right.</span>
+      <span>Press D or the right arrow key to switch right.</span>
     </div>
   </div>
 
-  <p>
-    On a phone or tablet, place your finger on the game and
-    make a clear horizontal swipe. You do not need separate
-    left or right buttons.
+  <p class="note">
+    <strong>Mobile tip:</strong> Touch the game area and make
+    a clear horizontal swipe. Swipe left or right to change
+    lanes; separate movement buttons are not required.
   </p>
 </section>
 
-<section class="section">
-  <h2>Rules and objectives</h2>
+<section class="section" aria-labelledby="objectives-heading">
+  <h2 id="objectives-heading">Rules and Objectives</h2>
 
   <ul>
-    <li>Stay on the three-lane jungle path and keep moving.</li>
+    <li>Stay on the three-lane jungle path and keep your runner moving.</li>
     <li>Avoid rocks and fallen logs. Hitting an obstacle ends your run.</li>
-    <li>Collect glowing cyan gems to add bonus points.</li>
-    <li>Your score increases as you survive. The game gradually becomes faster.</li>
-    <li>Your best score is saved locally on the device and browser you use.</li>
+    <li>Collect glowing cyan gems to earn bonus points.</li>
+    <li>Your score increases as you survive, while the game gradually becomes faster.</li>
+    <li>Your best score is saved locally in the browser on your device.</li>
   </ul>
 </section>
 
-<section class="section">
-  <h2>Tips for a longer escape</h2>
+<section class="section" aria-labelledby="tips-heading">
+  <h2 id="tips-heading">Tips for a Longer Escape</h2>
 
   <ul>
-    <li>Look ahead and move lanes early instead of waiting until an obstacle is very close.</li>
-    <li>Do not change lanes repeatedly without checking the path.</li>
-    <li>Collect a gem only when the lane is safe. Survival is more important than a bonus.</li>
-    <li>Use the pause button if you need a break.</li>
+    <li>Watch the path ahead and change lanes before an obstacle gets too close.</li>
+    <li>Check the destination lane before moving into it.</li>
+    <li>Do not risk a collision just to collect a gem.</li>
+    <li>Make deliberate lane changes instead of swiping repeatedly.</li>
+    <li>Use the pause control when you need a break.</li>
   </ul>
 </section>
 
-<section class="section">
-  <h2>Game features</h2>
+<section class="section" aria-labelledby="features-heading">
+  <h2 id="features-heading">Jungle Escape 3D Features</h2>
 
   <p>
-    Original PlayNova 3D endless-runner gameplay · Three-lane
-    swipe movement · Procedurally arranged jungle scenery ·
-    Obstacles and collectible gems · Live score and saved best
-    score · Pause and sound controls · Responsive desktop and
-    mobile layout.
+    Explore an original PlayNova endless-runner experience
+    featuring three-lane movement, 3D jungle scenery,
+    obstacle avoidance, collectible gems, live scoring
+    and a locally saved best score. The game also includes
+    pause and sound controls, with a layout designed for
+    desktop and mobile browsers.
   </p>
 </section>
 
-<div class="footer">
-  © 2026 PLAYNOVA · A NEW WORLD OF PLAY
-</div>
+<section class="section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>How do I change lanes in Jungle Escape 3D?</h3>
+    <p>
+      On mobile, swipe horizontally across the game area.
+      On desktop, use A or the left arrow key to move left,
+      and D or the right arrow key to move right.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What happens when I hit an obstacle?</h3>
+    <p>
+      Hitting a rock or fallen log ends your current run.
+      Start another run and try to improve your score.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What are the glowing gems for?</h3>
+    <p>
+      Gems are collectibles that add bonus points to your run.
+      Collect them when the path is safe.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does Jungle Escape 3D save my best score?</h3>
+    <p>
+      Your best score is saved locally in your browser.
+      It may not transfer to another device or browser.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I play Jungle Escape 3D on a phone?</h3>
+    <p>
+      The game is designed for mobile and desktop browsers.
+      On mobile, use horizontal swipes to move between lanes.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© 2026 PLAYNOVA · A NEW WORLD OF PLAY</div>
+  <p>
+    <a href="index.html">Explore More Games</a>
+  </p>
+</footer>
 
 </main>
 </body>
