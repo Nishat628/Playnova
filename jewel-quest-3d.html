@@ -4,29 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100b20">
+<meta name="theme-color" content="#090711">
 
-<title>Jewel Quest 3D - Play Free Online Jewel Match Puzzle Game | PlayNova</title>
-
-<meta name="description" content="Play Jewel Quest 3D free online at PlayNova! Match colorful sparkling gems, create powerful combos, unlock special boosters and complete exciting puzzle levels. Enjoy this addictive match-3 game on mobile and desktop with no downloads required.">
-
-<meta name="keywords" content="Jewel Quest 3D, free online jewel match game, gem matching puzzle game, match 3 puzzle, online jewel puzzle, free gem game">
-
+<title>Jewel Quest 3D – Free Online Match-3 Puzzle Game | PlayNova</title>
+<meta name="description" content="Play Jewel Quest 3D free on PlayNova. Swap sparkling gems, create Bomb and Rainbow jewels, trigger cascades and complete challenging match-3 puzzle levels on mobile or desktop.">
+<meta name="keywords" content="Jewel Quest 3D, free match 3 game, online jewel puzzle, gem matching game, jewel puzzle game, PlayNova">
 <meta name="author" content="PlayNova">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://playnovagames.online/jewel-quest-3d.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jewel Quest 3D - Free Online Match 3 Puzzle Game">
-<meta property="og:description" content="Match sparkling jewels, create powerful combos and conquer exciting puzzle levels in Jewel Quest 3D by PlayNova.">
+<meta property="og:title" content="Jewel Quest 3D – Free Online Match-3 Puzzle Game">
+<meta property="og:description" content="Swap sparkling jewels, create powerful special gems and complete exciting puzzle levels in Jewel Quest 3D by PlayNova.">
 <meta property="og:url" content="https://playnovagames.online/jewel-quest-3d.html">
 <meta property="og:site_name" content="PlayNova">
 <meta property="og:image" content="https://playnovagames.online/images/jewel-quest-3d.png">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jewel Quest 3D | PlayNova">
-<meta name="twitter:description" content="Play Jewel Quest 3D free online. Match gems, create combos and complete exciting levels!">
+<meta name="twitter:description" content="Match gems, trigger cascades and conquer exciting puzzle levels. Play free on PlayNova.">
 <meta name="twitter:image" content="https://playnovagames.online/images/jewel-quest-3d.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +35,7 @@
   "@type":"VideoGame",
   "name":"Jewel Quest 3D",
   "url":"https://playnovagames.online/jewel-quest-3d.html",
-  "description":"Play Jewel Quest 3D free online at PlayNova. Match colorful sparkling gems, create powerful combos, unlock special jewels and complete exciting match-3 puzzle levels.",
+  "description":"A free online match-3 puzzle game. Swap jewels, create special gems, trigger cascades and complete score-based levels.",
   "genre":["Puzzle","Match-3","Casual"],
   "gamePlatform":["Web Browser","Mobile","Desktop"],
   "applicationCategory":"Game",
@@ -58,57 +54,70 @@
 </script>
 
 <style>
-:root {
-  --bg:#100b20;
-  --panel:#1b1430;
-  --panel2:#241b3d;
+:root{
+  --bg:#090711;
+  --surface:#100d1b;
+  --panel:#171126;
+  --panel2:#211832;
   --purple:#a855f7;
+  --light-purple:#d8b4fe;
   --gold:#ffd36a;
-  --text:#fff;
-  --muted:#a99fbe;
+  --text:#f7f3ff;
+  --muted:#a49ab5;
   --border:rgba(255,255,255,.09);
 }
 
-* {
+*{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
 }
 
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% 0%,#30204e 0%,#100b20 55%,#090711 100%);
-  color:var(--text);
-  font-family:'Nunito',sans-serif;
-  min-height:100vh;
+html{
+  min-height:100%;
+  background:var(--bg);
 }
 
-button {
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#30204e 0%,#100d1b 48%,#090711 100%);
+}
+
+button{
   font-family:inherit;
   cursor:pointer;
   border:0;
 }
 
-button:disabled {
+button:disabled{
   opacity:.4;
   cursor:not-allowed;
 }
 
-.topbar {
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--light-purple);
+  outline-offset:3px;
+}
+
+.topbar{
   height:62px;
   padding:0 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   border-bottom:1px solid var(--border);
-  background:rgba(13,9,27,.88);
+  background:rgba(9,7,17,.9);
   position:sticky;
   top:0;
   z-index:20;
   backdrop-filter:blur(15px);
 }
 
-.brand {
+.brand{
   color:white;
   text-decoration:none;
   font-size:21px;
@@ -116,69 +125,69 @@ button:disabled {
   letter-spacing:-.8px;
 }
 
-.brand span {color:#c084fc}
+.brand span{color:var(--purple)}
 
-.home-link {
+.home-link{
   color:#ddd0f2;
   text-decoration:none;
-  font-weight:800;
+  font-weight:900;
   font-size:13px;
 }
 
-.container {
+.container{
   width:min(100%,720px);
   margin:auto;
   padding:17px 13px 35px;
 }
 
-.game-heading {
+.game-heading{
   text-align:center;
   margin:4px 0 17px;
 }
 
-.game-heading h1 {
+.game-heading h1{
   font-size:clamp(23px,5vw,34px);
   margin:0;
   font-weight:900;
   letter-spacing:-1px;
 }
 
-.game-heading h1 span {
-  color:var(--gold);
-}
+.game-heading h1 span{color:var(--light-purple)}
 
-.game-heading p {
+.game-heading p{
   margin:5px 0 0;
   color:var(--muted);
   font-size:12px;
-  font-weight:700;
+  font-weight:800;
 }
 
-.game-shell {
-  background:linear-gradient(145deg,#261b43,#171127);
-  border:1px solid rgba(192,132,252,.2);
+.game-shell{
+  background:linear-gradient(145deg,#211832,#100d1b);
+  border:1px solid rgba(168,85,247,.25);
   border-radius:23px;
   padding:13px;
   box-shadow:0 18px 55px rgba(0,0,0,.4);
   position:relative;
+  overflow:hidden;
 }
 
-.hud {
+.hud{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:8px;
   margin-bottom:12px;
 }
 
-.stat {
+.stat{
+  min-width:0;
   text-align:center;
-  background:rgba(8,5,18,.45);
+  background:rgba(8,5,18,.5);
   border:1px solid var(--border);
   border-radius:13px;
   padding:9px 4px;
 }
 
-.stat small {
+.stat small{
   display:block;
   color:#b5a9cb;
   font-size:10px;
@@ -187,47 +196,48 @@ button:disabled {
   text-transform:uppercase;
 }
 
-.stat strong {
+.stat strong{
   display:block;
   font-size:21px;
   color:white;
   font-weight:900;
   line-height:1.3;
   font-variant-numeric:tabular-nums;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.stat.target strong {color:var(--gold)}
-.stat.level strong {color:#c084fc}
+.stat.target strong{color:var(--gold)}
+.stat.level strong{color:var(--light-purple)}
 
-.progress-wrap {
-  margin-bottom:13px;
-}
+.progress-wrap{margin-bottom:13px}
 
-.progress-label {
+.progress-label{
   display:flex;
   justify-content:space-between;
+  gap:8px;
   font-size:11px;
   color:#c5bad6;
-  font-weight:800;
+  font-weight:900;
   margin-bottom:6px;
 }
 
-.progress-track {
+.progress-track{
   height:9px;
   background:#0d0919;
   border-radius:20px;
   overflow:hidden;
 }
 
-.progress-fill {
+.progress-fill{
   height:100%;
   width:0%;
   border-radius:20px;
-  background:linear-gradient(90deg,#a855f7,#f0abfc,#ffd36a);
+  background:linear-gradient(90deg,#a855f7,#d8b4fe,#ffd36a);
   transition:width .3s;
 }
 
-.board-wrap {
+.board-wrap{
   width:min(100%,490px);
   margin:auto;
   padding:8px;
@@ -236,10 +246,11 @@ button:disabled {
   box-shadow:
     inset 0 2px 5px rgba(255,255,255,.16),
     0 10px 25px rgba(0,0,0,.35);
-  touch-action:pan-y;
+  touch-action:none;
+  user-select:none;
 }
 
-.board {
+.board{
   display:grid;
   grid-template-columns:repeat(8,minmax(0,1fr));
   gap:4px;
@@ -249,9 +260,10 @@ button:disabled {
   border-radius:12px;
   background:#100b20;
   user-select:none;
+  touch-action:none;
 }
 
-.cell {
+.cell{
   min-width:0;
   min-height:0;
   position:relative;
@@ -266,55 +278,53 @@ button:disabled {
   overflow:hidden;
   font-size:clamp(19px,5.5vw,35px);
   line-height:1;
-  touch-action:pan-y;
+  padding:0;
+  touch-action:none;
 }
 
-.cell:active {transform:scale(.93)}
+.cell:active{transform:scale(.93)}
 
-.cell.selected {
+.cell.selected{
   background:#493264;
-  border:2px solid #f8d46d;
-  box-shadow:0 0 13px #d9a84f;
+  border:2px solid #e9c8ff;
+  box-shadow:0 0 13px #a855f7;
   transform:scale(.94);
   z-index:2;
 }
 
-.cell.hint {
+.cell.hint{
   animation:hint .65s ease-in-out infinite alternate;
 }
 
-@keyframes hint {
-  from {filter:brightness(1)}
-  to {filter:brightness(1.8);transform:scale(.94)}
+@keyframes hint{
+  from{filter:brightness(1)}
+  to{filter:brightness(1.8);transform:scale(.94)}
 }
 
-.gem {
+.gem{
   display:block;
   filter:drop-shadow(0 3px 2px rgba(0,0,0,.55));
   transform:translateY(-1px);
   transition:transform .15s;
+  pointer-events:none;
 }
 
-.special {
-  text-shadow:0 0 12px white;
+.special{text-shadow:0 0 12px white}
+
+.cell.clearing{animation:pop .25s ease forwards}
+
+@keyframes pop{
+  to{transform:scale(.05) rotate(180deg);opacity:0}
 }
 
-.cell.clearing {
-  animation:pop .25s ease forwards;
-}
-
-@keyframes pop {
-  to {transform:scale(.05) rotate(180deg);opacity:0}
-}
-
-.controls {
+.controls{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:7px;
   margin-top:13px;
 }
 
-.control-btn {
+.control-btn{
   background:#33234d;
   border:1px solid rgba(255,255,255,.09);
   color:white;
@@ -326,31 +336,28 @@ button:disabled {
   align-items:center;
   justify-content:center;
   gap:4px;
+  padding:5px 3px;
 }
 
-.control-btn:active {transform:scale(.96)}
-.control-btn.primary {
+.control-btn:active{transform:scale(.96)}
+
+.control-btn.primary{
   background:linear-gradient(135deg,#a855f7,#7836c6);
 }
 
-.control-btn.gold {
-  background:linear-gradient(135deg,#e8b94d,#a97722);
-  color:#201426;
-}
-
-.bottom-tip {
+.bottom-tip{
   text-align:center;
-  color:#a99fbe;
+  color:var(--muted);
   font-size:11px;
-  font-weight:700;
+  font-weight:800;
   margin:12px 0 0;
 }
 
-.game-message {
+.game-message{
   position:absolute;
   inset:0;
   z-index:8;
-  background:rgba(10,6,20,.84);
+  background:rgba(10,6,20,.86);
   backdrop-filter:blur(8px);
   border-radius:23px;
   display:none;
@@ -359,34 +366,34 @@ button:disabled {
   padding:20px;
 }
 
-.game-message.show {display:flex}
+.game-message.show{display:flex}
 
-.message-card {
+.message-card{
   width:100%;
   max-width:330px;
   text-align:center;
   background:linear-gradient(145deg,#34214f,#1a112b);
-  border:1px solid rgba(255,255,255,.15);
+  border:1px solid rgba(216,180,254,.2);
   padding:27px 20px;
   border-radius:21px;
   box-shadow:0 15px 45px #0008;
 }
 
-.message-icon {font-size:48px}
+.message-icon{font-size:48px}
 
-.message-card h2 {
+.message-card h2{
   font-size:25px;
   margin:8px 0;
   font-weight:900;
 }
 
-.message-card p {
+.message-card p{
   color:#c2b5d4;
   font-size:13px;
   line-height:1.6;
 }
 
-.message-card button {
+.message-card button{
   width:100%;
   padding:13px;
   border-radius:12px;
@@ -396,18 +403,16 @@ button:disabled {
   margin-top:9px;
 }
 
-.message-card button.secondary {
-  background:#403050;
-}
+.message-card button.secondary{background:#403050}
 
-.tools-row {
+.tools-row{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:9px;
   margin-top:12px;
 }
 
-.tool-btn {
+.tool-btn{
   background:#211832;
   border:1px solid var(--border);
   border-radius:12px;
@@ -417,41 +422,14 @@ button:disabled {
   font-weight:900;
 }
 
-.tool-btn span {
+.tool-btn span{
   color:var(--gold);
   margin-left:5px;
 }
 
-.tool-btn:active {background:#49315e}
+.tool-btn:active{background:#49315e}
 
-.info-section {
-  margin-top:18px;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:10px;
-}
-
-.info-card {
-  padding:16px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  background:rgba(31,22,49,.8);
-}
-
-.info-card h2 {
-  font-size:16px;
-  margin:0 0 7px;
-  color:#e4c9ff;
-}
-
-.info-card p {
-  margin:0;
-  color:#bdb1ce;
-  font-size:12px;
-  line-height:1.7;
-}
-
-.guide-btn {
+.guide-btn{
   width:100%;
   padding:14px;
   margin-top:13px;
@@ -462,7 +440,34 @@ button:disabled {
   font-size:13px;
 }
 
-.modal {
+.info-section{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+
+.info-card{
+  padding:16px;
+  border-radius:15px;
+  border:1px solid var(--border);
+  background:rgba(31,22,49,.8);
+}
+
+.info-card h2{
+  font-size:16px;
+  margin:0 0 7px;
+  color:#e4c9ff;
+}
+
+.info-card p{
+  margin:0;
+  color:#bdb1ce;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.modal{
   position:fixed;
   inset:0;
   z-index:50;
@@ -474,9 +479,9 @@ button:disabled {
   padding:15px;
 }
 
-.modal.show {display:flex}
+.modal.show{display:flex}
 
-.modal-box {
+.modal-box{
   width:min(100%,570px);
   max-height:85vh;
   overflow-y:auto;
@@ -487,23 +492,26 @@ button:disabled {
   box-shadow:0 20px 70px #0009;
 }
 
-.modal-header {
+.modal-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
   margin-bottom:14px;
   position:sticky;
   top:-20px;
   background:#1d1530;
   padding:5px 0 12px;
+  z-index:2;
 }
 
-.modal-header h2 {
+.modal-header h2{
   margin:0;
   font-size:21px;
 }
 
-.close-btn {
+.close-btn{
+  flex:0 0 35px;
   width:35px;
   height:35px;
   border-radius:50%;
@@ -512,58 +520,81 @@ button:disabled {
   font-size:20px;
 }
 
-.guide-content h3 {
+.guide-content h3{
   color:#e5c9ff;
   font-size:15px;
   margin:18px 0 7px;
 }
 
 .guide-content p,
-.guide-content li {
+.guide-content li{
   color:#c4b8d4;
   font-size:13px;
   line-height:1.75;
 }
 
-.guide-content ul {padding-left:20px}
+.guide-content ul{padding-left:20px}
 
-.faq-item {
+.faq-item{
   border-top:1px solid var(--border);
   padding:12px 0;
 }
 
-.faq-item strong {
+.faq-item strong{
   color:#fff;
   font-size:13px;
 }
 
-.faq-item p {margin:5px 0 0}
+.faq-item p{margin:5px 0 0}
 
-footer {
+footer{
   text-align:center;
   padding:20px 10px;
   color:#837895;
   font-size:11px;
 }
 
-footer a {
+footer a{
   color:#c084fc;
   text-decoration:none;
   margin:0 6px;
 }
 
-@media(min-width:600px) {
-  .container {padding-top:24px}
-  .game-shell {padding:18px}
-  .cell {border-radius:11px}
-  .info-section {grid-template-columns:1fr 1fr}
+.game-shell:fullscreen{
+  width:100%;
+  height:100%;
+  max-width:none;
+  overflow-y:auto;
+  border-radius:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:12px;
+  background:#090711;
 }
 
-@media(max-width:360px) {
-  .controls {gap:4px}
-  .control-btn {font-size:9px}
-  .cell {font-size:18px}
-  .board {gap:3px;padding:3px}
+.game-shell:fullscreen .board-wrap{
+  width:min( min(78vh, 490px), 100%);
+}
+
+.game-shell:fullscreen .game-message{
+  position:fixed;
+  border-radius:0;
+}
+
+@media(min-width:600px){
+  .container{padding-top:24px}
+  .game-shell{padding:18px}
+  .cell{border-radius:11px}
+  .info-section{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:360px){
+  .controls{gap:4px}
+  .control-btn{font-size:9px}
+  .cell{font-size:18px}
+  .board{gap:3px;padding:3px}
+  .game-shell{padding:9px}
 }
 </style>
 </head>
@@ -629,41 +660,42 @@ footer a {
     </div>
 
     <div class="controls">
-      <button class="control-btn primary" id="pauseBtn">Ⅱ Pause</button>
-      <button class="control-btn" id="restartBtn">↻ Restart</button>
-      <button class="control-btn" id="soundBtn">♫ Sound ON</button>
-      <button class="control-btn" id="fullBtn">⛶ Fullscreen</button>
+      <button type="button" class="control-btn primary" id="pauseBtn">Ⅱ Pause</button>
+      <button type="button" class="control-btn" id="restartBtn">↻ Restart</button>
+      <button type="button" class="control-btn" id="soundBtn">♫ Sound ON</button>
+      <button type="button" class="control-btn" id="fullBtn">⛶ Fullscreen</button>
     </div>
 
     <div class="tools-row">
-      <button class="tool-btn" id="shuffleBtn">🔀 Shuffle <span>1</span></button>
-      <button class="tool-btn" id="hintBtn">💡 Hint <span>1</span></button>
+      <button type="button" class="tool-btn" id="shuffleBtn">🔀 Shuffle <span id="shuffleCount">1</span></button>
+      <button type="button" class="tool-btn" id="hintBtn">💡 Hint <span id="hintCount">1</span></button>
     </div>
 
-    <p class="bottom-tip">Tap two nearby jewels or drag to swap them.</p>
+    <p class="bottom-tip">Tap two nearby jewels or drag one jewel to a neighbouring cell.</p>
 
     <div class="game-message show" id="message">
       <div class="message-card">
         <div class="message-icon" id="messageIcon">💎</div>
         <h2 id="messageTitle">Jewel Quest 3D</h2>
         <p id="messageText">Match sparkling jewels, create amazing combos and reach your target!</p>
-        <button id="messageAction">START PLAYING</button>
-        <button class="secondary" id="messageSecondary" style="display:none">BACK TO GAME</button>
+        <button type="button" id="messageAction">START PLAYING</button>
+        <button type="button" class="secondary" id="messageSecondary" style="display:none">CANCEL</button>
       </div>
     </div>
 
   </section>
 
-  <button class="guide-btn" id="guideBtn">📖 HOW TO PLAY & GAME DETAILS</button>
+  <button type="button" class="guide-btn" id="guideBtn">📖 HOW TO PLAY & GAME DETAILS</button>
 
   <section class="info-section">
     <div class="info-card">
       <h2>💎 About Jewel Quest 3D</h2>
-      <p>Discover a colorful gem-matching adventure in Jewel Quest 3D. Swap sparkling jewels, create powerful combinations and complete challenging puzzle levels in this free online match-3 game.</p>
+      <p>Jewel Quest 3D is a gem-matching puzzle adventure. Swap neighbouring jewels, build matching lines and use special gems to earn points. Each level challenges you to reach a score target with a limited number of moves.</p>
     </div>
+
     <div class="info-card">
-      <h2>🎮 Free Online Puzzle Game</h2>
-      <p>Enjoy jewel matching directly in your browser. Play on mobile phones, tablets and desktop computers without downloading an application.</p>
+      <h2>🎮 Play on Any Device</h2>
+      <p>Enjoy the puzzle directly in your browser. Use touch controls on phones and tablets or click and drag with a mouse on desktop. No download is required.</p>
     </div>
   </section>
 
@@ -677,93 +709,103 @@ footer a {
   <a href="https://playnovagames.online/privacy.html">Privacy</a>
 </footer>
 
-<!-- HOW TO PLAY MODAL -->
-
 <div class="modal" id="guideModal">
   <div class="modal-box">
     <div class="modal-header">
       <h2>💎 Jewel Quest 3D Guide</h2>
-      <button class="close-btn" id="closeGuide">×</button>
+      <button type="button" class="close-btn" id="closeGuide" aria-label="Close guide">×</button>
     </div>
 
     <div class="guide-content">
 
       <h3>About the Game</h3>
-      <p>Jewel Quest 3D is an original PlayNova match-3 puzzle adventure. Swap adjacent gems to create matching combinations, earn points and reach the required score before your moves run out.</p>
+      <p>Jewel Quest 3D is a PlayNova match-3 puzzle game. Your objective is to swap neighbouring jewels, create matching groups and reach each level's score target before your moves run out.</p>
 
       <h3>How to Play</h3>
       <ul>
-        <li>Tap a jewel to select it.</li>
-        <li>Tap an adjacent jewel to swap their positions.</li>
-        <li>You can also drag a jewel to a neighboring position.</li>
-        <li>Match three or more identical jewels in a row or column.</li>
-        <li>Reach the level target before using all available moves.</li>
-        <li>Complete a level to unlock the next challenge.</li>
+        <li>Tap or click a jewel to select it.</li>
+        <li>Select a neighbouring jewel to swap their positions.</li>
+        <li>On touchscreens or desktop, you can also drag a jewel one cell in any direction.</li>
+        <li>Match at least three identical jewels horizontally or vertically.</li>
+        <li>Only swaps that create a match or activate a special jewel use a move.</li>
+        <li>Reach the target score before your moves run out to complete the level.</li>
       </ul>
 
       <h3>Special Jewels</h3>
       <ul>
-        <li><b>Four Match:</b> Creates a special explosive jewel.</li>
-        <li><b>Five Match:</b> Creates a powerful rainbow jewel.</li>
-        <li><b>Combos:</b> Consecutive matches increase your combo multiplier.</li>
-        <li><b>Cascades:</b> Falling jewels can automatically create additional matches.</li>
+        <li><b>Bomb Jewel:</b> Match four identical jewels in a straight line to create a Bomb. Activate it by swapping it with a neighbouring jewel. It clears a 3×3 area.</li>
+        <li><b>Rainbow Jewel:</b> Match five identical jewels in a straight line to create a Rainbow. Swap it with another jewel to clear jewels of that colour from the board.</li>
+        <li><b>Cascades:</b> New jewels fall into empty spaces. If they form another match, the game clears that match automatically.</li>
+        <li><b>Combos:</b> Consecutive matches in the same turn increase your score multiplier.</li>
       </ul>
 
       <h3>Game Controls</h3>
       <ul>
-        <li>Pause: Temporarily stop gameplay.</li>
-        <li>Restart: Start the current level again.</li>
-        <li>Sound: Turn game audio on or off.</li>
-        <li>Fullscreen: Expand the game screen.</li>
-        <li>Shuffle: Rearrange the board.</li>
-        <li>Hint: Highlight a possible move.</li>
+        <li><b>Pause:</b> Pause your current game and resume when ready.</li>
+        <li><b>Restart:</b> Start the current level again.</li>
+        <li><b>Sound:</b> Turn sound effects on or off.</li>
+        <li><b>Fullscreen:</b> Expand the game area when your browser supports fullscreen.</li>
+        <li><b>Shuffle:</b> Rearrange the board if you need a fresh layout. One shuffle is available per level.</li>
+        <li><b>Hint:</b> Highlight a possible matching move. One hint is available per level.</li>
       </ul>
 
-      <h3>Tips to Get a Higher Score</h3>
+      <h3>Scoring and Progress</h3>
       <ul>
-        <li>Look for four- and five-jewel combinations.</li>
-        <li>Watch the bottom rows because falling gems can create cascades.</li>
-        <li>Use your special jewels strategically.</li>
-        <li>Plan your moves around the level target.</li>
-        <li>Try to create multiple matches in a single turn.</li>
+        <li>Each cleared jewel contributes to your score.</li>
+        <li>Special jewel effects award additional points.</li>
+        <li>Combo chains increase the points earned from subsequent matches.</li>
+        <li>Each level has a target score and a limited number of moves.</li>
+        <li>Your best score is stored in your browser on your current device.</li>
+      </ul>
+
+      <h3>Tips for Better Results</h3>
+      <ul>
+        <li>Look for possible matches near the bottom of the board to encourage falling-jewel cascades.</li>
+        <li>Try to create four- and five-jewel matches when possible.</li>
+        <li>Save your Bomb and Rainbow jewels for useful board-clearing opportunities.</li>
+        <li>Check the target and remaining moves before choosing your next swap.</li>
+        <li>Use a hint when you cannot spot a useful move.</li>
       </ul>
 
       <h3>Frequently Asked Questions</h3>
 
       <div class="faq-item">
         <strong>1. Is Jewel Quest 3D free to play?</strong>
-        <p>Yes. Jewel Quest 3D is free to play online on PlayNova.</p>
+        <p>Yes. You can play Jewel Quest 3D free in your browser on PlayNova.</p>
       </div>
 
       <div class="faq-item">
-        <strong>2. How do I match jewels?</strong>
-        <p>Swap two adjacent jewels to create a horizontal or vertical line of at least three identical gems.</p>
+        <strong>2. Why does a swap sometimes return to its original position?</strong>
+        <p>A regular swap must create a match of at least three identical jewels. If it does not create a match, the jewels return to their previous positions and no move is used.</p>
       </div>
 
       <div class="faq-item">
-        <strong>3. Can I play on my mobile phone?</strong>
-        <p>Yes. The game supports touch controls and responsive mobile screens.</p>
+        <strong>3. What does the Bomb jewel do?</strong>
+        <p>Swap a Bomb jewel with a neighbouring jewel to clear the surrounding 3×3 area.</p>
       </div>
 
       <div class="faq-item">
-        <strong>4. What happens when I match four jewels?</strong>
-        <p>A special explosive jewel is created that can clear nearby gems.</p>
+        <strong>4. How does the Rainbow jewel work?</strong>
+        <p>Swap a Rainbow jewel with another jewel to remove jewels of the swapped jewel's colour from the board.</p>
       </div>
 
       <div class="faq-item">
-        <strong>5. How do I unlock new levels?</strong>
-        <p>Reach the required score before your available moves run out to progress to the next level.</p>
+        <strong>5. What happens when I run out of moves?</strong>
+        <p>The level ends if you have not reached its target score. You can try the same level again.</p>
       </div>
 
       <div class="faq-item">
-        <strong>6. Does the game save my best score?</strong>
-        <p>Your best score is saved locally in your browser on the device you use to play.</p>
+        <strong>6. Does the game save my progress?</strong>
+        <p>Your best score is saved locally in your browser. The current level and active game session are not saved when you leave or reload the page.</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>7. Can I play on a mobile phone?</strong>
+        <p>Yes. The board supports touch selection and swipe-style dragging on supported mobile browsers.</p>
       </div>
 
       <h3>Explore More PlayNova Games</h3>
-      <p>
-        <a href="https://playnovagames.online/" style="color:#c084fc">Explore all free PlayNova games</a>
-      </p>
+      <p><a href="https://playnovagames.online/" style="color:#d8b4fe">Explore free games on PlayNova</a></p>
 
     </div>
   </div>
@@ -774,7 +816,7 @@ footer a {
 
 /* =====================================
    PLAYNOVA JEWEL QUEST 3D
-   COMPLETE SINGLE-FILE GAME ENGINE
+   MATCH-3 GAME ENGINE
 ===================================== */
 
 const SIZE = 8;
@@ -788,127 +830,168 @@ const GEM_TYPES = [
   {id:5,emoji:"🟡",name:"Golden Gem"}
 ];
 
-const LEVEL_TARGETS = [500,850,1200,1650,2200,2900,3700,4600,5700,7000];
+const LEVEL_TARGETS = [
+  500,850,1200,1650,2200,
+  2900,3700,4600,5700,7000
+];
 
-const LEVEL_MOVES = [25,25,24,24,23,23,22,22,21,20];
+const LEVEL_MOVES = [
+  25,25,24,24,23,
+  23,22,22,21,20
+];
 
 let board = [];
 let selected = null;
+
 let score = 0;
 let level = 1;
 let moves = 25;
 let target = 500;
 let combo = 1;
+
 let busy = false;
 let paused = false;
 let started = false;
 let soundOn = true;
+
 let shuffleCount = 1;
 let hintCount = 1;
+
 let audioContext = null;
 let hintTimeout = null;
-
+let messageCallback = null;
+let dragStart = null;
 let best = 0;
 
-try {
-  best = Number(localStorage.getItem("playnova_jewel_best")) || 0;
-} catch(e) {}
-
 const $ = id => document.getElementById(id);
-
 const boardElement = $("board");
 
-function randomGem() {
+/* SAFE LOCAL STORAGE */
+
+function safeGet(key, fallback="0"){
+  try{
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value;
+  }catch(error){
+    return fallback;
+  }
+}
+
+function safeSet(key,value){
+  try{
+    localStorage.setItem(key,String(value));
+    return true;
+  }catch(error){
+    return false;
+  }
+}
+
+best = Math.max(0,Number(safeGet("playnova_jewel_best","0")) || 0);
+
+/* BASIC HELPERS */
+
+function randomGem(){
   return Math.floor(Math.random()*GEM_TYPES.length);
 }
 
-function createTile(type, special="normal") {
+function createTile(type,special="normal"){
   return {type,special};
 }
 
-function randomTile() {
+function randomTile(){
   return createTile(randomGem());
 }
 
-function sameType(a,b) {
-  return a && b && a.type === b.type;
+function sameType(a,b){
+  return !!a && !!b && a.type===b.type;
 }
 
-function inside(r,c) {
+function inside(r,c){
   return r>=0 && r<SIZE && c>=0 && c<SIZE;
 }
 
-function getTile(r,c) {
+function getTile(r,c){
   return board[r]?.[c] || null;
+}
+
+function delay(ms){
+  return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+function getTarget(){
+  return LEVEL_TARGETS[Math.min(level-1,LEVEL_TARGETS.length-1)]
+    + Math.max(0,level-10)*700;
+}
+
+function getMoves(){
+  return LEVEL_MOVES[Math.min(level-1,LEVEL_MOVES.length-1)];
 }
 
 /* AUDIO */
 
-function playTone(freq=500,duration=.08,type="sine") {
+function playTone(freq=500,duration=.08,type="sine"){
   if(!soundOn) return;
 
-  try {
-    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+  try{
+    if(!audioContext){
+      const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+      if(!AudioContextClass) return;
+      audioContext=new AudioContextClass();
+    }
 
-    if(audioContext.state === "suspended") {
+    if(audioContext.state==="suspended"){
       audioContext.resume();
     }
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
 
-    oscillator.type = type;
-    oscillator.frequency.value = freq;
+    oscillator.type=type;
+    oscillator.frequency.value=freq;
 
-    gain.gain.setValueAtTime(.07,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+    gain.gain.setValueAtTime(.055,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioContext.currentTime+duration
+    );
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
 
     oscillator.start();
     oscillator.stop(audioContext.currentTime+duration);
-  } catch(e) {}
+  }catch(error){}
 }
 
-function playMatchSound() {
+function playMatchSound(){
   playTone(600,.1,"sine");
   setTimeout(()=>playTone(850,.12,"sine"),70);
 }
 
-function playSpecialSound() {
+function playSpecialSound(){
   playTone(220,.18,"triangle");
   setTimeout(()=>playTone(650,.2,"sawtooth"),100);
 }
 
-/* LEVEL SETUP */
+/* BOARD GENERATION */
 
-function getTarget() {
-  return LEVEL_TARGETS[Math.min(level-1,LEVEL_TARGETS.length-1)]
-    + Math.max(0,level-10)*700;
-}
+function initBoard(){
+  board=[];
 
-function getMoves() {
-  return LEVEL_MOVES[Math.min(level-1,LEVEL_MOVES.length-1)];
-}
-
-function initBoard() {
-  board = [];
-
-  for(let r=0;r<SIZE;r++) {
+  for(let r=0;r<SIZE;r++){
     board[r]=[];
 
-    for(let c=0;c<SIZE;c++) {
+    for(let c=0;c<SIZE;c++){
       let tile=randomTile();
 
       while(
         (c>=2 &&
-        board[r][c-1].type===tile.type &&
-        board[r][c-2].type===tile.type) ||
+          board[r][c-1].type===tile.type &&
+          board[r][c-2].type===tile.type) ||
         (r>=2 &&
-        board[r-1][c].type===tile.type &&
-        board[r-2][c].type===tile.type)
-      ) {
+          board[r-1][c].type===tile.type &&
+          board[r-2][c].type===tile.type)
+      ){
         tile=randomTile();
       }
 
@@ -916,16 +999,17 @@ function initBoard() {
     }
   }
 
+  ensurePlayableBoard();
   render();
 }
 
 /* RENDER */
 
-function render() {
+function render(){
   boardElement.innerHTML="";
 
-  for(let r=0;r<SIZE;r++) {
-    for(let c=0;c<SIZE;c++) {
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
       const tile=board[r][c];
       const cell=document.createElement("button");
 
@@ -934,58 +1018,32 @@ function render() {
       cell.dataset.row=r;
       cell.dataset.col=c;
 
-      if(tile) {
+      if(tile){
         const gem=document.createElement("span");
         gem.className="gem";
 
-        if(tile.special==="bomb") {
+        if(tile.special==="bomb"){
           gem.textContent="💥";
           gem.classList.add("special");
-        } else if(tile.special==="rainbow") {
+        }else if(tile.special==="rainbow"){
           gem.textContent="🌈";
           gem.classList.add("special");
-        } else {
+        }else{
           gem.textContent=GEM_TYPES[tile.type].emoji;
         }
 
         cell.appendChild(gem);
       }
 
-      if(selected && selected.r===r && selected.c===c) {
+      if(selected && selected.r===r && selected.c===c){
         cell.classList.add("selected");
       }
 
-      cell.setAttribute("aria-label",
-        tile ? GEM_TYPES[tile.type].name : "Empty cell"
-      );
+      const label=tile
+        ? GEM_TYPES[tile.type].name+(tile.special!=="normal" ? " "+tile.special : "")
+        : "Empty cell";
 
-      cell.addEventListener("click",()=>handleCell(r,c));
-
-      cell.addEventListener("pointerdown",e=>{
-        cell.dataset.startX=e.clientX;
-        cell.dataset.startY=e.clientY;
-      });
-
-      cell.addEventListener("pointerup",e=>{
-        const dx=e.clientX-Number(cell.dataset.startX);
-        const dy=e.clientY-Number(cell.dataset.startY);
-
-        if(Math.abs(dx)+Math.abs(dy)<30) return;
-
-        let nr=r,nc=c;
-
-        if(Math.abs(dx)>Math.abs(dy)) {
-          nc+=dx>0?1:-1;
-        } else {
-          nr+=dy>0?1:-1;
-        }
-
-        if(inside(nr,nc)) {
-          selected=null;
-          swapTiles(r,c,nr,nc);
-        }
-      });
-
+      cell.setAttribute("aria-label",label);
       boardElement.appendChild(cell);
     }
   }
@@ -993,7 +1051,7 @@ function render() {
   updateHUD();
 }
 
-function updateHUD() {
+function updateHUD(){
   $("level").textContent=level;
   $("score").textContent=score.toLocaleString();
   $("target").textContent=target.toLocaleString();
@@ -1004,18 +1062,149 @@ function updateHUD() {
   $("progressText").textContent=
     Math.min(score,target).toLocaleString()+" / "+target.toLocaleString();
 
-  $("progress").style.width=
-    Math.min(100,score/target*100)+"%";
+  $("progress").style.width=Math.min(100,score/target*100)+"%";
+
+  $("shuffleCount").textContent=shuffleCount;
+  $("hintCount").textContent=hintCount;
 }
 
-/* CELL INPUT */
+/* MATCH DETECTION */
 
-function handleCell(r,c) {
+function findMatches(){
+  const found=new Map();
+
+  // Horizontal runs
+  for(let r=0;r<SIZE;r++){
+    let c=0;
+
+    while(c<SIZE){
+      const tile=board[r][c];
+
+      if(!tile){
+        c++;
+        continue;
+      }
+
+      let end=c+1;
+
+      while(end<SIZE && sameType(tile,board[r][end])){
+        end++;
+      }
+
+      if(end-c>=3){
+        for(let k=c;k<end;k++){
+          found.set(r+","+k,{r,c:k});
+        }
+      }
+
+      c=end;
+    }
+  }
+
+  // Vertical runs
+  for(let c=0;c<SIZE;c++){
+    let r=0;
+
+    while(r<SIZE){
+      const tile=board[r][c];
+
+      if(!tile){
+        r++;
+        continue;
+      }
+
+      let end=r+1;
+
+      while(end<SIZE && sameType(tile,board[end][c])){
+        end++;
+      }
+
+      if(end-r>=3){
+        for(let k=r;k<end;k++){
+          found.set(k+","+c,{r:k,c});
+        }
+      }
+
+      r=end;
+    }
+  }
+
+  return [...found.values()];
+}
+
+/* FIND REAL SPECIAL-JEWEL RUNS */
+
+function findSpecialRun(matches){
+  const matched=new Set(matches.map(m=>m.r+","+m.c));
+  const runs=[];
+
+  // Horizontal runs must contain the same jewel type.
+  for(let r=0;r<SIZE;r++){
+    let c=0;
+
+    while(c<SIZE){
+      if(!matched.has(r+","+c)){
+        c++;
+        continue;
+      }
+
+      const type=board[r][c]?.type;
+      let run=[];
+      let k=c;
+
+      while(
+        k<SIZE &&
+        matched.has(r+","+k) &&
+        board[r][k]?.type===type
+      ){
+        run.push({r,c:k});
+        k++;
+      }
+
+      if(run.length>=4) runs.push(run);
+      c=Math.max(k,c+1);
+    }
+  }
+
+  // Vertical runs
+  for(let c=0;c<SIZE;c++){
+    let r=0;
+
+    while(r<SIZE){
+      if(!matched.has(r+","+c)){
+        r++;
+        continue;
+      }
+
+      const type=board[r][c]?.type;
+      let run=[];
+      let k=r;
+
+      while(
+        k<SIZE &&
+        matched.has(k+","+c) &&
+        board[k][c]?.type===type
+      ){
+        run.push({r:k,c});
+        k++;
+      }
+
+      if(run.length>=4) runs.push(run);
+      r=Math.max(k,r+1);
+    }
+  }
+
+  return runs;
+}
+
+/* INPUT: TAP AND DRAG */
+
+function handleCell(r,c){
   if(busy || paused || !started) return;
 
   playTone(400,.04);
 
-  if(!selected) {
+  if(!selected){
     selected={r,c};
     render();
     return;
@@ -1024,24 +1213,91 @@ function handleCell(r,c) {
   const old=selected;
   selected=null;
 
-  if(old.r===r && old.c===c) {
+  if(old.r===r && old.c===c){
     render();
     return;
   }
 
-  if(Math.abs(old.r-r)+Math.abs(old.c-c)===1) {
+  if(Math.abs(old.r-r)+Math.abs(old.c-c)===1){
     swapTiles(old.r,old.c,r,c);
-  } else {
+  }else{
     selected={r,c};
     render();
   }
 }
 
+boardElement.addEventListener("click",event=>{
+  const cell=event.target.closest(".cell");
+  if(!cell) return;
+
+  // Ignore the synthetic click after a drag.
+  if(boardElement.dataset.dragged==="yes"){
+    boardElement.dataset.dragged="no";
+    return;
+  }
+
+  handleCell(Number(cell.dataset.row),Number(cell.dataset.col));
+});
+
+boardElement.addEventListener("pointerdown",event=>{
+  const cell=event.target.closest(".cell");
+  if(!cell || busy || paused || !started) return;
+
+  dragStart={
+    r:Number(cell.dataset.row),
+    c:Number(cell.dataset.col),
+    x:event.clientX,
+    y:event.clientY,
+    pointerId:event.pointerId
+  };
+
+  try{
+    boardElement.setPointerCapture(event.pointerId);
+  }catch(error){}
+});
+
+boardElement.addEventListener("pointerup",event=>{
+  if(!dragStart) return;
+
+  const start=dragStart;
+  dragStart=null;
+
+  const dx=event.clientX-start.x;
+  const dy=event.clientY-start.y;
+
+  if(Math.abs(dx)+Math.abs(dy)<28) return;
+
+  let nr=start.r;
+  let nc=start.c;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+    nc+=dx>0 ? 1 : -1;
+  }else{
+    nr+=dy>0 ? 1 : -1;
+  }
+
+  if(!inside(nr,nc)) return;
+
+  boardElement.dataset.dragged="yes";
+  selected=null;
+  swapTiles(start.r,start.c,nr,nc);
+});
+
+boardElement.addEventListener("pointercancel",()=>{
+  dragStart=null;
+});
+
 /* SWAP */
 
-async function swapTiles(r1,c1,r2,c2) {
+function swap(r1,c1,r2,c2){
+  const temp=board[r1][c1];
+  board[r1][c1]=board[r2][c2];
+  board[r2][c2]=temp;
+}
+
+async function swapTiles(r1,c1,r2,c2){
   if(busy || paused || !started) return;
-  if(!inside(r1,c1)||!inside(r2,c2)) return;
+  if(!inside(r1,c1) || !inside(r2,c2)) return;
 
   const a=getTile(r1,c1);
   const b=getTile(r2,c2);
@@ -1052,15 +1308,13 @@ async function swapTiles(r1,c1,r2,c2) {
   swap(r1,c1,r2,c2);
   render();
 
-  let matches=findMatches();
+  const matches=findMatches();
 
-  const specialSwap=
-    a.special==="rainbow" ||
-    b.special==="rainbow" ||
-    a.special==="bomb" ||
-    b.special==="bomb";
+  const hasSpecial=
+    a.special!=="normal" ||
+    b.special!=="normal";
 
-  if(matches.length===0 && !specialSwap) {
+  if(matches.length===0 && !hasSpecial){
     await delay(140);
     swap(r1,c1,r2,c2);
     render();
@@ -1073,24 +1327,35 @@ async function swapTiles(r1,c1,r2,c2) {
   combo=1;
   updateHUD();
 
-  if(specialSwap) {
+  if(hasSpecial){
     const effects=new Set();
 
-    if(a.special==="rainbow") {
-      addRainbowEffects(r2,c2,effects);
+    if(a.special==="rainbow"){
+      if(b.special==="rainbow"){
+        addAllBoardEffects(effects);
+      }else{
+        addRainbowEffects(r2,c2,b.type,effects);
+      }
     }
-    if(b.special==="rainbow") {
-      addRainbowEffects(r1,c1,effects);
+
+    if(b.special==="rainbow"){
+      if(a.special==="rainbow"){
+        addAllBoardEffects(effects);
+      }else{
+        addRainbowEffects(r1,c1,a.type,effects);
+      }
     }
-    if(a.special==="bomb") {
+
+    if(a.special==="bomb"){
       addBombEffects(r2,c2,effects);
     }
-    if(b.special==="bomb") {
+
+    if(b.special==="bomb"){
       addBombEffects(r1,c1,effects);
     }
 
     await resolveSpecialEffects(effects);
-  } else {
+  }else{
     await resolveMatches(matches);
   }
 
@@ -1099,105 +1364,45 @@ async function swapTiles(r1,c1,r2,c2) {
   render();
 }
 
-function swap(r1,c1,r2,c2) {
-  const temp=board[r1][c1];
-  board[r1][c1]=board[r2][c2];
-  board[r2][c2]=temp;
-}
+/* SPECIAL EFFECT HELPERS */
 
-/* MATCH DETECTION */
+function addBombEffects(r,c,set){
+  for(let dr=-1;dr<=1;dr++){
+    for(let dc=-1;dc<=1;dc++){
+      const nr=r+dr;
+      const nc=c+dc;
 
-function findMatches() {
-  const found=new Map();
-
-  // Horizontal matches
-  for(let r=0;r<SIZE;r++) {
-    let c=0;
-
-    while(c<SIZE) {
-      const tile=board[r][c];
-
-      if(!tile) {
-        c++;
-        continue;
+      if(inside(nr,nc)){
+        set.add(nr+","+nc);
       }
-
-      let end=c+1;
-
-      while(end<SIZE && sameType(tile,board[r][end])) end++;
-
-      if(end-c>=3) {
-        for(let k=c;k<end;k++) {
-          found.set(r+","+k,{r,c:k});
-        }
-      }
-
-      c=end;
-    }
-  }
-
-  // Vertical matches
-  for(let c=0;c<SIZE;c++) {
-    let r=0;
-
-    while(r<SIZE) {
-      const tile=board[r][c];
-
-      if(!tile) {
-        r++;
-        continue;
-      }
-
-      let end=r+1;
-
-      while(end<SIZE && sameType(tile,board[end][c])) end++;
-
-      if(end-r>=3) {
-        for(let k=r;k<end;k++) {
-          found.set(k+","+c,{r:k,c});
-        }
-      }
-
-      r=end;
-    }
-  }
-
-  return [...found.values()];
-}
-
-/* SPECIAL EFFECTS */
-
-function addBombEffects(r,c,set) {
-  for(let dr=-1;dr<=1;dr++) {
-    for(let dc=-1;dc<=1;dc++) {
-      const nr=r+dr,nc=c+dc;
-
-      if(inside(nr,nc)) set.add(nr+","+nc);
     }
   }
 }
 
-function addRainbowEffects(r,c,set) {
-  const tile=getTile(r,c);
-
-  if(!tile) return;
-
-  const type=tile.type;
-
-  for(let i=0;i<SIZE;i++) {
-    if(board[i][c]?.type===type) set.add(i+","+c);
-    if(board[r][i]?.type===type) set.add(r+","+i);
+function addRainbowEffects(r,c,targetType,set){
+  for(let i=0;i<SIZE;i++){
+    for(let j=0;j<SIZE;j++){
+      if(board[i][j]?.type===targetType){
+        set.add(i+","+j);
+      }
+    }
   }
 
-  for(let i=0;i<SIZE;i++) {
-    for(let j=0;j<SIZE;j++) {
-      if(board[i][j]?.type===type) set.add(i+","+j);
+  // Include the Rainbow jewel itself.
+  set.add(r+","+c);
+}
+
+function addAllBoardEffects(set){
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      set.add(r+","+c);
     }
   }
 }
 
-async function resolveSpecialEffects(set) {
-  busy=true;
+/* SPECIAL EFFECT RESOLUTION */
+
+async function resolveSpecialEffects(set){
   playSpecialSound();
 
   const cells=[...set].map(key=>{
@@ -1215,7 +1420,7 @@ async function resolveSpecialEffects(set) {
   await delay(240);
 
   cells.forEach(({r,c})=>{
-    if(board[r][c]) {
+    if(board[r][c]){
       score+=20;
       board[r][c]=null;
     }
@@ -1227,131 +1432,98 @@ async function resolveSpecialEffects(set) {
 
   const next=findMatches();
 
-  if(next.length) {
-    combo++;
-    await resolveMatches(next);
-  }
-}
-
-/* MATCH RESOLUTION */
-
-async function resolveMatches(matches) {
-  if(matches.length===0) return;
-
-  busy=true;
-
-  const cells=new Set(matches.map(m=>m.r+","+m.c));
-
-  const runs=findLongestRuns(matches);
-
-  let special=null;
-
-  const five=runs.find(run=>run.length>=5);
-  const four=runs.find(run=>run.length===4);
-
-  if(five) {
-    special={r:five[0].r,c:five[0].c,type:"rainbow"};
-  } else if(four) {
-    special={r:four[0].r,c:four[0].c,type:"bomb"};
-  }
-
-  if(special) {
-    cells.delete(special.r+","+special.c);
-  }
-
-  const cellElements=boardElement.querySelectorAll(".cell");
-
-  cellElements.forEach(cell=>{
-    const key=cell.dataset.row+","+cell.dataset.col;
-
-    if(cells.has(key)) {
-      cell.classList.add("clearing");
-    }
-  });
-
-  playMatchSound();
-  await delay(230);
-
-  const basePoints=matches.length*30;
-  score+=basePoints*combo;
-
-  matches.forEach(({r,c})=>{
-    if(!special || r!==special.r || c!==special.c) {
-      board[r][c]=null;
-    }
-  });
-
-  if(special) {
-    board[special.r][special.c]=createTile(
-      board[special.r][special.c]?.type ?? randomGem(),
-      special.type
-    );
-  }
-
-  updateBest();
-  await dropAndFill();
-  render();
-
-  await delay(120);
-
-  const next=findMatches();
-
-  if(next.length) {
+  if(next.length){
     combo++;
     updateHUD();
     await resolveMatches(next);
   }
 }
 
-function findLongestRuns(matches) {
-  const runs=[];
+/* NORMAL MATCH RESOLUTION */
 
-  // Find horizontal runs
-  for(let r=0;r<SIZE;r++) {
-    let current=[];
+async function resolveMatches(matches){
+  if(!matches.length) return;
 
-    for(let c=0;c<SIZE;c++) {
-      if(matches.some(m=>m.r===r && m.c===c)) {
-        current.push({r,c});
-      } else {
-        if(current.length>=4) runs.push(current);
-        current=[];
-      }
-    }
+  const matchedSet=new Set(matches.map(m=>m.r+","+m.c));
+  const runs=findSpecialRun(matches);
 
-    if(current.length>=4) runs.push(current);
+  let special=null;
+
+  const five=runs.find(run=>run.length>=5);
+  const four=runs.find(run=>run.length===4);
+
+  if(five){
+    special={
+      r:five[0].r,
+      c:five[0].c,
+      type:"rainbow"
+    };
+  }else if(four){
+    special={
+      r:four[0].r,
+      c:four[0].c,
+      type:"bomb"
+    };
   }
 
-  // Find vertical runs
-  for(let c=0;c<SIZE;c++) {
-    let current=[];
-
-    for(let r=0;r<SIZE;r++) {
-      if(matches.some(m=>m.r===r && m.c===c)) {
-        current.push({r,c});
-      } else {
-        if(current.length>=4) runs.push(current);
-        current=[];
-      }
-    }
-
-    if(current.length>=4) runs.push(current);
+  if(special){
+    matchedSet.delete(special.r+","+special.c);
   }
 
-  return runs;
+  matchedSet.forEach(key=>{
+    const [r,c]=key.split(",").map(Number);
+    const cell=boardElement.querySelector(
+      `[data-row="${r}"][data-col="${c}"]`
+    );
+    cell?.classList.add("clearing");
+  });
+
+  playMatchSound();
+  await delay(230);
+
+  score+=matches.length*30*combo;
+
+  matchedSet.forEach(key=>{
+    const [r,c]=key.split(",").map(Number);
+    board[r][c]=null;
+  });
+
+  if(special){
+    const existing=board[special.r][special.c];
+    const type=existing ? existing.type : randomGem();
+
+    board[special.r][special.c]=createTile(type,special.type);
+    playSpecialSound();
+  }
+
+  updateBest();
+
+  await dropAndFill();
+  render();
+  await delay(120);
+
+  const next=findMatches();
+
+  if(next.length){
+    combo++;
+    updateHUD();
+    await resolveMatches(next);
+  }
 }
 
 /* GRAVITY AND REFILL */
 
-async function dropAndFill() {
-  for(let c=0;c<SIZE;c++) {
+async function dropAndFill(){
+  for(let c=0;c<SIZE;c++){
     const remaining=[];
 
-    for(let r=SIZE-1;r>=0;r--) {
-      if(board[r][c]) remaining.push(board[r][c]);
+    for(let r=SIZE-1;r>=0;r--){
+      if(board[r][c]){
+        remaining.push(board[r][c]);
+      }
     }
 
-    for(let r=SIZE-1;r>=0;r--) {
+    for(let r=SIZE-1;r>=0;r--){
       board[r][c]=remaining[SIZE-1-r] || randomTile();
     }
   }
@@ -1360,51 +1532,120 @@ async function dropAndFill() {
   await delay(180);
 }
 
+/* ENSURE THE BOARD HAS A VALID MOVE */
+
+function hasPossibleMove(){
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      const neighbours=[
+        [r,c+1],
+        [r+1,c]
+      ];
+
+      for(const [nr,nc] of neighbours){
+        if(!inside(nr,nc)) continue;
+
+        const a=board[r][c];
+        const b=board[nr][nc];
+
+        if(!a || !b) continue;
+
+        if(a.special!=="normal" || b.special!=="normal"){
+          return true;
+        }
+
+        swap(r,c,nr,nc);
+        const possible=findMatches().length>0;
+        swap(r,c,nr,nc);
+
+        if(possible) return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+function ensurePlayableBoard(){
+  let attempts=0;
+
+  while(
+    (findMatches().length>0 || !hasPossibleMove()) &&
+    attempts<100
+  ){
+    for(let r=0;r<SIZE;r++){
+      for(let c=0;c<SIZE;c++){
+        board[r][c]=randomTile();
+      }
+    }
+    attempts++;
+  }
+}
+
+/* SCORE AND BEST */
+
+function updateBest(){
+  if(score>best){
+    best=score;
+    safeSet("playnova_jewel_best",best);
+  }
+
+  updateHUD();
+}
+
 /* GAME STATE */
 
-async function checkGameState() {
-  if(score>=target) {
+async function checkGameState(){
+  if(score>=target){
     showMessage(
       "🏆",
       "LEVEL COMPLETED!",
-      "Excellent! You reached the target and conquered this puzzle level.",
+      "Excellent! You reached the target and completed this puzzle level.",
       "NEXT LEVEL",
       nextLevel
     );
     return;
   }
 
-  if(moves<=0) {
+  if(moves<=0){
     showMessage(
       "💎",
       "OUT OF MOVES!",
-      "Your score was "+score+". Try again and plan your jewel combinations carefully.",
+      "Your score was "+score.toLocaleString()+". Try again and plan your jewel combinations carefully.",
       "TRY AGAIN",
       restartLevel
     );
   }
 }
 
-function nextLevel() {
+/* LEVEL MANAGEMENT */
+
+function resetLevelTools(){
+  shuffleCount=1;
+  hintCount=1;
+  $("shuffleCount").textContent=shuffleCount;
+  $("hintCount").textContent=hintCount;
+}
+
+function nextLevel(){
   level++;
   score=0;
   moves=getMoves();
   target=getTarget();
   combo=1;
-  shuffleCount=1;
-  hintCount=1;
 
-  started=true;
-  paused=false;
   selected=null;
+  paused=false;
+  started=true;
 
-  $("message").classList.remove("show");
+  resetLevelTools();
+  hideMessage();
   $("pauseBtn").textContent="Ⅱ Pause";
 
   initBoard();
 }
 
-function restartLevel() {
+function restartLevel(){
   score=0;
   moves=getMoves();
   target=getTarget();
@@ -1415,95 +1656,125 @@ function restartLevel() {
   busy=false;
   started=true;
 
-  $("message").classList.remove("show");
+  resetLevelTools();
+  hideMessage();
   $("pauseBtn").textContent="Ⅱ Pause";
 
   initBoard();
 }
 
-function startGame() {
+function startGame(){
   started=true;
   paused=false;
+  busy=false;
+
   score=0;
   level=1;
   moves=getMoves();
   target=getTarget();
   combo=1;
-  shuffleCount=1;
-  hintCount=1;
 
-  $("message").classList.remove("show");
+  selected=null;
+  resetLevelTools();
+
+  hideMessage();
   $("pauseBtn").textContent="Ⅱ Pause";
 
   initBoard();
 }
 
-function showMessage(icon,title,text,action,callback) {
+/* MESSAGE OVERLAY */
+
+function showMessage(icon,title,text,action,callback){
   $("messageIcon").textContent=icon;
   $("messageTitle").textContent=title;
   $("messageText").textContent=text;
+  $("messageAction").textContent=action;
 
-  const btn=$("messageAction");
-  btn.textContent=action;
-
-  btn.onclick=()=>{
-    callback();
-  };
+  messageCallback=callback || null;
 
   $("messageSecondary").style.display="none";
   $("message").classList.add("show");
 }
 
-function updateBest() {
-  if(score>best) {
-    best=score;
-
-    try {
-      localStorage.setItem("playnova_jewel_best",String(best));
-    } catch(e) {}
-  }
-
-  updateHUD();
+function hideMessage(){
+  $("message").classList.remove("show");
+  messageCallback=null;
 }
 
-/* PAUSE */
+$("messageAction").addEventListener("click",()=>{
+  if(!started){
+    startGame();
+    return;
+  }
 
-function togglePause() {
+  if(typeof messageCallback==="function"){
+    const callback=messageCallback;
+    messageCallback=null;
+    callback();
+  }
+});
+
+$("messageSecondary").addEventListener("click",()=>{
+  hideMessage();
+});
+
+/* PAUSE AND RESUME */
+
+function resumeGame(){
+  paused=false;
+  hideMessage();
+  $("pauseBtn").textContent="Ⅱ Pause";
+}
+
+function togglePause(){
   if(!started || busy) return;
 
-  paused=!paused;
+  if(!paused){
+    paused=true;
+    $("pauseBtn").textContent="▶ Resume";
 
-  $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
-
-  if(paused) {
     showMessage(
       "⏸️",
       "GAME PAUSED",
-      "Take a break. Your current level and score are waiting.",
+      "Take a break. Your current level is waiting for you.",
       "RESUME GAME",
-      ()=>{
-        paused=false;
-        $("message").classList.remove("show");
-        $("pauseBtn").textContent="Ⅱ Pause";
-      }
+      resumeGame
     );
-  } else {
-    $("message").classList.remove("show");
+  }else{
+    resumeGame();
   }
+}
+
+/* RESTART CONFIRMATION */
+
+function confirmRestart(){
+  if(!started || busy) return;
+
+  showMessage(
+    "↻",
+    "RESTART LEVEL?",
+    "Your current level score and moves will be reset.",
+    "RESTART",
+    restartLevel
+  );
+
+  $("messageSecondary").style.display="block";
+  $("messageSecondary").textContent="CANCEL";
 }
 
 /* SHUFFLE */
 
-function shuffleBoard() {
+function shuffleBoard(){
   if(!started || paused || busy) return;
 
-  if(shuffleCount<=0) {
+  if(shuffleCount<=0){
     showMessage(
       "🔀",
       "NO SHUFFLES LEFT",
-      "Restart the level to restore your shuffle.",
+      "You have used this level's shuffle. Restart the level to restore it.",
       "OK",
-      ()=>{$("message").classList.remove("show")}
+      hideMessage
     );
     return;
   }
@@ -1512,56 +1783,67 @@ function shuffleBoard() {
 
   const tiles=board.flat().filter(Boolean);
 
-  for(let i=tiles.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [tiles[i],tiles[j]]=[tiles[j],tiles[i]];
+  for(let attempt=0;attempt<100;attempt++){
+    for(let i=tiles.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [tiles[i],tiles[j]]=[tiles[j],tiles[i]];
+    }
+
+    board=[];
+
+    for(let r=0;r<SIZE;r++){
+      board[r]=tiles.slice(r*SIZE,(r+1)*SIZE);
+    }
+
+    if(findMatches().length===0 && hasPossibleMove()){
+      break;
+    }
   }
 
-  board=[];
-  for(let r=0;r<SIZE;r++) {
-    board[r]=tiles.slice(r*SIZE,(r+1)*SIZE);
-  }
-
-  if(findMatches().length===0) {
-    render();
-  } else {
-    shuffleBoardInternal();
-  }
-
-  $("shuffleBtn").innerHTML="🔀 Shuffle <span>"+shuffleCount+"</span>";
-}
-
-function shuffleBoardInternal() {
-  for(let attempt=0;attempt<50;attempt++) {
-    for(let r=0;r<SIZE;r++) {
-      for(let c=0;c<SIZE;c++) {
+  if(findMatches().length>0 || !hasPossibleMove()){
+    for(let r=0;r<SIZE;r++){
+      board[r]=[];
+      for(let c=0;c<SIZE;c++){
         board[r][c]=randomTile();
       }
     }
-
-    if(findMatches().length===0) break;
+    ensurePlayableBoard();
   }
+
+  selected=null;
   render();
+  updateHUD();
 }
 
 /* HINT */
 
-function findHint() {
-  for(let r=0;r<SIZE;r++) {
-    for(let c=0;c<SIZE;c++) {
-      const neighbors=[
+function findHint(){
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      const neighbours=[
         [r,c+1],
         [r+1,c]
       ];
 
-      for(const [nr,nc] of neighbors) {
+      for(const [nr,nc] of neighbours){
         if(!inside(nr,nc)) continue;
+
+        const a=board[r][c];
+        const b=board[nr][nc];
+
+        if(!a || !b) continue;
+
+        if(a.special!=="normal" || b.special!=="normal"){
+          return [{r,c},{r:nr,c:nc}];
+        }
 
         swap(r,c,nr,nc);
         const found=findMatches().length>0;
         swap(r,c,nr,nc);
 
-        if(found) return [{r,c},{r:nr,c:nc}];
+        if(found){
+          return [{r,c},{r:nr,c:nc}];
+        }
       }
     }
   }
@@ -1569,28 +1851,28 @@ function findHint() {
   return null;
 }
 
-function showHint() {
+function showHint(){
   if(!started || paused || busy) return;
 
-  if(hintCount<=0) {
+  if(hintCount<=0){
     showMessage(
       "💡",
       "NO HINTS LEFT",
-      "Restart the level to restore your hint.",
+      "You have used this level's hint. Restart the level to restore it.",
       "OK",
-      ()=>{$("message").classList.remove("show")}
+      hideMessage
     );
     return;
   }
 
   hintCount--;
 
-  $("hintBtn").innerHTML="💡 Hint <span>"+hintCount+"</span>";
-
   const hint=findHint();
 
-  if(!hint) {
-    shuffleBoardInternal();
+  updateHUD();
+
+  if(!hint){
+    shuffleBoard();
     return;
   }
 
@@ -1598,7 +1880,7 @@ function showHint() {
     const r=Number(cell.dataset.row);
     const c=Number(cell.dataset.col);
 
-    if(hint.some(p=>p.r===r && p.c===c)) {
+    if(hint.some(p=>p.r===r && p.c===c)){
       cell.classList.add("hint");
     }
   });
@@ -1609,113 +1891,109 @@ function showHint() {
     document.querySelectorAll(".cell.hint").forEach(cell=>{
       cell.classList.remove("hint");
     });
-  },1500);
+  },1600);
 }
 
-/* FULLSCREEN */
-
-function toggleFullscreen() {
-  const shell=$("gameShell");
-
-  if(!document.fullscreenElement) {
-    shell.requestFullscreen?.().catch(()=>{});
-  } else {
-    document.exitFullscreen?.();
-  }
-}
-
-/* EVENTS */
-
-$("messageAction").addEventListener("click",()=>{});
-
-$("messageSecondary").addEventListener("click",()=>{
-  $("message").classList.remove("show");
-});
-
-$("pauseBtn").addEventListener("click",togglePause);
-
-$("restartBtn").addEventListener("click",()=>{
-  if(busy) return;
-
-  showMessage(
-    "↻",
-    "RESTART LEVEL?",
-    "Your current level score and progress will be reset.",
-    "RESTART",
-    restartLevel
-  );
-
-  $("messageSecondary").style.display="block";
-  $("messageSecondary").textContent="CANCEL";
-});
+/* SOUND CONTROL */
 
 $("soundBtn").addEventListener("click",()=>{
   soundOn=!soundOn;
-  $("soundBtn").textContent=soundOn?"♫ Sound ON":"♫ Sound OFF";
 
-  if(soundOn) playTone(600,.1);
-});
+  $("soundBtn").textContent=soundOn
+    ? "♫ Sound ON"
+    : "♫ Sound OFF";
 
-$("fullBtn").addEventListener("click",toggleFullscreen);
-
-$("shuffleBtn").addEventListener("click",shuffleBoard);
-$("hintBtn").addEventListener("click",showHint);
-
-$("guideBtn").addEventListener("click",()=>{
-  $("guideModal").classList.add("show");
-});
-
-$("closeGuide").addEventListener("click",()=>{
-  $("guideModal").classList.remove("show");
-});
-
-$("guideModal").addEventListener("click",e=>{
-  if(e.target===$("guideModal")) {
-    $("guideModal").classList.remove("show");
+  if(soundOn){
+    playTone(600,.1);
   }
 });
 
-function delay(ms) {
-  return new Promise(resolve=>setTimeout(resolve,ms));
+/* FULLSCREEN */
+
+async function toggleFullscreen(){
+  const shell=$("gameShell");
+
+  try{
+    if(!document.fullscreenElement){
+      if(shell.requestFullscreen){
+        await shell.requestFullscreen();
+      }
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(error){
+    showMessage(
+      "⛶",
+      "FULLSCREEN UNAVAILABLE",
+      "Your current browser may not allow fullscreen mode here. You can continue playing in the normal view.",
+      "CONTINUE",
+      hideMessage
+    );
+  }
 }
+
+document.addEventListener("fullscreenchange",()=>{
+  $("fullBtn").textContent=document.fullscreenElement
+    ? "⛶ Exit Full"
+    : "⛶ Fullscreen";
+});
+
+/* GUIDE MODAL */
+
+function openGuide(){
+  $("guideModal").classList.add("show");
+}
+
+function closeGuide(){
+  $("guideModal").classList.remove("show");
+}
+
+$("guideBtn").addEventListener("click",openGuide);
+$("closeGuide").addEventListener("click",closeGuide);
+
+$("guideModal").addEventListener("click",event=>{
+  if(event.target===$("guideModal")){
+    closeGuide();
+  }
+});
+
+/* BUTTON EVENTS */
+
+$("pauseBtn").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",confirmRestart);
+$("fullBtn").addEventListener("click",toggleFullscreen);
+$("shuffleBtn").addEventListener("click",shuffleBoard);
+$("hintBtn").addEventListener("click",showHint);
+
+/* KEYBOARD SHORTCUTS */
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && $("guideModal").classList.contains("show")){
+    closeGuide();
+    return;
+  }
+
+  if(event.key==="p" || event.key==="P"){
+    if(!$("guideModal").classList.contains("show")){
+      togglePause();
+    }
+  }
+});
 
 /* INITIALIZATION */
 
-function initialize() {
-  $("best").textContent=best.toLocaleString();
-
+function initialize(){
   target=getTarget();
   moves=getMoves();
+
+  $("best").textContent=best.toLocaleString();
+  $("shuffleCount").textContent=shuffleCount;
+  $("hintCount").textContent=hintCount;
 
   initBoard();
 }
 
 initialize();
-
-/* START BUTTON FIX */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const startButton = document.getElementById("messageAction");
-
-  if (!startButton) return;
-
-  startButton.addEventListener("click", function () {
-
-    if (!started) {
-      startGame();
-      return;
-    }
-
-    if (paused) {
-      paused = false;
-      $("message").classList.remove("show");
-      $("pauseBtn").textContent = "Ⅱ Pause";
-    }
-
-  });
-
-});
 
 </script>
 
