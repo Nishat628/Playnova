@@ -3,29 +3,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090711">
 
-<title>Crystal Cave Escape – Play Free Online Platform Game | PlayNova</title>
-
-<meta name="description" content="Play Crystal Cave Escape online for free! Jump across mysterious crystal platforms, collect magical gems, avoid dangerous spikes and escape the glowing cave in this original PlayNova adventure game.">
-
-<meta name="keywords" content="Crystal Cave Escape, free platform game, online adventure game, crystal collecting game, browser platformer, PlayNova games">
-
-<meta name="robots" content="index, follow">
+<title>Crystal Cave Escape – Free Online Platform Adventure Game | PlayNova</title>
+<meta name="description" content="Play Crystal Cave Escape free on PlayNova. Jump across crystal platforms, collect magical gems, avoid dangerous spikes and reach the exit portal in this original platform adventure.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PlayNova">
 
 <link rel="canonical" href="https://playnovagames.online/crystal-cave-escape.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crystal Cave Escape | PlayNova">
-<meta property="og:description" content="Jump, collect glowing crystals and escape dangerous caves in this free original platform adventure.">
+<meta property="og:description" content="Jump across mysterious platforms, collect glowing crystals and escape the cave in this free platform adventure.">
 <meta property="og:url" content="https://playnovagames.online/crystal-cave-escape.html">
 <meta property="og:site_name" content="PlayNova">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Crystal Cave Escape | PlayNova">
-<meta name="twitter:description" content="Explore crystal caves, collect gems and overcome dangerous obstacles. Play free on PlayNova.">
+<meta name="twitter:description" content="Collect crystals, avoid traps and reach the exit portal. Play free on PlayNova.">
 
 <script type="application/ld+json">
 {
@@ -35,7 +31,7 @@
   "url": "https://playnovagames.online/crystal-cave-escape.html",
   "description": "An original browser platform adventure where players jump across floating platforms, collect magical crystals, avoid traps and reach the exit portal.",
   "genre": ["Platformer", "Adventure", "Arcade"],
-  "gamePlatform": ["Web Browser", "Mobile Browser"],
+  "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop"],
   "applicationCategory": "Game",
   "operatingSystem": "Any",
   "playMode": "SinglePlayer",
@@ -51,22 +47,40 @@
 }
 </script>
 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T97V3MGW7D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-T97V3MGW7D');
+</script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
   --bg:#090711;
-  --panel:#171124;
-  --purple:#a855f7;
-  --light:#d8b4fe;
-  --cyan:#55eaff;
-  --pink:#ed70ff;
+  --surface:#100d1b;
+  --surface2:#171126;
+  --purple:#A855F7;
+  --light:#D8B4FE;
+  --text:#F7F3FF;
+  --muted:#A49AB5;
+  --line:rgba(216,180,254,.17);
+  --footer:#080610;
+  --green:#65f5bd;
+  --red:#ff657d;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
 
 body{
-  background:var(--bg);
-  color:#fff;
-  font-family:Inter,Arial,sans-serif;
   overflow:hidden;
 }
 
@@ -76,20 +90,28 @@ a{color:inherit;text-decoration:none}
 #app{
   width:100%;
   height:100dvh;
+  min-height:0;
   display:flex;
   flex-direction:column;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% -30%,rgba(168,85,247,.12),transparent 60%),
+    var(--bg);
 }
 
+/* HEADER */
+
 header{
-  min-height:60px;
+  min-height:58px;
   flex-shrink:0;
-  padding:0 15px;
+  padding:0 16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  background:#100b1b;
-  border-bottom:1px solid #39244e;
+  gap:10px;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  z-index:8;
 }
 
 .logo{
@@ -99,7 +121,7 @@ header{
   white-space:nowrap;
 }
 
-.logo span{color:#b66aff}
+.logo span{color:var(--purple)}
 
 .top-actions{
   display:flex;
@@ -111,52 +133,61 @@ header{
 
 .top-actions button,
 .top-actions a{
-  border:1px solid #51336b;
-  background:#21152e;
-  color:#e9d5ff;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--light);
   border-radius:8px;
   padding:9px 10px;
   font-size:10px;
   font-weight:800;
   white-space:nowrap;
+  transition:.2s ease;
 }
 
 .top-actions button:hover,
 .top-actions a:hover{
-  border-color:#b66aff;
-  background:#352044;
+  border-color:var(--purple);
+  background:#241735;
 }
+
+/* HUD */
 
 #hud{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:10px;
+  gap:9px;
   padding:9px;
-  background:#100b1b;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
   flex-shrink:0;
 }
 
 .stat{
-  background:#1b1428;
-  border:1px solid #39264d;
+  background:var(--surface2);
+  border:1px solid var(--line);
   border-radius:9px;
-  padding:7px 13px;
+  padding:8px 14px;
   font-size:11px;
-  color:#cdb9df;
+  color:var(--muted);
+  letter-spacing:.3px;
 }
 
 .stat b{
-  color:#fff;
+  color:var(--light);
   margin-left:5px;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
 }
+
+/* GAME AREA */
 
 #stage{
   position:relative;
   flex:1;
   min-height:0;
   overflow:hidden;
-  background:#080b22;
+  background:#100b1b;
 }
 
 canvas{
@@ -166,6 +197,8 @@ canvas{
   touch-action:none;
 }
 
+/* OVERLAY */
+
 #overlay{
   position:absolute;
   inset:0;
@@ -173,7 +206,8 @@ canvas{
   align-items:center;
   justify-content:center;
   padding:16px;
-  background:linear-gradient(#090711b8,#090711e8);
+  background:linear-gradient(rgba(9,7,17,.78),rgba(9,7,17,.94));
+  backdrop-filter:blur(5px);
   z-index:5;
   overflow-y:auto;
 }
@@ -181,76 +215,118 @@ canvas{
 #overlay.hidden{display:none}
 
 .panel{
-  width:min(440px,100%);
-  padding:27px 22px;
+  width:min(450px,100%);
+  max-height:100%;
+  overflow-y:auto;
+  padding:26px 22px;
   text-align:center;
-  border:1px solid #7545a1;
+  border:1px solid rgba(168,85,247,.55);
   border-radius:20px;
-  background:linear-gradient(145deg,#211432f5,#100d20f5);
-  box-shadow:0 15px 60px #0009;
+  background:linear-gradient(145deg,#211432,#100d1b);
+  box-shadow:0 18px 65px rgba(0,0,0,.55);
 }
 
 .panel .eyebrow{
   font-size:10px;
   letter-spacing:3px;
-  color:#d8a8ff;
+  color:var(--light);
   font-weight:900;
   margin-bottom:13px;
 }
 
 .panel h1{
-  font-size:clamp(29px,7vw,46px);
-  line-height:1.05;
+  font-size:clamp(29px,7vw,43px);
+  line-height:1.08;
   margin-bottom:13px;
-  text-shadow:0 0 22px #a855f7aa;
+  color:var(--text);
+}
+
+.panel h1 span{
+  color:var(--light);
 }
 
 .panel p{
   font-size:13px;
-  line-height:1.75;
+  line-height:1.8;
   color:#c9bbd7;
-  margin:0 auto 20px;
-  max-width:350px;
+  margin:0 auto 19px;
+  max-width:360px;
 }
 
 .main-btn{
   display:block;
   width:100%;
-  border:0;
+  border:1px solid rgba(216,180,254,.35);
   border-radius:10px;
   padding:14px;
-  background:linear-gradient(100deg,#8439d0,#c05cf4);
+  background:linear-gradient(100deg,#8439d0,#A855F7);
   color:#fff;
   font-weight:900;
   font-size:12px;
   letter-spacing:1px;
-  box-shadow:0 7px 25px #a855f744;
+  box-shadow:0 7px 25px rgba(168,85,247,.2);
+  transition:.2s ease;
 }
 
-.main-btn:hover{filter:brightness(1.12)}
+.main-btn:hover{
+  filter:brightness(1.12);
+  transform:translateY(-1px);
+}
 
 .small-btn{
   display:block;
   width:100%;
   margin-top:10px;
-  border:1px solid #65447e;
-  background:#21152e;
-  color:#e9d5ff;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--light);
   border-radius:9px;
   padding:12px;
   font-size:11px;
   font-weight:800;
 }
 
+.small-btn:hover{
+  border-color:var(--purple);
+  background:#241735;
+}
+
+/* GUIDE CONTENT */
+
+.guide-section{
+  margin:13px 0;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:rgba(23,17,38,.85);
+  text-align:left;
+}
+
+.guide-section h3{
+  color:var(--light);
+  font-size:12px;
+  margin-bottom:8px;
+  letter-spacing:.4px;
+}
+
+.guide-section p{
+  font-size:11px;
+  line-height:1.85;
+  color:#c9bbd7;
+  margin:0;
+}
+
 .text-link{
   display:inline-block;
   margin-top:15px;
-  color:#d8b4fe;
+  color:var(--light);
   font-size:11px;
   font-weight:800;
   text-decoration:underline;
   text-underline-offset:4px;
 }
+
+/* GAME HINT */
 
 #hint{
   position:absolute;
@@ -258,9 +334,10 @@ canvas{
   left:50%;
   transform:translateX(-50%);
   font-size:10px;
-  color:#d8c5eb;
-  background:#100b1bc9;
-  padding:7px 12px;
+  color:var(--light);
+  background:rgba(16,13,27,.86);
+  border:1px solid var(--line);
+  padding:8px 13px;
   border-radius:20px;
   white-space:nowrap;
   pointer-events:none;
@@ -286,9 +363,9 @@ canvas{
 .touch-btn{
   width:60px;
   height:60px;
-  border:1px solid #c58aff99;
+  border:1px solid rgba(216,180,254,.65);
   border-radius:17px;
-  background:#241438dd;
+  background:rgba(36,20,56,.91);
   color:#fff;
   font-size:25px;
   font-weight:900;
@@ -306,7 +383,6 @@ canvas{
 }
 
 #leftBtn{margin-right:auto}
-
 #rightBtn{margin-left:auto}
 
 #jumpBtn{
@@ -317,22 +393,24 @@ canvas{
   height:66px;
   border-radius:20px;
   background:linear-gradient(145deg,#873bd0,#57218d);
-  border:1px solid #d9a4ff;
+  border:1px solid var(--light);
   font-size:12px;
   letter-spacing:.5px;
-  box-shadow:0 0 22px #a855f744;
+  box-shadow:0 0 22px rgba(168,85,247,.28);
 }
 
 #jumpBtn:active{
   transform:translateX(-50%) scale(.94);
 }
 
+/* FOOTER */
+
 footer{
   flex-shrink:0;
   padding:9px 12px;
   text-align:center;
-  background:#100b1b;
-  border-top:1px solid #30213f;
+  background:var(--footer);
+  border-top:1px solid var(--line);
 }
 
 .footer-links{
@@ -343,14 +421,17 @@ footer{
 }
 
 .footer-links a{
-  color:#bba8cf;
+  color:var(--muted);
   font-size:10px;
+  transition:color .2s ease;
 }
 
-.footer-links a:hover{color:#fff}
+.footer-links a:hover{color:var(--light)}
+
+/* RESPONSIVE */
 
 @media(min-width:800px){
-  #touch{opacity:.65}
+  #touch{opacity:.7}
   #touch:hover{opacity:1}
 }
 
@@ -361,7 +442,6 @@ footer{
   }
 
   .logo{font-size:16px}
-
   .top-actions{gap:4px}
 
   .top-actions button,
@@ -376,6 +456,8 @@ footer{
     padding:7px 8px;
     font-size:9px;
   }
+
+  .stat b{font-size:11px}
 
   #touch{
     bottom:12px;
@@ -400,9 +482,25 @@ footer{
 
 @media(max-width:370px){
   .logo{font-size:14px}
+
   .top-actions button,
-  .top-actions a{font-size:7px;padding:7px 5px}
+  .top-actions a{
+    font-size:7px;
+    padding:7px 5px;
+  }
+
   .stat{padding:6px}
+  .panel{padding:21px 16px}
+}
+
+@media(max-height:520px){
+  header{min-height:45px}
+  #hud{padding:5px}
+  .stat{padding:5px 9px}
+  #touch{bottom:5px}
+  .touch-btn{height:48px}
+  #jumpBtn{height:50px}
+  footer{padding:5px}
 }
 </style>
 </head>
@@ -430,7 +528,6 @@ footer{
 </div>
 
 <div id="stage">
-
   <canvas id="game"></canvas>
 
   <div id="hint">MOVE: ← → / A D &nbsp; • &nbsp; JUMP: SPACE / ↑</div>
@@ -438,7 +535,7 @@ footer{
   <div id="overlay">
     <div class="panel">
       <div class="eyebrow">PLAYNOVA ORIGINAL ADVENTURE</div>
-      <h1>CRYSTAL CAVE<br>ESCAPE</h1>
+      <h1>CRYSTAL CAVE<br><span>ESCAPE</span></h1>
       <p>
         Explore mysterious crystal caves, jump across floating
         platforms, collect magical gems and avoid dangerous traps.
@@ -446,33 +543,31 @@ footer{
       </p>
       <button class="main-btn" id="startBtn">START ADVENTURE</button>
       <button class="small-btn" id="guideBtn">HOW TO PLAY</button>
-      <a href="crystal-cave-escape-guide.html" class="text-link">READ FULL GAME GUIDE →</a>
     </div>
   </div>
-
-  <!-- LEFT, CENTRE JUMP, RIGHT -->
 
   <div id="touch">
     <button class="touch-btn" id="leftBtn" aria-label="Move left">←</button>
     <button class="touch-btn" id="jumpBtn" aria-label="Jump">JUMP ↑</button>
     <button class="touch-btn" id="rightBtn" aria-label="Move right">→</button>
   </div>
-
 </div>
 
 <footer>
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="index.html#games">All Games</a>
-    <a href="crystal-cave-escape-guide.html">Game Guide</a>
     <a href="neon-dash.html">Neon Dash</a>
     <a href="neon-highway.html">Neon Highway</a>
+    <a href="neon-drift-legends.html">Neon Drift Legends</a>
   </div>
 </footer>
 
 </div>
 
 <script>
+"use strict";
+
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const stage=document.getElementById("stage");
@@ -488,6 +583,8 @@ let audioCtx=null;
 
 let keys={left:false,right:false,jump:false};
 let jumpPressed=false;
+let currentScreen="start";
+let guideReturnScreen="start";
 
 const player={
  x:70,y:300,w:30,h:42,
@@ -515,13 +612,14 @@ function resize(){
 window.addEventListener("resize",resize);
 resize();
 
-/* AUDIO ENGINE - ORIGINAL SYNTH SOUNDS */
+/* AUDIO */
 
 function initAudio(){
  if(!audioCtx){
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(AudioContextClass)audioCtx=new AudioContextClass();
  }
+
  if(audioCtx&&audioCtx.state==="suspended"){
   audioCtx.resume();
  }
@@ -582,12 +680,21 @@ function playSoundButton(){
  initAudio();
 
  document.getElementById("soundBtn").textContent=
- soundOn?"SOUND ON":"SOUND OFF";
+  soundOn?"SOUND ON":"SOUND OFF";
 
  if(soundOn){
   tone(660,.18,"sine",.07);
   tone(880,.25,"sine",.06,.12);
  }
+}
+
+/* HUD */
+
+function updateHUD(){
+ document.getElementById("level").textContent=level;
+ document.getElementById("score").textContent=score;
+ document.getElementById("gems").textContent=gems;
+ document.getElementById("lives").textContent=lives;
 }
 
 /* LEVEL DESIGN */
@@ -597,7 +704,8 @@ function makeLevel(){
  crystals=[];
  spikes=[];
 
- worldWidth=3500+(level-1)*650;
+ // Keep the world length consistent so every level's exit is reachable.
+ worldWidth=3500;
 
  const base=H-65;
 
@@ -618,7 +726,8 @@ function makeLevel(){
 
  positions.forEach((p,i)=>{
   const x=p[0];
-  const y=p[1]-(level>1&&i%2===0?20:0);
+  const extraHeight=level>1&&i%2===0?(level-1)*10:0;
+  const y=p[1]-extraHeight;
 
   platforms.push({x,y,w:p[2],h:22});
 
@@ -643,17 +752,31 @@ function makeLevel(){
   });
  }
 
- // Spikes placed on selected platforms
-
- [1,3,5,7,9].forEach(i=>{
+ [1,3,5,7,9].forEach((i,index)=>{
   const p=platforms[i];
-  spikes.push({
-   x:p.x+p.w*.55,
-   y:p.y-16,
-   w:42,
-   h:18
-  });
+
+  // Later levels add a few more hazards.
+  if(level===1||index!==1&&index!==3){
+   spikes.push({
+    x:p.x+p.w*.55,
+    y:p.y-16,
+    w:42,
+    h:18
+   });
+  }
  });
+
+ if(level>=2){
+  [4,8].forEach(i=>{
+   const p=platforms[i];
+   spikes.push({
+    x:p.x+p.w*.2,
+    y:p.y-16,
+    w:42,
+    h:18
+   });
+  });
+ }
 
  portal={
   x:worldWidth-150,
@@ -668,14 +791,8 @@ function makeLevel(){
  player.invincible=0;
 
  camera=0;
+ jumpPressed=false;
  updateHUD();
-}
-
-function updateHUD(){
- document.getElementById("level").textContent=level;
- document.getElementById("score").textContent=score;
- document.getElementById("gems").textContent=gems;
- document.getElementById("lives").textContent=lives;
 }
 
 /* BACKGROUND */
@@ -683,8 +800,8 @@ function updateHUD(){
 function drawBackground(){
  const grad=ctx.createLinearGradient(0,0,0,H);
 
- grad.addColorStop(0,"#080b2b");
- grad.addColorStop(.65,"#15103a");
+ grad.addColorStop(0,"#090711");
+ grad.addColorStop(.55,"#17102a");
  grad.addColorStop(1,"#301044");
 
  ctx.fillStyle=grad;
@@ -694,7 +811,7 @@ function drawBackground(){
   const x=((i*173-camera*.12)%(W+100)+W+100)%(W+100);
   const y=(i*71)%Math.max(200,H*.72);
 
-  ctx.fillStyle=i%3===0?"#a855f7":"#42dfff";
+  ctx.fillStyle=i%3===0?"#D8B4FE":"#A855F7";
   ctx.globalAlpha=.25+(i%4)*.12;
 
   ctx.beginPath();
@@ -708,7 +825,7 @@ function drawBackground(){
   const x=((i*190-camera*.25)%(W+180)+W+180)%(W+180)-60;
   const y=H-90-(i%3)*35;
 
-  ctx.fillStyle=i%2?"#25185a":"#172b62";
+  ctx.fillStyle=i%2?"#25183d":"#201332";
 
   ctx.beginPath();
   ctx.moveTo(x-35,H);
@@ -725,19 +842,18 @@ function drawPlatform(p){
 
  if(x+p.w<0||x>W)return;
 
- ctx.fillStyle="#282044";
+ ctx.fillStyle="#211832";
  ctx.fillRect(x,p.y,p.w,p.h+30);
 
  const g=ctx.createLinearGradient(x,p.y,x,p.y+22);
-
- g.addColorStop(0,"#74f4ff");
+ g.addColorStop(0,"#D8B4FE");
  g.addColorStop(.22,"#7545b5");
  g.addColorStop(1,"#302044");
 
  ctx.fillStyle=g;
  ctx.fillRect(x,p.y,p.w,9);
 
- ctx.fillStyle="#8b5ac7";
+ ctx.fillStyle="#A855F7";
  ctx.globalAlpha=.35;
 
  for(let a=12;a<p.w-8;a+=30){
@@ -745,7 +861,7 @@ function drawPlatform(p){
  }
 
  ctx.globalAlpha=1;
- ctx.fillStyle="#75f2c5";
+ ctx.fillStyle="#C99BFF";
  ctx.fillRect(x+8,p.y-3,Math.max(0,p.w-16),3);
 }
 
@@ -755,7 +871,6 @@ function drawCrystal(c){
  if(c.got)return;
 
  const x=c.x-camera;
-
  if(x<-30||x>W+30)return;
 
  const bob=Math.sin(performance.now()/250+c.phase)*4;
@@ -764,8 +879,8 @@ function drawCrystal(c){
  ctx.translate(x,c.y+bob);
 
  ctx.shadowBlur=18;
- ctx.shadowColor="#d15bff";
- ctx.fillStyle="#c36aff";
+ ctx.shadowColor="#A855F7";
+ ctx.fillStyle="#B66AFF";
 
  ctx.beginPath();
  ctx.moveTo(0,-13);
@@ -775,7 +890,7 @@ function drawCrystal(c){
  ctx.closePath();
  ctx.fill();
 
- ctx.fillStyle="#e8c5ff";
+ ctx.fillStyle="#F0DFFF";
 
  ctx.beginPath();
  ctx.moveTo(0,-13);
@@ -791,7 +906,6 @@ function drawCrystal(c){
 
 function drawSpikes(s){
  const x=s.x-camera;
-
  if(x+s.w<0||x>W)return;
 
  ctx.fillStyle="#ff4c91";
@@ -804,7 +918,7 @@ function drawSpikes(s){
   ctx.fill();
  }
 
- ctx.fillStyle="#ffb4db";
+ ctx.fillStyle="#ffc1df";
  ctx.fillRect(x,s.y+s.h-3,s.w,3);
 }
 
@@ -828,11 +942,11 @@ function drawPlayer(){
  ctx.fillRect(x+18,y+28,8,13);
 
  ctx.fillStyle="#ff527e";
- ctx.fillRect(x+2,y+38,13,5);
+ ctx.fillRect(x+4,y+38,11,5);
  ctx.fillRect(x+17,y+38,13,5);
 
  const body=ctx.createLinearGradient(x,y+10,x+30,y+30);
- body.addColorStop(0,"#bd70ff");
+ body.addColorStop(0,"#D8B4FE");
  body.addColorStop(1,"#6334bd");
 
  ctx.fillStyle=body;
@@ -877,7 +991,7 @@ function drawPortal(){
  ctx.ellipse(x,y,27,43,0,0,Math.PI*2);
  ctx.stroke();
 
- ctx.strokeStyle="#c66aff";
+ ctx.strokeStyle="#D8B4FE";
  ctx.lineWidth=3;
 
  ctx.beginPath();
@@ -892,11 +1006,12 @@ function drawPortal(){
  ctx.restore();
 }
 
+/* RENDER */
+
 function draw(){
  ctx.clearRect(0,0,W,H);
 
  drawBackground();
-
  platforms.forEach(drawPlatform);
  crystals.forEach(drawCrystal);
  spikes.forEach(drawSpikes);
@@ -907,9 +1022,9 @@ function draw(){
 
 function rectHit(a,b){
  return a.x<b.x+b.w&&
- a.x+a.w>b.x&&
- a.y<b.y+b.h&&
- a.y+a.h>b.y;
+        a.x+a.w>b.x&&
+        a.y<b.y+b.h&&
+        a.y+a.h>b.y;
 }
 
 /* GAME UPDATE */
@@ -926,14 +1041,13 @@ function update(dt){
  if(keys.right)p.vx=speed;
 
  p.x+=p.vx*dt;
+ p.x=Math.max(0,Math.min(worldWidth-p.w,p.x));
 
  p.vy+=.48*dt;
-
  if(p.vy>12)p.vy=12;
 
  const oldY=p.y;
  p.y+=p.vy*dt;
-
  p.onGround=false;
 
  platforms.forEach(pl=>{
@@ -998,12 +1112,14 @@ function update(dt){
   p.y<portal.y+45
  ){
   nextLevel();
+  return;
  }
 
  score+=Math.max(0,Math.floor(Math.abs(p.vx)*dt*.02));
-
  updateHUD();
 }
+
+/* DAMAGE */
 
 function hitPlayer(){
  if(player.invincible>0||ended)return;
@@ -1022,7 +1138,10 @@ function hitPlayer(){
  player.y=H-170;
  player.vy=0;
  player.vx=0;
+ player.onGround=false;
 }
+
+/* LEVEL PROGRESSION */
 
 function nextLevel(){
  level++;
@@ -1043,17 +1162,20 @@ function nextLevel(){
   "CONTINUE",
   ()=>{
    overlay.classList.add("hidden");
-   running=true;
    paused=false;
-  }
+   running=true;
+   currentScreen="playing";
+  },
+  "level"
  );
 }
 
-/* OVERLAYS */
+/* OVERLAY SYSTEM */
 
-function showMessage(title,message,button,action){
+function showMessage(title,message,button,action,screen="message"){
  running=false;
  paused=true;
+ currentScreen=screen;
 
  overlay.innerHTML=`
   <div class="panel">
@@ -1061,30 +1183,31 @@ function showMessage(title,message,button,action){
    <h1>${title}</h1>
    <p>${message}</p>
    <button class="main-btn" id="messageBtn">${button}</button>
-   <a href="crystal-cave-escape-guide.html" class="text-link">READ FULL GAME GUIDE →</a>
   </div>
  `;
 
  overlay.classList.remove("hidden");
-
  document.getElementById("messageBtn").onclick=action;
 }
 
 function gameOver(){
  ended=true;
  running=false;
+ paused=true;
 
  showMessage(
   "GAME OVER",
   "You ran out of lives. Your final score is "+score+".",
   "TRY AGAIN",
-  restartGame
+  restartGame,
+  "gameover"
  );
 }
 
 function winGame(){
  ended=true;
  running=false;
+ paused=true;
 
  playWinSound();
 
@@ -1092,9 +1215,12 @@ function winGame(){
   "CAVE ESCAPED!",
   "Amazing adventure! Final score: "+score+" | Crystals collected: "+gems,
   "PLAY AGAIN",
-  restartGame
+  restartGame,
+  "won"
  );
 }
+
+/* START / RESTART */
 
 function restartGame(){
  level=1;
@@ -1103,11 +1229,15 @@ function restartGame(){
  lives=3;
  ended=false;
  paused=false;
+ running=true;
+
+ keys={left:false,right:false,jump:false};
+ jumpPressed=false;
 
  makeLevel();
 
  overlay.classList.add("hidden");
- running=true;
+ currentScreen="playing";
 }
 
 function startGame(){
@@ -1115,11 +1245,15 @@ function startGame(){
  restartGame();
 }
 
+/* PAUSE */
+
 function pauseGame(){
  if(ended)return;
- if(!running&&!paused)return;
 
- if(!paused){
+ if(currentScreen==="playing"&&running){
+  running=false;
+  paused=true;
+
   showMessage(
    "GAME PAUSED",
    "Take a breath. Your adventure is waiting.",
@@ -1128,60 +1262,164 @@ function pauseGame(){
     overlay.classList.add("hidden");
     paused=false;
     running=true;
-   }
+    currentScreen="playing";
+   },
+   "paused"
   );
- }else{
+ }else if(currentScreen==="paused"){
   overlay.classList.add("hidden");
   paused=false;
   running=true;
+  currentScreen="playing";
  }
 }
 
 /* HOW TO PLAY */
 
 function showGuide(){
- const wasRunning=running;
+ guideReturnScreen=currentScreen;
 
- running=false;
- paused=true;
+ if(currentScreen==="playing"){
+  running=false;
+  paused=true;
+ }
 
  overlay.innerHTML=`
   <div class="panel">
    <div class="eyebrow">CRYSTAL CAVE ESCAPE</div>
-   <h1>HOW TO PLAY</h1>
+   <h1>HOW TO <span>PLAY</span></h1>
 
-   <p>
-    <b>MOVE LEFT:</b> Press the left arrow or A key.<br><br>
-    <b>MOVE RIGHT:</b> Press the right arrow or D key.<br><br>
-    <b>JUMP:</b> Press SPACE, UP arrow or the centre Jump button.<br><br>
-    <b>COLLECT:</b> Touch glowing purple crystals to earn 100 points each.<br><br>
-    <b>AVOID:</b> Stay away from dangerous pink spikes and deep gaps.<br><br>
-    <b>ESCAPE:</b> Reach the golden portal to complete each level.
-   </p>
+   <div class="guide-section">
+    <h3>ABOUT THE GAME</h3>
+    <p>
+     Explore a mysterious cave filled with floating platforms,
+     glowing crystals and dangerous spikes. Complete three levels
+     and reach the golden portal to escape.
+    </p>
+   </div>
 
-   <button class="main-btn" id="guideBackBtn">
-    ${wasRunning?"BACK TO GAME":"BACK"}
-   </button>
+   <div class="guide-section">
+    <h3>HOW TO PLAY</h3>
+    <p>
+     1. Move across the platforms and gaps.<br>
+     2. Jump to reach higher platforms.<br>
+     3. Collect glowing purple crystals for points.<br>
+     4. Avoid pink spikes and falling into gaps.<br>
+     5. Reach the golden portal to complete a level.
+    </p>
+   </div>
 
-   <a href="crystal-cave-escape-guide.html" class="text-link">
-    OPEN FULL GAME GUIDE →
-   </a>
+   <div class="guide-section">
+    <h3>CONTROLS</h3>
+    <p>
+     <b>Move left:</b> Left Arrow or A<br>
+     <b>Move right:</b> Right Arrow or D<br>
+     <b>Jump:</b> Space or Up Arrow<br>
+     <b>Mobile:</b> Use the left, right and centre Jump buttons.
+    </p>
+   </div>
+
+   <div class="guide-section">
+    <h3>SCORING & LIVES</h3>
+    <p>
+     Each collected crystal adds 100 points. Completing a level
+     awards 500 bonus points. You begin with three lives.
+     Hitting a spike or falling costs one life.
+    </p>
+   </div>
+
+   <div class="guide-section">
+    <h3>HELPFUL TIPS</h3>
+    <p>
+     Watch the position of the next platform before jumping.
+     Avoid rushing near spikes, and try to collect crystals
+     without taking unnecessary risks.
+    </p>
+   </div>
+
+   <button class="main-btn" id="guideBackBtn">BACK TO GAME</button>
   </div>
  `;
 
  overlay.classList.remove("hidden");
 
- document.getElementById("guideBackBtn").onclick=()=>{
-  overlay.classList.add("hidden");
+ document.getElementById("guideBackBtn").onclick=closeGuide;
+}
 
-  if(!ended&&wasRunning){
-   paused=false;
-   running=true;
-  }else{
-   paused=false;
-   running=false;
-  }
- };
+function closeGuide(){
+ overlay.classList.add("hidden");
+
+ if(guideReturnScreen==="playing"&&!ended){
+  running=true;
+  paused=false;
+  currentScreen="playing";
+ }else if(guideReturnScreen==="paused"){
+  running=false;
+  paused=true;
+  currentScreen="paused";
+  showMessage(
+   "GAME PAUSED",
+   "Your adventure is waiting.",
+   "RESUME",
+   ()=>{
+    overlay.classList.add("hidden");
+    running=true;
+    paused=false;
+    currentScreen="playing";
+   },
+   "paused"
+  );
+ }else if(guideReturnScreen==="gameover"||guideReturnScreen==="won"){
+  running=false;
+  paused=true;
+  currentScreen=guideReturnScreen;
+
+  const title=guideReturnScreen==="won"?"CAVE ESCAPED!":"GAME OVER";
+  const message=guideReturnScreen==="won"
+   ?"Amazing adventure! Final score: "+score+" | Crystals collected: "+gems
+   :"You ran out of lives. Your final score is "+score+".";
+
+  showMessage(title,message,"PLAY AGAIN",restartGame,guideReturnScreen);
+ }else if(guideReturnScreen==="level"){
+  running=false;
+  paused=true;
+  currentScreen="level";
+
+  showMessage(
+   "LEVEL "+level,
+   "The cave gets more dangerous. Collect crystals and keep going!",
+   "CONTINUE",
+   ()=>{
+    overlay.classList.add("hidden");
+    running=true;
+    paused=false;
+    currentScreen="playing";
+   },
+   "level"
+  );
+ }else{
+  running=false;
+  paused=false;
+  currentScreen="start";
+
+  overlay.innerHTML=`
+   <div class="panel">
+    <div class="eyebrow">PLAYNOVA ORIGINAL ADVENTURE</div>
+    <h1>CRYSTAL CAVE<br><span>ESCAPE</span></h1>
+    <p>
+     Explore mysterious crystal caves, jump across floating
+     platforms, collect magical gems and avoid dangerous traps.
+     Can you find the golden exit?
+    </p>
+    <button class="main-btn" id="startBtn">START ADVENTURE</button>
+    <button class="small-btn" id="guideBtn">HOW TO PLAY</button>
+   </div>
+  `;
+
+  document.getElementById("startBtn").onclick=startGame;
+  document.getElementById("guideBtn").onclick=showGuide;
+  overlay.classList.remove("hidden");
+ }
 }
 
 /* GAME LOOP */
@@ -1207,14 +1445,17 @@ document.getElementById("guideBtn").onclick=showGuide;
 document.getElementById("headerGuideBtn").onclick=showGuide;
 document.getElementById("pauseBtn").onclick=pauseGame;
 document.getElementById("restartBtn").onclick=restartGame;
-
 document.getElementById("soundBtn").onclick=playSoundButton;
 
-document.getElementById("fullBtn").onclick=()=>{
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen?.();
- }else{
-  document.exitFullscreen?.();
+document.getElementById("fullBtn").onclick=async()=>{
+ try{
+  if(!document.fullscreenElement){
+   await document.documentElement.requestFullscreen?.();
+  }else{
+   await document.exitFullscreen?.();
+  }
+ }catch(error){
+  console.warn("Fullscreen unavailable:",error);
  }
 };
 
@@ -1277,7 +1518,6 @@ function bindTouch(id,key){
 
  el.addEventListener("pointerdown",e=>{
   e.preventDefault();
-
   el.setPointerCapture(e.pointerId);
   setKey(key,true);
  });
@@ -1294,12 +1534,23 @@ bindTouch("leftBtn","left");
 bindTouch("rightBtn","right");
 bindTouch("jumpBtn","jump");
 
+/* RELEASE CONTROLS WHEN TAB IS HIDDEN */
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  keys={left:false,right:false,jump:false};
+  jumpPressed=false;
+ }
+});
+
 /* INITIAL STATE */
 
 makeLevel();
 running=false;
 paused=false;
 ended=false;
+currentScreen="start";
+updateHUD();
 </script>
 </body>
 </html>
