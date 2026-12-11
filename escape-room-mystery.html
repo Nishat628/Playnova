@@ -4,18 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b16">
+<meta name="theme-color" content="#090711">
 
-<title>Escape Room Mystery - 50 Free Online Escape Puzzle Levels | PlayNova</title>
-<meta name="description" content="Play Escape Room Mystery by PlayNova for free! Explore 50 mysterious escape rooms, discover hidden keys, solve unique logic puzzles, unlock doors and complete an exciting puzzle adventure.">
+<title>Escape Room Mystery – 50 Free Online Escape Puzzle Levels | PlayNova</title>
+<meta name="description" content="Play Escape Room Mystery free online at PlayNova. Explore 50 mysterious rooms, discover hidden keys, solve unique logic puzzles, unlock secret doors and complete an exciting escape adventure.">
 <meta name="keywords" content="escape room game, 50 escape room levels, free escape puzzle game, mystery adventure, hidden objects, online puzzle game, PlayNova">
 <meta name="author" content="PlayNova">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://playnovagames.online/escape-room-mystery.html">
-<meta property="og:title" content="Escape Room Mystery - 50 Levels | PlayNova">
+
+<meta property="og:title" content="Escape Room Mystery – 50 Levels | PlayNova">
 <meta property="og:description" content="Explore 50 mysterious rooms, discover hidden clues, solve unique puzzles and escape. Play free online!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnovagames.online/escape-room-mystery.html">
 <meta property="og:site_name" content="PlayNova">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Escape Room Mystery | PlayNova">
+<meta name="twitter:description" content="Explore 50 mysterious rooms and solve challenging escape puzzles for free.">
 
 <script type="application/ld+json">
 {
@@ -38,95 +43,243 @@
 
 <style>
 :root{
- --bg:#090b16;--panel:#141a2b;--panel2:#1d263a;
- --gold:#f6c76b;--purple:#a78bfa;--text:#f5f3ff;
- --muted:#a5aec4;--green:#4ade80;--red:#fb7185;
+ --bg:#090711;
+ --surface:#100d1b;
+ --panel:#171126;
+ --panel2:#201832;
+ --purple:#a855f7;
+ --purple-dark:#7029bd;
+ --light-purple:#d8b4fe;
+ --text:#f7f3ff;
+ --muted:#a49ab5;
+ --gold:#f6c76b;
+ --green:#4ade80;
+ --red:#fb7185;
+ --border:#ffffff18;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-header{
- min-height:60px;padding:10px 18px;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid #ffffff12;background:#0d1020;
- position:sticky;top:0;z-index:20
+button:focus-visible,input:focus-visible{
+ outline:2px solid var(--light-purple);
+ outline-offset:3px
 }
-.logo{font-size:21px;font-weight:900;color:white;letter-spacing:1px}
+header{
+ min-height:62px;
+ padding:10px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--border);
+ background:#080610;
+ position:sticky;
+ top:0;
+ z-index:20
+}
+.logo{
+ font-size:21px;
+ font-weight:900;
+ color:#fff;
+ letter-spacing:1px
+}
 .logo span{color:var(--purple)}
 .nav-btn,.small-btn{
- border:1px solid #ffffff20;background:#242d45;color:white;
- padding:9px 12px;border-radius:9px;font-size:12px
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:white;
+ padding:9px 12px;
+ border-radius:9px;
+ font-size:12px;
+ transition:.2s
 }
-.container{max-width:1100px;margin:auto;padding:18px}
-.intro{text-align:center;margin:12px 0 20px}
-.intro h1{font-size:clamp(25px,5vw,39px);margin:8px 0;letter-spacing:-1px}
-.intro h1 span{color:var(--gold)}
-.intro p{color:var(--muted);font-size:13px;line-height:1.6}
+.nav-btn:hover,.small-btn:hover{
+ border-color:var(--purple);
+ background:#302044
+}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:18px
+}
+.intro{
+ text-align:center;
+ margin:12px 0 20px
+}
+.intro h1{
+ font-size:clamp(25px,5vw,39px);
+ margin:8px 0;
+ letter-spacing:-1px
+}
+.intro h1 span{color:var(--light-purple)}
+.intro p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7
+}
 .game-shell{
- position:relative;background:var(--panel);
- border:1px solid #ffffff16;border-radius:17px;
- overflow:hidden;box-shadow:0 20px 60px #0006
+ position:relative;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+ overflow:hidden;
+ box-shadow:0 20px 60px #0007
 }
-.game-shell:fullscreen{border-radius:0;overflow-y:auto;background:var(--panel)}
+.game-shell:fullscreen{
+ width:100%;
+ height:100%;
+ max-width:none;
+ border-radius:0;
+ overflow-y:auto;
+ background:var(--bg)
+}
+.game-shell:fullscreen .room-area{
+ min-height:min(65vh,650px)
+}
 .hud{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;padding:12px 15px;background:#111729;
- border-bottom:1px solid #ffffff12;flex-wrap:wrap
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:12px 15px;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
+ flex-wrap:wrap
 }
-.stat{font-size:11px;color:var(--muted)}
-.stat strong{display:block;color:white;font-size:17px;margin-top:3px}
-.hud-controls{display:flex;gap:7px;flex-wrap:wrap}
-.small-btn:active,.action:active{transform:scale(.96)}
-.room-area{position:relative;min-height:440px;overflow:hidden;background:#151b2c}
+.stat{
+ font-size:11px;
+ color:var(--muted)
+}
+.stat strong{
+ display:block;
+ color:white;
+ font-size:17px;
+ margin-top:3px;
+ font-variant-numeric:tabular-nums
+}
+.hud-controls{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap
+}
+.small-btn:active,.action:active,.primary:active{
+ transform:scale(.97)
+}
+.room-area{
+ position:relative;
+ min-height:440px;
+ overflow:hidden;
+ background:#171126;
+ isolation:isolate
+}
 .room-art{
- position:absolute;inset:0;
+ position:absolute;
+ inset:0;
  background:
- radial-gradient(ellipse at 50% 38%,#b77c4b22,transparent 50%),
- linear-gradient(90deg,#080d19aa,transparent 20%,transparent 80%,#080d19aa),
- linear-gradient(180deg,#18233b 0%,#293249 67%,#171b2b 68%,#101523 100%);
+ radial-gradient(ellipse at 50% 38%,#a855f728,transparent 50%),
+ linear-gradient(90deg,#080610aa,transparent 20%,transparent 80%,#080610aa),
+ linear-gradient(180deg,#282039 0%,#211a32 67%,#171126 68%,#100d1b 100%);
  transition:filter .4s
 }
 .wall{
- position:absolute;left:6%;right:6%;top:7%;height:63%;
- border:5px solid #594632;
+ position:absolute;
+ left:6%;
+ right:6%;
+ top:7%;
+ height:63%;
+ border:5px solid #55416c;
  background:
  linear-gradient(90deg,transparent 49.5%,#ffffff0b 50%,transparent 50.5%),
  repeating-linear-gradient(0deg,transparent 0 94px,#ffffff08 95px 97px),
- linear-gradient(135deg,#394257,#202a40);
+ linear-gradient(135deg,#39314c,#211a32);
  box-shadow:inset 0 0 35px #0009,0 10px 20px #0005
 }
 .floor{
- position:absolute;left:0;right:0;bottom:0;height:30%;
- background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px),
- linear-gradient(180deg,#40352f,#171c2a);
- transform:perspective(250px) rotateX(5deg);transform-origin:top
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:0;
+ height:30%;
+ background:
+ repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px),
+ linear-gradient(180deg,#40334b,#171126);
+ transform:perspective(250px) rotateX(5deg);
+ transform-origin:top
 }
 .room-title{
- position:absolute;top:13px;left:50%;transform:translateX(-50%);
- color:#f6d89d;font-size:12px;font-weight:900;letter-spacing:2px;
- text-shadow:0 2px 8px black;white-space:nowrap;max-width:90%;
- overflow:hidden;text-overflow:ellipsis
+ position:absolute;
+ top:13px;
+ left:50%;
+ transform:translateX(-50%);
+ color:var(--light-purple);
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 2px 8px black;
+ white-space:nowrap;
+ max-width:90%;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ z-index:2
 }
 .object{
- position:absolute;display:flex;align-items:center;justify-content:center;
- flex-direction:column;border:1px solid #f6c76b55;
- background:linear-gradient(145deg,#ffffff1b,#0007);
+ position:absolute;
+ z-index:3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ border:1px solid #a855f766;
+ background:linear-gradient(145deg,#ffffff20,#0008);
  box-shadow:0 8px 20px #0006,inset 0 0 15px #ffffff0c;
- border-radius:12px;color:white;font-size:32px;
- width:88px;min-height:84px;padding:6px 4px;
- cursor:pointer;transition:.2s;user-select:none;text-align:center
+ border-radius:12px;
+ color:white;
+ font-size:32px;
+ width:88px;
+ min-height:84px;
+ padding:6px 4px;
+ cursor:pointer;
+ transition:transform .2s,border-color .2s,filter .2s;
+ user-select:none;
+ text-align:center
 }
-.object:hover{transform:translateY(-4px);border-color:var(--gold);filter:brightness(1.2)}
+.object:hover{
+ transform:translateY(-4px);
+ border-color:var(--light-purple);
+ filter:brightness(1.2)
+}
 .object small{
- display:block;width:100%;font-size:8.5px;line-height:1.25;
- color:#e8d4a7;margin-top:4px;letter-spacing:.3px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+ display:block;
+ width:100%;
+ font-size:8.5px;
+ line-height:1.25;
+ color:#eadbff;
+ margin-top:4px;
+ letter-spacing:.3px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap
 }
-.object.done{opacity:.48;border-color:var(--green)}
+.object.done{
+ opacity:.55;
+ border-color:var(--green)
+}
 .object.done:after{
- content:"✓";position:absolute;top:-8px;right:-7px;
- background:#15803d;border-radius:50%;padding:2px 6px;font-size:11px
+ content:"✓";
+ position:absolute;
+ top:-8px;
+ right:-7px;
+ background:#15803d;
+ border-radius:50%;
+ padding:2px 6px;
+ font-size:11px
 }
 #obj1{left:10%;top:31%}
 #obj2{left:50%;top:28%;transform:translateX(-50%)}
@@ -137,151 +290,391 @@ header{
 #obj6{right:4%;top:11%;width:82px;min-height:72px}
 #obj7{left:4%;top:11%;width:82px;min-height:72px}
 .room-message{
- position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
- background:#080b16e8;border:1px solid #ffffff20;padding:9px 15px;
- border-radius:9px;font-size:12px;text-align:center;
- width:max-content;max-width:90%;color:#f8e8c5
+ position:absolute;
+ z-index:4;
+ bottom:9px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#080610ed;
+ border:1px solid #ffffff25;
+ padding:9px 15px;
+ border-radius:9px;
+ font-size:12px;
+ text-align:center;
+ width:max-content;
+ max-width:90%;
+ color:#f0e4ff
 }
-.progress-area{padding:13px 16px;background:#111729}
-.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
-.progress-track{height:7px;background:#30394e;border-radius:10px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#f6c76b);width:0%;transition:.3s}
-.inventory{display:flex;gap:9px;align-items:center;padding:13px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
-.inventory-title{font-size:11px;color:var(--muted);font-weight:bold}
+.progress-area{
+ padding:13px 16px;
+ background:var(--surface)
+}
+.progress-label{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:7px
+}
+.progress-track{
+ height:7px;
+ background:#30243e;
+ border-radius:10px;
+ overflow:hidden
+}
+.progress-fill{
+ height:100%;
+ background:linear-gradient(90deg,var(--purple),var(--light-purple));
+ width:0%;
+ transition:width .3s
+}
+.inventory{
+ display:flex;
+ gap:9px;
+ align-items:center;
+ padding:13px 15px;
+ border-top:1px solid var(--border);
+ flex-wrap:wrap
+}
+.inventory-title{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:bold;
+ margin-right:3px
+}
 .item-slot{
- min-width:43px;height:42px;border:1px dashed #ffffff30;
- border-radius:9px;display:flex;align-items:center;justify-content:center;
- font-size:22px;background:#ffffff06
+ min-width:43px;
+ height:42px;
+ border:1px dashed #ffffff35;
+ border-radius:9px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ background:#ffffff08
 }
-.actions{display:flex;gap:8px;padding:12px 15px;border-top:1px solid #ffffff12;flex-wrap:wrap}
+.actions{
+ display:flex;
+ gap:8px;
+ padding:12px 15px;
+ border-top:1px solid var(--border);
+ flex-wrap:wrap
+}
 .action{
- flex:1;min-width:100px;border:0;border-radius:9px;
- padding:12px 10px;font-weight:800;font-size:12px;
- background:#8b5cf6;color:white
+ flex:1;
+ min-width:100px;
+ border:0;
+ border-radius:9px;
+ padding:12px 10px;
+ font-weight:800;
+ font-size:12px;
+ background:var(--purple);
+ color:white;
+ transition:.2s
 }
-.action.gold{background:#c38b35;color:#17100a}
-.action.dark{background:#29344d;color:white;border:1px solid #ffffff20}
-.guide-button-wrap{display:flex;justify-content:center;margin:18px 0 10px}
+.action.gold{
+ background:#d6a84f;
+ color:#201609
+}
+.action.dark{
+ background:#292039;
+ color:white;
+ border:1px solid var(--border)
+}
+.action:hover{filter:brightness(1.12)}
+.guide-button-wrap{
+ display:flex;
+ justify-content:center;
+ margin:18px 0 10px
+}
 .guide-toggle{
- width:100%;max-width:340px;padding:14px 18px;
- display:flex;justify-content:space-between;align-items:center;
- background:linear-gradient(110deg,#8b5cf6,#6d28d9);
- border:1px solid #c4b5fd;border-radius:12px;color:#fff;
- font-size:13px;font-weight:900;letter-spacing:.5px;
+ width:100%;
+ max-width:340px;
+ padding:14px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:linear-gradient(110deg,var(--purple),var(--purple-dark));
+ border:1px solid var(--light-purple);
+ border-radius:12px;
+ color:#fff;
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:.5px;
  box-shadow:0 8px 25px #6d28d933
 }
-.guide{display:none;margin-top:12px;background:#141a2b;border:1px solid #ffffff15;border-radius:14px;padding:18px}
+.guide{
+ display:none;
+ margin-top:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:18px
+}
 .guide.open{display:block}
-.guide h2{font-size:20px;color:var(--gold);margin-top:0}
-.guide h3{font-size:14px;color:#ddd6fe;margin-top:18px}
-.guide p,.guide li{font-size:13px;line-height:1.8;color:#b7c0d3}
+.guide h2{
+ font-size:20px;
+ color:var(--light-purple);
+ margin-top:0
+}
+.guide h3{
+ font-size:14px;
+ color:var(--light-purple);
+ margin-top:18px
+}
+.guide p,.guide li{
+ font-size:13px;
+ line-height:1.8;
+ color:#c2b7d2
+}
 .guide ul{padding-left:20px}
+.guide a{color:var(--light-purple)}
 .overlay{
- position:fixed;inset:0;z-index:120;background:#060814ef;
- display:flex;align-items:center;justify-content:center;padding:18px
+ position:fixed;
+ inset:0;
+ z-index:120;
+ background:#060410ed;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px
 }
 .modal{
- width:100%;max-width:450px;max-height:90vh;overflow:auto;
- background:linear-gradient(145deg,#202a43,#111729);
- border:1px solid #ffffff25;border-radius:19px;padding:27px 22px;
- text-align:center;box-shadow:0 25px 80px #000b
+ width:100%;
+ max-width:450px;
+ max-height:90vh;
+ overflow:auto;
+ background:linear-gradient(145deg,#241a35,#100d1b);
+ border:1px solid #ffffff25;
+ border-radius:19px;
+ padding:27px 22px;
+ text-align:center;
+ box-shadow:0 25px 80px #000b
 }
 .modal-icon{font-size:52px;margin-bottom:8px}
-.modal h2{font-size:26px;margin:8px 0;color:var(--gold)}
-.modal p{font-size:13px;line-height:1.7;color:#c2c9d9;white-space:pre-line}
+.modal h2{
+ font-size:26px;
+ margin:8px 0;
+ color:var(--light-purple)
+}
+.modal p{
+ font-size:13px;
+ line-height:1.7;
+ color:#c8bed8;
+ white-space:pre-line
+}
 .primary{
- width:100%;padding:14px;border:0;border-radius:10px;
- background:linear-gradient(100deg,#8b5cf6,#b68aff);
- color:white;font-weight:900;margin-top:13px
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(100deg,var(--purple),var(--purple-dark));
+ color:white;
+ font-weight:900;
+ margin-top:13px
 }
 .secondary{
- width:100%;padding:12px;border:1px solid #ffffff25;
- border-radius:10px;background:#27334c;color:white;
- font-weight:bold;margin-top:8px
+ width:100%;
+ padding:12px;
+ border:1px solid #ffffff25;
+ border-radius:10px;
+ background:#292039;
+ color:white;
+ font-weight:bold;
+ margin-top:8px
 }
 .hidden{display:none!important}
 .dialog{
- position:fixed;inset:0;background:#000b;z-index:130;
- display:flex;align-items:center;justify-content:center;padding:18px
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:130;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px
 }
 .dialog-card{
- width:100%;max-width:410px;max-height:88vh;overflow:auto;
- background:#192238;border:1px solid #ffffff25;
- border-radius:17px;padding:23px;text-align:center
+ width:100%;
+ max-width:410px;
+ max-height:88vh;
+ overflow:auto;
+ background:#1b1428;
+ border:1px solid #ffffff25;
+ border-radius:17px;
+ padding:23px;
+ text-align:center;
+ box-shadow:0 20px 70px #0009
 }
-.dialog-card h3{color:var(--gold);margin:5px 0 10px}
-.dialog-card p{font-size:13px;color:#c2c9d9;line-height:1.7;white-space:pre-line}
+.dialog-card h3{
+ color:var(--light-purple);
+ margin:5px 0 10px
+}
+.dialog-card p{
+ font-size:13px;
+ color:#c8bed8;
+ line-height:1.7;
+ white-space:pre-line
+}
 .dialog-card input,.dialog-card select{
- width:100%;padding:13px;text-align:center;
- background:#0d1322;border:1px solid #ffffff30;
- color:white;border-radius:9px;font-size:18px;margin:10px 0
+ width:100%;
+ padding:13px;
+ text-align:center;
+ background:#0d0915;
+ border:1px solid #ffffff30;
+ color:white;
+ border-radius:9px;
+ font-size:18px;
+ margin:10px 0
 }
 .dialog-card input{letter-spacing:3px}
-.dialog-card input.answer-text{letter-spacing:1px;text-transform:uppercase}
-.close-btn{float:right;border:0;background:#ffffff15;color:white;border-radius:7px;padding:6px 10px}
-.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
-.level-cell{
- padding:10px 3px;border:1px solid #ffffff20;border-radius:8px;
- background:#27334c;color:white;font-size:12px;font-weight:bold
+.dialog-card input.answer-text{
+ letter-spacing:1px;
+ text-transform:uppercase
 }
-.level-cell.locked{opacity:.35;cursor:not-allowed}
-.level-cell.current{border-color:var(--gold);color:var(--gold)}
+.close-btn{
+ float:right;
+ border:0;
+ background:#ffffff15;
+ color:white;
+ border-radius:7px;
+ padding:6px 10px
+}
+.level-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:7px;
+ margin-top:12px
+}
+.level-cell{
+ padding:10px 3px;
+ border:1px solid #ffffff20;
+ border-radius:8px;
+ background:#292039;
+ color:white;
+ font-size:12px;
+ font-weight:bold;
+ min-height:48px
+}
+.level-cell.locked{
+ opacity:.35;
+ cursor:not-allowed
+}
+.level-cell.current{
+ border-color:var(--light-purple);
+ color:var(--light-purple);
+ background:#39234d
+}
 .puzzle-type{
- display:inline-block;margin:5px auto 12px;padding:6px 10px;
- border-radius:20px;background:#8b5cf633;border:1px solid #a78bfa66;
- color:#ddd6fe;font-size:10px;font-weight:900;letter-spacing:1px
+ display:inline-block;
+ margin:5px auto 12px;
+ padding:6px 10px;
+ border-radius:20px;
+ background:#a855f733;
+ border:1px solid #a855f766;
+ color:var(--light-purple);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px
 }
 .puzzle-question{
- background:#0d1425;border:1px solid #ffffff20;
- border-radius:12px;padding:15px;margin:10px 0;
- color:#fff;font-size:15px;line-height:1.7
+ background:#0d0915;
+ border:1px solid #ffffff20;
+ border-radius:12px;
+ padding:15px;
+ margin:10px 0;
+ color:#fff;
+ font-size:15px;
+ line-height:1.7
 }
-footer{text-align:center;padding:25px 10px;color:#8490a8;font-size:12px}
-footer a{color:#c4b5fd;text-decoration:none}
+footer{
+ text-align:center;
+ padding:25px 10px;
+ color:#a49ab5;
+ font-size:12px
+}
+footer a{
+ color:var(--light-purple);
+ text-decoration:none
+}
+footer a:hover{text-decoration:underline}
 @media(max-width:600px){
- header{padding:9px 12px}.logo{font-size:18px}
- .container{padding:10px}.intro{margin:12px 0}
- .room-area{min-height:400px}.wall{left:3%;right:3%}
- .object{width:76px;min-height:74px;font-size:27px}
- .object small{font-size:7.5px;letter-spacing:0}
- #obj4,#obj5{width:88px;min-height:64px}
- #obj6,#obj7{width:72px;min-height:64px}
- #obj1{left:5%}#obj2{left:50%;top:29%}#obj3{right:5%}
- #obj4{left:12%}#obj5{right:12%}
- #obj6{right:3%;top:11%}#obj7{left:3%;top:11%}
- .hud{padding:10px}.stat strong{font-size:15px}
+ header{padding:9px 12px}
+ .logo{font-size:18px}
+ .container{padding:10px}
+ .intro{margin:12px 0}
+ .room-area{min-height:400px}
+ .wall{left:3%;right:3%}
+ .object{
+  width:76px;
+  min-height:74px;
+  font-size:27px
+ }
+ .object small{
+  font-size:7.5px;
+  letter-spacing:0
+ }
+ #obj4,#obj5{
+  width:88px;
+  min-height:64px
+ }
+ #obj6,#obj7{
+  width:72px;
+  min-height:64px
+ }
+ #obj1{left:5%}
+ #obj2{left:50%;top:29%}
+ #obj3{right:5%}
+ #obj4{left:12%}
+ #obj5{right:12%}
+ #obj6{right:3%;top:11%}
+ #obj7{left:3%;top:11%}
+ .hud{padding:10px}
+ .stat strong{font-size:15px}
  .small-btn{padding:8px;font-size:11px}
  .room-message{font-size:10px}
  .guide{padding:14px}
  .level-grid{grid-template-columns:repeat(5,1fr)}
+ .actions{padding:10px}
+ .action{min-width:calc(50% - 8px)}
+}
+@media(max-width:360px){
+ .object{width:65px;min-height:66px;font-size:24px}
+ #obj4,#obj5{width:76px}
+ #obj6,#obj7{width:65px}
+ .room-area{min-height:380px}
+ .stat{font-size:10px}
+ .small-btn{font-size:10px;padding:7px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="logo">PLAY<span>NOVA</span></div>
- <div class="header-right">
-  <button class="nav-btn" onclick="location.href='index.html'">HOME</button>
- </div>
+ <a href="index.html" class="logo" style="text-decoration:none">PLAY<span>NOVA</span></a>
+ <button class="nav-btn" type="button" onclick="location.href='index.html'">HOME</button>
 </header>
 
 <main class="container">
+
 <section class="intro">
  <h1>ESCAPE ROOM <span>MYSTERY</span></h1>
  <p>50 mysterious rooms. Different puzzles. Hidden clues. One ultimate escape adventure.</p>
 </section>
 
 <section class="game-shell" id="gameShell">
+
  <div class="hud">
   <div class="stat">LEVEL<strong id="roomStat">01 / 50</strong></div>
   <div class="stat">TIME<strong id="timer">45:00</strong></div>
   <div class="stat">SCORE<strong id="score">0</strong></div>
   <div class="stat">BEST<strong id="bestScore">0</strong></div>
+
   <div class="hud-controls">
-   <button class="small-btn" onclick="toggleSound()" id="soundBtn">🔊 Sound</button>
-   <button class="small-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-   <button class="small-btn" onclick="pauseGame()">Ⅱ Pause</button>
+   <button class="small-btn" type="button" onclick="toggleSound()" id="soundBtn">🔊 Sound</button>
+   <button class="small-btn" type="button" onclick="toggleFullscreen()" id="fullBtn">⛶ Fullscreen</button>
+   <button class="small-btn" type="button" onclick="pauseGame()">Ⅱ Pause</button>
   </div>
  </div>
 
@@ -289,17 +682,20 @@ footer a{color:#c4b5fd;text-decoration:none}
   <div class="room-art" id="roomArt"></div>
   <div class="wall"></div>
   <div class="floor"></div>
+
   <div class="room-title" id="roomName">THE MYSTERIOUS STUDY</div>
 
-  <button class="object" id="obj1" onclick="inspect('obj1')">🖼️<small>KEY</small></button>
-  <button class="object" id="obj2" onclick="inspect('obj2')">🕰️<small>CLUE</small></button>
-  <button class="object" id="obj3" onclick="inspect('obj3')">📚<small>NOTE</small></button>
-  <button class="object" id="obj4" onclick="inspect('obj4')">🗄️<small>LOCK</small></button>
-  <button class="object" id="obj5" onclick="inspect('obj5')">🚪<small>EXIT</small></button>
-  <button class="object" id="obj6" onclick="inspect('obj6')">🕯️<small>HINT</small></button>
-  <button class="object" id="obj7" onclick="inspect('obj7')">🪞<small>OBJECT</small></button>
+  <button class="object" type="button" id="obj1" onclick="inspect('obj1')" aria-label="Investigate key">🖼️<small>KEY</small></button>
+  <button class="object" type="button" id="obj2" onclick="inspect('obj2')" aria-label="Investigate clue">🕰️<small>CLUE</small></button>
+  <button class="object" type="button" id="obj3" onclick="inspect('obj3')" aria-label="Investigate note">📚<small>NOTE</small></button>
+  <button class="object" type="button" id="obj4" onclick="inspect('obj4')" aria-label="Inspect lock">🗄️<small>LOCK</small></button>
+  <button class="object" type="button" id="obj5" onclick="inspect('obj5')" aria-label="Inspect exit">🚪<small>EXIT</small></button>
+  <button class="object" type="button" id="obj6" onclick="inspect('obj6')" aria-label="Investigate hint">🕯️<small>HINT</small></button>
+  <button class="object" type="button" id="obj7" onclick="inspect('obj7')" aria-label="Find hidden object">🪞<small>OBJECT</small></button>
 
-  <div class="room-message" id="roomMessage">Explore the room and tap objects to investigate.</div>
+  <div class="room-message" id="roomMessage" aria-live="polite">
+   Explore the room and tap objects to investigate.
+  </div>
  </div>
 
  <div class="progress-area">
@@ -307,7 +703,9 @@ footer a{color:#c4b5fd;text-decoration:none}
    <span>ROOM DISCOVERY</span>
    <span id="progressText">0 / 7 discovered</span>
   </div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
  </div>
 
  <div class="inventory">
@@ -320,62 +718,69 @@ footer a{color:#c4b5fd;text-decoration:none}
  </div>
 
  <div class="actions">
-  <button class="action gold" onclick="useHint()">💡 GET HINT</button>
-  <button class="action dark" onclick="showLevels()">🗺️ LEVELS</button>
-  <button class="action dark" onclick="restartGame()">↻ RESTART</button>
-  <button class="action" onclick="showInventory()">🎒 ITEMS</button>
+  <button class="action gold" type="button" onclick="useHint()">💡 GET HINT</button>
+  <button class="action dark" type="button" onclick="showLevels()">🗺️ LEVELS</button>
+  <button class="action dark" type="button" onclick="confirmRestart()">↻ RESTART</button>
+  <button class="action" type="button" onclick="showInventory()">🎒 ITEMS</button>
  </div>
 
+ <!-- START SCREEN -->
  <div class="overlay" id="startOverlay">
   <div class="modal">
    <div class="modal-icon">🗝️</div>
    <h2>Escape Room Mystery</h2>
    <p>50 mysterious rooms. 10 puzzle styles. Hidden secrets and challenging escapes.
 Can you solve every room?</p>
-   <button class="primary" onclick="newAdventure()">START NEW ADVENTURE</button>
-   <button class="secondary" onclick="continueGame()" id="continueBtn">CONTINUE SAVED GAME</button>
-   <button class="secondary" onclick="showLevels()">SELECT LEVEL</button>
+   <button class="primary" type="button" onclick="newAdventure()">START NEW ADVENTURE</button>
+   <button class="secondary" type="button" onclick="continueGame()" id="continueBtn">CONTINUE SAVED GAME</button>
+   <button class="secondary" type="button" onclick="showLevels()">SELECT LEVEL</button>
   </div>
  </div>
 
+ <!-- INFORMATION DIALOG -->
  <div class="dialog hidden" id="dialog">
   <div class="dialog-card">
-   <button class="close-btn" onclick="closeDialog()">✕</button>
+   <button class="close-btn" type="button" onclick="closeDialog()" aria-label="Close dialog">✕</button>
    <h3 id="dialogTitle">Mystery</h3>
    <p id="dialogText"></p>
    <div id="dialogExtra"></div>
-   <button class="primary" id="dialogAction" onclick="closeDialog()">CONTINUE</button>
+   <button class="primary" type="button" id="dialogAction" onclick="closeDialog()">CONTINUE</button>
   </div>
  </div>
 
+ <!-- PAUSE SCREEN -->
  <div class="overlay hidden" id="pauseOverlay">
   <div class="modal">
    <div class="modal-icon">⏸️</div>
    <h2>Game Paused</h2>
    <p>Your adventure is waiting. Your timer is paused.</p>
-   <button class="primary" onclick="resumeGame()">RESUME GAME</button>
-   <button class="secondary" onclick="restartGame()">RESTART ADVENTURE</button>
+   <button class="primary" type="button" onclick="resumeGame()">RESUME GAME</button>
+   <button class="secondary" type="button" onclick="confirmRestart()">RESTART ADVENTURE</button>
   </div>
  </div>
 
+ <!-- END SCREEN -->
  <div class="overlay hidden" id="endOverlay">
   <div class="modal">
    <div class="modal-icon" id="endIcon">🏆</div>
    <h2 id="endTitle">Adventure Complete!</h2>
    <p id="endText"></p>
-   <button class="primary" onclick="restartGame()">PLAY AGAIN</button>
-   <button class="secondary" onclick="location.href='index.html'">BACK TO PLAYNOVA</button>
+   <button class="primary" type="button" onclick="newAdventure()">PLAY AGAIN</button>
+   <button class="secondary" type="button" onclick="location.href='index.html'">BACK TO PLAYNOVA</button>
   </div>
  </div>
+
 </section>
 
 <div class="guide-button-wrap">
- <button class="guide-toggle" id="guideToggle" onclick="toggleGuide()" aria-expanded="false">
-  <span>📖 HOW TO PLAY & FAQs</span><span id="guideArrow">＋</span>
+ <button class="guide-toggle" id="guideToggle" type="button" onclick="toggleGuide()" aria-expanded="false">
+  <span>📖 HOW TO PLAY & FAQs</span>
+  <span id="guideArrow">＋</span>
  </button>
 </div>
 
 <section class="guide" id="guide">
+
  <h2>How to Play Escape Room Mystery</h2>
  <p>Welcome to Escape Room Mystery by PlayNova! Explore 50 mysterious rooms, search for useful objects, collect keys, solve different puzzle challenges and unlock every exit. Each level introduces a new puzzle variation.</p>
 
@@ -406,7 +811,7 @@ Can you solve every room?</p>
   <li><strong>Get Hint:</strong> Reveal a helpful clue.</li>
   <li><strong>Levels:</strong> Replay unlocked levels.</li>
   <li><strong>Pause:</strong> Pause the timer and game.</li>
-  <li><strong>Restart:</strong> Start the adventure again from Level 1.</li>
+  <li><strong>Restart:</strong> Start a fresh adventure from Level 1.</li>
   <li><strong>Sound:</strong> Turn sound effects on or off.</li>
   <li><strong>Fullscreen:</strong> Expand the game for a larger view.</li>
  </ul>
@@ -415,6 +820,7 @@ Can you solve every room?</p>
  <p>Discovering objects, collecting keys, solving puzzles and escaping rooms earn points. Avoid unnecessary hints and incorrect attempts to earn up to three stars per room.</p>
 
  <h3>Frequently Asked Questions</h3>
+
  <h3>Is Escape Room Mystery free?</h3>
  <p>Yes! Escape Room Mystery is free to play online on PlayNova. No payment is required.</p>
 
@@ -440,24 +846,30 @@ Can you solve every room?</p>
  <p>No download or installation is required. Play directly in your web browser.</p>
 
  <h3>More PlayNova Games</h3>
- <p>Discover more free puzzle, adventure and arcade games on <a href="index.html" style="color:#c4b5fd">PlayNova Games</a>.</p>
+ <p>Discover more free puzzle, adventure and arcade games on <a href="index.html">PlayNova Games</a>.</p>
+
 </section>
 </main>
 
 <footer>
  <p>© 2026 PlayNova. All Rights Reserved.</p>
- <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+ <p>
+  <a href="index.html">Home</a> ·
+  <a href="about.html">About</a> ·
+  <a href="privacy.html">Privacy Policy</a> ·
+  <a href="contact.html">Contact</a>
+ </p>
 </footer>
 
 <script>
 "use strict";
 
-/* PLAYNOVA - ESCAPE ROOM MYSTERY
-   Single-file 50-level puzzle adventure.
-   Each level has its own generated puzzle and answer.
-*/
+/* ==========================================
+   PLAYNOVA - ESCAPE ROOM MYSTERY
+   Original 50-level escape puzzle adventure
+========================================== */
 
-const roomData = [
+const roomData=[
 ["The Mysterious Study",3142],
 ["The Forgotten Library",728],
 ["The Secret Laboratory",5831],
@@ -524,23 +936,36 @@ const objectThemes=[
 
 const rooms=roomData.map((r,i)=>{
  const t=objectThemes[i%objectThemes.length];
- return {
+ return{
   name:r[0].toUpperCase(),
   code:String(r[1]),
-  keyIcon:t.key[0],keyName:t.key[1],
-  clueIcon:t.clue[0],clueName:t.clue[1],
-  noteIcon:t.note[0],noteName:t.note[1],
-  lockIcon:t.lock[0],lockName:t.lock[1],
-  hintIcon:t.hint[0],hintName:t.hint[1],
-  bonusIcon:t.bonus[0],bonusName:t.bonus[1],
+  keyIcon:t.key[0],
+  keyName:t.key[1],
+  clueIcon:t.clue[0],
+  clueName:t.clue[1],
+  noteIcon:t.note[0],
+  noteName:t.note[1],
+  lockIcon:t.lock[0],
+  lockName:t.lock[1],
+  hintIcon:t.hint[0],
+  hintName:t.hint[1],
+  bonusIcon:t.bonus[0],
+  bonusName:t.bonus[1],
   index:i
  };
 });
 
 const puzzleNames=[
- "NUMBER SEQUENCE","MATH CHALLENGE","REVERSE CODE","DIGIT TOTAL",
- "NUMBER SORT","CLOCK PUZZLE","SYMBOL COUNT","PATTERN LOGIC",
- "NUMBER DIFFERENCE","MIXED LOGIC"
+ "NUMBER SEQUENCE",
+ "MATH CHALLENGE",
+ "REVERSE CODE",
+ "DIGIT TOTAL",
+ "NUMBER SORT",
+ "CLOCK PUZZLE",
+ "SYMBOL COUNT",
+ "PATTERN LOGIC",
+ "NUMBER DIFFERENCE",
+ "MIXED LOGIC"
 ];
 
 let roomIndex=0;
@@ -557,10 +982,39 @@ let audioContext=null;
 let hintsUsed=0;
 let wrongAttempts=0;
 let inventory=[];
-let roomState={};
+let roomState=makeRoomState();
+let dialogOpen=false;
+let gameEnded=false;
+
+/* ---------- SAFE STORAGE ---------- */
+
+function storageGet(key){
+ try{
+  return localStorage.getItem(key);
+ }catch(error){
+  return null;
+ }
+}
+
+function storageSet(key,value){
+ try{
+  localStorage.setItem(key,value);
+  return true;
+ }catch(error){
+  return false;
+ }
+}
+
+function storageRemove(key){
+ try{
+  localStorage.removeItem(key);
+ }catch(error){}
+}
+
+/* ---------- ROOM STATE ---------- */
 
 function makeRoomState(){
- return {
+ return{
   visited:{},
   done:{},
   hasKey:false,
@@ -572,11 +1026,18 @@ function makeRoomState(){
  };
 }
 
-function getRoom(){return rooms[roomIndex]}
-function getPuzzle(){return createPuzzle(roomIndex,getRoom().code)}
+function getRoom(){
+ return rooms[roomIndex];
+}
+
+function getPuzzle(){
+ return createPuzzle(roomIndex,getRoom().code);
+}
+
+/* ---------- PUZZLE GENERATOR ---------- */
 
 function createPuzzle(index,code){
- const level=index+1;
+
  const digits=code.split("").map(Number);
  const first=digits[0]||1;
  const second=digits[1]||2;
@@ -590,7 +1051,10 @@ function createPuzzle(index,code){
   case 0:{
    a=2+(index%7);
    answer=a+6;
-   question="Study this number sequence:\n\n"+a+"  →  "+(a+2)+"  →  "+(a+4)+"  →  ?\n\nWhich number comes next?";
+   question=
+    "Study this number sequence:\n\n"+
+    a+"  →  "+(a+2)+"  →  "+(a+4)+"  →  ?\n\n"+
+    "Which number comes next?";
    hint="The numbers increase by the same amount each time. Find the difference between the first two numbers.";
    break;
   }
@@ -600,28 +1064,40 @@ function createPuzzle(index,code){
    b=3+((index*2)%7);
    c=2+((index*3)%5);
    answer=a+(b*c);
-   question="Solve the equation:\n\n"+a+" + ("+b+" × "+c+") = ?\n\nRemember the correct order of operations.";
+   question=
+    "Solve the equation:\n\n"+
+    a+" + ("+b+" × "+c+") = ?\n\n"+
+    "Remember the correct order of operations.";
    hint="Multiply the numbers inside the brackets first. Then add the remaining number.";
    break;
   }
 
   case 2:{
    answer=code.split("").reverse().join("");
-   question="A secret message has been written backwards:\n\n"+code.split("").reverse().join("  ")+"\n\nEnter the original code in the correct order.";
+   question=
+    "A secret message has been written backwards:\n\n"+
+    code.split("").reverse().join("  ")+
+    "\n\nEnter the original code in the correct order.";
    hint="Read the displayed digits from right to left.";
    break;
   }
 
   case 3:{
    answer=digits.reduce((sum,n)=>sum+n,0);
-   question="The lock contains these digits:\n\n"+digits.join("  ")+"\n\nAdd every digit together. What is the total?";
+   question=
+    "The lock contains these digits:\n\n"+
+    digits.join("  ")+
+    "\n\nAdd every digit together. What is the total?";
    hint="Add the digits one by one. Do not multiply them.";
    break;
   }
 
   case 4:{
    answer=digits.slice().sort((x,y)=>x-y).join("");
-   question="The numbers are mixed up:\n\n"+digits.join("  ")+"\n\nArrange all digits from smallest to largest and enter the new number.";
+   question=
+    "The numbers are mixed up:\n\n"+
+    digits.join("  ")+
+    "\n\nArrange all digits from smallest to largest and enter the new number.";
    hint="Start with the smallest digit and finish with the largest digit. Keep repeated digits if there are any.";
    break;
   }
@@ -630,7 +1106,11 @@ function createPuzzle(index,code){
    a=(first*2)+1;
    b=(second*3)+2;
    answer=a+b;
-   question="A strange clock shows two readings:\n\nFirst dial: "+a+" hours\nSecond dial: "+b+" minutes\n\nAdd both displayed numbers. What is the total?";
+   question=
+    "A strange clock shows two readings:\n\n"+
+    "First dial: "+a+" hours\n"+
+    "Second dial: "+b+" minutes\n\n"+
+    "Add both displayed numbers. What is the total?";
    hint="This is a simple addition puzzle. Add the first dial reading to the second dial reading.";
    break;
   }
@@ -640,7 +1120,12 @@ function createPuzzle(index,code){
    b=second+2;
    c=third+3;
    answer=a+b+c;
-   question="Three ancient symbols contain hidden counts:\n\n☀️ Sun: "+a+"\n🌙 Moon: "+b+"\n⭐ Star: "+c+"\n\nAdd all three symbol counts.";
+   question=
+    "Three ancient symbols contain hidden counts:\n\n"+
+    "☀️ Sun: "+a+"\n"+
+    "🌙 Moon: "+b+"\n"+
+    "⭐ Star: "+c+
+    "\n\nAdd all three symbol counts.";
    hint="Add the Sun, Moon and Star values together.";
    break;
   }
@@ -648,7 +1133,10 @@ function createPuzzle(index,code){
   case 7:{
    a=2+(index%5);
    answer=a*8;
-   question="Complete the growing pattern:\n\n"+a+"  →  "+(a*2)+"  →  "+(a*4)+"  →  ?\n\nWhat number should replace the question mark?";
+   question=
+    "Complete the growing pattern:\n\n"+
+    a+"  →  "+(a*2)+"  →  "+(a*4)+"  →  ?\n\n"+
+    "What number should replace the question mark?";
    hint="Each number is double the number before it. Double the third number.";
    break;
   }
@@ -657,7 +1145,11 @@ function createPuzzle(index,code){
    a=Number(code.slice(0,2));
    b=Number(code.slice(-2));
    answer=Math.abs(a-b);
-   question="Two security panels show:\n\nPanel A: "+String(a).padStart(2,"0")+"\nPanel B: "+String(b).padStart(2,"0")+"\n\nFind the positive difference between the two numbers.";
+   question=
+    "Two security panels show:\n\n"+
+    "Panel A: "+String(a).padStart(2,"0")+"\n"+
+    "Panel B: "+String(b).padStart(2,"0")+
+    "\n\nFind the positive difference between the two numbers.";
    hint="Subtract the smaller panel number from the larger panel number.";
    break;
   }
@@ -667,93 +1159,178 @@ function createPuzzle(index,code){
    b=3+(second%5);
    c=1+(last%7);
    answer=(a*b)+c;
-   question="The final control panel shows:\n\n("+a+" × "+b+") + "+c+" = ?\n\nCalculate the correct result.";
+   question=
+    "The final control panel shows:\n\n"+
+    "("+a+" × "+b+") + "+c+" = ?\n\n"+
+    "Calculate the correct result.";
    hint="Multiply the first two numbers. Then add the final number.";
    break;
   }
  }
 
- return {
+ return{
   type:puzzleNames[index%10],
   answer:String(answer),
-  question:question,
-  hint:hint
+  question,
+  hint
  };
 }
 
+/* ---------- PROGRESS SAVE / LOAD ---------- */
+
 function loadProgress(){
+
  try{
-  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  const data=JSON.parse(storageGet(SAVE_KEY)||"null");
   if(!data)return;
 
   bestScore=Math.max(0,Number(data.bestScore)||0);
-  unlockedLevel=Math.min(TOTAL_LEVELS,Math.max(1,Number(data.unlockedLevel)||1));
-  levelStars=data.levelStars||{};
- }catch(e){
-  bestScore=0;unlockedLevel=1;levelStars={};
+
+  unlockedLevel=Math.min(
+   TOTAL_LEVELS,
+   Math.max(1,Number(data.unlockedLevel)||1)
+  );
+
+  levelStars=
+   data.levelStars&&typeof data.levelStars==="object"
+   ?data.levelStars:{};
+
+ }catch(error){
+  bestScore=0;
+  unlockedLevel=1;
+  levelStars={};
  }
 }
 
 function saveProgress(){
- try{
-  const data={
-   currentLevel:roomIndex+1,
-   score:score,
-   timeLeft:timeLeft,
-   bestScore:bestScore,
-   unlockedLevel:unlockedLevel,
-   levelStars:levelStars,
-   hintsUsed:hintsUsed,
-   wrongAttempts:wrongAttempts,
-   inventory:inventory,
-   roomState:roomState,
-   savedAt:Date.now()
-  };
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
- }catch(e){}
+
+ const data={
+  currentLevel:roomIndex+1,
+  score,
+  timeLeft,
+  bestScore,
+  unlockedLevel,
+  levelStars,
+  hintsUsed,
+  wrongAttempts,
+  inventory,
+  roomState,
+  savedAt:Date.now()
+ };
+
+ storageSet(SAVE_KEY,JSON.stringify(data));
+ updateContinueButton();
 }
 
 function restoreProgress(){
- try{
-  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!data)return false;
 
-  roomIndex=Math.max(0,Math.min(TOTAL_LEVELS-1,(Number(data.currentLevel)||1)-1));
+ try{
+  const data=JSON.parse(storageGet(SAVE_KEY)||"null");
+
+  if(!data||typeof data!=="object")return false;
+
+  roomIndex=Math.max(
+   0,
+   Math.min(TOTAL_LEVELS-1,(Number(data.currentLevel)||1)-1)
+  );
+
   score=Math.max(0,Number(data.score)||0);
-  timeLeft=Math.max(1,Math.min(START_TIME,Number(data.timeLeft)||START_TIME));
+
+  timeLeft=Math.max(
+   1,
+   Math.min(START_TIME,Number(data.timeLeft)||START_TIME)
+  );
+
   bestScore=Math.max(bestScore,Number(data.bestScore)||0);
-  unlockedLevel=Math.max(unlockedLevel,Number(data.unlockedLevel)||1);
-  levelStars=data.levelStars||levelStars;
+
+  unlockedLevel=Math.max(
+   unlockedLevel,
+   Math.min(TOTAL_LEVELS,Number(data.unlockedLevel)||1)
+  );
+
+  levelStars=
+   data.levelStars&&typeof data.levelStars==="object"
+   ?data.levelStars:levelStars;
+
   hintsUsed=Math.max(0,Number(data.hintsUsed)||0);
   wrongAttempts=Math.max(0,Number(data.wrongAttempts)||0);
-  inventory=Array.isArray(data.inventory)?data.inventory:[];
-  roomState=data.roomState&&typeof data.roomState==="object"?data.roomState:makeRoomState();
 
-  if(!roomState.visited)roomState=makeRoomState();
+  inventory=Array.isArray(data.inventory)
+   ?data.inventory.slice(0,5)
+   :[];
+
+  const saved=data.roomState;
+
+  if(saved&&typeof saved==="object"){
+   roomState={
+    ...makeRoomState(),
+    ...saved,
+    visited:saved.visited&&typeof saved.visited==="object"?saved.visited:{},
+    done:saved.done&&typeof saved.done==="object"?saved.done:{}
+   };
+  }else{
+   roomState=makeRoomState();
+  }
+
   return true;
- }catch(e){return false}
+
+ }catch(error){
+  return false;
+ }
 }
+
+function updateContinueButton(){
+ const btn=document.getElementById("continueBtn");
+ if(!btn)return;
+
+ const hasSave=!!storageGet(SAVE_KEY);
+ btn.style.opacity=hasSave?"1":".55";
+ btn.disabled=!hasSave;
+}
+
+/* ---------- SOUND ---------- */
 
 function sound(freq=500,duration=.12){
+
  if(!soundOn)return;
+
  try{
-  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+
+  audioContext=audioContext||new AudioCtx();
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume().catch(()=>{});
+  }
+
   const osc=audioContext.createOscillator();
   const gain=audioContext.createGain();
-  osc.connect(gain);gain.connect(audioContext.destination);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
   osc.frequency.value=freq;
   gain.gain.setValueAtTime(.07,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.start();osc.stop(audioContext.currentTime+duration);
- }catch(e){}
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audioContext.currentTime+duration
+  );
+
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
+
+ }catch(error){}
 }
+
+/* ---------- HUD ---------- */
 
 function showMessage(message){
  document.getElementById("roomMessage").textContent=message;
 }
 
 function updateHUD(){
+
  document.getElementById("roomStat").textContent=
   String(roomIndex+1).padStart(2,"0")+" / "+TOTAL_LEVELS;
 
@@ -762,52 +1339,96 @@ function updateHUD(){
 
  const minutes=Math.floor(timeLeft/60);
  const seconds=timeLeft%60;
+
  document.getElementById("timer").textContent=
-  String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
 
  document.getElementById("roomName").textContent=getRoom().name;
+
+ const discovered=Object.keys(roomState.visited||{}).length;
+
  document.getElementById("progressText").textContent=
-  Object.keys(roomState.visited||{}).length+" / 7 discovered";
+  discovered+" / 7 discovered";
 
  document.getElementById("progressFill").style.width=
-  (Object.keys(roomState.visited||{}).length/7*100)+"%";
+  Math.min(100,discovered/7*100)+"%";
 
- document.getElementById("soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Sound";
+ document.getElementById("soundBtn").textContent=
+  soundOn?"🔊 Sound":"🔇 Sound";
+
+ document.getElementById("fullBtn").textContent=
+  (document.fullscreenElement||document.webkitFullscreenElement)
+  ?"⛶ Exit Fullscreen":"⛶ Fullscreen";
 
  for(let i=0;i<5;i++){
   document.getElementById("slot"+(i+1)).textContent=
    inventory[i]?inventory[i].icon:"—";
  }
 
- document.getElementById("continueBtn").style.opacity=
-  localStorage.getItem(SAVE_KEY)?"1":".55";
+ updateContinueButton();
+}
+
+/* ---------- TIMER ---------- */
+
+function timerShouldRun(){
+ return running&&
+  !paused&&
+  !dialogOpen&&
+  !gameEnded&&
+  !document.hidden;
 }
 
 function startTimer(){
+
  clearInterval(timerInterval);
+
  timerInterval=setInterval(()=>{
-  if(!running||paused)return;
-  timeLeft--;
-  if(timeLeft<0)timeLeft=0;
+
+  if(!timerShouldRun())return;
+
+  timeLeft=Math.max(0,timeLeft-1);
+
   updateHUD();
   saveProgress();
-  if(timeLeft<=0)gameOver(false);
+
+  if(timeLeft<=0){
+   gameOver(false);
+  }
+
  },1000);
 }
 
+function stopTimer(){
+ clearInterval(timerInterval);
+ timerInterval=null;
+}
+
+/* ---------- GAME START / CONTINUE ---------- */
+
 function startGame(){
+
  document.getElementById("startOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
- running=true;paused=false;
+ document.getElementById("pauseOverlay").classList.add("hidden");
+
+ running=true;
+ paused=false;
+ gameEnded=false;
+ dialogOpen=false;
+
  sound(600);
  showMessage("Explore the room. Find the key and investigate the clues.");
+
  startTimer();
  updateHUD();
  saveProgress();
 }
 
 function newAdventure(){
- clearInterval(timerInterval);
+
+ stopTimer();
+
  roomIndex=0;
  score=0;
  timeLeft=START_TIME;
@@ -815,87 +1436,168 @@ function newAdventure(){
  hintsUsed=0;
  wrongAttempts=0;
  roomState=makeRoomState();
+
  paused=false;
  running=false;
+ gameEnded=false;
+ dialogOpen=false;
+
+ closeDialog();
+
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
- document.getElementById("dialog").classList.add("hidden");
+
  showNextRoom();
  startGame();
 }
 
 function continueGame(){
+
  if(!restoreProgress()){
   newAdventure();
   return;
  }
+
+ if(timeLeft<=0){
+  newAdventure();
+  return;
+ }
+
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
- document.getElementById("dialog").classList.add("hidden");
+
+ closeDialog();
  showNextRoom();
  startGame();
 }
 
+/* ---------- PAUSE / RESUME ---------- */
+
 function pauseGame(){
- if(!running||paused)return;
+
+ if(!running||paused||gameEnded)return;
+
  paused=true;
  saveProgress();
+
  document.getElementById("pauseOverlay").classList.remove("hidden");
+
  sound(250);
 }
 
 function resumeGame(){
+
+ if(gameEnded)return;
+
  paused=false;
+
  document.getElementById("pauseOverlay").classList.add("hidden");
-}
 
-function toggleSound(){
- soundOn=!soundOn;
- updateHUD();
- if(soundOn)sound(600);
-}
-
-function toggleFullscreen(){
- const target=document.getElementById("gameShell");
- const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
- if(!fsEl){
-  if(target.requestFullscreen)target.requestFullscreen().catch(()=>{});
-  else if(target.webkitRequestFullscreen)target.webkitRequestFullscreen();
- }else{
-  if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-  else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+ if(running){
+  startTimer();
  }
 }
 
+/* ---------- SOUND TOGGLE ---------- */
+
+function toggleSound(){
+
+ soundOn=!soundOn;
+
+ updateHUD();
+
+ if(soundOn)sound(600);
+}
+
+/* ---------- FULLSCREEN ---------- */
+
+async function toggleFullscreen(){
+
+ const target=document.getElementById("gameShell");
+
+ try{
+
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+
+  if(!fsEl){
+
+   if(target.requestFullscreen){
+    await target.requestFullscreen();
+   }else if(target.webkitRequestFullscreen){
+    target.webkitRequestFullscreen();
+   }
+
+  }else{
+
+   if(document.exitFullscreen){
+    await document.exitFullscreen();
+   }else if(document.webkitExitFullscreen){
+    document.webkitExitFullscreen();
+   }
+  }
+
+ }catch(error){
+  showMessage("Fullscreen is not available in this browser.");
+ }
+}
+
+document.addEventListener("fullscreenchange",updateHUD);
+document.addEventListener("webkitfullscreenchange",updateHUD);
+
+/* ---------- DIALOG SYSTEM ---------- */
+
 function openDialog(title,text,actionText="CONTINUE",callback=null){
+
  document.getElementById("dialogTitle").textContent=title;
  document.getElementById("dialogText").textContent=text;
  document.getElementById("dialogExtra").innerHTML="";
+
  const button=document.getElementById("dialogAction");
+
  button.textContent=actionText;
  button.onclick=()=>{
   closeDialog();
   if(callback)callback();
  };
+
+ dialogOpen=true;
+
  document.getElementById("dialog").classList.remove("hidden");
 }
 
 function closeDialog(){
+
  document.getElementById("dialog").classList.add("hidden");
+
+ dialogOpen=false;
+
+ if(running&&!paused&&!gameEnded){
+  startTimer();
+ }
 }
 
+/* ---------- OBJECT DISCOVERY ---------- */
+
 function markVisited(id){
+
  roomState.visited[id]=true;
  roomState.done[id]=true;
+
  const el=document.getElementById(id);
  if(el)el.classList.add("done");
+
  updateHUD();
  saveProgress();
 }
 
 function addItem(icon,name){
+
  if(inventory.some(x=>x.name===name))return;
- inventory.push({icon:icon,name:name});
+
+ if(inventory.length>=5)return;
+
+ inventory.push({icon,name});
+
  updateHUD();
  saveProgress();
 }
@@ -904,45 +1606,76 @@ function hasKey(){
  return roomState.hasKey===true;
 }
 
+/* ---------- INSPECT OBJECTS ---------- */
+
 function inspect(id){
- if(!running||paused)return;
+
+ if(!running||paused||gameEnded||dialogOpen)return;
+
  if(roomState.done[id]){
   showMessage("You have already investigated this object.");
   return;
  }
 
  const room=getRoom();
+
  sound(420);
 
  if(id==="obj1"){
+
   roomState.hasKey=true;
   addItem(room.keyIcon,room.keyName);
+
   score+=100;
+
   markVisited(id);
+
   showMessage("You found the key! Now investigate the clues.");
-  openDialog("🗝️ "+room.keyName,
-   "You searched carefully and discovered the "+room.keyName+". Keep it safe. You will need it to open this room's lock.");
+
+  openDialog(
+   "🗝️ "+room.keyName,
+   "You searched carefully and discovered the "+room.keyName+". Keep it safe. You will need it to open this room's lock."
+  );
+
   sound(850);
   return;
  }
 
  if(id==="obj2"){
+
   roomState.clueFound=true;
   score+=50;
+
   markVisited(id);
+
   const puzzle=getPuzzle();
-  openDialog("🔍 "+room.clueName,
-   "A mysterious inscription reveals the puzzle type:\n\n"+puzzle.type+"\n\nThe lock contains a challenge based on this clue. Study the puzzle carefully before entering your answer.");
+
+  openDialog(
+   "🔍 "+room.clueName,
+   "A mysterious inscription reveals the puzzle type:\n\n"+
+   puzzle.type+
+   "\n\nThe lock contains a challenge based on this clue. Study the puzzle carefully before entering your answer."
+  );
+
   return;
  }
 
  if(id==="obj3"){
+
   roomState.noteFound=true;
   score+=50;
+
   markVisited(id);
+
   const puzzle=getPuzzle();
-  openDialog("📜 "+room.noteName,
-   "You found an old note:\n\n“"+puzzle.hint+"”\n\nThe answer is not written here. Use this information to solve the lock.");
+
+  openDialog(
+   "📜 "+room.noteName,
+   "You found an old note:\n\n“"+
+   puzzle.hint+
+   "”\n\nThe answer is not written here. Use this information to solve the lock."
+  );
+
   return;
  }
 
@@ -957,50 +1690,85 @@ function inspect(id){
  }
 
  if(id==="obj6"){
+
   markVisited(id);
   score+=25;
-  openDialog("🕯️ "+room.hintName,
-   "A faint message appears on the wall:\n\n“Every mystery has a pattern. Observe the numbers, compare the clues and think carefully before opening the lock.”");
+
+  openDialog(
+   "🕯️ "+room.hintName,
+   "A faint message appears on the wall:\n\n“Every mystery has a pattern. Observe the numbers, compare the clues and think carefully before opening the lock.”"
+  );
+
+  updateHUD();
+  saveProgress();
   return;
  }
 
  if(id==="obj7"){
+
   roomState.bonusFound=true;
+
   addItem(room.bonusIcon,room.bonusName);
+
   score+=100;
+
   markVisited(id);
-  openDialog("✨ Bonus Discovery!",
-   "You discovered a hidden "+room.bonusName+" and earned 100 bonus points. This special object is not required to escape, but it rewards careful exploration.");
+
+  openDialog(
+   "✨ Bonus Discovery!",
+   "You discovered a hidden "+room.bonusName+
+   " and earned 100 bonus points. This special object is not required to escape, but it rewards careful exploration."
+  );
+
   sound(900);
  }
 }
 
+/* ---------- LOCK PUZZLE ---------- */
+
 function openLockPuzzle(){
+
  const room=getRoom();
 
  if(roomState.lockSolved){
-  openDialog("Already Unlocked","This room's lock has already been solved. You can now use the exit.");
+  openDialog(
+   "Already Unlocked",
+   "This room's lock has already been solved. You can now use the exit."
+  );
   return;
  }
 
  if(!hasKey()){
-  openDialog("Locked!","You need to find the "+room.keyName+" before you can open this lock.");
+  openDialog(
+   "Locked!",
+   "You need to find the "+room.keyName+" before you can open this lock."
+  );
   return;
  }
 
  if(!roomState.clueFound){
-  openDialog("Missing Clue","Investigate the "+room.clueName+" first. It contains information about this room's puzzle.");
+  openDialog(
+   "Missing Clue",
+   "Investigate the "+room.clueName+" first. It contains information about this room's puzzle."
+  );
   return;
  }
 
  if(!roomState.noteFound){
-  openDialog("Missing Note","Read the "+room.noteName+" before attempting this challenge. It contains a useful solving instruction.");
+  openDialog(
+   "Missing Note",
+   "Read the "+room.noteName+" before attempting this challenge. It contains a useful solving instruction."
+  );
   return;
  }
 
  const puzzle=getPuzzle();
+
  const extra=document.getElementById("dialogExtra");
- document.getElementById("dialogTitle").textContent="🔐 "+room.lockName;
+
+ document.getElementById("dialogTitle").textContent=
+  "🔐 "+room.lockName;
+
  document.getElementById("dialogText").textContent=
   "Solve this level's challenge. Enter your answer below to unlock the door.";
 
@@ -1012,17 +1780,28 @@ function openLockPuzzle(){
  document.getElementById("puzzleQuestion").textContent=puzzle.question;
 
  const input=document.getElementById("puzzleInput");
- input.classList.toggle("answer-text",isNaN(Number(puzzle.answer)));
+
+ input.classList.toggle(
+  "answer-text",
+  isNaN(Number(puzzle.answer))
+ );
 
  const button=document.getElementById("dialogAction");
+
  button.textContent="UNLOCK DOOR";
  button.onclick=checkPuzzleAnswer;
 
+ dialogOpen=true;
+
  document.getElementById("dialog").classList.remove("hidden");
- setTimeout(()=>input.focus(),100);
+
+ setTimeout(()=>{
+  if(input&&dialogOpen)input.focus();
+ },150);
 }
 
 function checkPuzzleAnswer(){
+
  const input=document.getElementById("puzzleInput");
  if(!input)return;
 
@@ -1030,96 +1809,158 @@ function checkPuzzleAnswer(){
  const correct=getPuzzle().answer.toUpperCase();
 
  if(answer===correct){
+
   closeDialog();
+
   roomState.lockSolved=true;
+
   score+=250;
+
   markVisited("obj4");
+
   sound(950);
+
   showMessage("Excellent! The lock is open. Find the exit door.");
-  openDialog("🎉 Puzzle Solved!",
-   "Excellent work! You solved the "+getPuzzle().type+" challenge and unlocked the "+getRoom().lockName+". Now escape through the exit door.");
+
+  openDialog(
+   "🎉 Puzzle Solved!",
+   "Excellent work! You solved the "+getPuzzle().type+
+   " challenge and unlocked the "+getRoom().lockName+
+   ". Now escape through the exit door."
+  );
+
   updateHUD();
   saveProgress();
+
  }else{
+
   wrongAttempts++;
+
   score=Math.max(0,score-10);
+
   input.value="";
   input.placeholder="TRY AGAIN";
+
   sound(160);
+
   updateHUD();
   saveProgress();
  }
 }
 
+/* ---------- EXIT ---------- */
+
 function handleExit(){
+
  const room=getRoom();
 
  if(!hasKey()){
-  openDialog("Exit Locked","You still need the "+room.keyName+". Search the room carefully.");
+  openDialog(
+   "Exit Locked",
+   "You still need the "+room.keyName+". Search the room carefully."
+  );
   return;
  }
 
  if(!roomState.clueFound||!roomState.noteFound){
-  openDialog("Missing Clues","Investigate both the clue and the note before trying to escape.");
+  openDialog(
+   "Missing Clues",
+   "Investigate both the clue and the note before trying to escape."
+  );
   return;
  }
 
  if(!roomState.lockSolved){
-  openDialog("Exit Sealed","The room's lock is still closed. Solve the unique puzzle first.");
+  openDialog(
+   "Exit Sealed",
+   "The room's lock is still closed. Solve the unique puzzle first."
+  );
   return;
  }
 
  escapeRoom();
 }
 
+/* ---------- SCORING ---------- */
+
 function calculateStars(){
+
  let stars=3;
+
  if(hintsUsed>0)stars--;
  if(wrongAttempts>0)stars--;
+
  return Math.max(1,stars);
 }
 
+/* ---------- COMPLETE ROOM ---------- */
+
 function escapeRoom(){
+
  if(roomState.escaped)return;
+
  roomState.escaped=true;
+
  markVisited("obj5");
+
  score+=500;
 
  const earnedStars=calculateStars();
  const key=String(roomIndex+1);
- levelStars[key]=Math.max(Number(levelStars[key]||0),earnedStars);
+
+ levelStars[key]=Math.max(
+  Number(levelStars[key]||0),
+  earnedStars
+ );
 
  if(roomIndex+1<TOTAL_LEVELS){
   unlockedLevel=Math.max(unlockedLevel,roomIndex+2);
  }
 
  bestScore=Math.max(bestScore,score);
+
  saveProgress();
+
  sound(1000,.3);
 
  openDialog(
   "🏆 Level "+(roomIndex+1)+" Complete!",
-  "Fantastic! You escaped "+getRoom().name+".\n\nPuzzle: "+getPuzzle().type+"\nPoints earned: 500\nStars earned: "+earnedStars+" / 3",
+  "Fantastic! You escaped "+getRoom().name+
+  ".\n\nPuzzle: "+getPuzzle().type+
+  "\nPoints earned: 500"+
+  "\nStars earned: "+earnedStars+" / 3",
   roomIndex===TOTAL_LEVELS-1?"FINISH ADVENTURE":"NEXT LEVEL",
   ()=>{
+
    if(roomIndex===TOTAL_LEVELS-1){
+
     gameOver(true);
+
    }else{
+
     roomIndex++;
+
     roomState=makeRoomState();
     inventory=[];
     hintsUsed=0;
     wrongAttempts=0;
+
     showNextRoom();
     saveProgress();
+
    }
   }
  );
+
  updateHUD();
 }
 
+/* ---------- ROOM RENDER ---------- */
+
 function showNextRoom(){
+
  const room=getRoom();
+
  const objects=[
   ["obj1",room.keyIcon,room.keyName],
   ["obj2",room.clueIcon,room.clueName],
@@ -1131,71 +1972,139 @@ function showNextRoom(){
  ];
 
  objects.forEach(([id,icon,label])=>{
+
   const el=document.getElementById(id);
-  el.innerHTML="";
+
+  el.replaceChildren();
+
   el.appendChild(document.createTextNode(icon));
+
   const small=document.createElement("small");
   small.textContent=label.toUpperCase();
   small.title=label;
+
   el.appendChild(small);
-  el.classList.toggle("done",!!roomState.done[id]);
+
+  el.classList.toggle(
+   "done",
+   !!roomState.done[id]
+  );
+
  });
 
  document.getElementById("roomArt").style.filter=
   "hue-rotate("+(roomIndex*19%360)+"deg)";
 
- showMessage(room.message||"Explore the room and discover its secrets.");
+ showMessage(
+  "Explore the room and discover its secrets."
+ );
+
  updateHUD();
 }
 
+/* ---------- HINT ---------- */
+
 function useHint(){
- if(!running||paused)return;
+
+ if(!running||paused||gameEnded||dialogOpen)return;
+
  const puzzle=getPuzzle();
+
  hintsUsed++;
+
  score=Math.max(0,score-75);
- openDialog("💡 Helpful Hint",
-  puzzle.hint+"\n\nRemember: the key, clue and note are required before you can use the lock. A hint reduces your star rating.");
+
+ openDialog(
+  "💡 Helpful Hint",
+  puzzle.hint+
+  "\n\nRemember: the key, clue and note are required before you can use the lock. A hint reduces your star rating."
+ );
+
  sound(700);
+
  updateHUD();
  saveProgress();
 }
 
+/* ---------- INVENTORY ---------- */
+
 function showInventory(){
- const list=inventory.length?
- inventory.map(x=>x.icon+"  "+x.name).join("\n"):
- "Your inventory is currently empty.";
+
+ if(!running||paused||gameEnded||dialogOpen)return;
+
+ const list=inventory.length
+  ?inventory.map(x=>x.icon+"  "+x.name).join("\n")
+  :"Your inventory is currently empty.";
+
  openDialog("🎒 Your Inventory",list);
 }
 
+/* ---------- LEVEL SELECTOR ---------- */
+
 function showLevels(){
+
+ if(dialogOpen)return;
+
+ if(running&&!paused){
+  pauseTimerForDialog();
+ }
+
  const extra=document.getElementById("dialogExtra");
- document.getElementById("dialogTitle").textContent="🗺️ Select a Level";
+
+ document.getElementById("dialogTitle").textContent=
+  "🗺️ Select a Level";
+
  document.getElementById("dialogText").textContent=
   "Choose any level you have already unlocked. Complete earlier rooms to unlock more.";
 
  let html='<div class="level-grid">';
+
  for(let i=1;i<=TOTAL_LEVELS;i++){
+
   const locked=i>unlockedLevel;
   const current=i===roomIndex+1;
   const stars=Number(levelStars[String(i)]||0);
-  html+='<button class="level-cell '+(locked?'locked ':'')+(current?'current':'')+'" '+
-   (locked?'disabled':'')+' onclick="selectLevel('+i+')">'+
-   (locked?'🔒':i+'<br>'+(stars?'⭐'.repeat(stars):'☆'))+'</button>';
+
+  html+=
+   '<button type="button" class="level-cell '+
+   (locked?'locked ':'')+
+   (current?'current':'')+
+   '" '+
+   (locked?'disabled ':'')+
+   'onclick="selectLevel('+i+')">'+
+   (locked?'🔒':i+'<br>'+(stars?'⭐'.repeat(stars):'☆'))+
+   '</button>';
  }
+
  html+='</div>';
 
  extra.innerHTML=html;
- document.getElementById("dialogAction").textContent="CLOSE";
- document.getElementById("dialogAction").onclick=closeDialog;
+
+ const button=document.getElementById("dialogAction");
+
+ button.textContent="CLOSE";
+ button.onclick=closeDialog;
+
+ dialogOpen=true;
+
  document.getElementById("dialog").classList.remove("hidden");
 }
 
+function pauseTimerForDialog(){
+ // The timer checks dialogOpen before reducing the remaining time.
+ dialogOpen=true;
+}
+
 function selectLevel(level){
+
  if(level<1||level>unlockedLevel)return;
 
  closeDialog();
- clearInterval(timerInterval);
+
+ stopTimer();
+
  roomIndex=level-1;
+
  roomState=makeRoomState();
  inventory=[];
  hintsUsed=0;
@@ -1203,22 +2112,51 @@ function selectLevel(level){
 
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
+ document.getElementById("startOverlay").classList.add("hidden");
 
  showNextRoom();
+
  startGame();
 }
 
+/* ---------- RESTART ---------- */
+
+function confirmRestart(){
+
+ if(dialogOpen)return;
+
+ openDialog(
+  "↻ Restart Adventure?",
+  "Are you sure you want to start a fresh adventure from Level 1? Your current run will be replaced.",
+  "YES, RESTART",
+  restartGame
+ );
+
+ const button=document.getElementById("dialogAction");
+ button.onclick=()=>{
+  closeDialog();
+  restartGame();
+ };
+}
+
 function restartGame(){
- clearInterval(timerInterval);
+
+ stopTimer();
+
  roomIndex=0;
  score=0;
  timeLeft=START_TIME;
+
  inventory=[];
  roomState=makeRoomState();
+
  hintsUsed=0;
  wrongAttempts=0;
+
  paused=false;
  running=false;
+ gameEnded=false;
+ dialogOpen=false;
 
  document.getElementById("pauseOverlay").classList.add("hidden");
  document.getElementById("endOverlay").classList.add("hidden");
@@ -1226,45 +2164,115 @@ function restartGame(){
  document.getElementById("startOverlay").classList.remove("hidden");
 
  saveProgress();
+
  showNextRoom();
  updateHUD();
 }
 
+/* ---------- GAME OVER ---------- */
+
 function gameOver(won){
- clearInterval(timerInterval);
+
+ stopTimer();
+
  running=false;
  paused=false;
+ gameEnded=true;
+ dialogOpen=false;
 
  bestScore=Math.max(bestScore,score);
+
  saveProgress();
 
- document.getElementById("endIcon").textContent=won?"🏆":"⏰";
+ document.getElementById("endIcon").textContent=
+  won?"🏆":"⏰";
+
  document.getElementById("endTitle").textContent=
   won?"Mystery Master!":"Time's Up!";
 
- document.getElementById("endText").textContent=won?
-  "Incredible! You escaped all 50 mysterious rooms and completed the PlayNova Escape Room challenge!\n\nFinal score: "+score+" points.":
-  "The mystery remains unsolved!\n\nYou reached Level "+(roomIndex+1)+".\nYour score: "+score+" points.\n\nTry again and beat your best score.";
+ document.getElementById("endText").textContent=won
+  ?"Incredible! You escaped all 50 mysterious rooms and completed the PlayNova Escape Room challenge!\n\nFinal score: "+score+" points."
+  :"The mystery remains unsolved!\n\nYou reached Level "+(roomIndex+1)+".\nYour score: "+score+" points.\n\nTry again and beat your best score.";
 
  document.getElementById("endOverlay").classList.remove("hidden");
+
+ updateHUD();
+
  sound(won?1000:150,.3);
 }
 
+/* ---------- GUIDE ---------- */
+
 function toggleGuide(){
+
  const guide=document.getElementById("guide");
+
  const isOpen=guide.classList.toggle("open");
- document.getElementById("guideArrow").textContent=isOpen?"−":"＋";
- document.getElementById("guideToggle").setAttribute("aria-expanded",String(isOpen));
+
+ document.getElementById("guideArrow").textContent=
+  isOpen?"−":"＋";
+
+ document.getElementById("guideToggle").setAttribute(
+  "aria-expanded",
+  String(isOpen)
+ );
+
  if(isOpen){
-  setTimeout(()=>guide.scrollIntoView({behavior:"smooth",block:"start"}),80);
+  setTimeout(()=>{
+   guide.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+   });
+  },80);
  }
 }
 
-/* INITIALIZE */
+/* ---------- KEYBOARD ---------- */
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"&&dialogOpen){
+  closeDialog();
+ }
+
+ if(
+  event.key.toLowerCase()==="p"&&
+  running&&
+  !dialogOpen&&
+  !gameEnded
+ ){
+  if(paused){
+   resumeGame();
+  }else{
+   pauseGame();
+  }
+ }
+
+});
+
+/* ---------- TAB VISIBILITY ---------- */
+
+document.addEventListener("visibilitychange",()=>{
+
+ if(document.hidden&&running&&!paused&&!gameEnded){
+  paused=true;
+  saveProgress();
+  document.getElementById("pauseOverlay").classList.remove("hidden");
+ }
+
+});
+
+/* ---------- INITIALIZE ---------- */
+
 loadProgress();
+
 roomState=makeRoomState();
+
 updateHUD();
 showNextRoom();
+
+updateContinueButton();
+
 </script>
 </body>
 </html>
